@@ -4,6 +4,14 @@ import { EventEmitter } from "events";
 import { IncomingMessage } from "http";
 import { PassThrough } from "stream";
 
+// Static external references so Next.js / @vercel/nft traces all backend runtime packages
+import "dotenv";
+import "express";
+import "cors";
+import "pg";
+import "google-play-scraper";
+import { GoogleGenAI } from "@google/genai";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -16,6 +24,10 @@ let cachedApp: ExpressHandler | null = null;
 
 function getExpressApp(): ExpressHandler {
   if (!cachedApp) {
+    // Keep @google/genai external import non-tree-shakeable for @vercel/nft tracing
+    if (typeof GoogleGenAI !== "function") {
+      throw new Error("Missing @google/genai runtime dependency");
+    }
     const runtimeRequire = eval("require") as NodeRequire;
     const serverEntry = path.join(process.cwd(), "backend", "server.js");
     cachedApp = runtimeRequire(serverEntry) as ExpressHandler;

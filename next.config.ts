@@ -11,9 +11,15 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
   serverExternalPackages: [
+    'dotenv',
+    'express',
+    'cors',
     'pg',
     'pg-pool',
     'pg-native',
+    'pg-protocol',
+    'pg-types',
+    'pg-connection-string',
     'better-sqlite3',
     'multer',
     'adm-zip',
@@ -23,11 +29,17 @@ const nextConfig: NextConfig = {
     'google-play-scraper',
   ],
   outputFileTracingIncludes: {
-    '/api/[...slug]': [
-      './backend/**/*',
+    '/api/\\[...slug\\]': [
+      './backend/server.js',
+      './backend/database/**/*',
+      './backend/middleware/**/*',
+      './backend/routes/**/*',
+      './backend/services/**/*',
       './knowledge_base/**/*',
       './ml_engine/data/authoritative/**/*',
       './ml_engine/data/manifests/**/*',
+      './ml_engine/data/processed/app_risk_signals/killerloanapps_storefront_signals.csv',
+      './node_modules/@google/genai/dist/node/index.cjs',
     ],
   },
   images: {
