@@ -1,0 +1,181 @@
+{
+  "model_id": "scamscope_reviews_nlp_v2",
+  "evaluation_timestamp": "2026-10-16T02:52:43.718297+00:00",
+  "test_samples": 855,
+  "architectures_compared": {
+    "rule_based_baseline_alone": {
+      "accuracy": 0.8164,
+      "macro_f1": 0.821,
+      "weighted_f1": 0.7482
+    },
+    "calibrated_ml_alone": {
+      "accuracy": 0.7965,
+      "macro_f1": 0.368,
+      "weighted_f1": 0.754
+    },
+    "balanced_logistic_regression_alone": {
+      "accuracy": 0.7708,
+      "macro_f1": 0.3835,
+      "weighted_f1": 0.7748
+    },
+    "conservative_hybrid_rules_plus_lr": {
+      "accuracy": 0.793,
+      "macro_f1": 0.8029,
+      "weighted_f1": 0.8021,
+      "weighted_precision": 0.8231,
+      "weighted_recall": 0.793
+    }
+  },
+  "selected_architecture": "Conservative Hybrid (Domain Grievance Rules First + Balanced Logistic Regression)",
+  "accuracy": 0.793,
+  "macro_f1": 0.8029,
+  "weighted_f1": 0.8021,
+  "weighted_precision": 0.8231,
+  "weighted_recall": 0.793,
+  "per_class_metrics": {
+    "customer_support": {
+      "precision": 0.7143,
+      "recall": 0.8667,
+      "f1_score": 0.7831,
+      "support": 75
+    },
+    "disbursement_failure": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1
+    },
+    "misleading_terms": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 4
+    },
+    "neutral_uninformative": {
+      "precision": 0.9074,
+      "recall": 0.8052,
+      "f1_score": 0.8532,
+      "support": 621
+    },
+    "positive_experience": {
+      "precision": 0.5123,
+      "recall": 0.6484,
+      "f1_score": 0.5724,
+      "support": 128
+    },
+    "repayment_dispute": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 8
+    },
+    "threats_harassment": {
+      "precision": 0.4375,
+      "recall": 1.0,
+      "f1_score": 0.6087,
+      "support": 7
+    },
+    "unexpected_charges": {
+      "precision": 0.4545,
+      "recall": 0.9091,
+      "f1_score": 0.6061,
+      "support": 11
+    }
+  },
+  "labels": [
+    "customer_support",
+    "disbursement_failure",
+    "misleading_terms",
+    "neutral_uninformative",
+    "positive_experience",
+    "repayment_dispute",
+    "threats_harassment",
+    "unexpected_charges"
+  ],
+  "confusion_matrix": [
+    [
+      65,
+      0,
+      0,
+      7,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      24,
+      0,
+      0,
+      500,
+      78,
+      0,
+      8,
+      11
+    ],
+    [
+      2,
+      0,
+      0,
+      43,
+      83,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      10
+    ]
+  ],
+  "audit_findings": {
+    "root_cause_of_0_3226_macro_f1": "CalibratedClassifierCV shrinks minority-class probabilities toward zero on highly imbalanced classes with <= 3 training samples. Uncalibrated balanced LR recovers recall (Macro F1: 0.3835), and domain grievance rules recover high precision and recall on predatory patterns without synthetic inflation (Macro F1: 0.8029).",
+    "oversampling_disclaimer": "Zero synthetic examples were added to the test set. All metrics are computed strictly on the authentic 855 held-out test reviews."
+  }
+}

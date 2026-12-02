@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Verified Loans — VERTEX</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <style>
+    .page-shell{max-width:1180px;margin:auto;padding:56px 24px 80px}.page-grid{display:grid;grid-template-columns:360px 1fr;gap:24px}.content-card{background:var(--bg-card);border:1px solid var(--border-purple);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-card)}.field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.field label{font-size:.88rem;font-weight:700;color:#e2e8f0}.field input,.field select{padding:12px 14px;border-radius:10px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.04);color:#fff}.partner-card{border:1px solid var(--border-subtle);border-radius:14px;padding:18px;background:rgba(255,255,255,.025);margin-bottom:14px}.check-row{display:flex;gap:10px;color:var(--text-secondary);font-size:.84rem}.check-row input{width:auto}@media(max-width:860px){.page-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+        <div class="brand-text-wrap">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-tagline">DEALS WITH SCAMS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link">Scan App</a>
+        <a href="lenders.html" class="nav-link">Lenders</a>
+        <a href="trust.html" class="nav-link">Trust Center</a>
+        <a href="student.html" class="nav-link">Student Assist</a>
+        <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div style="margin-bottom:28px">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>PARTNER COMPARISON</div>
+      <h1 style="font-size:2.5rem;margin:12px 0">Find Potential <span class="gradient-text">Loan Partners</span></h1>
+      <p class="hero-description">Compare recorded partner ranges. Final terms and approval are determined only by the actual lender.</p>
+    </div>
+    <div class="page-grid">
+      <aside class="content-card">
+        <form id="loanSearchForm">
+          <div class="field"><label for="applicantName">Applicant Name</label><input id="applicantName" required></div>
+          <div class="field"><label for="creditScore">Credit Score Range</label><select id="creditScore"><option value="">Unknown</option><option value="600">600–649</option><option value="650">650–699</option><option value="700">700–749</option><option value="750">750–799</option><option value="800">800–900</option></select></div>
+          <div class="field"><label for="loanAmount">Desired Amount (₹)</label><select id="loanAmount" required><option value="">Select amount</option><option value="5000">5,000</option><option value="25000">25,000</option><option value="50000">50,000</option><option value="100000">1,00,000</option><option value="200000">2,00,000+</option></select></div>
+          <div class="check-row"><input id="loanConsent" type="checkbox" required><label for="loanConsent">Save this demo application locally; do not submit bank credentials.</label></div>
+          <button type="submit" class="btn-primary" style="width:100%;margin-top:18px">Find & Save Potential Matches</button>
+        </form>
+      </aside>
+      <section class="content-card">
+        <h3>Potential Partner Matches</h3>
+        <div id="loanResults" style="margin-top:14px">Enter your criteria to search the local partner registry.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>VERTEX REGULATORY DISCLAIMER:</strong> Comparison data is indicative and requires fresh lender verification. VERTEX is not an RBI-regulated lender.
+      </div>
+      <div class="footer-bottom-row">
+        <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lenders</a>
+          <a href="student.html">Student Assist</a>
+          <a href="emergency.html">Emergency Help</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/loans.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/scamscope-chat.js?v=20261122"></script>
+</body>
+</html>

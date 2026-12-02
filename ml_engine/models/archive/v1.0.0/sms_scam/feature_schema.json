@@ -1,0 +1,19 @@
+{
+  "model_id": "vertex_sms_scam_v1",
+  "input_type": "text",
+  "feature_type": "tfidf_word_char_ngrams",
+  "expected_field": "message_text",
+  "normalization": [
+    "lowercase",
+    "url_tokenization (http_url_token)",
+    "phone_tokenization (phone_num_token)",
+    "currency_tokenization (currency_token)",
+    "otp_tokenization (otp_token)"
+  ],
+  "ngram_range": [1, 3],
+  "max_features": 10000,
+  "output_classes": {
+    "0": "LEGITIMATE_HAM",
+    "1": "SPAM_OR_SMISHING_ATTEMPT"
+  }
+}

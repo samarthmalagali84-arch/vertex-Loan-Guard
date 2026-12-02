@@ -1,0 +1,182 @@
+{
+  "model_type": "LogisticRegression",
+  "evaluation_timestamp": "2026-11-22T15:08:59.745114+00:00",
+  "test_samples": 409,
+  "precision": 0.7667,
+  "recall": 0.6449,
+  "f1_score": 0.7005,
+  "roc_auc": 0.8901,
+  "confusion_matrix": {
+    "true_negatives": 281,
+    "false_positives": 21,
+    "false_negatives": 38,
+    "true_positives": 69
+  },
+  "false_positive_rate": 0.0695,
+  "false_negative_rate": 0.3551,
+  "top_features": [
+    {
+      "feature": "android.permission.READ_CALL_LOG",
+      "importance": 2.6477420331137553
+    },
+    {
+      "feature": "android.permission.READ_PHONE_STATE",
+      "importance": 1.9403551966405108
+    },
+    {
+      "feature": "android.permission.SEND_SMS",
+      "importance": 1.9283360197435973
+    },
+    {
+      "feature": "android.permission.READ_SMS",
+      "importance": 1.6863668524602018
+    },
+    {
+      "feature": "android.permission.INTERNET",
+      "importance": 1.630612702408348
+    },
+    {
+      "feature": "android.permission.GET_ACCOUNTS",
+      "importance": 1.577356529453968
+    },
+    {
+      "feature": "android.permission.ACCESS_NETWORK_STATE",
+      "importance": 1.264568016075267
+    },
+    {
+      "feature": "android.permission.WRITE_CALL_LOG",
+      "importance": 1.1902732643041773
+    },
+    {
+      "feature": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+      "importance": 1.0911881285403204
+    },
+    {
+      "feature": "android.permission.READ_EXTERNAL_STORAGE",
+      "importance": 1.0358190497515867
+    }
+  ],
+  "all_features": [
+    {
+      "feature": "android.permission.READ_CALL_LOG",
+      "importance": 2.6477420331137553
+    },
+    {
+      "feature": "android.permission.READ_PHONE_STATE",
+      "importance": 1.9403551966405108
+    },
+    {
+      "feature": "android.permission.SEND_SMS",
+      "importance": 1.9283360197435973
+    },
+    {
+      "feature": "android.permission.READ_SMS",
+      "importance": 1.6863668524602018
+    },
+    {
+      "feature": "android.permission.INTERNET",
+      "importance": 1.630612702408348
+    },
+    {
+      "feature": "android.permission.GET_ACCOUNTS",
+      "importance": 1.577356529453968
+    },
+    {
+      "feature": "android.permission.ACCESS_NETWORK_STATE",
+      "importance": 1.264568016075267
+    },
+    {
+      "feature": "android.permission.WRITE_CALL_LOG",
+      "importance": 1.1902732643041773
+    },
+    {
+      "feature": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+      "importance": 1.0911881285403204
+    },
+    {
+      "feature": "android.permission.READ_EXTERNAL_STORAGE",
+      "importance": 1.0358190497515867
+    },
+    {
+      "feature": "android.permission.WRITE_SETTINGS",
+      "importance": 1.0112944996934659
+    },
+    {
+      "feature": "android.permission.WRITE_CONTACTS",
+      "importance": 0.9703725347874758
+    },
+    {
+      "feature": "android.permission.WAKE_LOCK",
+      "importance": 0.9358721441234805
+    },
+    {
+      "feature": "android.permission.RECEIVE_BOOT_COMPLETED",
+      "importance": 0.8292760592167893
+    },
+    {
+      "feature": "android.permission.CAMERA",
+      "importance": 0.6834162595976531
+    },
+    {
+      "feature": "android.permission.RECORD_AUDIO",
+      "importance": 0.560702980446556
+    },
+    {
+      "feature": "android.permission.ACCESS_COARSE_LOCATION",
+      "importance": 0.553145298709251
+    },
+    {
+      "feature": "android.permission.ACCESS_WIFI_STATE",
+      "importance": 0.34966632866103153
+    },
+    {
+      "feature": "android.permission.CALL_PHONE",
+      "importance": 0.2979587807032987
+    },
+    {
+      "feature": "android.permission.WRITE_EXTERNAL_STORAGE",
+      "importance": 0.28432921878087253
+    },
+    {
+      "feature": "android.permission.READ_CONTACTS",
+      "importance": 0.268265426401316
+    },
+    {
+      "feature": "android.permission.ACCESS_FINE_LOCATION",
+      "importance": 0.2382594511478241
+    },
+    {
+      "feature": "android.permission.SYSTEM_ALERT_WINDOW",
+      "importance": 0.19473386504873685
+    },
+    {
+      "feature": "android.permission.RECEIVE_SMS",
+      "importance": 0.05936972596364176
+    },
+    {
+      "feature": "android.permission.VIBRATE",
+      "importance": 0.01563911845902924
+    },
+    {
+      "feature": "android.permission.REQUEST_INSTALL_PACKAGES",
+      "importance": 0.0
+    }
+  ],
+  "external_benchmarks": {
+    "findroid_bd_400": {
+      "test_samples": 47,
+      "precision": 0.9167,
+      "recall": 0.44,
+      "f1_score": 0.5946,
+      "roc_auc": 0.7591,
+      "confusion_matrix": {
+        "true_negatives": 21,
+        "false_positives": 1,
+        "false_negatives": 14,
+        "true_positives": 11
+      },
+      "false_positive_rate": 0.0455,
+      "false_negative_rate": 0.56
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "model_id": "vertex_harassment_threat_v1",
+  "input_type": "text",
+  "expected_field": "text",
+  "features": "TF-IDF (1-2 ngrams, max_features=8000)",
+  "output_classes": {
+    "0": "NON_EXTORTIONATE_OR_STANDARD_COMMUNICATION",
+    "1": "HARASSMENT_OR_COERCIVE_EXTORTION"
+  }
+}

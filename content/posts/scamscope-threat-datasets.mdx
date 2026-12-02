@@ -1,0 +1,28 @@
+---
+title: "ScamScope Multi-Corpus Integration: FinDroid, KillerLoanApps & MH-100K"
+summary: "An in-depth technical analysis of integrating three distinct Android threat benchmarks to expose predatory digital lending behaviors."
+publishedAt: "2024-11-20"
+tags: ["Fintech Security", "Android Forensics", "Machine Learning", "ScamScope"]
+---
+
+# ScamScope Multi-Corpus Integration
+
+Digital lending applications often conceal aggressive data harvesting behind standard banking declarations. To build resilient detection models, VERTEX integrates three complementary threat intelligence corpora:
+
+## 1. FinDroid-BD-400
+- **Samples:** 311 curated benchmark APKs
+- **License:** MIT
+- **Role:** Deep forensic analysis of Android manifest permission clustering, including predatory requests for `READ_CONTACTS`, `READ_SMS`, and `READ_EXTERNAL_STORAGE`.
+
+## 2. KillerLoanApps Storefront Signals
+- **Samples:** 1,476 storefront metadata records
+- **Role:** Detects external distribution markers, suspicious short-cycle developer accounts, and rapid domain hopping.
+- **Safeguard Notice:** *Risk signals are exposure indicators, not unilateral fraud verdicts.*
+
+## 3. Malware Hunter (MH-100K)
+- **Samples:** 101,975 Android malware labels
+- **License:** CC BY 4.0
+- **Role:** High-volume baseline classification ensuring models separate legitimate financial apps from known malicious trojans.
+
+### Human-in-the-Loop Safeguards
+Automated risk scoring must never replace regulatory arbitration. ScamScope requires multi-vector corroboration before presenting risk warnings to borrowers.

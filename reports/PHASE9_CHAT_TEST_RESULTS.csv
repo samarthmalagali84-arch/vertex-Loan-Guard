@@ -1,0 +1,9 @@
+Test_ID,Test_Name,Prompt,Detected_Intent,Response_Length,Sources_Count,Latency_Ms,Status,Notes
+"CHAT_01","General Knowledge","What is the capital of Japan?","GENERAL_AI",30,1,1576,"PASS","Response validated successfully"
+"CHAT_02","Programming / Coding","Explain Python inheritance with a short code example.","GENERAL_AI",1902,1,2144,"PASS","Response validated successfully"
+"CHAT_03","Live Web Research","What are the latest important cybersecurity developments in 2026?","CURRENT_WEB_RESEARCH",1858,2,3370,"PASS","Response validated successfully"
+"CHAT_04","Regulatory Domain / RAG","Explain the difference between an NBFC and an RBI-listed DLA.","GENERAL_AI",4296,1,4305,"PASS","Response validated successfully"
+"CHAT_05","Multi-turn Context","Can you summarize that in two bullet points?","GENERAL_AI",388,1,6752,"PASS","Response validated successfully"
+"CHAT_06","Question Unrelated to Loans","How does photosynthesis work in green plants?","GENERAL_AI",14,1,4527,"FAIL","Validation failed or status 200"
+"CHAT_07","Current Web Research (Space / Tech)","What is the current status of Indian space exploration and ISRO missions?","CURRENT_WEB_RESEARCH",1224,2,5099,"PASS","Response validated successfully"
+"CHAT_08","Database Lookup (KreditBee)","Is KreditBee an RBI registered NBFC or what is its lending partner?","LENDER_VERIFICATION",353,2,1139,"PASS","Response validated successfully"

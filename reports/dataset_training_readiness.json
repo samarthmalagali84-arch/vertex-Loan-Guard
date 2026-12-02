@@ -1,0 +1,94 @@
+{
+  "uci_sms": {
+    "total_samples": 5572,
+    "benign_samples": 4825,
+    "malicious_samples": 747,
+    "missing_values": 0,
+    "duplicate_samples": 403,
+    "unique_samples": 5169,
+    "imbalance_ratio": "6.46:1",
+    "features": "Raw text messages in English",
+    "target_model": "LightGBM / Calibrated SGDClassifier with TF-IDF n-grams (1-3) & SMS length features"
+  },
+  "phishtank": {
+    "total_samples": 42758,
+    "benign_samples": 0,
+    "malicious_samples": 42758,
+    "missing_values": 0,
+    "duplicate_urls": 2,
+    "unique_urls": 42756,
+    "imbalance_ratio": "Single-class (malicious positive only; requires pairing with benign Tranco/Alexa top-10k domains)",
+    "features": "Full phishing URL, target brand/entity, submission timestamp",
+    "target_model": "Lexical URL Random Forest / Logistic Regression with character n-grams, domain entropy, TLD risk, and token embeddings"
+  },
+  "drebin_215": {
+    "total_samples": 15036,
+    "benign_samples": 9476,
+    "malicious_samples": 5560,
+    "missing_values": 0,
+    "feature_count": 215,
+    "duplicate_feature_vectors": 7775,
+    "unique_vectors": 7261,
+    "imbalance_ratio": "1.70:1 (63% Benign / 37% Malicious)",
+    "features": "215 binary indicators (requested permissions, filtered intents, suspicious API calls, sensitive framework calls)",
+    "target_model": "Calibrated ExtraTrees / XGBoost classifier with TreeSHAP feature attributions for Android APK permissions"
+  },
+  "findroid_bd_400": {
+    "total_apps": 311,
+    "sqlite_db_tables": [
+      "sources",
+      "candidates",
+      "verification",
+      "labels",
+      "label_evidence",
+      "sqlite_sequence",
+      "samples",
+      "extraction_runs",
+      "features",
+      "dedup_clusters",
+      "quality_checks",
+      "dataset_versions",
+      "review_queue",
+      "errors"
+    ],
+    "sqlite_apps_count": 0,
+    "missing_values": 80547,
+    "duplicate_packages": 9,
+    "features": [
+      "sample_id",
+      "sha256",
+      "source",
+      "class_label",
+      "label_confidence",
+      "family",
+      "package_name",
+      "app_name"
+    ],
+    "target_model": "Financial scam loan app classification, permission risk correlation, developer clustering"
+  },
+  "tuandromd": {
+    "total_samples": 4465,
+    "benign_samples": 0,
+    "malicious_samples": 3565,
+    "feature_count": 241,
+    "missing_values": 242,
+    "duplicate_samples": 3802,
+    "target_model": "Android manifest permission profile binary classifier"
+  },
+  "indian_cyber_scam": {
+    "total_samples": 10000,
+    "columns": [
+      "text",
+      "label",
+      "scam_category",
+      "caller_type",
+      "audio_duration",
+      "urgency_level",
+      "contains_blackmail",
+      "language_style"
+    ],
+    "missing_values": 0,
+    "duplicate_samples": 378,
+    "target_model": "Recovery Harassment & Predatory Extortion Multi-Class NLP Classifier"
+  }
+}

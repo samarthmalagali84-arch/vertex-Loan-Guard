@@ -1,0 +1,22 @@
+{
+  "text_column": "clean_text",
+  "target_column": "complaint_category",
+  "num_classes": 10,
+  "classes": [
+    "threats_harassment",
+    "unexpected_charges",
+    "advance_fee_scam",
+    "disbursement_failure",
+    "repayment_dispute",
+    "privacy_contact_access",
+    "misleading_terms",
+    "customer_support",
+    "positive_experience",
+    "neutral_uninformative"
+  ],
+  "train_samples": 1333,
+  "val_samples": 334,
+  "test_samples": 855,
+  "data_origin": "GENUINE_GOOGLE_PLAY_STORE_INDIAN_LENDING_REVIEWS",
+  "split_methodology": "CROSS_APP_OUT_OF_DOMAIN_TESTING"
+}

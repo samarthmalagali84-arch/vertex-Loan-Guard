@@ -1,0 +1,9 @@
+Test_ID,Test_Name,Identity_Status,Risk_Classification,Risk_Score,Logo_Extracted,Evidence_Fields_Count,Latency_Ms,Status
+"SCAN_01","Exact Package ID Match (KreditBee)","VERIFIED_APP_IDENTITY","MODERATE_RISK",24,"YES",10,15453,"FAIL"
+"SCAN_02","App Name Query with Real Store Discovery","VERIFIED_LENDER_ONLY","MODERATE_RISK",29,"YES",10,14740,"FAIL"
+"SCAN_03","Developer & Company Relationship","VERIFIED_APP_IDENTITY","MODERATE_RISK",24,"YES",10,15302,"PASS"
+"SCAN_04","Multiple Disclosed Co-Lenders","VERIFIED_APP_IDENTITY","MODERATE_RISK",24,"YES",10,16091,"PASS"
+"SCAN_05","Unverified App Name (Alpha Student Credit)","IDENTITY_UNVERIFIED","MODERATE_RISK",24,"YES",10,16048,"FAIL"
+"SCAN_06","Predatory 7-Day Loan (Speed Rupee)","IDENTITY_UNVERIFIED","HIGH_RISK",52,"YES",10,16365,"FAIL"
+"SCAN_07","Field Evidence Audit Matrix Integrity","VERIFIED_APP_IDENTITY","MODERATE_RISK",24,"YES",10,15795,"PASS"
+"SCAN_08","Graceful Error Handling for Malformed URL","IDENTITY_UNVERIFIED","HIGH_RISK",60,"YES",10,7427,"PASS"

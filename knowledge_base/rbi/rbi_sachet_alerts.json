@@ -1,0 +1,62 @@
+[
+  {
+    "flagged_name": "Wonder Loan / Wonder Cash",
+    "known_packages": ["com.wonder.loan.cash", "in.wonderloan.credit"],
+    "alert_source": "RBI Sachet Public Complaints & State Police Cyber Cells",
+    "alert_type": "ILLEGAL_UNREGULATED_LENDER",
+    "reported_practices": [
+      "Short 7-day tenure traps",
+      "Immediate 40% upfront deduction as fee",
+      "Contacts list harvesting and abusive extortion calls",
+      "No RBI-registered NBFC partner"
+    ],
+    "status": "CONFIRMED_UNAUTHORIZED"
+  },
+  {
+    "flagged_name": "Fast Paisa / Speed Rupee",
+    "known_packages": ["com.fastpaisa.instant", "com.speedrupee.loan"],
+    "alert_source": "MeitY Blocking Orders & RBI Advisory",
+    "alert_type": "BANNED_UNAUTHORIZED_ENTITY",
+    "reported_practices": [
+      "Extortion calls using morphed contact images",
+      "Unregistered offshore operators",
+      "Misleading RBI affiliation claims"
+    ],
+    "status": "CONFIRMED_UNAUTHORIZED"
+  },
+  {
+    "flagged_name": "Lightning Loan / Flash Rupee",
+    "known_packages": ["com.lightning.quickloan", "com.flashrupee.mobile"],
+    "alert_source": "RBI Sachet Portal Warnings",
+    "alert_type": "PREDATORY_LENDING_TRAP",
+    "reported_practices": [
+      "Demands advance processing payment before loan release",
+      "Falsified NOC / clearance letters impersonating RBI",
+      "Zero customer grievance mechanism"
+    ],
+    "status": "CONFIRMED_UNAUTHORIZED"
+  },
+  {
+    "flagged_name": "Rich Cash / Easy Credit 7Days",
+    "known_packages": ["com.richcash.easy", "com.credit7days.fast"],
+    "alert_source": "Cyber Crime Portal (1930) Recurrent Complaints",
+    "alert_type": "EXTORTION_FRAUD",
+    "reported_practices": [
+      "Auto-disbursal of unsolicited micro-amounts followed by double recovery demands within 6 days",
+      "Harassment of emergency contacts and workplace colleagues"
+    ],
+    "status": "CONFIRMED_UNAUTHORIZED"
+  },
+  {
+    "flagged_name": "KreditBee Clone / Fake KreditBee APK",
+    "known_packages": ["com.kreditbee.loan.fast", "org.kredit.bee.instant", "com.kreditbeeloan.pro"],
+    "alert_source": "Brand Impersonation & Phishing Notice",
+    "alert_type": "IMPERSONATION_CLONE",
+    "reported_practices": [
+      "Phishing APK distributed via WhatsApp/Telegram and untrusted APK stores",
+      "Steals Aadhaar and PAN details",
+      "Demands upfront security deposits"
+    ],
+    "status": "CONFIRMED_UNAUTHORIZED"
+  }
+]

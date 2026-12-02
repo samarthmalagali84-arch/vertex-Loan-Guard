@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan App — VERTEX</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    <!-- Header / Navbar -->
+    <header class="navbar-wrapper">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+          <div class="brand-text-wrap">
+            <span class="brand-name">VERTEX</span>
+            <span class="brand-tagline">DEALS WITH SCAMS</span>
+          </div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="scan.html" class="nav-link active">Scan App</a>
+          <a href="lenders.html" class="nav-link">Lenders</a>
+          <a href="trust.html" class="nav-link">Trust Center</a>
+          <a href="student.html" class="nav-link">Student Assist</a>
+          <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+          <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell container" style="max-width: 900px; padding: 48px 24px 80px;">
+        <div class="page-header" style="text-align: center; margin-bottom: 36px;">
+            <div class="hero-badge" style="margin-bottom: 12px;">
+                <span class="hero-badge-dot"></span>
+                VERTEX FORENSIC AUDIT
+            </div>
+            <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 12px;">Scan Loan <span class="gradient-text">Application</span></h1>
+            <p class="hero-description" style="max-width: 680px; margin: 0 auto; color: var(--text-secondary);">Enter app details or package name to trigger an instant multi-dimensional security evaluation against RBI regulatory records, FinDroid malware indicators, and risk signals.</p>
+        </div>
+        
+        <div class="content-card" style="background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-card);">
+            <form id="scanForm">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">App Name</label>
+                    <input type="text" id="appName" class="form-control" placeholder="e.g. Instant Cash Pro" required style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">Package Name (optional)</label>
+                    <input type="text" id="packageName" class="form-control" placeholder="com.example.app" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">Developer Name (optional)</label>
+                    <input type="text" id="developer" class="form-control" placeholder="e.g. Fast FinTech Ltd" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">App URL (optional)</label>
+                    <input type="url" id="appUrl" class="form-control" placeholder="https://play.google.com/store/apps/details?id=..." style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">APK File (Optional Static Analysis via Androguard)</label>
+                    <input type="file" id="apkFileInput" accept=".apk" style="width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                    <small style="display:block; color:#94a3b8; margin-top:6px; font-size:0.8rem;">Upload APK to screen for predatory permission clusters (contacts, SMS, media harvesting). If not provided, technical security is marked <strong>NOT EVALUATED</strong> to prevent false safety claims.</small>
+                </div>
+                <div class="form-group" style="display:flex; gap: 1rem; margin-bottom: 24px;">
+                    <button type="button" class="btn btn-secondary" onclick="loadDemo('safe')" style="flex:1;">Load Demo (Safe)</button>
+                    <button type="button" class="btn btn-secondary" onclick="loadDemo('risk')" style="flex:1;">Load Demo (High Risk)</button>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px 28px; font-size: 1rem;">Analyze App With VERTEX AI</button>
+            </form>
+
+            <div id="scanResult" class="result-card" style="display: none; margin-top: 32px;">
+                <!-- Results will be injected here -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-wrap">
+      <div class="container">
+        <div class="footer-disclaimer-box">
+          <strong>VERTEX REGULATORY DISCLAIMER:</strong> VERTEX is an independent technology prototype designed to help users understand digital lending risks, verify lender information and compare potential lending options. VERTEX is not itself an RBI-regulated lender and does not guarantee loan approval. Final loan approval, pricing, eligibility, documentation and disbursement are determined by the applicable lender.
+        </div>
+        <div class="footer-bottom-row">
+          <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+          <div class="footer-bottom-links">
+            <a href="trust.html">Trust Center</a>
+            <a href="lenders.html">Lenders</a>
+            <a href="student.html">Student Assist</a>
+            <a href="emergency.html">Emergency Help</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/scanner.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/main-3d.js"></script>
+    <script src="js/scamscope-chat.js?v=20261002-2"></script>
+</body>
+</html>

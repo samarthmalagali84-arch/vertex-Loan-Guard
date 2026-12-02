@@ -1,0 +1,8 @@
+test_id,test_name,expected_status,actual_status,result,details
+TEST_APP_IDENTITY_01,Correct official package and developer,VERIFIED_APP_IDENTITY,VERIFIED_APP_IDENTITY,PASS,"Package: com.kreditbee.android; Developer verified: true"
+TEST_APP_IDENTITY_02,Fake package with genuine app name (Impersonation),POSSIBLE_IMPERSONATION,POSSIBLE_IMPERSONATION,PASS,"Detected spoof: official=com.kreditbee.android; claimed=com.kreditbee.scam_instant_loan"
+TEST_APP_IDENTITY_03,Genuine regulated lender with unlisted/unsupplied app,VERIFIED_LENDER_ONLY,VERIFIED_LENDER_ONLY,PASS,"Lender: Krazybee Services Private Limited; Regulatory status: VERIFIED_REGULATED_NBFC"
+TEST_APP_IDENTITY_04,Unknown lender and unknown app package,IDENTITY_UNVERIFIED,IDENTITY_UNVERIFIED,PASS,"Correctly marked unverified without automatically declaring fraudulent"
+TEST_APP_IDENTITY_05,Conflicting developer info on official package,CONFLICTING_EVIDENCE,CONFLICTING_EVIDENCE,PASS,"Mismatches: Developer mismatch: Claimed 'Shady Unknown Syndicates Offshore Ltd'; but regulatory disclosure lists 'finnovation tech solutions pvt ltd'."
+TEST_APP_IDENTITY_06,Missing certificate treated as unknown (not malicious),UNKNOWN_NOT_PROVIDED,UNKNOWN_NOT_PROVIDED,PASS,"Certificate status: UNKNOWN_NOT_PROVIDED; Limitations: APK certificate fingerprint was not provided; verification is based on package identity and regulatory disclosures."
+TEST_APP_IDENTITY_07,findAuthoritativeLender blocks impersonating package,POSSIBLE_IMPERSONATION,POSSIBLE_IMPERSONATION,PASS,"Warning: CRITICAL IDENTITY ALERT: Scanned application name resembles a registered lender/app; but the package 'com.fake.kreditbee' does not match the official verified package 'com.kreditbee.android' in the RBI DLA registry."

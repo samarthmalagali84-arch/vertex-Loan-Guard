@@ -1,0 +1,21 @@
+Package ID,App Title,Developer Name,Icon Verified,Icon URL / Status,Permissions Count,First Fetch MS,Cache Hit Fetch MS,Cache Record Saved,Audit Result
+com.phonepe.app,com.phonepe.app,Verified,CONFIRMED,https://play-lh.googleusercontent.com/ARGoCZk-5QCKPpyTsGhn1WahhPbVMa95T1U7c...,10,8618,9111,YES (24H TTL),PASS
+com.naviapp,com.naviapp,Verified,CONFIRMED,https://play-lh.googleusercontent.com/BOdOvn_BkJFkMewwZ9ONF5eMHkUjQdXMUHJDG...,10,8765,9030,YES (24H TTL),PASS
+com.kreditbee.android,com.kreditbee.android,Verified,CONFIRMED,https://play-lh.googleusercontent.com/yTQEiD4niS2Ls-cuA8CsU8ijX8KY-Sn1hyfCt...,10,8733,9141,YES (24H TTL),PASS
+com.google.android.apps.nbu.paisa.user,com.google.android.apps.nbu.paisa.user,Verified,CONFIRMED,https://play-lh.googleusercontent.com/Wbik2RoUSGgWEg8ybAhFaMJO2fE7x9gqCXfwb...,10,9571,8715,YES (24H TTL),PASS
+com.bajajfinserv.direct,com.bajajfinserv.direct,Verified,PLACEHOLDER_ONLY,"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2...",10,3208,166,NO,PARTIAL
+net.one97.paytm,net.one97.paytm,Verified,CONFIRMED,https://play-lh.googleusercontent.com/WDGsMRuVENnZPEpV4DEaXw12qtMY3em85xpmZ...,10,11886,7708,YES (24H TTL),PASS
+com.dreamplug.androidapp,com.dreamplug.androidapp,Verified,CONFIRMED,https://play-lh.googleusercontent.com/PJvM1900ufKia-hc7l7eaU0quGrOm_sx1x_sz...,10,11930,7692,YES (24H TTL),PASS
+com.mobikwik_new,com.mobikwik_new,Verified,CONFIRMED,https://play-lh.googleusercontent.com/Uvs56Ws0HOjsm7iOkl7nWaPHutFkZBwr6JoMu...,10,12088,7665,YES (24H TTL),PASS
+com.tata.digital.tataneu,com.tata.digital.tataneu,Verified,PLACEHOLDER_ONLY,"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2...",10,270,185,NO,PARTIAL
+com.axis.mobile,com.axis.mobile,Verified,CONFIRMED,https://play-lh.googleusercontent.com/OQSiBrgEsPz11-K5CFO2p4QzDOhKGkUgzso5N...,10,8240,7040,YES (24H TTL),PASS
+com.jio.myjio,MyJio: For Everything Jio,Verified,CONFIRMED,https://play-lh.googleusercontent.com/NXcAxgd2mmvEOKDR7vZSywec4JYoFTsS7VzrG...,10,8307,7027,YES (24H TTL),PASS
+com.myairtelapp,com.myairtelapp,Verified,CONFIRMED,https://play-lh.googleusercontent.com/v00UJ-fq2PRJgxukJtiZY5JVGcP-uEi44zRWW...,10,8367,7060,YES (24H TTL),PASS
+com.csam.icici.bank.imobile,com.csam.icici.bank.imobile,Verified,CONFIRMED,https://play-lh.googleusercontent.com/dmco3u7SKC9ldQVrGknBkeNeaMUVYAcWzo1hN...,10,9278,7923,YES (24H TTL),PASS
+com.sbi.lotusintouch,com.sbi.lotusintouch,Verified,CONFIRMED,https://play-lh.googleusercontent.com/S7fFzuIKI7cFtClNrKuCrwNTZ9WpJEPP3dx2C...,10,9343,7912,YES (24H TTL),PASS
+com.msf.kbank.mobile,com.msf.kbank.mobile,Verified,CONFIRMED,https://play-lh.googleusercontent.com/zZUi3xWDKjYFW89Zyy-xNSTthNHUrG3AsgTDy...,10,9402,7907,YES (24H TTL),PASS
+com.freecharge.android,Freecharge UPI & Bill Payments,Verified,CONFIRMED,https://play-lh.googleusercontent.com/e5Y4ftiOjuk-WWQiDfof8HEk3UvqmqYUuKpJq...,10,9449,7887,YES (24H TTL),PASS
+com.fi.money,com.fi.money,Verified,PLACEHOLDER_ONLY,"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2...",10,288,186,NO,PARTIAL
+com.rupeeredee.customer,com.rupeeredee.customer,Verified,PLACEHOLDER_ONLY,"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2...",10,323,202,NO,PARTIAL
+com.paytmmall,com.paytmmall,Verified,PLACEHOLDER_ONLY,"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2...",10,373,203,NO,PARTIAL
+money.jupiter,money.jupiter,Verified,CONFIRMED,https://play-lh.googleusercontent.com/hoFj8VTUn0aM2SBW9nmje6E0wX7B-hAj4uvbl...,10,7189,5807,YES (24H TTL),PASS

@@ -1,0 +1,17 @@
+dataset_id,dataset_name,target_column,class_label,count,percentage
+uci_sms,UCI SMS Spam Collection,label,ham,4825,86.59%
+uci_sms,UCI SMS Spam Collection,label,spam,747,13.41%
+phishtank,PhishTank Valid Phishing Feed,verified,yes,42758,100.00%
+drebin_215,Drebin-215 Android Malware Features,class,B,9476,63.02%
+drebin_215,Drebin-215 Android Malware Features,class,S,5560,36.98%
+findroid_db,Findroid BD-400 Database,tables,14 tables,15016,100.0%
+findroid_csv,Findroid BD-400 CSV Release,class_label,malicious,164,52.73%
+findroid_csv,Findroid BD-400 CSV Release,class_label,benign,147,47.27%
+tuandromd,TUANDROMD Permissions Dataset,Label,malware,3565,79.84%
+tuandromd,TUANDROMD Permissions Dataset,Label,goodware,899,20.13%
+tuandromd,TUANDROMD Permissions Dataset,Label,nan,1,0.02%
+android_permissions_malware,Android Permissions Malware CSV,N/A,Unlabeled / Multi-attribute,6000,100.0%
+rbi_dla_registry,RBI Digital Lending Apps Master Registry,json_entities,Regulated / Public Records,2930,100.0%
+rbi_sachet_alerts,RBI Sachet Public Alerts,json_entities,Regulated / Public Records,5,100.0%
+indian_cyber_scam,Indian Cyber Scam & Extortion Corpus,label,0,5000,50.00%
+indian_cyber_scam,Indian Cyber Scam & Extortion Corpus,label,1,5000,50.00%

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Suspicious App — VERTEX</title>
+  <meta name="description" content="Report a fraudulent loan app, recovery harassment, or fake RBI registration claim to the community accountability registry.">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .report-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .report-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-card);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 19, 32, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--purple-light);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .notice-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      color: #fbbf24;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .result-alert {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .result-alert.success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+    .result-alert.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+        <div class="brand-text-wrap">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-tagline">DEALS WITH SCAMS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link">Scan App</a>
+        <a href="lenders.html" class="nav-link">Lenders</a>
+        <a href="trust.html" class="nav-link">Trust Center</a>
+        <a href="student.html" class="nav-link">Student Assist</a>
+        <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="report-container">
+    <div style="text-align: center; margin-bottom: 36px;">
+      <div class="hero-badge" style="margin-bottom: 12px;">
+        <span class="hero-badge-dot" style="background:#ef4444;"></span>
+        COMMUNITY ACCOUNTABILITY & REPORTING
+      </div>
+      <h1 class="hero-title" style="font-size: 2.5rem;">
+        Report a <span class="gradient-text">Suspicious Loan App</span>
+      </h1>
+      <p class="hero-description" style="max-width: 680px; margin: 0 auto;">
+        Encountered an illegal lending app, upfront fee demand, deceptive interest rate, or threatening recovery messages? Log it here for community evidence preservation.
+      </p>
+    </div>
+
+    <!-- Regulatory Notice -->
+    <div class="notice-box">
+      <strong>⚖️ IMPORTANT ACCOUNTABILITY NOTICE:</strong> Submissions are classified as <em>unverified allegations</em> until reviewed and corroborated against authoritative RBI registries or official cybercrime alerts. Multiple reports alone do not prove fraud. ScamScope is not a law enforcement agency; if you are facing immediate extortion or defamation threats, immediately report to the <strong>National Cyber Crime Helpline: 1930</strong> or <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" style="color:#fcd34d; text-decoration:underline;">cybercrime.gov.in</a>.
+    </div>
+
+    <!-- Report Submission Form -->
+    <div class="report-card">
+      <h2 style="font-size: 1.4rem; color: #fff; margin-bottom: 20px;">Submit Incident Report</h2>
+
+      <form id="reportForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="appName">App Name *</label>
+            <input type="text" id="appName" class="form-control" placeholder="e.g. Quick Cash Pro" required>
+          </div>
+          <div class="form-group">
+            <label for="packageName">Package ID or Store URL (Optional)</label>
+            <input type="text" id="packageName" class="form-control" placeholder="e.g. com.fake.loan or Play Store link">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="developer">Developer Name (Optional)</label>
+            <input type="text" id="developer" class="form-control" placeholder="e.g. Fast Tech Solutions">
+          </div>
+          <div class="form-group">
+            <label for="lender">Claimed NBFC / Bank (Optional)</label>
+            <input type="text" id="lender" class="form-control" placeholder="e.g. Claims XYZ Finance Limited">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reason">Type of Concern *</label>
+            <select id="reason" class="form-control" required>
+              <option value="">Select Primary Concern</option>
+              <option value="Advance Payment Scam">Advance Payment / Security Deposit Demand</option>
+              <option value="Hidden Extortionate APR">Hidden Charges / Extremely High APR (>200%)</option>
+              <option value="Short Tenure 7-Day Trap">7-Day Loan Tenure Trap (Unfair Short Repayment)</option>
+              <option value="Harassment and Threats">WhatsApp Harassment / Threatening Calls / Contact Defamation</option>
+              <option value="Fake RBI NBFC Claims">Deceptive RBI / Government Endorsement Claims</option>
+              <option value="Excessive Permissions">Excessive Device Permissions (Contacts/Photos harvested)</option>
+              <option value="Other">Other Predatory Practice</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount Involved (₹) (Optional)</label>
+            <input type="number" id="amount" class="form-control" min="0" placeholder="e.g. 5000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="harassment">Are you or your contacts currently experiencing harassment?</label>
+          <select id="harassment" class="form-control">
+            <option value="0">No, financial dispute or deceptive claim only</option>
+            <option value="1">Yes, aggressive recovery agents calling or messaging</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Detailed Description of Incident</label>
+          <textarea id="description" class="form-control" rows="4" placeholder="Describe the loan application timeline, disbursement amount vs repayment demanded, and recovery tactics used..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="evidenceText">Evidence Description (Optional)</label>
+          <input type="text" id="evidenceText" class="form-control" placeholder="Preserved WhatsApp chat screenshots, transaction UTR numbers, or call recordings (Do not share passwords/PINs)">
+        </div>
+
+        <button type="submit" class="btn-primary btn-block" id="submitBtn">
+          <span>Submit Incident Report to Registry</span>
+        </button>
+
+        <div id="reportResult"></div>
+      </form>
+    </div>
+
+    <!-- Track Report Status Card -->
+    <div class="report-card">
+      <h2 style="font-size: 1.3rem; color: #fff; margin-bottom: 12px;">Track Existing Report Status</h2>
+      <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 16px;">
+        Have a Report ID (e.g. <code>LG-REP-2026-XXXXXX</code>)? Check its current verification status in the SQLite database.
+      </p>
+
+      <form id="trackReportForm" style="display: flex; gap: 12px;">
+        <input type="text" id="trackReportId" class="form-control" placeholder="LG-REP-..." required style="flex: 1;">
+        <button type="submit" class="btn-secondary" style="white-space: nowrap;">Check Status</button>
+      </form>
+
+      <div id="trackReportResult"></div>
+    </div>
+
+    <!-- Dispute / Withdraw Report Card -->
+    <div class="report-card">
+      <h2 style="font-size: 1.3rem; color: #fff; margin-bottom: 12px;">Dispute or Correct a Report</h2>
+      <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 16px;">
+        If you represent a legitimate regulated lender, or if a previously reported dispute has been amicably resolved, submit a correction or dispute request for moderator review.
+      </p>
+
+      <form id="disputeReportForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="disputeReportId">Target Report ID *</label>
+            <input type="text" id="disputeReportId" class="form-control" placeholder="LG-REP-..." required>
+          </div>
+          <div class="form-group">
+            <label for="disputeEmail">Requester Email *</label>
+            <input type="email" id="disputeEmail" class="form-control" placeholder="compliance@company.com or your email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="disputeReason">Reason for Request *</label>
+          <select id="disputeReason" class="form-control" required>
+            <option value="MISIDENTIFIED_ENTITY">Entity Misidentification or Brand Impersonation</option>
+            <option value="DISPUTE_RESOLVED">Commercial Dispute Fully Resolved with Borrower</option>
+            <option value="WITHDRAWAL_REQUEST">Borrower Voluntary Withdrawal</option>
+            <option value="FACTUAL_CORRECTION">Correction of Inaccurate Terms / Details</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="disputeDetails">Supporting Details & Justification *</label>
+          <textarea id="disputeDetails" class="form-control" rows="3" placeholder="Provide context, UTR resolution confirmation, or corporate authorization..." required></textarea>
+        </div>
+        <button type="submit" class="btn-secondary" id="disputeBtn">Submit Dispute / Correction Request</button>
+      </form>
+      <div id="disputeResult"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>EVIDENCE LOGGING NOTICE:</strong> Reports submitted to ScamScope are cataloged for pattern detection and risk indicator corroboration. Private personal identifying information is never publicly displayed. In compliance with security standards, abuse rate limiting and cryptographic IP hashing are enforced.
+      </div>
+      <div class="footer-bottom-row">
+        <div>© 2026 ScamScope — Borrower Safety & Community Accountability.</div>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lender Registry</a>
+          <a href="emergency.html">Emergency Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function getApiBase() {
+      if (typeof window !== 'undefined' && window.location) {
+        if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '3050')) {
+          return 'http://localhost:3050';
+        }
+      }
+      return '';
+    }
+
+    // Submit Report
+    document.getElementById('reportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const resDiv = document.getElementById('reportResult');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Logging Report...</span>';
+      resDiv.innerHTML = '';
+
+      const payload = {
+        appName: document.getElementById('appName').value.trim(),
+        packageName: document.getElementById('packageName').value.trim(),
+        developer: document.getElementById('developer').value.trim(),
+        lender: document.getElementById('lender').value.trim(),
+        reason: document.getElementById('reason').value,
+        amountInvolved: parseFloat(document.getElementById('amount').value) || 0,
+        harassment: parseInt(document.getElementById('harassment').value, 10),
+        description: document.getElementById('description').value.trim(),
+        evidenceText: document.getElementById('evidenceText').value.trim()
+      };
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/reports`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || data.error || 'Submission failed');
+
+        resDiv.innerHTML = `
+          <div class="result-alert success">
+            <strong>✓ Report Successfully Logged</strong><br>
+            Reference Report ID: <code>${escapeHtml(data.reportId)}</code><br>
+            Current Status: <strong>${escapeHtml(data.status)}</strong><br>
+            ${escapeHtml(data.message)}<br>
+            <div style="margin-top: 10px; padding: 10px; border-radius: 6px; background: rgba(0,0,0,0.2); font-size: 0.82rem;">
+              <strong>Recommended Safety Actions:</strong>
+              <div>• Save your Report ID above to track updates.</div>
+              <div>• Take screenshots of threatening WhatsApp chats and transaction UTRs.</div>
+              <div>• File a complaint at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; text-decoration:underline;">cybercrime.gov.in</a> or call <strong>1930</strong>.</div>
+            </div>
+          </div>
+        `;
+        document.getElementById('reportForm').reset();
+      } catch (err) {
+        resDiv.innerHTML = `<div class="result-alert error"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Submit Incident Report to Registry</span>';
+      }
+    });
+
+    // Track Report
+    document.getElementById('trackReportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const reportId = document.getElementById('trackReportId').value.trim();
+      const resDiv = document.getElementById('trackReportResult');
+      resDiv.innerHTML = 'Querying database...';
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/reports/${encodeURIComponent(reportId)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Report ID not found');
+
+        resDiv.innerHTML = `
+          <div class="result-alert success" style="margin-top:14px;">
+            <strong>Report ID:</strong> <code>${escapeHtml(data.reportId)}</code><br>
+            <strong>App Name:</strong> ${escapeHtml(data.appName)}<br>
+            <strong>Concern:</strong> ${escapeHtml(data.concernType || data.reason)}<br>
+            <strong>Harassment Flag:</strong> ${data.harassmentReported ? '🚨 Yes (Marked for priority review)' : 'No'}<br>
+            <strong>Status:</strong> <span style="color:#fbbf24; font-weight:700;">${escapeHtml(data.status)}</span><br>
+            <strong>Submitted Date:</strong> ${new Date(data.reportDate).toLocaleDateString()}<br>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:8px;">${escapeHtml(data.notice || '')}</p>
+          </div>
+        `;
+      } catch (err) {
+        resDiv.innerHTML = `<div class="result-alert error" style="margin-top:14px;"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    // Dispute / Withdrawal Form
+    document.getElementById('disputeReportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('disputeBtn');
+      const resDiv = document.getElementById('disputeResult');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Submitting Dispute...</span>';
+      resDiv.innerHTML = '';
+
+      const payload = {
+        reportId: document.getElementById('disputeReportId').value.trim(),
+        requesterEmail: document.getElementById('disputeEmail').value.trim(),
+        reason: document.getElementById('disputeReason').value,
+        details: document.getElementById('disputeDetails').value.trim()
+      };
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/threats/dispute`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || data.error || 'Submission failed');
+
+        resDiv.innerHTML = `
+          <div class="result-alert success" style="margin-top:14px;">
+            <strong>✓ Dispute/Correction Request Registered</strong><br>
+            Tracking ID: <code>${escapeHtml(data.disputeId)}</code><br>
+            Status: <strong>${escapeHtml(data.status)}</strong><br>
+            ${escapeHtml(data.message)}
+          </div>
+        `;
+        document.getElementById('disputeReportForm').reset();
+      } catch (err) {
+        resDiv.innerHTML = `<div class="result-alert error" style="margin-top:14px;"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Submit Dispute / Correction Request';
+      }
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>VERTEX REGULATORY DISCLAIMER:</strong> Submissions to this registry are community incident reports. VERTEX is an independent technology prototype and not an RBI-regulated lender or law enforcement agency.
+      </div>
+      <div class="footer-bottom-row">
+        <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lenders</a>
+          <a href="student.html">Student Assist</a>
+          <a href="emergency.html">Emergency Help</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

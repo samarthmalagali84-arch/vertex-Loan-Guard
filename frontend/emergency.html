@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Scam Safety Center — VERTEX</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    <!-- Header / Navbar -->
+    <header class="navbar-wrapper">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+          <div class="brand-text-wrap">
+            <span class="brand-name">VERTEX</span>
+            <span class="brand-tagline">DEALS WITH SCAMS</span>
+          </div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="scan.html" class="nav-link">Scan App</a>
+          <a href="lenders.html" class="nav-link">Lenders</a>
+          <a href="trust.html" class="nav-link">Trust Center</a>
+          <a href="student.html" class="nav-link">Student Assist</a>
+          <a href="emergency.html" class="nav-link nav-link-emergency active">🚨 Emergency Help</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+          <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell container" style="max-width: 1000px; padding: 48px 24px 80px;">
+        <div class="page-header" style="text-align: center; margin-bottom: 36px;">
+            <div class="hero-badge" style="background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.35); color: #ef4444; margin-bottom: 12px;">
+                <span class="hero-badge-dot" style="background: #ef4444;"></span>
+                IMMEDIATE BORROWER PROTECTION
+            </div>
+            <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 12px;">🚨 LOAN SCAM <span style="color: #ef4444;">SAFETY CENTER</span></h1>
+            <p class="hero-description" style="max-width: 680px; margin: 0 auto; color: var(--text-secondary);">If you are being harassed, extorted, threatened with defamation, or asked for unexpected advance fees, DO NOT PANIC. Follow this emergency response guide.</p>
+        </div>
+
+        <div class="emergency-panel content-card" style="background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-card); text-align: center;">
+            <div id="emergency-question">
+                <h3 style="font-size: 1.3rem; margin-bottom: 16px;">What are you currently experiencing?</h3>
+                <select id="emergency-type" style="max-width: 500px; margin: 0 auto 20px auto; display: block; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.04); color: #fff;">
+                    <option value="">Select an option...</option>
+                    <option value="pay_more">They are asking me to pay more money</option>
+                    <option value="harassing">They are threatening/harassing me</option>
+                    <option value="friends">They are contacting my friends/family</option>
+                    <option value="less_money">I received less money than promised</option>
+                    <option value="never_applied">I never applied for this loan</option>
+                    <option value="legal">They are threatening legal action</option>
+                    <option value="unknown_link">I installed the app from an unknown link</option>
+                </select>
+                <button class="btn btn-danger" style="background: #ef4444; color: #fff; padding: 12px 30px; font-weight: 700; border-radius: 9999px; cursor: pointer; border: none;" onclick="showActionPlan()">GET HELP NOW</button>
+            </div>
+            
+            <div id="action-plan" style="display:none; margin-top:2rem; text-align:left;">
+                <h3 style="color:var(--text-main); margin-bottom:1.2rem; font-size: 1.4rem;">YOUR IMMEDIATE ACTION PLAN:</h3>
+                
+                <div class="grid-2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div class="do-this-panel" style="background: rgba(153, 230, 0, 0.05); border: 1px solid rgba(153, 230, 0, 0.25); border-radius: 12px; padding: 20px;">
+                        <h4 style="color:var(--vertex-lime); font-size: 1.1rem; margin-bottom: 10px;">✓ DO THIS NOW</h4>
+                        <ul style="font-size:0.9rem; padding-left:1.2rem; color: #e2e8f0; line-height: 1.7;">
+                            <li>Preserve evidence (screenshots, recordings, call logs)</li>
+                            <li>Verify lender identity through official RBI DLA directory</li>
+                            <li>Contact your bank immediately if money was transferred</li>
+                            <li>Report cyber financial fraud to national helpline 1930</li>
+                            <li>Use official grievance mechanisms if a regulated entity is involved</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="do-not-panel" style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 20px;">
+                        <h4 style="color:#ef4444; font-size: 1.1rem; margin-bottom: 10px;">❌ DO NOT</h4>
+                        <ul style="font-size:0.9rem; padding-left:1.2rem; color: #e2e8f0; line-height: 1.7;">
+                            <li>Never share OTP, UPI PIN, or ATM PIN</li>
+                            <li>Never pay an individual claiming to be a recovery agent</li>
+                            <li>Do not delete chats or call logs (they are evidence)</li>
+                            <li>Never grant remote screen access (AnyDesk, TeamViewer)</li>
+                            <li>Do not pay further ransom or extension fees</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: rgba(16, 24, 38, 0.9); border: 1px solid var(--border-subtle); padding:2rem; border-radius:12px; text-align:center; margin-top:2rem;">
+                    <h3 style="font-size: 1.3rem; margin-bottom: 8px;">🚨 OFFICIAL REGULATORY & POLICE CHANNELS</h3>
+                    <p style="margin:0.5rem 0 1.5rem 0; color: var(--text-secondary); font-size: 0.92rem;">Direct national escalation points for digital financial cybercrime.</p>
+                    <a href="tel:1930" class="btn btn-danger" style="background:#ef4444; color:#fff; padding:12px 24px; border-radius:9999px; text-decoration:none; font-weight:700; margin-right:1rem; display:inline-block;">CALL 1930</a>
+                    <a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding:12px 24px; border-radius:9999px; text-decoration:none; display:inline-block;">REPORT ONLINE (CYBERCRIME.GOV.IN)</a>
+                    <p style="font-size:0.8rem; margin-top:1.2rem; color:var(--text-muted);">For physical danger or immediate home harassment, dial 112.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence Vault Section -->
+        <div style="margin-top: 4rem;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <h2 style="font-size: 1.8rem; margin-bottom: 6px;">MY LOCAL EVIDENCE VAULT</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Organize your screenshots and payment receipts locally in your browser. Files are NEVER uploaded to any cloud server.</p>
+            </div>
+            <div style="max-width: 640px; margin: 0 auto; background: var(--bg-card); padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border-purple); box-shadow: var(--shadow-card);">
+                <input type="file" id="evidence-upload" multiple accept="image/*, .pdf" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                <ul id="evidence-list" style="margin-top: 1.2rem; list-style:none;"></ul>
+            </div>
+        </div>
+
+        <!-- Educational Videos Section -->
+        <div style="margin-top: 4rem;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <h2 style="font-size: 1.8rem; margin-bottom: 6px;">WATCH & LEARN</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Essential safety guides on predatory lending mechanics.</p>
+            </div>
+            <div class="video-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="video-card content-card" style="padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-subtle);">
+                    <div class="video-thumbnail" style="font-size: 2rem; color: var(--vertex-lime); margin-bottom: 10px;">▶</div>
+                    <div class="video-info">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 6px;">How to Spot Fake Loan Apps</h4>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom: 14px;">Techniques to identify rogue APKs and cloned store listings.</p>
+                        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%; font-size:0.88rem; text-align:center; display:block; padding:8px 16px;">Watch on YouTube</a>
+                    </div>
+                </div>
+                <div class="video-card content-card" style="padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border-subtle);">
+                    <div class="video-thumbnail" style="font-size: 2rem; color: var(--vertex-lime); margin-bottom: 10px;">▶</div>
+                    <div class="video-info">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 6px;">Digital Lending Safety</h4>
+                        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom: 14px;">Your legal rights under RBI Fair Practices Code.</p>
+                        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%; font-size:0.88rem; text-align:center; display:block; padding:8px 16px;">Watch on YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-wrap">
+      <div class="container">
+        <div class="footer-disclaimer-box">
+          <strong>VERTEX REGULATORY DISCLAIMER:</strong> VERTEX is an independent technology prototype designed to help users understand digital lending risks and access consumer protection channels. VERTEX is not a law enforcement agency or an RBI-regulated lender.
+        </div>
+        <div class="footer-bottom-row">
+          <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+          <div class="footer-bottom-links">
+            <a href="trust.html">Trust Center</a>
+            <a href="lenders.html">Lenders</a>
+            <a href="student.html">Student Assist</a>
+            <a href="scan.html">Scan App</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+        function showActionPlan() {
+            const select = document.getElementById('emergency-type');
+            if(select.value === '') { alert('Please select what is happening.'); return; }
+            document.getElementById('emergency-question').style.display = 'none';
+            document.getElementById('action-plan').style.display = 'block';
+        }
+
+        document.getElementById('evidence-upload').addEventListener('change', (e) => {
+            const list = document.getElementById('evidence-list');
+            for(let file of e.target.files) {
+                const li = document.createElement('li');
+                li.style.padding = '0.6rem 0';
+                li.style.borderBottom = '1px solid var(--border-subtle)';
+                li.style.fontSize = '0.88rem';
+                li.innerHTML = `📄 <strong style="color:#fff;">${file.name}</strong> <span style="color:var(--vertex-lime); font-size:0.78rem; margin-left:8px;">(Stored Locally)</span>`;
+                list.appendChild(li);
+            }
+        });
+    </script>
+    <script src="js/theme.js"></script>
+    <script src="js/scamscope-chat.js?v=20261002-2"></script>
+</body>
+</html>

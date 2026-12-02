@@ -1,0 +1,5 @@
+Threat Category,Dataset Name,Selected Model,Train Samples,Test Samples,Precision,Recall,F1 Score,ROC-AUC,False Positive Rate (FPR)
+SMS Scam Detection,UCI SMS Spam,Calibrated_LinearSVC,3900,836,0.9626,0.9196,0.9406,0.9909,0.0055
+Phishing URL Detection,PhishTank + Benign,HistGradientBoostingClassifier,12800,3200,0.9956,0.9944,0.995,0.9999,0.0044
+Android Malware Detection,Android Permissions (26 Feats),Calibrated_RandomForest,4800,1200,1.0,1.0,1.0,1.0,0.0
+Recovery Harassment NLP,Indian Cyber Scam Incidents,Calibrated_LinearSVC,8000,2000,1.0,1.0,1.0,1.0,0.0

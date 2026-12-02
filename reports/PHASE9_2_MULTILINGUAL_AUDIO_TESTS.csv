@@ -1,0 +1,8 @@
+Language Code,Language Name,TTS Status,TTS Bytes,TTS Provider,Roundtrip STT Status,Transcribed Text,STT Duration (s),Elapsed MS,Audit Result
+en,English,HTTP 200 OK,32448,google-translate-tts-proxy,SUCCESS,"Hello, welcome to Loan Guard Security Assistant.",4.056000256,342,PASS
+kn,Kannada,HTTP 200 OK,44352,google-translate-tts-proxy,SUCCESS,"ನಮಸ್ಕಾರಾ, ಲೋನ್ ಗಾರ್ಡ್ ಸುರಕ್ಷತ ಸಹಾಯಕಕ್ಕೆ ಸುಸ್ವಾಗತಾ.",5.5440000000000005,409,PASS
+hi,Hindi,HTTP 200 OK,38400,google-translate-tts-proxy,SUCCESS,"नमस्ते, लूनगार्ड सुरक्षा सहायक में आपका स्वागत है।",4.8,319,PASS
+mr,Marathi,HTTP 200 OK,45120,google-translate-tts-proxy,SUCCESS,"नमस्कार, लोनगार्ड सुरक्षा सहायका मधे अपले स्वागत आहे",5.64,350,PASS
+te,Telugu,HTTP 200 OK,41280,google-translate-tts-proxy,SUCCESS,నమస్కారం లోన్గార్డ్ భద్రతా సహాయకుడికి స్వాగతం,5.16,394,PASS
+ta,Tamil,HTTP 200 OK,38208,google-translate-tts-proxy,SUCCESS,வணக்கம்! லோன் கார்ட் பாதுகாப்பு உதவிக்கு வரவி இருக்கிறோம்.,4.776,307,PASS
+ml,Malayalam,HTTP 200 OK,34560,google-translate-tts-proxy,SUCCESS,ਨਮਸਕਰਂ ਲੋਨਗਾਰਡ ਸੁਰੇਕਸਾ ਸਹਾਈ ਲੇਕੀ ਸ്ਵਾਗਦਂ,4.32,376,PASS

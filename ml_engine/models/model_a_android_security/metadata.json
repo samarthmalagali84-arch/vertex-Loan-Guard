@@ -1,0 +1,86 @@
+{
+  "model_id": "scamscope_android_sec_v1",
+  "model_name": "ScamScope Android Security Classifier",
+  "version": "1.0.0",
+  "created_at": "2026-11-22T15:08:59.747847+00:00",
+  "algorithm": "LogisticRegression",
+  "calibrated": true,
+  "calibration_method": "sigmoid_platt_scaling",
+  "feature_count": 26,
+  "features": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.ACCESS_WIFI_STATE",
+    "android.permission.READ_PHONE_STATE",
+    "android.permission.READ_CONTACTS",
+    "android.permission.WRITE_CONTACTS",
+    "android.permission.READ_SMS",
+    "android.permission.SEND_SMS",
+    "android.permission.RECEIVE_SMS",
+    "android.permission.READ_CALL_LOG",
+    "android.permission.WRITE_CALL_LOG",
+    "android.permission.CALL_PHONE",
+    "android.permission.ACCESS_FINE_LOCATION",
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.CAMERA",
+    "android.permission.RECORD_AUDIO",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.REQUEST_INSTALL_PACKAGES",
+    "android.permission.WRITE_SETTINGS",
+    "android.permission.GET_ACCOUNTS",
+    "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "android.permission.WAKE_LOCK",
+    "android.permission.VIBRATE"
+  ],
+  "domain_purpose": "Technical permission abuse and aggressive Android feature profiling",
+  "strict_limitation": "This model detects technical application security risks and malicious permission combinations. It CANNOT verify whether a company is RBI-registered or legally authorized to disburse loans in India. FinDroid, MH-100K, or permission models do NOT prove loan-app fraud; all outputs are exposure evidence requiring corroboration.",
+  "provenance_tracking": {
+    "primary_training_benchmark": {
+      "dataset": "Drebin-215 / CICMalDroid Processed Permissions",
+      "provenance_type": "authentic_academic_security_benchmark",
+      "train_samples": 1906,
+      "val_samples": 408,
+      "test_samples": 409
+    },
+    "external_benchmarks": [
+      {
+        "dataset_id": "findroid_bd_400_v1",
+        "name": "FinDroid-BD-400 Android FinTech and Banking-Trojan Dataset",
+        "provenance_type": "third_party_real_android_benchmark",
+        "provenance_tag": "third_party_real",
+        "is_synthetic": false,
+        "license": "MIT",
+        "record_count": 311,
+        "train_val_test_separated": true,
+        "evaluation_metrics": {
+          "test_samples": 47,
+          "precision": 0.9167,
+          "recall": 0.44,
+          "f1_score": 0.5946,
+          "roc_auc": 0.7591,
+          "confusion_matrix": {
+            "true_negatives": 21,
+            "false_positives": 1,
+            "false_negatives": 14,
+            "true_positives": 11
+          },
+          "false_positive_rate": 0.0455,
+          "false_negative_rate": 0.56
+        }
+      },
+      {
+        "dataset_id": "mh_100k_android_malware_v1",
+        "name": "MH-100K Android Malware Historical Benchmark",
+        "provenance_type": "third_party_historical_android_malware_benchmark",
+        "provenance_tag": "third_party_historical_benchmark",
+        "is_synthetic": false,
+        "license": "CC BY 4.0",
+        "record_count": 101975,
+        "train_val_test_separated": true
+      }
+    ]
+  }
+}

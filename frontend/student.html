@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Assist — VERTEX</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <style>
+    .page-shell { max-width: 1180px; margin: 0 auto; padding: 56px 24px 80px; }
+    .page-header { max-width: 760px; margin-bottom: 28px; }
+    .page-header h1 { font-size: 2.5rem; line-height: 1.12; margin: 12px 0; }
+    .page-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 24px; }
+    .content-card { background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-card); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display:flex; flex-direction:column; gap:8px; }
+    .field.full { grid-column:1 / -1; }
+    .field label { color:#e2e8f0; font-size:.88rem; font-weight:700; }
+    .field input,.field select { width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,.04); color:#fff; }
+    .field input::file-selector-button { color:#fff; background:#166534; border:0; border-radius:8px; padding:8px 10px; margin-right:10px; cursor:pointer; }
+    .check-row { display:flex; align-items:flex-start; gap:10px; color:var(--text-secondary); font-size:.84rem; }
+    .check-row input { width:auto; margin-top:4px; }
+    .side-list { display:grid; gap:14px; margin-top:16px; }
+    .side-item { padding:14px; border:1px solid var(--border-subtle); border-radius:12px; background:rgba(255,255,255,.025); }
+    #studentResult { display:none; margin-top:18px; }
+    @media(max-width:860px){ .page-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto} }
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+        <div class="brand-text-wrap">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-tagline">DEALS WITH SCAMS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link">Scan App</a>
+        <a href="lenders.html" class="nav-link">Lenders</a>
+        <a href="trust.html" class="nav-link">Trust Center</a>
+        <a href="student.html" class="nav-link active">Student Assist</a>
+        <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>STUDENT EMERGENCY FINANCE</div>
+      <h1>Student <span class="gradient-text">Assist</span></h1>
+      <p class="hero-description">Submit a small education or emergency expense request. This demo stores your submission locally and does not issue or approve a real loan.</p>
+    </div>
+
+    <div class="page-grid">
+      <section class="content-card">
+        <form id="studentForm">
+          <div class="form-grid">
+            <div class="field"><label for="stuName">Full Name</label><input id="stuName" required></div>
+            <div class="field"><label for="stuAge">Age</label><input id="stuAge" type="number" min="16" max="100" required></div>
+            <div class="field"><label for="stuCollege">College Name</label><input id="stuCollege" required></div>
+            <div class="field"><label for="stuCourse">Course</label><input id="stuCourse"></div>
+            <div class="field"><label for="stuSemester">Semester</label><input id="stuSemester"></div>
+            <div class="field"><label for="stuAmount">Requested Amount (₹, max 5,000)</label><input id="stuAmount" type="number" min="1" max="5000" required></div>
+            <div class="field full"><label for="stuPurpose">Purpose</label><select id="stuPurpose" required><option value="">Select purpose</option><option>Education</option><option>Medical</option><option>Hostel</option><option>Other</option></select></div>
+            <div class="field full"><label for="stuId">College ID or supporting document (optional)</label><input id="stuId" type="file" accept="image/*,.pdf"><small style="color:var(--text-muted)">Only the file name is stored. The file is not uploaded or saved.</small></div>
+            <div class="field full"><label class="check-row"><input type="checkbox" id="stuAck" required><span>I understand this is a demonstration and not a real loan approval.</span></label></div>
+            <div class="field full"><button type="submit" class="btn-primary" style="width:100%">Submit Demo Request</button></div>
+          </div>
+        </form>
+        <div id="studentResult" class="content-card"></div>
+      </section>
+
+      <aside class="content-card">
+        <h3>Student Borrower Guide</h3>
+        <div class="side-list">
+          <div class="side-item"><strong>Borrow only what you need</strong><p style="color:var(--text-secondary);font-size:.84rem;margin-top:6px">Avoid debt cycles and compare the complete repayment cost.</p></div>
+          <div class="side-item"><strong>Read the KFS</strong><p style="color:var(--text-secondary);font-size:.84rem;margin-top:6px">Check APR, fees, penalties, cooling-off terms and moratorium conditions.</p></div>
+          <div class="side-item"><strong>Never share secrets</strong><p style="color:var(--text-secondary);font-size:.84rem;margin-top:6px">No legitimate lender needs your OTP, UPI PIN or banking password.</p></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>VERTEX REGULATORY DISCLAIMER:</strong> Evidence-oriented scam exposure and education-finance guidance. VERTEX is not an RBI-regulated lender and does not issue loans or make credit approvals.
+      </div>
+      <div class="footer-bottom-row">
+        <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lenders</a>
+          <a href="emergency.html">Emergency Help</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('studentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById('stuId');
+      const payload = {
+        name: document.getElementById('stuName').value,
+        age: document.getElementById('stuAge').value,
+        college: document.getElementById('stuCollege').value,
+        course: document.getElementById('stuCourse').value,
+        semester: document.getElementById('stuSemester').value,
+        amount: document.getElementById('stuAmount').value,
+        purpose: document.getElementById('stuPurpose').value,
+        reason: 'Demo submission',
+        studentIdFileName: fileInput.files[0]?.name || ''
+      };
+      const form = document.getElementById('studentForm');
+      const result = document.getElementById('studentResult');
+      form.style.display = 'none';
+      result.style.display = 'block';
+      result.innerHTML = '<p>Saving locally and preparing your assessment...</p>';
+      try {
+        const res = await fetch('/api/student/apply', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || data.error || 'Submission could not be saved');
+        result.innerHTML = `<h3>Request Recorded</h3><p style="margin-top:10px"><strong>Reference:</strong> ${data.applicationId}</p><p><strong>Amount:</strong> ₹${data.amount}</p><p><strong>Status:</strong> ${data.status}</p><p style="color:var(--text-secondary);font-size:.85rem;margin-top:12px">Saved in the local VERTEX database. This is not a real loan approval.</p><button type="button" class="btn-secondary" style="margin-top:16px" onclick="location.reload()">Submit Another Request</button>`;
+      } catch (err) {
+        form.style.display = 'block';
+        result.style.display = 'none';
+        alert(err.message);
+      }
+    });
+  </script>
+  <script src="js/theme.js"></script>
+  <script src="js/scamscope-chat.js?v=20261122"></script>
+</body>
+</html>

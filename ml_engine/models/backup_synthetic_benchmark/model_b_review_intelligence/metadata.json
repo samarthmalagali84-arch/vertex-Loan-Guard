@@ -1,0 +1,74 @@
+{
+  "model_id": "scamscope_reviews_nlp_v1",
+  "model_name": "ScamScope Review Intelligence NLP Classifier",
+  "version": "1.0.0",
+  "created_at": "2026-10-11T17:52:38.852240+00:00",
+  "vectorizer": "TF-IDF (1-2 ngrams, sublinear_tf)",
+  "classifier": "LogisticRegression + 5-fold Sigmoid Calibration",
+  "categories": [
+    "threats_harassment",
+    "unexpected_charges",
+    "advance_fee_scam",
+    "disbursement_failure",
+    "repayment_dispute",
+    "privacy_contact_access",
+    "misleading_terms",
+    "customer_support",
+    "positive_experience",
+    "neutral_uninformative"
+  ],
+  "category_metadata": {
+    "threats_harassment": {
+      "severity": "CRITICAL",
+      "weight": 3.0,
+      "is_fraud_signal": true
+    },
+    "advance_fee_scam": {
+      "severity": "CRITICAL",
+      "weight": 3.0,
+      "is_fraud_signal": true
+    },
+    "privacy_contact_access": {
+      "severity": "HIGH",
+      "weight": 2.5,
+      "is_fraud_signal": true
+    },
+    "misleading_terms": {
+      "severity": "HIGH",
+      "weight": 2.0,
+      "is_fraud_signal": true
+    },
+    "repayment_dispute": {
+      "severity": "MEDIUM",
+      "weight": 1.5,
+      "is_fraud_signal": false
+    },
+    "unexpected_charges": {
+      "severity": "MEDIUM",
+      "weight": 1.5,
+      "is_fraud_signal": false
+    },
+    "disbursement_failure": {
+      "severity": "MEDIUM",
+      "weight": 1.2,
+      "is_fraud_signal": false
+    },
+    "customer_support": {
+      "severity": "LOW",
+      "weight": 0.8,
+      "is_fraud_signal": false
+    },
+    "positive_experience": {
+      "severity": "POSITIVE",
+      "weight": -1.5,
+      "is_fraud_signal": false
+    },
+    "neutral_uninformative": {
+      "severity": "NEUTRAL",
+      "weight": 0.0,
+      "is_fraud_signal": false
+    }
+  },
+  "domain_purpose": "NLP analysis of user reviews to extract harassment, fee traps, advance fee scams, and repayment disputes",
+  "strict_limitation": "User reviews are self-reported experiences. A negative review or complaint pattern does not automatically prove fraud, but indicates severe operational or consumer-protection risks requiring cross-verification."
+}

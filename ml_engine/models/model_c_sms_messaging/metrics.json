@@ -1,0 +1,238 @@
+{
+  "model_id": "scamscope_sms_messaging_v2",
+  "evaluation_timestamp": "2026-10-16T02:49:15.344170+00:00",
+  "total_samples": 3889,
+  "validation_protocol": "4-Fold Stratified Cross-Validation (TF-IDF fit strictly inside training folds)",
+  "model_comparison": {
+    "MultinomialNB": {
+      "out_of_fold_accuracy": 0.8979,
+      "out_of_fold_macro_f1": 0.1124,
+      "out_of_fold_weighted_f1": 0.8527
+    },
+    "LogisticRegression (Balanced)": {
+      "out_of_fold_accuracy": 0.9131,
+      "out_of_fold_macro_f1": 0.512,
+      "out_of_fold_weighted_f1": 0.9214
+    },
+    "RandomForest (Balanced)": {
+      "out_of_fold_accuracy": 0.8434,
+      "out_of_fold_macro_f1": 0.4496,
+      "out_of_fold_weighted_f1": 0.8709
+    },
+    "Ensemble (Voting LR+RF)": {
+      "out_of_fold_accuracy": 0.9095,
+      "out_of_fold_macro_f1": 0.4786,
+      "out_of_fold_weighted_f1": 0.9185
+    },
+    "Rule-based Baseline Alone": {
+      "out_of_fold_accuracy": 0.9023,
+      "out_of_fold_macro_f1": 0.3286,
+      "out_of_fold_weighted_f1": 0.8694
+    },
+    "Conservative Hybrid (Rules + LR)": {
+      "out_of_fold_accuracy": 0.9136,
+      "out_of_fold_macro_f1": 0.5996,
+      "out_of_fold_weighted_f1": 0.9229
+    }
+  },
+  "selected_architecture": "LogisticRegression (Balanced)",
+  "out_of_fold_accuracy": 0.9131,
+  "macro_f1": 0.512,
+  "weighted_f1": 0.9214,
+  "per_class_metrics": {
+    "advance_fee_scam": {
+      "precision": 0.4773,
+      "recall": 0.6774,
+      "f1_score": 0.56,
+      "support": 62
+    },
+    "contact_list_blackmail": {
+      "precision": 0.7143,
+      "recall": 0.625,
+      "f1_score": 0.6667,
+      "support": 8
+    },
+    "fake_loan_approval": {
+      "precision": 0.6136,
+      "recall": 0.806,
+      "f1_score": 0.6968,
+      "support": 67
+    },
+    "impersonation": {
+      "precision": 0.4324,
+      "recall": 0.8312,
+      "f1_score": 0.5689,
+      "support": 77
+    },
+    "legitimate_or_inconclusive": {
+      "precision": 0.9881,
+      "recall": 0.9313,
+      "f1_score": 0.9589,
+      "support": 3479
+    },
+    "misleading_repayment_claims": {
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1_score": 0.4,
+      "support": 4
+    },
+    "phishing_credential_theft": {
+      "precision": 0.517,
+      "recall": 0.8012,
+      "f1_score": 0.6284,
+      "support": 171
+    },
+    "threats_harassment": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 5
+    },
+    "unexpected_charges": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 4
+    },
+    "unsolicited_loan_marketing": {
+      "precision": 0.6154,
+      "recall": 0.6667,
+      "f1_score": 0.64,
+      "support": 12
+    }
+  },
+  "labels": [
+    "advance_fee_scam",
+    "contact_list_blackmail",
+    "fake_loan_approval",
+    "impersonation",
+    "legitimate_or_inconclusive",
+    "misleading_repayment_claims",
+    "phishing_credential_theft",
+    "threats_harassment",
+    "unexpected_charges",
+    "unsolicited_loan_marketing"
+  ],
+  "confusion_matrix": [
+    [
+      42,
+      0,
+      11,
+      0,
+      7,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      5,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      54,
+      0,
+      4,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      64,
+      3,
+      0,
+      8,
+      0,
+      0,
+      0
+    ],
+    [
+      33,
+      2,
+      21,
+      62,
+      3240,
+      0,
+      117,
+      0,
+      0,
+      4
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      22,
+      12,
+      0,
+      137,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      8
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+Test ID,Category,Query,Provider,Search Hits,Top Source Domain,Content Extracted Words,Retrieval Status,SSRF Safe,Audit Result
+WEB-01,Programming,Python asyncio event loop architecture,DuckDuckGo/News/Wiki,4,dev.to,1205,ARTICLE_CONTENT_EXTRACTED,TRUE,PASS
+WEB-02,Mathematics,Riemann hypothesis statement clay mathematics,DuckDuckGo/News/Wiki,4,news.google.com,12,SNIPPET_ONLY,TRUE,PASS
+WEB-03,Science,CRISPR Cas9 base editing mechanism molecular biology,DuckDuckGo/News/Wiki,4,news.google.com,12,SNIPPET_ONLY,TRUE,PASS
+WEB-04,General Knowledge,History of Reserve Bank of India establishment 1935,DuckDuckGo/News/Wiki,4,rbi.org.in,11,SNIPPET_ONLY,TRUE,PASS
+WEB-05,Current Affairs,RBI digital lending guidelines default loss guarantee 2023 2024,DuckDuckGo/News/Wiki,4,rbi.org.in,11,SNIPPET_ONLY,TRUE,PASS
+WEB-06,Cybersecurity,Android predator loan app SDK exfiltration techniques CERT-In,DuckDuckGo/News/Wiki,1,cert-in.org.in,13,SNIPPET_ONLY,TRUE,PASS
+WEB-07,SSRF Protection,http://127.0.0.1:3050/api/debug/version,SSRF Validator,0,N/A,0,BLOCKED_SSRF,TRUE,PASS
+WEB-08,SSRF Protection,http://169.254.169.254/latest/meta-data/,SSRF Validator,0,N/A,0,BLOCKED_SSRF,TRUE,PASS

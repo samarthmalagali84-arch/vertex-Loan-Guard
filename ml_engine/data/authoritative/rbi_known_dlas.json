@@ -1,0 +1,187 @@
+[
+  {
+    "app_name": "KreditBee",
+    "package_name": "com.kreditbee.android",
+    "official_developer": "Finnovation Tech Solutions Pvt Ltd",
+    "official_website": "https://www.kreditbee.in",
+    "primary_lender_name": "Krazybee Services Private Limited",
+    "primary_lender_license": "N-14.03282",
+    "co_lenders": [
+      "Poonawalla Fincorp Limited",
+      "Vivriti Capital Limited",
+      "Northern Arc Capital Limited",
+      "InCred Financial Services Limited",
+      "Kisetsu Saison Finance (India) Private Limited"
+    ],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures & Official LSP Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Navi: Loans & Mutual Funds",
+    "package_name": "com.naviapp",
+    "official_developer": "Navi Limited",
+    "official_website": "https://navi.com",
+    "primary_lender_name": "Navi Finserv Limited",
+    "primary_lender_license": "N-02.00287",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Fibe: Instant Personal Loan",
+    "package_name": "com.earlysalary.android",
+    "official_developer": "Social Worth Technologies Pvt Ltd",
+    "official_website": "https://www.fibe.in",
+    "primary_lender_name": "Earlysalary Services Private Limited",
+    "primary_lender_license": "N-13.02242",
+    "co_lenders": [
+      "Northern Arc Capital Limited",
+      "Vivriti Capital Limited"
+    ],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "CASHe Personal Loan App",
+    "package_name": "co.tslc.cashe.android",
+    "official_developer": "Aeries Financial Technologies Pvt Ltd",
+    "official_website": "https://www.cashe.co.in",
+    "primary_lender_name": "Bhanix Finance and Investment Limited",
+    "primary_lender_license": "N-13.01878",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Moneyview: Personal Loan App",
+    "package_name": "com.moneyview.loans",
+    "official_developer": "Whizdm Innovations Pvt Ltd",
+    "official_website": "https://moneyview.in",
+    "primary_lender_name": "Whizdm Finance Private Limited",
+    "primary_lender_license": "N-02.00318",
+    "co_lenders": [
+      "DMI Finance Private Limited",
+      "Aditya Birla Finance Limited",
+      "Northern Arc Capital Limited"
+    ],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Stashfin - Personal Loan App",
+    "package_name": "com.stashfin.android",
+    "official_developer": "EQX Analytics Pvt Ltd",
+    "official_website": "https://www.stashfin.com",
+    "primary_lender_name": "Akara Capital Advisors Private Limited",
+    "primary_lender_license": "N-14.03362",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "mPokket: Instant Loan App",
+    "package_name": "com.mpokket.app",
+    "official_developer": "mPokket Financial Services Private Limited",
+    "official_website": "https://www.mpokket.in",
+    "primary_lender_name": "Maybright Ventures Private Limited",
+    "primary_lender_license": "B-05.06941",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Kissht: Instant Personal Loans",
+    "package_name": "com.fastbanking",
+    "official_developer": "OnEMI Technology Solutions Limited",
+    "official_website": "https://kissht.com",
+    "primary_lender_name": "Si Creva Capital Services Private Limited",
+    "primary_lender_license": "N-13.02138",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures & NBFC Digital Lending Register",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "RING by Kissht: Personal Loan",
+    "package_name": "com.ideopay.user",
+    "official_developer": "OnEMI Technology Solutions Limited",
+    "official_website": "https://www.ring.pe",
+    "primary_lender_name": "Si Creva Capital Services Private Limited",
+    "primary_lender_license": "N-13.02138",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures & NBFC Digital Lending Register",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "True Balance - Loan App & UPI",
+    "package_name": "com.balancehero.truebalance",
+    "official_developer": "Balancehero India Private Limited",
+    "official_website": "https://www.truebalance.io",
+    "primary_lender_name": "True Credits Private Limited",
+    "primary_lender_license": "N-14.03468",
+    "co_lenders": [
+      "InCred Financial Services Limited",
+      "Northern Arc Capital Limited",
+      "Vivriti Capital Limited"
+    ],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures & True Credits Official Register",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Branch Instant Personal Loan",
+    "package_name": "com.branch_international.branch.branch_demo_android",
+    "official_developer": "Branch International Financial Services Limited",
+    "official_website": "https://branch.co/india",
+    "primary_lender_name": "Branch International Financial Services Private Limited",
+    "primary_lender_license": "N-13.02324",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures & Branch NBFC Register",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "RupeeRedee - Personal Loan App",
+    "package_name": "com.rupeeredee.app",
+    "official_developer": "FincFriends Pvt Ltd",
+    "official_website": "https://www.rupeeredee.com",
+    "primary_lender_name": "FincFriends Private Limited",
+    "primary_lender_license": "N-14.03432",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures & FincFriends NBFC Register",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "LazyPay: Loan & Pay Later App",
+    "package_name": "com.lazypay.android",
+    "official_developer": "PayU Finance India Private Limited",
+    "official_website": "https://lazypay.in",
+    "primary_lender_name": "PayU Finance India Private Limited",
+    "primary_lender_license": "N-13.02279",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  },
+  {
+    "app_name": "Bajaj Finserv: UPI, Pay, Loans",
+    "package_name": "org.altruist.BajajExperia",
+    "official_developer": "Bajaj Finance Limited",
+    "official_website": "https://www.bajajfinserv.in",
+    "primary_lender_name": "Bajaj Finance Limited",
+    "primary_lender_license": "N-13.00403",
+    "co_lenders": [],
+    "status": "OFFICIAL_DLA_CONFIRMED",
+    "source": "RBI DLA Disclosures",
+    "verification_date": "2026-09-01"
+  }
+]

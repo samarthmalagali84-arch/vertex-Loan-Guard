@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator — VERTEX</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    <header class="navbar-wrapper">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+          <div class="brand-text-wrap">
+            <span class="brand-name">VERTEX</span>
+            <span class="brand-tagline">DEALS WITH SCAMS</span>
+          </div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="scan.html" class="nav-link">Scan App</a>
+          <a href="lenders.html" class="nav-link">Lenders</a>
+          <a href="trust.html" class="nav-link">Trust Center</a>
+          <a href="student.html" class="nav-link">Student Assist</a>
+          <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+          <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell container" style="max-width: 800px; padding: 48px 24px 80px;">
+        <div class="page-header" style="text-align: center; margin-bottom: 36px;">
+            <div class="hero-badge" style="margin-bottom: 12px;">
+                <span class="hero-badge-dot"></span>
+                TRUE COST SIMULATOR
+            </div>
+            <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 12px;">Loan Cost <span class="gradient-text">Calculator</span></h1>
+            <p class="hero-description" style="max-width: 600px; margin: 0 auto; color: var(--text-secondary);">Always verify hidden processing fees and net disbursals before accepting an agreement.</p>
+        </div>
+        
+        <div class="content-card" style="background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-card);">
+            <form id="calcForm">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">Loan Amount (₹)</label>
+                    <input type="number" id="principal" required min="0" placeholder="e.g. 50000" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">Annual Interest Rate (%)</label>
+                    <input type="number" id="rate" required min="0" step="0.1" placeholder="e.g. 14.5" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">Tenure (Months)</label>
+                    <input type="number" id="tenure" required min="1" placeholder="e.g. 12" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label style="display:block; font-size:0.88rem; font-weight:700; color:#e2e8f0; margin-bottom:6px;">Processing Fee (₹)</label>
+                    <input type="number" id="fee" min="0" value="0" placeholder="e.g. 1000" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border-subtle); background:rgba(255,255,255,0.04); color:#fff;">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px 28px; font-size: 1rem;">Calculate True Cost</button>
+            </form>
+
+            <div id="calcResult" class="result-card" style="display: none; margin-top: 28px; padding: 24px; border-radius: 12px; background: rgba(16, 24, 38, 0.9); border: 1px solid var(--border-purple);"></div>
+        </div>
+    </main>
+
+    <footer class="footer-wrap">
+      <div class="container">
+        <div class="footer-disclaimer-box">
+          <strong>VERTEX REGULATORY DISCLAIMER:</strong> VERTEX is an independent technology prototype designed to help users understand digital lending risks, verify lender information and compare potential lending options. VERTEX is not itself an RBI-regulated lender.
+        </div>
+        <div class="footer-bottom-row">
+          <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+          <div class="footer-bottom-links">
+            <a href="trust.html">Trust Center</a>
+            <a href="lenders.html">Lenders</a>
+            <a href="student.html">Student Assist</a>
+            <a href="emergency.html">Emergency Help</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+        document.getElementById('calcForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const p = parseFloat(document.getElementById('principal').value) || 0;
+            const r = parseFloat(document.getElementById('rate').value) || 0;
+            const t = parseInt(document.getElementById('tenure').value) || 0;
+            const f = parseFloat(document.getElementById('fee').value) || 0;
+            
+            const rMonthly = (r / 12) / 100;
+            let emi = 0;
+            let totalInterest = 0;
+            
+            if (rMonthly > 0) {
+                emi = p * rMonthly * Math.pow(1 + rMonthly, t) / (Math.pow(1 + rMonthly, t) - 1);
+                totalInterest = (emi * t) - p;
+            } else {
+                emi = p / t;
+            }
+            
+            const totalCharges = totalInterest + f;
+            const totalRepayment = p + totalInterest + f; 
+            const netDisbursal = p - f; 
+            
+            const resDiv = document.getElementById('calcResult');
+            resDiv.style.display = 'block';
+            resDiv.innerHTML = `
+                <h3 style="color:#fff; font-size:1.3rem; margin-bottom:14px;">Cost Analysis Summary</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.92rem; color:#e2e8f0;">
+                    <div>Net Disbursed to Bank:</div><div><strong style="color:var(--vertex-lime)">₹${netDisbursal.toFixed(2)}</strong></div>
+                    <div>Monthly Estimated EMI:</div><div><strong>₹${emi.toFixed(2)}</strong></div>
+                    <div>Total Interest Payable:</div><div><strong>₹${totalInterest.toFixed(2)}</strong></div>
+                    <div>Total Processing Fees:</div><div><strong>₹${f.toFixed(2)}</strong></div>
+                    <div>Total Amount Repaid:</div><div><strong style="color:#f59e0b">₹${totalRepayment.toFixed(2)}</strong></div>
+                </div>
+                <hr style="margin:1rem 0; border:none; border-top:1px solid var(--border-subtle)">
+                <p style="font-size:0.8rem; color:var(--text-muted); line-height:1.5;"><em>This calculation is an estimate. Lenders may calculate interest differently. Always verify the Key Fact Statement (KFS) provided by the licensed lender.</em></p>
+            `;
+        });
+    </script>
+    <script src="js/theme.js"></script>
+    <script src="js/scamscope-chat.js?v=20261002-2"></script>
+</body>
+</html>

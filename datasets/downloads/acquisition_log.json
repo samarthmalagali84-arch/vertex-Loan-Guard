@@ -1,0 +1,33 @@
+{
+  "uci_sms": {
+    "status": "DOWNLOADED",
+    "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+    "date": "2026-11-23T14:18:11.377326",
+    "size_bytes": 203415,
+    "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+    "path": "c:\\Users\\Samarthsm\\OneDrive\\Documents\\Desktop\\LoanGuard-AI\\datasets\\downloads\\uci_sms_spam_collection.zip",
+    "license": "CC BY 4.0 / Open for Research"
+  },
+  "phishtank": {
+    "status": "DOWNLOADED",
+    "url": "http://data.phishtank.com/data/online-valid.csv",
+    "date": "2026-11-23T14:18:15.240928",
+    "size_bytes": 8244109,
+    "sha256": "a5d1c651a01951211ce2807f86b7f2a3bcdfbc83c844a2b74be038f68dc01354",
+    "path": "c:\\Users\\Samarthsm\\OneDrive\\Documents\\Desktop\\LoanGuard-AI\\datasets\\downloads\\phishtank_online_valid.csv",
+    "license": "PhishTank Developer License (Free attribution required, personal/research use)"
+  },
+  "cicmaldroid2020": {
+    "status": "INSPECTED_ACCESS_CONDITIONS",
+    "url": "https://www.unb.ca/cic/datasets/maldroid-2020.html",
+    "date": "2026-11-23T14:18:17.575936",
+    "requires_academic_request": true,
+    "license": "UNB Canadian Institute for Cybersecurity Research License (Non-commercial research only)",
+    "links": [
+      "//www.unb.ca/cic/datasets/android-validation.html",
+      "//www.unb.ca/cic/datasets/index.html",
+      "//www.unb.ca/cic/datasets/index.html",
+      "http://cicresearch.ca/CICDataset/MalDroid-2020/"
+    ]
+  }
+}

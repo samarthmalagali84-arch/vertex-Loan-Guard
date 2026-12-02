@@ -1,0 +1,552 @@
+<USER_REQUEST>
+# VERTEX — COMPLETE PRODUCT TRANSFORMATION MASTER PROMPT
+
+Act as a senior product architect, AI engineer, full-stack developer, financial safety specialist and premium UI/UX designer.
+
+I have an existing project named:
+
+VERTEX — DEALS WITH SCAMS
+
+I want to transform it into a complete AI-powered digital lending safety, scam detection, cyber protection and loan assistance platform.
+
+This is an upgrade to my existing application, not a new project.
+
+IMPORTANT: Inspect the complete existing project before modifying it. Preserve the existing brand identity, logo, working functionality and premium dark UI wherever appropriate.
+
+Do not unnecessarily rebuild the entire project.
+
+# PART 1 — REMOVE UNNECESSARY TECHNICAL INFORMATION
+
+My current website displays unnecessary internal technical information.
+
+Remove from all public-facing pages:
+- Dataset names.
+- Dataset descriptions.
+- Dataset download information.
+- Internal development information.
+- Programming language names.
+- Backend and frontend technology details.
+- Internal API information.
+- Model training information.
+- Internal file structures.
+- Debugging information.
+- Development logs.
+- Test records.
+- Developer instructions.
+- Internal system configurations.
+- Unnecessary technical statistics.
+
+These details must never appear on the normal customer dashboard.
+
+Replace technical language with simple customer-friendly descriptions.
+
+Examples:
+
+Instead of "Dataset Analysis", display "Security Assessment".
+
+Instead of "Model Prediction", display "AI Risk Assessment".
+
+Instead of "API Verification", display "Lender Verification".
+
+Instead of "Training Data", display "Security Intelligence".
+
+Never expose private user records or internal application information.
+
+Keep internal diagnostics available only in a protected administrator environment.
+
+# PART 2 — NEW MAIN NAVIGATION
+
+Organize the application into these main sections:
+
+1. Home
+2. Scan & Protect
+3. Report Fraud
+4. Student Loans
+5. Personal Loans
+6. AI Assistant
+7. Trust Center
+8. My Account
+
+Use a clean navigation menu and attractive dashboard cards.
+
+The AI Assistant must be prominently featured on the home page.
+
+# PART 3 — LOAN APPLICATION SCANNER
+
+This is one of the most important features.
+
+Allow users to scan:
+- Loan application name.
+- App store link.
+- Application website.
+- Company name.
+- Loan provider name.
+
+Analyse:
+- Application authenticity.
+- Actual legal lending company.
+- RBI registration information.
+- Lending partner information.
+- Official website.
+- App identity.
+- Suspicious permissions.
+- Privacy policy.
+- Customer complaints.
+- Loan terms and hidden charges.
+- Suspicious links and redirects.
+
+Display:
+- Risk score out of 100.
+- Visual risk bar graph.
+- Lower risk, caution, high risk or insufficient data.
+- Verified lender information.
+- Warning indicators.
+- Reasons behind the assessment.
+- Official source links.
+- Safety recommendations.
+
+Allow users to open the official lender website or app store listing only after checking the destination and obtaining confirmation.
+
+Do not declare an app fraudulent without sufficient evidence.
+
+# PART 4 — WHATSAPP AND SMS SCAM MESSAGE SCANNER
+
+Create a dedicated message scanner.
+
+Allow users to:
+- Paste suspicious WhatsApp messages.
+- Paste SMS messages.
+- Upload screenshots.
+- Upload exported message conversations where supported.
+
+Analyse:
+- Fake loan offers.
+- Threatening recovery messages.
+- Blackmail.
+- Fake payment links.
+- Suspicious UPI IDs.
+- OTP requests.
+- Phishing URLs.
+- Impersonation.
+- Threats to contact family members.
+- Abusive recovery messages.
+- Fake RBI or bank messages.
+- Suspicious loan approval messages.
+
+Show:
+- Risk classification.
+- Suspicious phrases highlighted.
+- Link risk assessment.
+- Explanation of the threat.
+- Recommended action.
+- Reporting options.
+
+Provide a solution section:
+
+"If this is a suspicious message":
+1. Do not click unknown links.
+2. Do not share OTPs or personal information.
+3. Block and report suspicious contacts where appropriate.
+4. Preserve evidence.
+5. Use official reporting channels.
+
+Do not automatically access private WhatsApp conversations.
+
+Only analyse content deliberately provided by the user or accessed through explicitly authorized supported functionality.
+
+# PART 5 — APK AND MOBILE APPLICATION SECURITY SCANNER
+
+Create a dedicated APK scanner.
+
+Allow users to upload APK files for security assessment.
+
+Analyse:
+- Requested Android permissions.
+- Contacts access.
+- SMS access.
+- Call log access.
+- Location access.
+- Camera and microphone access.
+- Storage access.
+- Suspicious background services.
+- Embedded URLs and domains.
+- Potential malware indicators.
+- Suspicious package identity.
+- Application signing information.
+- Dangerous permission combinations.
+
+Display:
+- Application name.
+- Package name.
+- File information.
+- Permission risk analysis.
+- Suspicious behaviour indicators.
+- Overall security score.
+- Recommended actions.
+
+Use secure isolated analysis for uploaded files.
+
+Never execute untrusted APK files on the main application server.
+
+Explain that a static scan cannot guarantee that an application is malware-free.
+
+Provide clear instructions to uninstall or avoid suspicious applications when appropriate.
+
+# PART 6 — FAKE LOAN CALL AND HARASSMENT DETECTION
+
+Create a dedicated Scam Call Protection section.
+
+Allow users to:
+- Enter a suspicious phone number.
+- Submit call details.
+- Upload screenshots of call history.
+- Describe the conversation.
+- Upload a call recording only when legally obtained and voluntarily supplied.
+
+Detect warning signs such as:
+- Fake loan approval calls.
+- Impersonation of banks or RBI.
+- Requests for advance payment.
+- Threatening recovery agents.
+- Blackmail.
+- Abusive calls.
+- Repeated harassment.
+- Fake legal notices.
+- Requests for OTPs or remote access.
+
+Display:
+- Caller risk indicators.
+- Explanation.
+- Evidence.
+- Recommended action.
+- Reporting options.
+
+Do not claim to monitor or record every incoming call from a normal web browser.
+
+For automatic call identification, support only platforms and permissions that genuinely provide this functionality, with clear user consent.
+
+# PART 7 — REPORT FRAUD AND HARASSMENT
+
+Build a dedicated reporting centre.
+
+Allow users to prepare reports for:
+
+A. Fake loan applications.
+B. Suspicious loan websites.
+C. Fake loan calls.
+D. WhatsApp harassment.
+E. SMS fraud.
+F. Recovery-agent harassment.
+G. Blackmail.
+H. Financial cyber fraud.
+I. Unauthorized access to personal information.
+
+Allow users to attach relevant evidence:
+- Screenshots.
+- Phone numbers.
+- Message text.
+- Website links.
+- Transaction references where relevant.
+- APK details.
+
+Create a report summary that users can review and download.
+
+Provide official reporting links:
+
+RBI Sachet:
+https://sachet.rbi.org.in/
+
+National Cyber Crime Reporting:
+https://cybercrime.gov.in/
+
+Cyber financial fraud helpline:
+1930
+
+RBI complaints:
+https://cms.rbi.org.in/
+
+Do not claim that VERTEX itself has officially registered a police, RBI or government complaint.
+
+Clearly distinguish:
+- Report prepared.
+- Redirected to official portal.
+- Official complaint submitted by user.
+
+Do not send personal information to any third party without explicit user permission.
+
+# PART 8 — STUDENT QUICK LOAN ASSISTANCE
+
+This is a major feature.
+
+Create a dedicated Student Loan Assistance page.
+
+Allow students to enter:
+
+- Full name.
+- Email.
+- Mobile number.
+- College name.
+- University.
+- Course.
+- Current year.
+- Semester.
+- Education level.
+- Required loan amount.
+- Purpose of loan.
+- Family income range.
+- Existing loan obligations.
+- Employment or internship status.
+
+Ask for consent before collecting or using sensitive financial information.
+
+Store necessary application information securely in the user's account.
+
+Allow students to:
+- Submit an eligibility enquiry.
+- View saved application details.
+- Check application status.
+- Update information.
+- View suitable lender options.
+- Compare offers.
+- Open verified official application links.
+
+## Eligibility assessment
+
+Evaluate:
+- Education status.
+- Required loan amount.
+- Institution details.
+- Income information.
+- Existing financial obligations.
+- Lender eligibility requirements.
+- Credit history where legitimately available.
+
+## Credit score checking
+
+Provide an optional CIBIL/credit score assessment feature.
+
+Important:
+- Do not pretend to access a user's CIBIL score.
+- Do not scrape credit bureau websites.
+- Use an authorized credit bureau integration or lending partner.
+- Obtain explicit, informed user consent before a credit enquiry.
+- Explain whether the enquiry is a soft or hard enquiry where applicable.
+- Never request the user's CIBIL login password.
+- If no authorized integration exists, offer an official credit report access route or clearly mark the feature as unavailable.
+
+## Student loan matching
+
+Compare available offers from verified banks and NBFCs.
+
+Show:
+- Lender name.
+- Actual lending entity.
+- Eligibility requirements.
+- Minimum and maximum loan amounts.
+- Interest rate or APR where available.
+- Processing charges.
+- Repayment conditions.
+- Official application link.
+- Verification status.
+
+Provide application links only from verified official lender sources.
+
+Do not guarantee loan approval.
+
+The final application must be submitted by the user directly through the lender's official platform.
+
+# PART 9 — PERSONAL LOAN ASSISTANCE
+
+Create another dedicated section for normal users.
+
+Allow users to specify:
+- Required loan amount.
+- Purpose.
+- Monthly income.
+- Employment type.
+- Monthly obligations.
+- Existing loans.
+- Credit score if voluntarily provided or legitimately retrieved with consent.
+
+Show suitable personal loan offers from verified lenders.
+
+Compare:
+- Eligibility.
+- Interest rate.
+- APR.
+- Processing fees.
+- Loan tenure.
+- EMI.
+- Total repayment.
+- Official application links.
+
+Provide a loan affordability assessment.
+
+Never recommend a lender solely because it offers quick approval.
+
+# PART 10 — MAIN AI CHATBOT
+
+This is a critical requirement.
+
+My existing application does not currently have a properly working AI chatbot.
+
+Implement a fully functional AI Assistant and make it a central feature of VERTEX.
+
+The chatbot must not be a static scripted FAQ.
+
+It should help users with:
+
+1. Fake loan application identification.
+2. Suspicious WhatsApp message analysis.
+3. SMS scam analysis.
+4. APK security questions.
+5. Fake loan call identification.
+6. Recovery harassment guidance.
+7. Reporting guidance.
+8. RBI and lender verification guidance.
+9. Student loan eligibility guidance.
+10. Personal loan comparison guidance.
+11. Loan agreement and KFS explanation.
+12. EMI and APR calculations.
+13. Financial safety education.
+
+Chatbot interface:
+- Premium modern conversation UI.
+- Attractive assistant avatar.
+- Typing indicator.
+- Conversation history.
+- Clear message bubbles.
+- Upload screenshot and document support where implemented.
+- Quick suggested prompts.
+- Copy response.
+- Start new conversation.
+- Responsive mobile and desktop layout.
+
+Use a real AI service through a secure backend integration.
+
+Keep API keys on the server, never in frontend code.
+
+If the AI service is unavailable, display a clear error and retry option.
+
+Never pretend to have completed a real lender verification or official complaint when the required service is unavailable.
+
+# PART 11 — AUTOMATIC USER DATA STORAGE
+
+Whenever a registered user submits:
+- Student loan enquiries.
+- Personal loan enquiries.
+- App scans.
+- Message scans.
+- APK scans.
+- Harassment reports.
+- Scam call reports.
+
+Save relevant information to the user's account in the background.
+
+Requirements:
+- Associate every record with the authenticated user.
+- Display previous activities in My Account.
+- Allow users to view their own records.
+- Provide deletion and data export options.
+- Obtain consent for sensitive information.
+- Minimize unnecessary data collection.
+- Encrypt sensitive stored information.
+- Apply appropriate access controls.
+- Define reasonable retention periods.
+- Never expose one user's information to another user.
+- Never display private information publicly.
+
+Do not store passwords in plaintext.
+
+Do not unnecessarily retain uploaded messages, APK files, call recordings or financial documents after analysis.
+
+Explain what is saved and why.
+
+# PART 12 — REMOVE INTERACTIVE KEYBOARD
+
+Remove the Interactive 3D Keyboard feature completely.
+
+Remove:
+- Floating keyboard widget.
+- Keyboard shortcut popup.
+- Keyboard-related notifications.
+- Keyboard interaction code.
+- Keyboard toggle controls.
+- Any unnecessary floating overlay associated with it.
+
+Do not remove normal keyboard accessibility or standard form input support.
+
+Use the freed screen space for the AI Assistant or useful security information.
+
+# PART 13 — CLEAN PREMIUM DESIGN
+
+Preserve the VERTEX identity.
+
+Design direction:
+- Premium dark interface.
+- Minimal and clean layout.
+- Elegant typography.
+- Subtle green accents.
+- Smooth transitions.
+- Beautiful dashboard cards.
+- Consistent icons.
+- Responsive design.
+- Accessible contrast.
+- Clear navigation.
+- No unnecessary clutter.
+
+Avoid:
+- Technical jargon.
+- Huge amounts of text.
+- Dataset displays.
+- Development statistics.
+- Excessive glowing effects.
+- Random floating widgets.
+- Empty cards.
+- Fake counters.
+- Fake testimonials.
+- Fake scan results.
+
+Use meaningful empty states and real backend information.
+
+# PART 14 — FINAL IMPLEMENTATION REQUIREMENTS
+
+Inspect the existing project and implement these features in the current architecture.
+
+Do not merely generate UI mockups.
+
+Connect each feature to working backend services.
+
+Use persistent storage for appropriate user records.
+
+Implement authentication, validation, access control and secure file handling.
+
+Test every major user journey.
+
+If an external integration requires credentials or an agreement, build the integration point and display a clear unavailable state until it is configured.
+
+Do not insert fabricated real-world lender information, CIBIL scores, official verification statuses or complaint confirmations.
+
+Finally provide:
+- List of features implemented.
+- List of files changed.
+- Any required external service setup.
+- Any limitations.
+- Test results.
+- Instructions for running the application.
+
+The finished VERTEX platform should feel like a professional consumer-facing digital safety and loan assistance product, not a developer demonstration or college project.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-23T13:52:06+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\src\app\not-found.tsx (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\ml_engine\data\manifests\dataset_manifest.json (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\ml_engine\test_e2e_scenarios.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\backend\tests\test_e2e_scenarios.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\ml_engine\training\train_model_a.py (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\backend\routes\analyzeRoutes.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

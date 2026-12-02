@@ -1,0 +1,48 @@
+[
+  {
+    "advisory_id": "RBI_PR_2020_814",
+    "issuing_authority": "Reserve Bank of India",
+    "title": "RBI cautions against unauthorised digital lending platforms/Mobile Apps",
+    "publication_date": "2020-12-23",
+    "public_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=50840",
+    "summary": "Cautioned members of public not to fall prey to unauthorized digital lending apps promising quick and hassle-free loans. Highlighted exorbitant interest rates, hidden charges, and unacceptable recovery methods.",
+    "documented_modus_operandi": [
+      "Demanding upfront processing verification fees before loan disbursement",
+      "Unauthorized access to mobile phone data including contacts, media, and photos",
+      "Coercive, abusive phone recovery tactics and public shaming of borrowers",
+      "Use of names of reputed NBFCs/banks without written legal authority"
+    ],
+    "official_recourse": "Report on RBI Sachet portal (https://sachet.rbi.org.in) or Cyber Crime Reporting Portal (https://cybercrime.gov.in)",
+    "license": "Government of India Open Data / Public Domain"
+  },
+  {
+    "advisory_id": "PIB_MEITY_1888127",
+    "issuing_authority": "Ministry of Electronics and Information Technology (MeitY)",
+    "title": "MeitY issues blocking orders against 138 unauthorized loan apps under Section 69A IT Act",
+    "publication_date": "2023-02-05",
+    "public_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1888127",
+    "summary": "Emergency blocking orders issued against 138 predatory digital lending applications operating in violation of citizen privacy, security, and RBI lending regulations.",
+    "documented_modus_operandi": [
+      "7-day short tenure loan traps",
+      "Third-party APK distribution outside Google Play Store",
+      "Morphed photo blackmail sent to borrower contact lists",
+      "Pass-through intermediary payment laundering accounts"
+    ],
+    "license": "Government of India Open Data / Public Domain"
+  },
+  {
+    "advisory_id": "RBI_DLG_2022_66",
+    "issuing_authority": "Reserve Bank of India",
+    "title": "Guidelines on Digital Lending (DOR.CRE.REC.66/21.07.001/2022-23)",
+    "publication_date": "2022-09-02",
+    "public_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12382&Mode=0",
+    "summary": "Mandates that loan disbursements must flow directly from bank account of RE to borrower, Key Fact Statement (KFS) must disclose all-inclusive APR, cooling-off period of min 3 days required, and DLAs are prohibited from accessing contacts or mobile media storage.",
+    "key_regulatory_rules": [
+      "Prohibition on storing borrower biometric or contact data",
+      "Mandatory provision of Key Fact Statement (KFS) before loan execution",
+      "Mandatory appointment of Grievance Redressal Officer (GRO) with 30-day resolution limit",
+      "Prohibition on automatic increase in credit limit without explicit consent"
+    ],
+    "license": "Government of India Open Data / Public Domain"
+  }
+]

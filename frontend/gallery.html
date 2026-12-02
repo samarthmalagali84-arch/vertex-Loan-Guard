@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Cyber Guardian & App Gallery — ScamScope</title>
+  <meta name="description" content="Interactive 3D experience built with React Three Fiber, Three.js, Draco mesh compression, and custom matcap shader transitions.">
+  
+  <!-- Lenis & Dogstudio Styles -->
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="css/dogstudio.css">
+  <link rel="stylesheet" href="css/landing.css">
+
+  <!-- ES Module Import Map for local Three.js and Addons -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body class="ds-body" data-theme="dark">
+
+  <!-- ======================================================================
+       Background Artworks (Cross-fades on Title Hover)
+       ====================================================================== -->
+  <div class="canvas-bg-overlay"></div>
+  <div class="images-container">
+    <img id="tomorrowland" src="models/assets/tomorrowland.png" alt="Tomorrowland">
+    <img id="navy-pier" src="models/assets/navy-pier.png" alt="Navy Pier">
+    <img id="chicago" src="models/assets/chicago.png" alt="MSI Chicago">
+    <img id="pink" src="models/assets/pink.png" alt="Louise's Phone">
+    <img id="festival" src="models/assets/festival.png" alt="KIKK Festival">
+    <img id="man" src="models/assets/man.png" alt="The Kennedy Center">
+    <img id="royal" src="models/assets/royal.png" alt="Royal Opera Of Wallonia">
+  </div>
+
+  <!-- ======================================================================
+       Fixed Fullscreen WebGL 3D Canvas
+       ====================================================================== -->
+  <div id="canvas-container">
+    <canvas id="canvas-elem"></canvas>
+  </div>
+
+  <!-- ======================================================================
+       Navigation Bar
+       ====================================================================== -->
+  <header class="ds-nav">
+    <div class="ds-nav-left">
+      <a href="index.html" class="ds-logo-link">
+        <svg class="ds-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span class="ds-logo-text">ScamScope 3D</span>
+      </a>
+
+      <button class="ds-showreel-pill" id="showreelBtn" aria-label="Open 360 Showreel">
+        <span class="ds-showreel-chevron">▶</span>
+        <span>360° Showreel & Orbit</span>
+      </button>
+    </div>
+
+    <div class="ds-nav-right">
+      <ul class="ds-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="scan.html">Loan Scanner</a></li>
+        <li><a href="lenders.html">Lenders</a></li>
+        <li><a href="trust.html">Trust Center</a></li>
+        <li><a href="gallery.html" class="active">3D Gallery</a></li>
+        <li><a href="emergency.html" style="color:var(--ds-accent-red); font-weight:700;">🚨 Get Help</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       Section 1: Hero
+       ====================================================================== -->
+  <section id="section-1">
+    <div class="ds-hero-middle">
+      <div class="ds-hero-headline-wrap">
+        <h1 class="ds-hero-headline">
+          WE<br>
+          GUARD<br>
+          YOUR<br>
+          FINANCES
+        </h1>
+      </div>
+      <div style="width: 48%;"></div>
+    </div>
+
+    <div class="ds-hero-bottom">
+      <div class="ds-hero-bottom-left"></div>
+      <div class="ds-hero-bottom-right">
+        <p class="ds-hero-subtext">
+          ScamScope is an autonomous fintech security platform at the intersection of AI, deep behavioral telemetry, and borrower defense.
+        </p>
+      </div>
+    </div>
+
+    <!-- Diagonal Red Laser Lines -->
+    <div class="ds-line-1"></div>
+    <div class="ds-line-2"></div>
+  </section>
+
+  <!-- ======================================================================
+       Section 2: Interactive Showcase Titles
+       ====================================================================== -->
+  <section id="section-2">
+    <div class="ds-titles-container">
+      <div class="ds-title-item" img-title="tomorrowland">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2020 — ONGOING</span>
+        </div>
+        <h2 class="ds-title-name">Tomorrowland</h2>
+      </div>
+
+      <div class="ds-title-item" img-title="navy-pier">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2018 — TODAY</span>
+        </div>
+        <h2 class="ds-title-name">Navy Pier</h2>
+      </div>
+
+      <div class="ds-title-item" img-title="chicago">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2015 — TODAY</span>
+        </div>
+        <h2 class="ds-title-name">MSI Chicago</h2>
+      </div>
+
+      <div class="ds-title-item" img-title="pink">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2016</span>
+        </div>
+        <h2 class="ds-title-name">This Was Louise's Phone</h2>
+      </div>
+
+      <div class="ds-title-item" img-title="festival">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2012 — TODAY</span>
+        </div>
+        <h2 class="ds-title-name">KIKK Festival 2018</h2>
+      </div>
+
+      <div class="ds-title-item" img-title="man">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2017</span>
+        </div>
+        <h2 class="ds-title-name">The Kennedy Center</h2>
+      </div>
+
+      <div class="ds-title-item" img-title="royal">
+        <div class="ds-title-meta">
+          <span class="ds-title-year">2016 — ONGOING</span>
+        </div>
+        <h2 class="ds-title-name">Royal Opera Of Wallonia</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Section 3: Manifesto & Craft
+       ====================================================================== -->
+  <section id="section-3">
+    <div class="ds-manifesto-left">
+      <h3 class="ds-manifesto-heading">
+        We're crafting<br>
+        uncompromising<br>
+        experiences<br>
+        aimed at<br>
+        protecting<br>
+        borrowers
+      </h3>
+      <div class="ds-line-3"></div>
+    </div>
+
+    <div class="ds-manifesto-right">
+      <p class="ds-manifesto-body">
+        Predatory loan applications exploit digital vulnerabilities to harvest contacts, photos, and messages for extortion. ScamScope deploys calibrated machine learning models to analyze APK bytecode permissions, written review sentiment anomalies, and SMS threats in real-time.
+      </p>
+
+      <p class="ds-manifesto-body">
+        By cross-referencing Reserve Bank of India regulated entities, confirmed Digital Lending Apps, and public advisory notices, we give borrowers verified clarity before personal documents are compromised.
+      </p>
+
+      <div class="ds-cta-row">
+        <a href="scan.html" class="ds-btn-primary">🔍 Scan An Application</a>
+        <a href="trust.html" class="ds-btn-outline">🛡️ Trust Center</a>
+        <a href="emergency.html" class="ds-btn-outline" style="border-color: rgba(239,68,68,0.5); color:#fca5a5;">🚨 Emergency Center</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Floating 3D HUD Controls
+       ====================================================================== -->
+  <div class="ds-3d-hud">
+    <button class="ds-hud-pill" id="hudOrbitBtn">🔄 360° Free Orbit</button>
+    <button class="ds-hud-pill" id="hudWireframeBtn">💎 Shaded</button>
+  </div>
+
+  <!-- ======================================================================
+       Showreel & 360° Orbit Inspection Modal
+       ====================================================================== -->
+  <div class="ds-modal-backdrop" id="showreelModal">
+    <div class="ds-modal-card">
+      <button class="ds-modal-close" id="modalCloseBtn" aria-label="Close Modal">✕</button>
+      
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+        <span style="font-size:1.5rem;">🎮</span>
+        <h2 style="font-size:1.6rem; font-weight:800; color:#fff;">360° Guardian Inspection & Matcap Studio</h2>
+      </div>
+
+      <p style="color:rgba(255,255,255,0.7); font-size:0.9rem; line-height:1.6; margin-bottom:1.5rem;">
+        Click and drag anywhere on screen to freely orbit the 3D guardian in 360°. Scroll your mouse wheel to zoom. Click any of the 20 matcap swatches below to transition the custom shader material in real-time.
+      </p>
+
+      <div>
+        <label style="font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8;">Select Matcap Shader Texture (20 Presets):</label>
+        <div class="ds-matcap-grid" id="matcapSwatches"></div>
+      </div>
+
+      <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.1); display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:0.82rem; color:#94a3b8;">
+          Skeletal Animation: <strong>Take 001 Active</strong> | Compression: <strong>Google Draco</strong>
+        </div>
+        <button class="ds-btn-primary" onclick="document.getElementById('modalCloseBtn').click();">Return to Story</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Scripts: GSAP, ScrollTrigger, Lenis, and Custom Three.js Experience
+       ====================================================================== -->
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script type="module" src="js/dog-3d-scene.js"></script>
+
+</body>
+</html>

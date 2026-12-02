@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trust Center & Evidence Registry — VERTEX</title>
+  <meta name="description" content="ScamScope Trust Center: Understand how our verification pipeline works, inspect verified data sources, review our privacy charter, and submit corrections.">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .trust-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .trust-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .trust-tabs {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-purple);
+      padding-bottom: 16px;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    .trust-tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .trust-tab-btn:hover {
+      background: rgba(139, 92, 246, 0.1);
+      color: #fff;
+      border-color: var(--purple-light);
+    }
+    .trust-tab-btn.active {
+      background: var(--purple-primary);
+      color: #fff;
+      border-color: var(--purple-primary);
+      box-shadow: var(--shadow-purple-glow);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .info-card h3 {
+      font-size: 1.25rem;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .matrix-item {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .matrix-item h4 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge-verified-fact { color: #34d399; background: rgba(52, 211, 153, 0.1); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; }
+    .badge-prediction { color: #c084fc; background: rgba(192, 132, 252, 0.1); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; }
+    .badge-allegation { color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; }
+    .badge-unknown { color: #94a3b8; background: rgba(148, 163, 184, 0.1); padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; }
+    
+    .source-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+    .source-table th, .source-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+    .source-table th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .source-table tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .stale-warning {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 19, 32, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--purple-light);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+    }
+    .result-alert {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      margin-top: 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .result-alert.success {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+    .result-alert.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+        <div class="brand-text-wrap">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-tagline">DEALS WITH SCAMS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link">Scan App</a>
+        <a href="lenders.html" class="nav-link">Lenders</a>
+        <a href="trust.html" class="nav-link active">Trust Center</a>
+        <a href="student.html" class="nav-link">Student Assist</a>
+        <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="trust-container">
+    <div class="trust-header">
+      <div class="hero-badge" style="margin-bottom: 12px;">
+        <span class="hero-badge-dot"></span>
+        EVIDENCE-BASED INTEGRITY & GOVERNANCE
+      </div>
+      <h1 class="hero-title" style="font-size: 2.6rem;">
+        VERTEX <span class="gradient-text">Trust Center</span>
+      </h1>
+      <p class="hero-description" style="max-width: 760px; margin: 0 auto;">
+        We believe algorithmic risk scoring must be fully explainable, source-verifiable, and accountable. Inspect how our automated pipeline works, review our live data sources, and challenge any analysis result.
+      </p>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <div class="trust-tabs">
+      <button class="trust-tab-btn active" data-tab="workflow">1. How VERTEX Works</button>
+      <button class="trust-tab-btn" data-tab="sources">2. Data Sources & Freshness</button>
+      <button class="trust-tab-btn" data-tab="datasets">3. Integrated Corpora</button>
+      <button class="trust-tab-btn" data-tab="privacy">4. Privacy & Security Charter</button>
+      <button class="trust-tab-btn" data-tab="corrections">5. Corrections & Accountability</button>
+    </div>
+
+    <!-- TAB 1: HOW SCAMSCOPE WORKS -->
+    <div class="tab-content active" id="tab-workflow">
+      <div class="info-card">
+        <h3>🔍 The 5-Stage Verification Pipeline</h3>
+        <p style="color: var(--text-secondary); line-height: 1.6;">
+          ScamScope combines strict regulatory registry matching with machine learning inference and natural language processing. Every step produces verifiable evidence records rather than unbacked scores.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px;">
+          <div style="padding: 16px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
+            <div style="color: var(--purple-light); font-weight: 700; margin-bottom: 4px;">STAGE 1</div>
+            <strong style="color: #fff;">Identifier Resolution</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;">Parses package ID (e.g. <code>com.app.name</code>) or Google Play Store URL. Queries official store catalog.</p>
+          </div>
+          <div style="padding: 16px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
+            <div style="color: var(--purple-light); font-weight: 700; margin-bottom: 4px;">STAGE 2</div>
+            <strong style="color: #fff;">Regulatory Cross-Check</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;">Checks against 2,930 RBI DLA records, Sachet public alerts, and RBI Master Registered NBFC lists.</p>
+          </div>
+          <div style="padding: 16px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
+            <div style="color: var(--purple-light); font-weight: 700; margin-bottom: 4px;">STAGE 3</div>
+            <strong style="color: #fff;">Technical Risk (Model A)</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;">Evaluates Android permissions only when APK or manifest is provided. Flags invasive spyware patterns.</p>
+          </div>
+          <div style="padding: 16px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
+            <div style="color: var(--purple-light); font-weight: 700; margin-bottom: 4px;">STAGE 4</div>
+            <strong style="color: #fff;">Review NLP (Model B)</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;">TF-IDF + Ridge regression scans real user reviews for extortion, recovery harassment, and hidden upfront fees.</p>
+          </div>
+          <div style="padding: 16px; border-radius: 8px; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);">
+            <div style="color: var(--purple-light); font-weight: 700; margin-bottom: 4px;">STAGE 5</div>
+            <strong style="color: #fff;">Composite Evaluation</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 6px;">Applies deterministic safety rules, categorizes into 4 explicit assessment states, and discloses data gaps.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>⚖️ Distinguishing Facts, Predictions, Allegations & Unknowns</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 16px;">
+          To prevent misleading users, ScamScope strictly separates four classes of information:
+        </p>
+
+        <div class="matrix-grid">
+          <div class="matrix-item">
+            <h4><span class="badge-verified-fact">VERIFIED FACT</span> Regulatory Records</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              Match against official RBI DLA directory, NBFC Certificate of Registration (CoR), verified LSP partnerships, and designated grievance officers.
+            </p>
+          </div>
+          <div class="matrix-item">
+            <h4><span class="badge-prediction">MODEL PREDICTION</span> Risk Heuristics</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              Machine learning probability scores for technical permission anomalies and complaint sentiment. Labeled clearly as automated predictions, NOT definitive proof of fraud.
+            </p>
+          </div>
+          <div class="matrix-item">
+            <h4><span class="badge-allegation">USER REPORT</span> Crowdsourced Allegations</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              Submissions from borrowers alleging extortion or harassment. Treated strictly as unverified allegations until corroborated by official warnings or investigative evidence.
+            </p>
+          </div>
+          <div class="matrix-item">
+            <h4><span class="badge-unknown">UNKNOWN</span> Missing Information</h4>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              Explicitly disclosed when APK manifest permissions are unavailable, user reviews are absent, or partnership documents cannot be found. We never invent defaults.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>⚠️ Limitations of Automated Analysis</h3>
+        <ul style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
+          <li><strong>Absence is not proof of fraud:</strong> An app not listed in the RBI Digital Lending App directory may be a newly launched partnership, an unindexed entity, or an application under state licensing.</li>
+          <li><strong>Lender match is not a safety warranty:</strong> An app verified to an authorized NBFC does not guarantee affordable interest rates or absence of commercial disputes. Always inspect the Key Fact Statement (KFS).</li>
+          <li><strong>Runtime code limitation:</strong> Automated web-based analysis cannot inspect proprietary server-side logic or dynamically loaded remote DEX payloads.</li>
+          <li><strong>Review NLP (Model B) evaluation limitations:</strong> Model B was evaluated on 855 annotated review test samples with an overall Macro F1 score of 0.3226. Due to severe class imbalance in public stores, rare dispute categories (e.g., disbursement failures, misleading terms, unexpected charges) have zero recall in reported evaluation. <strong>Zero detected complaints in an analyzed sample must never be interpreted as proof that zero complaints exist or as a safety warranty.</strong> Analysis is strictly limited to the recent reviews retrieved, and unavailable review data is disclosed as missing information.</li>
+          <li><strong>Model calibration:</strong> Machine learning scores reflect similarity to historical malicious profiles, not an absolute guarantee that an individual transaction will fail.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TAB 2: DATA SOURCES & FRESHNESS -->
+    <div class="tab-content" id="tab-sources">
+      <div id="staleDataBanner" style="display: none;" class="stale-warning">
+        <span style="font-size: 1.5rem;">⚠️</span>
+        <div>
+          <strong>Stale Data Warning:</strong> One or more authoritative registry datasets has exceeded the freshness threshold. Live queries continue to operate, but cached registry comparisons should be reviewed against official sources.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🏛️ Authoritative Data Sources & Provenance</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 12px;">
+          Every assessment is generated from real, publicly documented registries and live store metadata. We never fabricate sources or pretend a live source was queried when it was not.
+        </p>
+
+        <div style="margin-bottom: 16px; padding: 12px 16px; border-radius: 8px; background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.2); font-size: 0.82rem; color: #cbd5e1;">
+          <strong style="color: #93c5fd;">ℹ️ Regulatory Ingestion Architecture:</strong> The Reserve Bank of India does not operate a public real-time REST API. Regulatory DLA and NBFC directories are ingested from official published directories and circulars. Live network checks are performed exclusively on public app store manifests and NLP complaint analysis.
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="source-table" id="sourcesTable">
+            <thead>
+              <tr>
+                <th>Source Name</th>
+                <th>Official URL</th>
+                <th>Information Retrieved</th>
+                <th>Ingestion Method</th>
+                <th>Records / Scope</th>
+                <th>Ingestion & Source Dates</th>
+                <th>Freshness Status</th>
+              </tr>
+            </thead>
+            <tbody id="sourcesTableBody">
+              <tr><td colspan="7" style="text-align: center; color: var(--text-secondary);">Loading verified sources from registry...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🔄 Verification Freshness & Caching Policy</h3>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6;">
+          Analysis results are cached locally in SQLite for a maximum of <strong>7 days</strong> (configurable TTL) to minimize redundant store scraping. After 7 days, cached evaluations expire automatically and a fresh evaluation is triggered on the next scan. When an entity is flagged on an official regulatory advisory, the alert status takes immediate precedence.
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 3: INTEGRATED CORPORA -->
+    <div class="tab-content" id="tab-datasets">
+      <div class="info-card">
+        <h3>📚 Integrated Evidence Corpora</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 12px;">
+          These local datasets are research evidence and benchmark resources. They are not treated as universal proof of fraud or lending misconduct.
+        </p>
+        <div style="overflow-x: auto;">
+          <table class="source-table">
+            <thead>
+              <tr>
+                <th>Corpus</th>
+                <th>Provenance</th>
+                <th>License / Status</th>
+                <th>Records</th>
+                <th>Intended Use</th>
+                <th>Limitations</th>
+              </tr>
+            </thead>
+            <tbody id="datasetsTableBody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">Loading local dataset manifest...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:16px;padding:14px 18px;border-radius:8px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);color:#cbd5e1;font-size:0.85rem;line-height:1.5;">
+          <strong style="color:#fbbf24;">Evidence safeguard: Risk signals are not fraud verdicts.</strong> KillerLoanApps scores describe public-listing risk signals only. Never label an app as proven fraudulent based on storefront signals or historical removals. Treat all outputs as exposure evidence requiring corroboration.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PRIVACY & SECURITY CHARTER -->
+    <div class="tab-content" id="tab-privacy">
+      <div class="info-card">
+        <h3>🛡️ Data Minimization Charter</h3>
+        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+          ScamScope is a borrower defense utility. We hold ourselves to the highest privacy standards and collect strictly what is necessary to evaluate loan app transparency:
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <div style="padding: 16px; border-radius: 8px; background: rgba(52, 211, 153, 0.04); border: 1px solid rgba(52, 211, 153, 0.2);">
+            <strong style="color: #34d399;">✓ What We Collect & Process</strong>
+            <ul style="font-size: 0.82rem; color: #cbd5e1; margin-top: 8px; padding-left: 18px; line-height: 1.6;">
+              <li>App package names and store URLs submitted for scanning.</li>
+              <li>Public Google Play metadata and public user reviews.</li>
+              <li>Voluntary user reports with incident descriptions and concern types.</li>
+              <li>One-way SHA-256 IP hashes for temporary rate limiting and abuse prevention.</li>
+            </ul>
+          </div>
+          <div style="padding: 16px; border-radius: 8px; background: rgba(239, 68, 68, 0.04); border: 1px solid rgba(239, 68, 68, 0.2);">
+            <strong style="color: #f87171;">✕ What We NEVER Collect or Request</strong>
+            <ul style="font-size: 0.82rem; color: #cbd5e1; margin-top: 8px; padding-left: 18px; line-height: 1.6;">
+              <li>NO access to your contacts or address book.</li>
+              <li>NO access to SMS messages, call logs, or camera.</li>
+              <li>NO bank account credentials, PAN numbers, Aadhaar cards, or OTPs.</li>
+              <li>NO photo gallery access or personal file uploads.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>🗑️ Right to Erasure / Data Deletion Request</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.88rem;">
+          In accordance with privacy best practices, users can submit a request to purge any voluntarily submitted reports, feedback, or historical search associations from our local records.
+        </p>
+
+        <form id="deletionForm" style="max-width: 580px;">
+          <div class="form-group">
+            <label for="deletionIdType">Identifier Type</label>
+            <select id="deletionIdType" class="form-control" required>
+              <option value="EMAIL">Contact Email</option>
+              <option value="REPORT_ID">Report Reference ID</option>
+              <option value="QUERY">App Search Query</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="deletionIdValue">Identifier Value</label>
+            <input type="text" id="deletionIdValue" class="form-control" placeholder="Enter the exact email or reference ID" required>
+          </div>
+          <div class="form-group">
+            <label for="deletionReason">Reason for Request (Optional)</label>
+            <input type="text" id="deletionReason" class="form-control" placeholder="e.g. Purge report, privacy preference">
+          </div>
+          <button type="submit" class="btn-primary" id="deletionSubmitBtn">Submit Deletion Request</button>
+          <div id="deletionResult"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 4: CORRECTIONS & ACCOUNTABILITY -->
+    <div class="tab-content" id="tab-corrections">
+      <div class="info-card">
+        <h3>⚖️ Challenge or Correct an Analysis</h3>
+        <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+          Lenders, app developers, and users may dispute an analysis result or submit updated regulatory documentation. All correction requests are logged with a verifiable reference ID and reviewed against authoritative RBI registers.
+        </p>
+
+        <form id="correctionForm" style="max-width: 680px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label for="corrTargetType">Target Entity Type</label>
+              <select id="corrTargetType" class="form-control" required>
+                <option value="LOAN_APP">Digital Lending App</option>
+                <option value="REGULATED_LENDER">Bank or NBFC Lender</option>
+                <option value="REVIEW_RECORD">Review / Harassment Claim</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="corrIdentifier">Identifier (Package ID or Name)</label>
+              <input type="text" id="corrIdentifier" class="form-control" placeholder="e.g. com.example.app" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+              <label for="corrEmail">Contact Email</label>
+              <input type="email" id="corrEmail" class="form-control" placeholder="contact@domain.com" required>
+            </div>
+            <div class="form-group">
+              <label for="corrOrg">Organization / Role (Optional)</label>
+              <input type="text" id="corrOrg" class="form-control" placeholder="e.g. NBFC Grievance Office, Developer">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="corrType">Correction Category</label>
+            <select id="corrType" class="form-control" required>
+              <option value="UPDATED_LSP_PARTNERSHIP">Updated LSP / DLA Partnership</option>
+              <option value="INCORRECT_LENDER_MAPPING">Incorrect Lender Mapping</option>
+              <option value="OUTDATED_REGULATORY_STATUS">Outdated Regulatory Status</option>
+              <option value="MISATTRIBUTED_PACKAGE_CLONE">Misattributed Clone or Package ID</option>
+              <option value="OTHER">Other Factual Dispute</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="corrDetails">Factual Explanation & Evidence Summary</label>
+            <textarea id="corrDetails" class="form-control" rows="4" placeholder="Detail the exact factual dispute, referencing the official RBI registry notification or website disclosure..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="corrEvidenceUrl">Official Evidence URL (Optional)</label>
+            <input type="url" id="corrEvidenceUrl" class="form-control" placeholder="https://www.rbi.org.in/... or official lender website">
+          </div>
+
+          <button type="submit" class="btn-primary" id="corrSubmitBtn">Submit Correction Request</button>
+          <div id="correctionResult"></div>
+        </form>
+      </div>
+
+      <!-- Reference ID Status Tracker -->
+      <div class="info-card">
+        <h3>🔎 Track Correction Request Status</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 0.88rem;">
+          Enter your reference ID (e.g. <code>LG-COR-XXXXXX</code>) to verify the current status of your submitted dispute.
+        </p>
+
+        <form id="trackForm" style="display: flex; gap: 12px; max-width: 580px;">
+          <input type="text" id="trackId" class="form-control" placeholder="LG-COR-..." required style="flex: 1;">
+          <button type="submit" class="btn-secondary" style="white-space: nowrap;">Track Status</button>
+        </form>
+        <div id="trackResult"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>TRUST & REGULATORY NOTICE:</strong> ScamScope is an independent cybersecurity and consumer research utility. ScamScope is not an RBI-regulated financial institution, does not grant loans, and does not provide financial underwriting. All data is verified against public regulatory registries, Google Play metadata, and natural language analysis.
+      </div>
+      <div class="footer-bottom-row">
+        <div>© 2026 ScamScope — Financial Safety & Algorithmic Accountability.</div>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lender Registry</a>
+          <a href="report.html">Report Scam</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab switching controller
+    const tabs = document.querySelectorAll('.trust-tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+
+    function activateTab(tabId) {
+      if (!tabId) return;
+      const cleanId = String(tabId).replace(/^tab-/, '').replace(/^#/, '');
+      let found = false;
+      tabs.forEach(b => {
+        const matches = b.getAttribute('data-tab') === cleanId;
+        b.classList.toggle('active', matches);
+        if (matches) found = true;
+      });
+      contents.forEach(c => {
+        c.classList.toggle('active', c.id === `tab-${cleanId}`);
+      });
+      return found;
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        activateTab(tabId);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', `#${tabId}`);
+        }
+      });
+    });
+
+    if (window.location.hash) {
+      activateTab(window.location.hash);
+    }
+
+    // Helper for API base URL
+    function getApiBase() {
+      if (typeof window !== 'undefined' && window.location) {
+        if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '3050')) {
+          return 'http://localhost:3050';
+        }
+      }
+      return '';
+    }
+
+    // Load Data Sources on page load
+    async function loadDataSources() {
+      const tbody = document.getElementById('sourcesTableBody');
+      const banner = document.getElementById('staleDataBanner');
+      const apiBase = getApiBase();
+
+      try {
+        const res = await fetch(`${apiBase}/api/trust/sources`);
+        if (!res.ok) throw new Error('Failed to fetch data sources registry');
+        const data = await res.json();
+
+        if (data.stale_warning) {
+          banner.style.display = 'flex';
+        }
+
+        const sources = data.sources || [];
+        if (sources.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-secondary);">No sources currently registered.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = sources.map(s => {
+          const isStale = s.is_stale;
+          const statusColor = s.status === 'ONLINE' || s.status === 'ACTIVE' || s.status === 'VERIFIED' ? '#34d399' : (isStale ? '#f87171' : '#fbbf24');
+          const isLive = s.is_live_api;
+          let dateHtml = '';
+          if (isLive) {
+            const liveTs = s.last_live_verification ? new Date(s.last_live_verification).toLocaleString() : 'No live check recorded yet';
+            dateHtml = `
+              <span style="color:${s.last_live_verification ? '#34d399' : '#94a3b8'}; font-weight:600;">${liveTs}</span><br>
+              <span style="font-size:0.7rem; color:#94a3b8;">${escapeHtml(s.official_publication_date || 'Live Manifest')}</span>
+            `;
+          } else {
+            const ingDate = s.local_ingestion_date ? new Date(s.local_ingestion_date).toLocaleDateString() : 'Static Snapshot';
+            dateHtml = `
+              <span style="color:#e2e8f0;">Local Ingestion: ${ingDate}</span><br>
+              <span style="font-size:0.7rem; color:#94a3b8;">${escapeHtml(s.official_publication_date || 'Static Snapshot')}</span>
+              ${isStale ? '<br><span style="font-size:0.7rem; color:#f87171;">⚠️ Freshness Threshold Exceeded</span>' : ''}
+            `;
+          }
+
+          return `
+            <tr>
+              <td><strong style="color: #fff;">${escapeHtml(s.source_name)}</strong></td>
+              <td><a href="${escapeHtml(s.official_url)}" target="_blank" rel="noopener noreferrer" style="color: var(--purple-light); font-size: 0.8rem;">Official Link ↗</a></td>
+              <td style="color: var(--text-secondary);">${escapeHtml(s.info_type)}</td>
+              <td><span style="font-size:0.75rem; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.05);">${escapeHtml(isLive ? 'LIVE_STORE_API' : 'LOCAL_REGISTRY_SNAPSHOT')}</span></td>
+              <td>${s.record_count ? s.record_count.toLocaleString() : 'Live Queries'}</td>
+              <td style="font-size: 0.78rem;">
+                ${dateHtml}
+              </td>
+              <td>
+                <span style="display:inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; background: ${statusColor}15; color: ${statusColor}; border: 1px solid ${statusColor}40;">
+                  ${escapeHtml(s.status)}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#f87171;">Could not load sources from backend API: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    async function loadIntegratedDatasets() {
+      const tbody = document.getElementById('datasetsTableBody');
+      const apiBase = getApiBase();
+      const keys = ['findroid_bd_400', 'killerloanapps_tracker', 'mh_100k_android_malware'];
+
+      try {
+        const res = await fetch(`${apiBase}/api/datasets/status`);
+        if (!res.ok) throw new Error('Failed to fetch local dataset manifest');
+        const data = await res.json();
+        const datasets = data.datasets || {};
+        const rows = keys.map(key => datasets[key]).filter(Boolean);
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);">No integrated corpora registered.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(dataset => {
+          let licenses = Array.isArray(dataset.licenses)
+            ? dataset.licenses.join(', ')
+            : (dataset.licenses || 'Not disclosed in attached archive');
+          if (licenses.toLowerCase().includes('not disclosed')) {
+            licenses = `${licenses} (License unavailable)`;
+          }
+
+          let limitationsHtml = escapeHtml(dataset.limitations || '');
+          if ((dataset.dataset_id && dataset.dataset_id.includes('killerloanapps')) || (dataset.name && dataset.name.includes('KillerLoanApps'))) {
+            limitationsHtml = `<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(251,191,36,0.15);color:#fbbf24;font-weight:700;margin-bottom:6px;border:1px solid rgba(251,191,36,0.3);">⚠️ Risk signals are not fraud verdicts</span><br>${limitationsHtml}`;
+          }
+
+          return `
+            <tr>
+              <td><strong style="color:#fff;">${escapeHtml(dataset.name)}</strong></td>
+              <td><span style="font-size:0.75rem;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,0.05);">${escapeHtml(dataset.provenance_type)}</span></td>
+              <td style="font-size:0.8rem;">${escapeHtml(licenses)}</td>
+              <td><strong style="color:#c084fc;">${Number(dataset.record_count || 0).toLocaleString()}</strong></td>
+              <td style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(dataset.intended_use)}</td>
+              <td style="font-size:0.78rem;color:var(--text-secondary);">${limitationsHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#f87171;">Could not load local dataset manifest: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    // Data Deletion Form Handler
+    document.getElementById('deletionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('deletionSubmitBtn');
+      const resDiv = document.getElementById('deletionResult');
+      btn.disabled = true;
+      btn.textContent = 'Processing Request...';
+      resDiv.innerHTML = '';
+
+      const idType = document.getElementById('deletionIdType').value;
+      const idVal = document.getElementById('deletionIdValue').value.trim();
+      const reason = document.getElementById('deletionReason').value.trim();
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/trust/deletion-request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifierType: idType, identifierValue: idVal, reason: reason })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Request submission failed');
+
+        resDiv.innerHTML = `
+          <div class="result-alert success">
+            <strong>✓ Deletion Request Processed</strong><br>
+            Reference ID: <code>${escapeHtml(data.request_id)}</code><br>
+            ${escapeHtml(data.message)}<br>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Completed at: ${new Date(data.completed_at).toLocaleString()}</span>
+          </div>
+        `;
+        document.getElementById('deletionForm').reset();
+      } catch (err) {
+        resDiv.innerHTML = `<div class="result-alert error"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Deletion Request';
+      }
+    });
+
+    // Correction Request Form Handler
+    document.getElementById('correctionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('corrSubmitBtn');
+      const resDiv = document.getElementById('correctionResult');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Dispute...';
+      resDiv.innerHTML = '';
+
+      const payload = {
+        targetType: document.getElementById('corrTargetType').value,
+        targetIdentifier: document.getElementById('corrIdentifier').value.trim(),
+        requesterEmail: document.getElementById('corrEmail').value.trim(),
+        organization: document.getElementById('corrOrg').value.trim(),
+        correctionType: document.getElementById('corrType').value,
+        details: document.getElementById('corrDetails').value.trim(),
+        evidenceUrl: document.getElementById('corrEvidenceUrl').value.trim()
+      };
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/trust/correction`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Submission failed');
+
+        resDiv.innerHTML = `
+          <div class="result-alert success">
+            <strong>✓ Correction Request Logged Successfully</strong><br>
+            Tracking Reference ID: <code>${escapeHtml(data.correction_id)}</code><br>
+            Status: <strong>${escapeHtml(data.status)}</strong><br>
+            ${escapeHtml(data.message)}<br>
+            <span style="font-size:0.78rem; color:var(--text-secondary);">Save this Reference ID to track review progress below.</span>
+          </div>
+        `;
+        document.getElementById('correctionForm').reset();
+      } catch (err) {
+        resDiv.innerHTML = `<div class="result-alert error"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Correction Request';
+      }
+    });
+
+    // Track Status Handler
+    document.getElementById('trackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const trackId = document.getElementById('trackId').value.trim();
+      const resDiv = document.getElementById('trackResult');
+      resDiv.innerHTML = 'Querying registry...';
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/trust/correction/${encodeURIComponent(trackId)}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Tracking ID not found');
+
+        resDiv.innerHTML = `
+          <div class="result-alert success" style="margin-top:12px;">
+            <strong>Reference ID:</strong> <code>${escapeHtml(data.id)}</code><br>
+            <strong>Status:</strong> <span style="color:#fbbf24; font-weight:700;">${escapeHtml(data.status)}</span><br>
+            <strong>Target:</strong> ${escapeHtml(data.target_identifier)} (${escapeHtml(data.target_type)})<br>
+            <strong>Dispute Type:</strong> ${escapeHtml(data.correction_type)}<br>
+            <strong>Submitted On:</strong> ${new Date(data.created_at).toLocaleString()}<br>
+            <strong>Note:</strong> ${escapeHtml(data.status_explanation || 'Pending manual verification against official RBI registry.')}
+          </div>
+        `;
+      } catch (err) {
+        resDiv.innerHTML = `<div class="result-alert error" style="margin-top:12px;"><strong>Error:</strong> ${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDataSources();
+      loadIntegratedDatasets();
+    });
+  </script>
+
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>VERTEX REGULATORY DISCLAIMER:</strong> VERTEX provides algorithmic transparency and evidence cross-referencing. VERTEX is an independent technology prototype and not an RBI-regulated lender.
+      </div>
+      <div class="footer-bottom-row">
+        <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="lenders.html">Lenders</a>
+          <a href="student.html">Student Assist</a>
+          <a href="emergency.html">Emergency Help</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Model ID,Threat Task,Dataset Source,Test Samples,Reproduced Precision,Reproduced Recall,Reproduced F1,Reproduced ROC-AUC,Reproduced PR-AUC,False Positive Rate,False Negative Rate,Brier Score,Expected Calibration Error (ECE),TN,FP,FN,TP
+vertex_sms_scam_v1.0.0,SMS Scam & Smishing,UCI SMS Spam Collection,836,0.9626,0.9196,0.9406,0.9909,0.9721,0.0055,0.0804,0.01353,0.007796,720,4,9,103
+vertex_url_phishing_v1.0.0,Phishing URL Detection,PhishTank + Synthesized Benign,3200,0.9709,1.0,0.9852,0.9989,0.9985,0.03,0.0,0.01521,0.015543,1552,48,0,1600
+vertex_android_malware_v1.0.0,Android Predatory Malware,Android Permissions 26-Dim Benchmark,1200,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.000647,0.004275,780,0,0,420
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,Indian Cyber Scam Telemetry,2000,1.0,1.0,1.0,1.0,1.0,0.0,0.0,1e-06,0.000783,1000,0,0,1000

@@ -1,0 +1,635 @@
+/* ==========================================================================
+   Dogstudio × ScamScope 3D Interactive UI Stylesheet
+   Faithful recreation of the award-winning Dogstudio R3F experience
+   ========================================================================== */
+
+:root {
+  --ds-bg: #07090e;
+  --ds-fg: #f3f4f6;
+  --ds-accent-red: rgba(239, 68, 68, 0.85);
+  --ds-accent-red-faint: rgba(239, 68, 68, 0.35);
+  --ds-text-dim: rgba(255, 255, 255, 0.38);
+  --ds-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-theme="light"] {
+  --ds-bg: #0f172a;
+  --ds-fg: #f8fafc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.ds-body {
+  background-color: var(--ds-bg);
+  color: var(--ds-fg);
+  font-family: var(--ds-font-sans);
+  overflow-x: hidden;
+  position: relative;
+  background-color: #040718;
+}
+
+/* --------------------------------------------------------------------------
+   3D Canvas & Background Overlays
+   -------------------------------------------------------------------------- */
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#canvas-elem {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.canvas-bg-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-image: url('../models/assets/background-l.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
+}
+
+body.active-hover .canvas-bg-overlay {
+  opacity: 0;
+}
+
+/* Cross-fading background artwork */
+.images-container {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.images-container img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.04);
+}
+
+.images-container img.active {
+  opacity: 1;
+  transform: scale(1.0);
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Bar
+   -------------------------------------------------------------------------- */
+.ds-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 3.5rem;
+  background: linear-gradient(180deg, rgba(4, 7, 24, 0.85) 0%, rgba(4, 7, 24, 0) 100%);
+  backdrop-filter: blur(8px);
+}
+
+.ds-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.ds-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.ds-logo-svg {
+  height: 32px;
+  width: auto;
+  fill: #ffffff;
+}
+
+.ds-logo-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ds-showreel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ds-showreel-pill:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ds-showreel-chevron {
+  color: var(--ds-accent-red);
+  font-weight: 900;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+
+.ds-showreel-pill:hover .ds-showreel-chevron {
+  transform: translateX(3px);
+}
+
+.ds-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.ds-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.ds-nav-links a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.ds-nav-links a:hover,
+.ds-nav-links a.active {
+  color: #ffffff;
+}
+
+.ds-menu-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   Section 1: Hero
+   -------------------------------------------------------------------------- */
+#section-1 {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8rem 3.5rem 4rem;
+}
+
+.ds-hero-middle {
+  display: flex;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.ds-hero-headline-wrap {
+  width: 52%;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 2rem;
+}
+
+.ds-hero-headline {
+  text-align: right;
+  font-size: clamp(3.5rem, 7vw, 6.2rem);
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.ds-hero-bottom {
+  display: flex;
+  margin-top: 4rem;
+  padding-left: 2rem;
+}
+
+.ds-hero-bottom-left {
+  width: 50%;
+}
+
+.ds-hero-bottom-right {
+  width: 50%;
+  max-width: 440px;
+}
+
+.ds-hero-subtext {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Diagonal Decorative Lines */
+.ds-line-1 {
+  position: absolute;
+  top: 35%;
+  left: 10%;
+  width: 32rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ds-accent-red-faint), transparent);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.ds-line-2 {
+  position: absolute;
+  top: 26%;
+  right: 14%;
+  width: 14rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ds-accent-red-faint), transparent);
+  transform: rotate(135deg);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Section 2: Interactive Showcase Titles
+   -------------------------------------------------------------------------- */
+#section-2 {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  padding: 12rem 8% 8rem;
+}
+
+.ds-titles-container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.ds-title-item {
+  display: flex;
+  align-items: baseline;
+  gap: 3rem;
+  padding: 2.2rem 1.5rem;
+  opacity: 0.28;
+  cursor: pointer;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ds-title-item:hover {
+  opacity: 1;
+  transform: translateX(16px);
+}
+
+.ds-title-meta {
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.ds-title-year {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ds-title-name {
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Section 3: Manifesto & Craft
+   -------------------------------------------------------------------------- */
+#section-3 {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14rem 8% 10rem;
+  gap: 4rem;
+}
+
+.ds-manifesto-left {
+  width: 50%;
+  position: relative;
+  text-align: right;
+  padding-right: 3rem;
+}
+
+.ds-manifesto-heading {
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  opacity: 0.88;
+}
+
+.ds-line-3 {
+  position: absolute;
+  top: 72%;
+  right: 1.5rem;
+  width: 16rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ds-accent-red-faint), transparent);
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+.ds-manifesto-right {
+  width: 50%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+.ds-manifesto-body {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ds-cta-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.ds-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.35);
+  transition: all 0.25s ease;
+}
+
+.ds-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(239, 68, 68, 0.5);
+}
+
+.ds-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ds-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   3D Floating HUD & Shader Switcher
+   -------------------------------------------------------------------------- */
+.ds-3d-hud {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(4, 7, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  padding: 0.5rem 0.85rem;
+  border-radius: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.ds-hud-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ds-hud-pill:hover,
+.ds-hud-pill.active {
+  background: var(--ds-accent-red);
+  border-color: var(--ds-accent-red);
+}
+
+/* --------------------------------------------------------------------------
+   Showreel & Orbit Inspection Modal
+   -------------------------------------------------------------------------- */
+.ds-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 4, 15, 0.92);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.ds-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ds-modal-card {
+  width: 90%;
+  max-width: 900px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+.ds-modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.ds-modal-close:hover {
+  background: var(--ds-accent-red);
+}
+
+.ds-matcap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 10px;
+  margin: 1.5rem 0;
+}
+
+.ds-matcap-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  background-size: cover;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.ds-matcap-swatch:hover,
+.ds-matcap-swatch.active {
+  transform: scale(1.15);
+  border-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .ds-hero-middle {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ds-hero-headline-wrap {
+    width: 100%;
+    justify-content: flex-start;
+    padding-right: 0;
+  }
+  .ds-hero-headline {
+    text-align: left;
+  }
+  .ds-hero-bottom {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .ds-hero-bottom-left,
+  .ds-hero-bottom-right {
+    width: 100%;
+  }
+  #section-3 {
+    flex-direction: column;
+    padding: 8rem 5% 6rem;
+  }
+  .ds-manifesto-left,
+  .ds-manifesto-right {
+    width: 100%;
+    text-align: left;
+    padding-right: 0;
+  }
+  .ds-manifesto-heading {
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  .ds-nav {
+    padding: 1.25rem 1.5rem;
+  }
+  .ds-nav-links {
+    display: none;
+  }
+  #section-1 {
+    padding: 6rem 1.5rem 3rem;
+  }
+  #section-2 {
+    padding: 8rem 1.5rem 4rem;
+  }
+  .ds-title-item {
+    gap: 1rem;
+    padding: 1.5rem 0.5rem;
+  }
+  .ds-title-meta {
+    width: 100px;
+  }
+}
+

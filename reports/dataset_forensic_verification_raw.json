@@ -1,0 +1,244 @@
+[
+  {
+    "id": "uci_sms",
+    "name": "UCI SMS Spam Collection",
+    "exists": true,
+    "format": "TSV",
+    "records": 5572,
+    "columns": [
+      "label",
+      "text"
+    ],
+    "label_col": "label",
+    "class_dist": {
+      "ham": 4825,
+      "spam": 747
+    },
+    "missing_values": 0,
+    "duplicates": 403,
+    "source": "UCI ML Repository / Tiago A. Almeida",
+    "license": "CC BY 4.0",
+    "suitability": "TRAINING, TESTING (SMS scam & spam classification)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "phishtank",
+    "name": "PhishTank Valid Phishing Feed",
+    "exists": true,
+    "format": "CSV",
+    "records": 42758,
+    "columns_count": 8,
+    "columns_sample": [
+      "phish_id",
+      "url",
+      "phish_detail_url",
+      "submission_time",
+      "verified",
+      "verification_time",
+      "online",
+      "target"
+    ],
+    "label_col": "verified",
+    "class_dist": {
+      "yes": 42758
+    },
+    "missing_values": 0,
+    "duplicates": 0,
+    "source": "PhishTank / OpenDNS",
+    "license": "PhishTank Developer Terms (Attribution required)",
+    "suitability": "TRAINING, TESTING (Malicious class for Phishing URL detection)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "drebin_215",
+    "name": "Drebin-215 Android Malware Features",
+    "exists": true,
+    "format": "CSV",
+    "records": 15036,
+    "columns_count": 216,
+    "columns_sample": [
+      "transact",
+      "onServiceConnected",
+      "bindService",
+      "attachInterface",
+      "ServiceConnection",
+      "android.os.Binder",
+      "SEND_SMS",
+      "Ljava.lang.Class.getCanonicalName"
+    ],
+    "label_col": "class",
+    "class_dist": {
+      "B": 9476,
+      "S": 5560
+    },
+    "missing_values": 0,
+    "duplicates": 7775,
+    "source": "TU Braunschweig / TU Berlin (Arp et al., NDSS 2014)",
+    "license": "Academic Research Only",
+    "suitability": "TRAINING, TESTING (Android static permission & API feature classification)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "findroid_db",
+    "name": "Findroid BD-400 Database",
+    "exists": true,
+    "format": "SQLite DB",
+    "tables": {
+      "sources": 0,
+      "candidates": 311,
+      "verification": 523,
+      "labels": 311,
+      "label_evidence": 802,
+      "sqlite_sequence": 4,
+      "samples": 311,
+      "extraction_runs": 583,
+      "features": 11531,
+      "dedup_clusters": 0,
+      "quality_checks": 40,
+      "dataset_versions": 1,
+      "review_queue": 311,
+      "errors": 288
+    },
+    "total_rows": 15016,
+    "source": "Findroid Academic Consortium",
+    "license": "Open Research / MIT",
+    "suitability": "REFERENCE_LOOKUP, SIGNATURE_CORRELATION, RAG",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "findroid_csv",
+    "name": "Findroid BD-400 CSV Release",
+    "exists": true,
+    "format": "CSV",
+    "records": 311,
+    "columns_count": 307,
+    "columns_sample": [
+      "sample_id",
+      "sha256",
+      "source",
+      "class_label",
+      "label_confidence",
+      "family",
+      "package_name",
+      "app_name"
+    ],
+    "label_col": "class_label",
+    "class_dist": {
+      "malicious": 164,
+      "benign": 147
+    },
+    "missing_values": 80547,
+    "duplicates": 0,
+    "source": "Findroid Academic Consortium",
+    "license": "Open Research / MIT",
+    "suitability": "TESTING, EVALUATION (Financial loan malware benchmark)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "tuandromd",
+    "name": "TUANDROMD Permissions Dataset",
+    "exists": true,
+    "format": "CSV",
+    "records": 4465,
+    "columns_count": 242,
+    "columns_sample": [
+      "ACCESS_ALL_DOWNLOADS",
+      "ACCESS_CACHE_FILESYSTEM",
+      "ACCESS_CHECKIN_PROPERTIES",
+      "ACCESS_COARSE_LOCATION",
+      "ACCESS_COARSE_UPDATES",
+      "ACCESS_FINE_LOCATION",
+      "ACCESS_LOCATION_EXTRA_COMMANDS",
+      "ACCESS_MOCK_LOCATION"
+    ],
+    "label_col": "Label",
+    "class_dist": {
+      "malware": 3565,
+      "goodware": 899,
+      "nan": 1
+    },
+    "missing_values": 242,
+    "duplicates": 3802,
+    "source": "UCI ML Repository / TUANDROMD",
+    "license": "CC BY 4.0",
+    "suitability": "TRAINING, BENCHMARKING (Permission-only static vector classification)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "android_permissions_malware",
+    "name": "Android Permissions Malware CSV",
+    "exists": true,
+    "format": "CSV",
+    "records": 6000,
+    "columns_count": 27,
+    "columns_sample": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_CONTACTS",
+      "android.permission.WRITE_CONTACTS",
+      "android.permission.READ_SMS",
+      "android.permission.SEND_SMS"
+    ],
+    "label_col": null,
+    "class_dist": {},
+    "missing_values": 0,
+    "duplicates": 2793,
+    "source": "Local ML Engine raw dataset",
+    "license": "Research Use",
+    "suitability": "REVIEW_REQUIRED (To be verified below)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "rbi_dla_registry",
+    "name": "RBI Digital Lending Apps Master Registry",
+    "exists": true,
+    "format": "JSON",
+    "records": 2930,
+    "source": "Reserve Bank of India (RBI)",
+    "license": "Public Regulatory Record",
+    "suitability": "REFERENCE_LOOKUP, GROUND_TRUTH (Authoritative verification engine)",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "rbi_sachet_alerts",
+    "name": "RBI Sachet Public Alerts",
+    "exists": true,
+    "format": "JSON",
+    "records": 5,
+    "source": "Reserve Bank of India (Sachet)",
+    "license": "Public Regulatory Record",
+    "suitability": "REFERENCE_LOOKUP, HEURISTIC_GROUNDING",
+    "status": "VERIFIED_VALID"
+  },
+  {
+    "id": "indian_cyber_scam",
+    "name": "Indian Cyber Scam & Extortion Corpus",
+    "exists": true,
+    "format": "CSV",
+    "records": 10000,
+    "columns_count": 8,
+    "columns_sample": [
+      "text",
+      "label",
+      "scam_category",
+      "caller_type",
+      "audio_duration",
+      "urgency_level",
+      "contains_blackmail",
+      "language_style"
+    ],
+    "label_col": "label",
+    "class_dist": {
+      "0": 5000,
+      "1": 5000
+    },
+    "missing_values": 0,
+    "duplicates": 378,
+    "source": "Curated Cybercrime & Sachet Advisory Incidents",
+    "license": "Defensive Security & Research",
+    "suitability": "TRAINING, TESTING (Recovery harassment and loan extortion NLP)",
+    "status": "VERIFIED_VALID"
+  }
+]

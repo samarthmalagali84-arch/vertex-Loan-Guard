@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lenders & DLA Directory — VERTEX</title>
+  <meta name="description" content="Search authoritative RBI-regulated Banks, NBFCs, and their officially documented Digital Lending Apps (DLAs).">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .lenders-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .search-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-purple);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-card);
+    }
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 19, 32, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--purple-light);
+      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+    }
+    .filters-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .filter-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: var(--transition);
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: var(--purple-light);
+      color: #fff;
+    }
+    .lenders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+    .lender-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    .lender-card:hover {
+      border-color: var(--border-purple-hover);
+      transform: translateY(-2px);
+    }
+    .lender-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .lender-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .lender-type-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--purple-light);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      white-space: nowrap;
+    }
+    .lender-meta-row {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lender-apps-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .lender-apps-title {
+      font-size: 0.75rem;
+      color: var(--purple-light);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .app-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      margin: 2px 4px 2px 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .disclosure-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.04);
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px dashed var(--border-subtle);
+    }
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 36px;
+      margin-bottom: 30px;
+    }
+    .pagination-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pagination-btn:hover:not(:disabled) {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: var(--purple-light);
+    }
+    .pagination-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .pagination-info {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+        <div class="brand-text-wrap">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-tagline">DEALS WITH SCAMS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link">Scan App</a>
+        <a href="lenders.html" class="nav-link active">Lenders</a>
+        <a href="trust.html" class="nav-link">Trust Center</a>
+        <a href="student.html" class="nav-link">Student Assist</a>
+        <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lenders-container">
+    <div style="text-align: center; margin-bottom: 36px;">
+      <div class="hero-badge" style="margin-bottom: 12px;">
+        <span class="hero-badge-dot"></span>
+        OFFICIAL RBI REGULATORY DIRECTORY
+      </div>
+      <h1 class="hero-title" style="font-size: 2.5rem;">
+        Regulated Lenders & <span class="gradient-text">Official DLAs</span>
+      </h1>
+      <p class="hero-description" style="max-width: 740px; margin: 0 auto;">
+        Directly search 2,930 official Digital Lending App (DLA) records published by the Reserve Bank of India across regulated Banks and NBFCs. Verified connections, grievance contacts, and zero sponsored placements.
+      </p>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="search-card">
+      <form id="lenderSearchForm">
+        <div class="search-row">
+          <input type="text" id="lenderQuery" class="search-input" placeholder="Search by Bank/NBFC name (e.g. Krazybee, DMI, True Credits) or App name (e.g. KreditBee, Kissht)..." value="">
+          <button type="submit" class="btn-primary" id="searchBtn" style="white-space: nowrap;">Search Registry</button>
+        </div>
+      </form>
+
+      <div class="filters-row">
+        <span>Suggested Queries:</span>
+        <button type="button" class="filter-chip" onclick="setQuery('Krazybee')">Krazybee Services</button>
+        <button type="button" class="filter-chip" onclick="setQuery('True Credits')">True Credits (True Balance)</button>
+        <button type="button" class="filter-chip" onclick="setQuery('Si Creva')">Si Creva (Kissht)</button>
+        <button type="button" class="filter-chip" onclick="setQuery('Branch International')">Branch International</button>
+        <button type="button" class="filter-chip" onclick="setQuery('Speel Finance')">Speel Finance (Pocketly)</button>
+        <button type="button" class="filter-chip" onclick="setQuery('Bajaj')">Bajaj Finance</button>
+      </div>
+    </div>
+
+    <!-- Institutional Independence Disclosure -->
+    <div style="margin-bottom: 20px; padding: 12px 16px; border-radius: 8px; background: rgba(52, 211, 153, 0.05); border: 1px solid rgba(52, 211, 153, 0.2); font-size: 0.8rem; color: #cbd5e1; display: flex; align-items: flex-start; gap: 10px;">
+      <span style="font-size: 1.1rem; color: #34d399; line-height: 1.2;">🛡️</span>
+      <div>
+        <strong style="color: #fff;">Institutional Independence Notice:</strong> ScamScope is an independent non-commercial consumer research utility. ScamScope does not receive affiliate commissions, referral fees, or financial sponsorship from any listed bank, NBFC, or digital lending application. Listing in this directory does not imply that lenders waive borrower interest rates, loan processing charges, or collection fees. Refer to the lender's Key Fact Statement (KFS) for loan terms and pricing.
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="resultsCount" style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;"></div>
+    <div class="lenders-grid" id="lenderResults">
+      <!-- Cards will be populated here -->
+    </div>
+
+    <!-- Pagination Controls (Feature: Restore Directory Pagination) -->
+    <div class="pagination-bar" id="paginationBar" style="display: none;">
+      <button type="button" class="pagination-btn" id="prevPageBtn" disabled>
+        ← Previous Page
+      </button>
+      <span class="pagination-info" id="pageInfo">Page 1 of 1</span>
+      <button type="button" class="pagination-btn" id="nextPageBtn" disabled>
+        Next Page →
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>INDEPENDENT REGULATORY REGISTRY NOTICE:</strong> The lender directory entries displayed here are compiled directly from authoritative Reserve Bank of India public directories and regulated entity disclosures. ScamScope is an independent cybersecurity technology platform, charges zero promotional listing fees, and does not operate as a credit broker. Loan terms, interest rates, eligibility criteria, and disbursements are governed solely by the regulated lender and specified in the Key Fact Statement (KFS).
+      </div>
+      <div class="footer-bottom-row">
+        <div>© 2026 ScamScope — Source-Backed Digital Lending Verification.</div>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lender Registry</a>
+          <a href="report.html">Report Scam</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentPage = 1;
+    let currentQuery = '';
+    let totalPages = 1;
+    const PAGE_LIMIT = 20;
+
+    function getApiBase() {
+      if (typeof window !== 'undefined' && window.location) {
+        if (window.location.protocol === 'file:' || (window.location.port && window.location.port !== '3050')) {
+          return 'http://localhost:3050';
+        }
+      }
+      return '';
+    }
+
+    function setQuery(q) {
+      document.getElementById('lenderQuery').value = q;
+      currentPage = 1;
+      searchLenders(q, 1);
+    }
+
+    async function searchLenders(query = '', page = 1) {
+      currentPage = page;
+      currentQuery = query;
+
+      const resultsDiv = document.getElementById('lenderResults');
+      const countDiv = document.getElementById('resultsCount');
+      const btn = document.getElementById('searchBtn');
+      const paginationBar = document.getElementById('paginationBar');
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+      const pageInfo = document.getElementById('pageInfo');
+      
+      btn.disabled = true;
+      btn.textContent = 'Searching...';
+      resultsDiv.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; color: var(--text-secondary); padding: 40px;">Querying official RBI registry...</div>';
+
+      try {
+        const apiBase = getApiBase();
+        const res = await fetch(`${apiBase}/api/lenders/search?q=${encodeURIComponent(query)}&page=${page}&limit=${PAGE_LIMIT}`);
+        const resData = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(resData.message || resData.error || `Server responded with ${res.status}`);
+        }
+
+        // Support both raw array responses and wrapped { data: [...], pagination: ... } objects
+        const lendersList = Array.isArray(resData) ? resData : (Array.isArray(resData.data) ? resData.data : []);
+        const pagination = resData.pagination || { page: page, limit: PAGE_LIMIT, total: lendersList.length };
+        const total = pagination.total !== undefined ? pagination.total : lendersList.length;
+        totalPages = Math.max(1, Math.ceil(total / PAGE_LIMIT));
+
+        if (lendersList.length === 0) {
+          countDiv.textContent = '0 records found';
+          paginationBar.style.display = 'none';
+          resultsDiv.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3>No matching verified lender found</h3>
+              <p style="margin-top: 8px;">No official RBI registry record matched "${escapeHtml(query)}". Absence from the registry does not prove fraud, but indicates you should independently verify registration via <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer" style="color:var(--purple-light);">RBI's official portal</a> before borrowing.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const startIdx = (page - 1) * PAGE_LIMIT + 1;
+        const endIdx = Math.min(page * PAGE_LIMIT, total);
+        if (total > lendersList.length || totalPages > 1) {
+          countDiv.textContent = `Showing ${startIdx}–${endIdx} of ${total} verified regulated entity records (Page ${page} of ${totalPages})`;
+        } else {
+          countDiv.textContent = `Showing ${lendersList.length} verified regulated entity records`;
+        }
+
+        // Update pagination controls
+        if (totalPages > 1) {
+          paginationBar.style.display = 'flex';
+          prevBtn.disabled = page <= 1;
+          nextBtn.disabled = page >= totalPages;
+          pageInfo.textContent = `Page ${page} of ${totalPages}`;
+        } else {
+          paginationBar.style.display = 'none';
+        }
+
+        resultsDiv.innerHTML = lendersList.map(l => {
+          const appsList = (l.associated_apps || l.apps || []).map(a => 
+            `<span class="app-tag">📱 ${escapeHtml(typeof a === 'string' ? a : (a.app_name || a.name || 'DLA'))}</span>`
+          ).join('');
+
+          const isRbiVerified = l.rbi_status === 'VERIFIED' || l.rbi_status === 'CONFIRMED' || l.rbi_status === 'REGISTERED' || l.rbi_status === 'VERIFIED_REGULATED_ENTITY' || l.rbi_status === 'OFFICIAL_RBI_DLA';
+          const badgeClass = isRbiVerified ? 'color: #34d399; background: rgba(52,211,153,0.1); border-color: rgba(52,211,153,0.3);' : 'color: #fbbf24; background: rgba(251,191,36,0.1); border-color: rgba(251,191,36,0.3);';
+
+          const grievanceEmail = l.grievance_email || l.grievance_officer_email || 'Refer to official website';
+          const grievancePhone = l.grievance_phone || l.grievance_officer_phone || 'Refer to official website';
+          const website = l.website || l.lender_website || l.official_website;
+
+          return `
+            <div class="lender-card">
+              <div>
+                <div class="lender-card-header">
+                  <div>
+                    <h3 class="lender-name">${escapeHtml(l.name)}</h3>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">
+                      CoR / Reg: <code>${escapeHtml(l.registration_number || l.license || 'RBI Documented')}</code>
+                    </div>
+                  </div>
+                  <span class="lender-type-badge" style="${badgeClass}">
+                    ${escapeHtml(l.rbi_status || 'REGISTERED')}
+                  </span>
+                </div>
+
+                <div class="lender-meta-row">
+                  <span>🏛️ <strong>Entity Type:</strong> ${escapeHtml(l.type || 'NBFC / Bank')}</span>
+                </div>
+                ${website ? `
+                  <div class="lender-meta-row">
+                    <span>🌐 <strong>Official Website:</strong> <a href="${escapeHtml(website)}" target="_blank" rel="noopener noreferrer" style="color: var(--purple-light);">${escapeHtml(website.replace(/^https?:\/\//, ''))} ↗</a></span>
+                  </div>
+                ` : ''}
+
+                <div class="lender-meta-row" style="margin-top: 8px;">
+                  <span>👤 <strong>Grievance Redressal:</strong> ${escapeHtml(l.grievance_officer || 'Designated Nodal Officer')}</span>
+                </div>
+                <div class="lender-meta-row" style="font-size:0.75rem; color:#94a3b8;">
+                  <span>✉️ ${escapeHtml(grievanceEmail)}</span>
+                </div>
+
+                <div class="lender-apps-box">
+                  <div class="lender-apps-title">Documented Digital Lending Apps (DLAs)</div>
+                  <div>${appsList || '<span style="font-size:0.75rem; color:var(--text-muted);">Direct lending / Web platforms</span>'}</div>
+                </div>
+
+                <div class="disclosure-box">
+                  <strong>Loan Terms & APR:</strong> Current product interest rates and fees vary by borrower profile. Refer directly to the Key Fact Statement (KFS) provided during application.
+                </div>
+              </div>
+
+              <div style="margin-top: 16px; border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted);">
+                <span>Source: ${escapeHtml(l.source || 'RBI DLA Registry')}</span>
+                <span style="color: #94a3b8;">Official Directory Record</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        resultsDiv.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1; color: #f87171; border-color: rgba(239, 68, 68, 0.3);"><h3>Registry Query Error</h3><p style="margin-top:8px;">${escapeHtml(err.message)}</p></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Search Registry';
+      }
+    }
+
+    document.getElementById('prevPageBtn').addEventListener('click', () => {
+      if (currentPage > 1) {
+        searchLenders(currentQuery, currentPage - 1);
+        window.scrollTo({ top: document.querySelector('.search-card').offsetTop - 20, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('nextPageBtn').addEventListener('click', () => {
+      if (currentPage < totalPages) {
+        searchLenders(currentQuery, currentPage + 1);
+        window.scrollTo({ top: document.querySelector('.search-card').offsetTop - 20, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('lenderSearchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentPage = 1;
+      searchLenders(document.getElementById('lenderQuery').value.trim(), 1);
+    });
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Default load on startup — loads first page of all verified lenders
+    document.addEventListener('DOMContentLoaded', () => {
+      searchLenders('', 1);
+    });
+  </script>
+
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>VERTEX REGULATORY DISCLAIMER:</strong> This directory displays authoritative RBI regulatory registrations and documented Digital Lending Apps. VERTEX is an independent technology prototype and not an RBI-regulated lender.
+      </div>
+      <div class="footer-bottom-row">
+        <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="student.html">Student Assist</a>
+          <a href="emergency.html">Emergency Help</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

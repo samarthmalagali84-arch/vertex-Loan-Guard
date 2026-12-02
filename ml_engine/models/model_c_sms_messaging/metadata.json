@@ -1,0 +1,64 @@
+{
+  "model_id": "scamscope_sms_messaging_v2",
+  "model_name": "ScamScope SMS & Messaging Threat Intelligence Classifier",
+  "version": "2.0.0",
+  "created_at": "2026-10-16T02:49:15.345661+00:00",
+  "architecture": "Conservative Hybrid (Deterministic High-Risk Rules + Balanced Logistic Regression on TF-IDF)",
+  "selected_ml_engine": "LogisticRegression(class_weight='balanced', C=1.0)",
+  "categories": [
+    "advance_fee_scam",
+    "fake_loan_approval",
+    "impersonation",
+    "threats_harassment",
+    "contact_list_blackmail",
+    "unexpected_charges",
+    "misleading_repayment_claims",
+    "unsolicited_loan_marketing",
+    "phishing_credential_theft",
+    "legitimate_or_inconclusive"
+  ],
+  "severity_map": {
+    "advance_fee_scam": {
+      "severity": "CRITICAL",
+      "threat_state": "HIGH RISK"
+    },
+    "fake_loan_approval": {
+      "severity": "HIGH",
+      "threat_state": "HIGH RISK"
+    },
+    "impersonation": {
+      "severity": "CRITICAL",
+      "threat_state": "HIGH RISK"
+    },
+    "threats_harassment": {
+      "severity": "CRITICAL",
+      "threat_state": "HIGH RISK"
+    },
+    "contact_list_blackmail": {
+      "severity": "CRITICAL",
+      "threat_state": "HIGH RISK"
+    },
+    "unexpected_charges": {
+      "severity": "MEDIUM",
+      "threat_state": "CAUTION"
+    },
+    "misleading_repayment_claims": {
+      "severity": "MEDIUM",
+      "threat_state": "CAUTION"
+    },
+    "unsolicited_loan_marketing": {
+      "severity": "LOW",
+      "threat_state": "CAUTION"
+    },
+    "phishing_credential_theft": {
+      "severity": "CRITICAL",
+      "threat_state": "HIGH RISK"
+    },
+    "legitimate_or_inconclusive": {
+      "severity": "BENIGN",
+      "threat_state": "NO MAJOR ISSUES DETECTED"
+    }
+  },
+  "domain_purpose": "Classification of unsolicited messages, loan approvals, advance fees, extortion, blackmail, and legitimate notifications",
+  "strict_limitation": "Text classifiers analyze linguistic indicators. A high-risk score indicates fraudulent or abusive patterns in the text, but corroborating evidence is advised before initiating legal proceedings."
+}

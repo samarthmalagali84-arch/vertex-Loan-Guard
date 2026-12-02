@@ -1,0 +1,26 @@
+{
+  "model_id": "vertex_url_phishing_v1",
+  "input_type": "url_string",
+  "feature_type": "lexical_vector",
+  "expected_field": "url",
+  "features": [
+    "url_length",
+    "host_length",
+    "host_entropy",
+    "dash_count",
+    "at_count",
+    "question_count",
+    "equal_count",
+    "slash_count",
+    "dot_count",
+    "digit_ratio",
+    "has_ip_address",
+    "is_https",
+    "has_risk_tld",
+    "suspicious_keyword_count"
+  ],
+  "output_classes": {
+    "0": "LEGITIMATE_VERIFIED_URL",
+    "1": "PHISHING_OR_SUSPICIOUS_URL"
+  }
+}

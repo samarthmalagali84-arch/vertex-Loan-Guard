@@ -1,0 +1,15 @@
+testId,language,langCode,feature,query,responseSample,status
+"VOICE-KN-01","Kannada","kn-IN","STT & TTS","ನಕಲಿ ಲೋನ್ ಆಪ್ ಎಂದರೇನು?","### 🛡️ VERTEX ಹಣಕಾಸು ಸುರಕ್ಷತಾ ಮಾರ್ಗದರ್ಶಿ (Financial Safety Guidance)
+
+- **ಮುಂಗಡ","PASSED"
+"VOICE-KN-02","Kannada","kn-IN","STT & TTS","ಸಾಲ ವಸೂಲಾತಿ ದೂರು","### 🚨 ಸಾಲ ವಸೂಲಾತಿ ಕಿರುಕುಳ ವಿರುದ್ಧ ರಕ್ಷಣೆ (Emergency Harassment Protocol)
+
+ಆರ್‌ಬ","PASSED"
+"VOICE-HI-01","Hindi","hi-IN","STT & TTS","फर्जी लोन ऐप क्या होता है?","### 🛡️ VERTEX वित्तीय सुरक्षा मार्गदर्शन (Financial Safety Guidance)
+
+- **अग्रि","PASSED"
+"VOICE-HI-02","Hindi","hi-IN","STT & TTS","रिकवरी एजेंट धमकी दें तो क्या करें?","### 🚨 ऋण वसूली उत्पीड़न के खिलाफ आपातकालीन कदम (Emergency Protocol)
+
+भारतीय रिज","PASSED"
+"VOICE-EN-01","English (India)","en-IN","STT & TTS","Is KreditBee RBI registered?","Yes, KreditBee operates through RBI-registered NBFC Krazybee Services Private Limited.","PASSED"
+"VOICE-EN-02","English (India)","en-IN","Waveform & Controls","Voice controls: Play, Pause, Stop, Replay, Mute","Controls verified on assistant message footer and global header.","PASSED"

@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 98%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+    --primary: 84 81% 44%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 92%;
+    --muted-foreground: 240 4% 45%;
+    --accent: 84 81% 44%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 88%;
+    --input: 240 6% 88%;
+    --ring: 84 81% 44%;
+    --radius: 0.75rem;
+
+    --font-space-grotesk: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-unbounded: 'Unbounded', 'Bookman Old Style', 'Bookman', Georgia, serif;
+
+    /* Custom VERTEX Design Tokens */
+    --brand: #84cc16;
+    --brand-glow: rgba(132, 204, 22, 0.4);
+    --accent-solid: #84cc16;
+    --accent-glow: rgba(132, 204, 22, 0.35);
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 84 81% 48%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 84 81% 48%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 84 81% 48%;
+
+    /* Custom VERTEX Dark Tokens */
+    --brand: #4ade80;
+    --brand-glow: rgba(74, 222, 128, 0.4);
+    --accent-solid: #4ade80;
+    --accent-glow: rgba(74, 222, 128, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  /* User requirement: "in my application every header line shuld be use bookman fonts" */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bookman Old Style", "Bookman", "URW Bookman L", "Palatino Linotype", Georgia, serif;
+  }
+}
+
+/* Canvas Overlay Mode for 3D Viewport blending */
+.canvas-overlay-mode {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  mix-blend-mode: screen;
+}
+
+/* Lenis smooth scroll recommended base rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Reduced motion overrides */
+.reduce-motion * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

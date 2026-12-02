@@ -1,0 +1,901 @@
+text,complaint_category,source
+They are calling female contacts from my phonebook and using derogatory words. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+Good application. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+Asking for 10% advance deposit claiming it is required by RBI for first time borrowers. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: Misleading advertisements claiming instant paperless loan with no hidden terms.,misleading_terms,curated_benchmark_augmented
+Urgent attention required: Agents called my employer and threatened violence over loan recovery.,threats_harassment,curated_benchmark_augmented
+Beware! Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR.,positive_experience,curated_benchmark_augmented
+"Beware! Agreement signed 10 days ago, still showing disbursement in progress with no update.",disbursement_failure,curated_benchmark_augmented
+Beware! They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement.,unexpected_charges,curated_benchmark_augmented
+Recovery agent threatened to come to my home with goons for 500 rupees late fee.,threats_harassment,curated_benchmark
+"Mental torture by recovery staff, sending threatening voice notes on WhatsApp. Really frustrated.",threats_harassment,curated_benchmark_augmented
+Very bad: Hidden platform fee and convenience charges added every month.,unexpected_charges,curated_benchmark_augmented
+Beware! Personal data harvested and sold to third party telemarketers without consent.,privacy_contact_access,curated_benchmark_augmented
+Reliable digital lending service with verified bank partners and hassle-free process.,positive_experience,curated_benchmark
+Urgent attention required: Sudden late payment penalty of 800 rupees added even though payment was made on time.,unexpected_charges,curated_benchmark_augmented
+Extremely rude support staff who disconnected the call while I was explaining the bug.,customer_support,curated_benchmark
+Misleading advertisements claiming instant paperless loan with no hidden terms. Really frustrated.,misleading_terms,curated_benchmark_augmented
+"Huge deduction in the name of risk assessment fee, received way less than sanctioned amount. Strongly advise avoiding this.",unexpected_charges,curated_benchmark_augmented
+Customer care acknowledging repayment on email but app still calculating overdue interest. RBI should take action.,repayment_dispute,curated_benchmark_augmented
+Discrepancy between loan statement and amount demanded in repayment portal. Strongly advise avoiding this.,repayment_dispute,curated_benchmark_augmented
+Very bad: They are calling female contacts from my phonebook and using derogatory words.,threats_harassment,curated_benchmark_augmented
+Very bad: Paid 1500 for loan approval certificate but received no money and agent blocked me.,advance_fee_scam,curated_benchmark_augmented
+"Urgent attention required: Great experience with genuine loan terms, received exact amount with documented fee breakdown.",positive_experience,curated_benchmark_augmented
+Very bad: App crashes repeatedly when trying to reach help section.,customer_support,curated_benchmark_augmented
+Sanction letter generated but payout gateway returned error. Stuck in limbo.,disbursement_failure,curated_benchmark
+Beware! Promised 90 days repayment period on Play Store but inside app tenure is only 7 days!,misleading_terms,curated_benchmark_augmented
+Beware! Amount not received yet I am getting notification that my first repayment date is approaching.,disbursement_failure,curated_benchmark_augmented
+"Urgent attention required: Continuous abusive calls 50 times a day, threatening to come to my office and defame me.",threats_harassment,curated_benchmark_augmented
+Will update my review after using for a few weeks.,neutral_uninformative,curated_benchmark
+"Please help. Sent 5 emails to support regarding payment receipt, zero response in 2 weeks.",customer_support,curated_benchmark_augmented
+Refuses to function unless I grant permission to read all text messages on device.,privacy_contact_access,curated_benchmark
+Demanding advance GST payment via personal Google Pay number before loan release. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+"Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit.",positive_experience,curated_benchmark
+"Please help. Agreement signed 10 days ago, still showing disbursement in progress with no update.",disbursement_failure,curated_benchmark_augmented
+Personal data harvested and sold to third party telemarketers without consent.,privacy_contact_access,curated_benchmark
+Urgent attention required: Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees.,misleading_terms,curated_benchmark_augmented
+Support ticket closed automatically without resolving the issue.,customer_support,curated_benchmark
+They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR. Really frustrated.,threats_harassment,curated_benchmark_augmented
+Very bad: Misleading advertisements claiming instant paperless loan with no hidden terms.,misleading_terms,curated_benchmark_augmented
+"Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent. RBI should take action.",repayment_dispute,curated_benchmark_augmented
+Beware! Paid 1500 for loan approval certificate but received no money and agent blocked me.,advance_fee_scam,curated_benchmark_augmented
+They are calling female contacts from my phonebook and using derogatory words.,threats_harassment,curated_benchmark
+Told me loan is approved 50000 but I must transfer 5000 first as collateral. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+"Please help. Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily.",repayment_dispute,curated_benchmark_augmented
+"Great experience with genuine loan terms, received exact amount with documented fee breakdown. Strongly advise avoiding this.",positive_experience,curated_benchmark_augmented
+Very bad: Grievance officer contact mentioned in app does not exist or never responds.,customer_support,curated_benchmark_augmented
+Very bad: Repayment timeline misrepresented during loan application walkthrough.,misleading_terms,curated_benchmark_augmented
+Paid 1500 for loan approval certificate but received no money and agent blocked me. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+Installed the app and immediately noticed background access to microphone and call recordings. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Privacy policy is a dead link and app demands permanent background location tracking. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Nice UI but need improvement.,neutral_uninformative,curated_benchmark_augmented
+Urgent attention required: Why does a loan app need permission to read all my personal contacts and call logs?,privacy_contact_access,curated_benchmark_augmented
+Please help. Disbursal stuck at bank processing stage for over two weeks.,disbursement_failure,curated_benchmark_augmented
+Advertised 12% annual interest but actual daily rate comes out to more than 150% APR.,misleading_terms,curated_benchmark
+Please help. Disbursement failed status showing but EMI schedule has already started generating.,disbursement_failure,curated_benchmark_augmented
+Very bad: Scam app! Took 1200 as login fee and disappeared with my money.,advance_fee_scam,curated_benchmark_augmented
+Paid 1500 for loan approval certificate but received no money and agent blocked me. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Beware! Hidden platform fee and convenience charges added every month.,unexpected_charges,curated_benchmark_augmented
+"App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty.",repayment_dispute,curated_benchmark
+"Agreement signed 10 days ago, still showing disbursement in progress with no update. Really frustrated.",disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Promised 90 days repayment period on Play Store but inside app tenure is only 7 days!,misleading_terms,curated_benchmark_augmented
+Agents called my employer and threatened violence over loan recovery. RBI should take action.,threats_harassment,curated_benchmark_augmented
+"Urgent attention required: Double amount deducted during repayment, one failed transaction not refunded yet.",repayment_dispute,curated_benchmark_augmented
+"Please help. Great experience with genuine loan terms, received exact amount with documented fee breakdown.",positive_experience,curated_benchmark_augmented
+Discrepancy between loan statement and amount demanded in repayment portal. Check before taking loan.,repayment_dispute,curated_benchmark_augmented
+Please help. Paid 1500 for loan approval certificate but received no money and agent blocked me.,advance_fee_scam,curated_benchmark_augmented
+Demanding advance insurance payment before sending loan to my bank account.,advance_fee_scam,curated_benchmark
+"Beware! Worst customer service, no human executive available to speak to.",customer_support,curated_benchmark_augmented
+Urgent attention required: Installed the app and immediately noticed background access to microphone and call recordings.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Transferred to wrong account number due to app glitch and no one is rectifying it.,disbursement_failure,curated_benchmark_augmented
+Discrepancy between loan statement and amount demanded in repayment portal. RBI should take action.,repayment_dispute,curated_benchmark_augmented
+Repayment timeline misrepresented during loan application walkthrough. Really frustrated.,misleading_terms,curated_benchmark_augmented
+"Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days. Check before taking loan.",misleading_terms,curated_benchmark_augmented
+Good application. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+App says loan disbursed successfully but account balance is zero. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Please help. Hidden platform fee and convenience charges added every month.,unexpected_charges,curated_benchmark_augmented
+Will update my review after using for a few weeks. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+"Please help. I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue.",repayment_dispute,curated_benchmark_augmented
+Privacy policy is a dead link and app demands permanent background location tracking. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+"Very aggressive recovery team, threatening physical harm and blackmailing. Strongly advise avoiding this.",threats_harassment,curated_benchmark_augmented
+"Sent 5 emails to support regarding payment receipt, zero response in 2 weeks. Check before taking loan.",customer_support,curated_benchmark_augmented
+Urgent attention required: Refuses to function unless I grant permission to read all text messages on device.,privacy_contact_access,curated_benchmark_augmented
+Urgent attention required: Surprise foreclosure charges when I tried to close the loan early.,unexpected_charges,curated_benchmark_augmented
+Personal data harvested and sold to third party telemarketers without consent. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Urgent attention required: They are calling female contacts from my phonebook and using derogatory words.,threats_harassment,curated_benchmark_augmented
+Please help. Good application.,neutral_uninformative,curated_benchmark_augmented
+"Urgent attention required: Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly.",positive_experience,curated_benchmark_augmented
+Urgent attention required: Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly.,repayment_dispute,curated_benchmark_augmented
+They accessed my WhatsApp media and storage files without any clear reason. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+"Beware! Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud.",advance_fee_scam,curated_benchmark_augmented
+Claimed zero processing fee but deducted 30% upfront as handling charges. RBI should take action.,misleading_terms,curated_benchmark_augmented
+Very bad: Amount not received yet I am getting notification that my first repayment date is approaching.,disbursement_failure,curated_benchmark_augmented
+Promised 90 days repayment period on Play Store but inside app tenure is only 7 days! Really frustrated.,misleading_terms,curated_benchmark_augmented
+"Good app with transparent charges, clear EMI calculation and no hidden surprises. RBI should take action.",positive_experience,curated_benchmark_augmented
+Reliable digital lending service with verified bank partners and hassle-free process. RBI should take action.,positive_experience,curated_benchmark_augmented
+"Very bad: Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly.",positive_experience,curated_benchmark_augmented
+"Beware! App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty.",repayment_dispute,curated_benchmark_augmented
+Very bad: Recovery agent threatened to come to my home with goons for 500 rupees late fee.,threats_harassment,curated_benchmark_augmented
+They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+Please help. Customer support phone number is permanently switched off and emails bounce back.,customer_support,curated_benchmark_augmented
+Very bad: Timely customer service and proper Key Fact Statement provided before signing agreement.,positive_experience,curated_benchmark_augmented
+Urgent attention required: Claimed zero processing fee but deducted 30% upfront as handling charges.,misleading_terms,curated_benchmark_augmented
+Repayment status not updating in app dashboard despite successful deduction from bank.,repayment_dispute,curated_benchmark
+App demands permissions that violate RBI digital lending guidelines on data minimization. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Sanction letter generated but payout gateway returned error. Stuck in limbo. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+Very bad: Needs faster loading speed on Android.,neutral_uninformative,curated_benchmark_augmented
+Beware! Asking for 10% advance deposit claiming it is required by RBI for first time borrowers.,advance_fee_scam,curated_benchmark_augmented
+"Urgent attention required: Worst customer service, no human executive available to speak to.",customer_support,curated_benchmark_augmented
+Demanding advance insurance payment before sending loan to my bank account. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+"Great experience with genuine loan terms, received exact amount with documented fee breakdown. Check before taking loan.",positive_experience,curated_benchmark_augmented
+Urgent attention required: They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount.,advance_fee_scam,curated_benchmark_augmented
+Please help. Just installed.,neutral_uninformative,curated_benchmark_augmented
+"Beware! Good app with transparent charges, clear EMI calculation and no hidden surprises.",positive_experience,curated_benchmark_augmented
+"Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly.",positive_experience,curated_benchmark
+Very bad: They accessed my WhatsApp media and storage files without any clear reason.,privacy_contact_access,curated_benchmark_augmented
+Nice UI but need improvement. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+App uploaded my entire phone gallery and contact list to their server immediately after install. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Reliable digital lending service with verified bank partners and hassle-free process. Strongly advise avoiding this.,positive_experience,curated_benchmark_augmented
+Urgent attention required: Let's see how it works.,neutral_uninformative,curated_benchmark_augmented
+"Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure. Strongly advise avoiding this.",unexpected_charges,curated_benchmark_augmented
+Needs faster loading speed on Android.,neutral_uninformative,curated_benchmark
+Beware! Transferred to wrong account number due to app glitch and no one is rectifying it.,disbursement_failure,curated_benchmark_augmented
+Money debited from lender but never credited into my savings account. Bank ref number invalid. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Paid 1500 for loan approval certificate but received no money and agent blocked me.,advance_fee_scam,curated_benchmark_augmented
+Loan closed fully last month but no NOC or loan closure certificate issued yet. RBI should take action.,repayment_dispute,curated_benchmark_augmented
+Excellent support team helped resolve payment query quickly. Highly recommended.,positive_experience,curated_benchmark
+Recovery agent threatened to come to my home with goons for 500 rupees late fee. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+Very bad: Asked for processing charges in advance and then switched off their phone.,advance_fee_scam,curated_benchmark_augmented
+Please help. Nice UI but need improvement.,neutral_uninformative,curated_benchmark_augmented
+"Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent. Really frustrated.",repayment_dispute,curated_benchmark_augmented
+Hidden platform fee and convenience charges added every month. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+"Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days. Strongly advise avoiding this.",misleading_terms,curated_benchmark_augmented
+"Great experience with genuine loan terms, received exact amount with documented fee breakdown. Really frustrated.",positive_experience,curated_benchmark_augmented
+"Urgent attention required: I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue.",repayment_dispute,curated_benchmark_augmented
+Beware! They are calling female contacts from my phonebook and using derogatory words.,threats_harassment,curated_benchmark_augmented
+Excellent support team helped resolve payment query quickly. Highly recommended. Strongly advise avoiding this.,positive_experience,curated_benchmark_augmented
+Urgent attention required: Money debited from lender but never credited into my savings account. Bank ref number invalid.,disbursement_failure,curated_benchmark_augmented
+APR calculation disclosed on website is completely different from the actual schedule.,misleading_terms,curated_benchmark
+Beware! Average app for loans.,neutral_uninformative,curated_benchmark_augmented
+Privacy policy is a dead link and app demands permanent background location tracking.,privacy_contact_access,curated_benchmark
+Please help. Told me loan is approved 50000 but I must transfer 5000 first as collateral.,advance_fee_scam,curated_benchmark_augmented
+Scam app! Took 1200 as login fee and disappeared with my money. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+Very bad: Threatened to leak my private photos to social media if payment not done in 1 hour.,threats_harassment,curated_benchmark_augmented
+"Sent 5 emails to support regarding payment receipt, zero response in 2 weeks.",customer_support,curated_benchmark
+Urgent attention required: App says loan disbursed successfully but account balance is zero.,disbursement_failure,curated_benchmark_augmented
+No escalation matrix or nodal officer details provided anywhere in the app. Check before taking loan.,customer_support,curated_benchmark_augmented
+Loan shows approved and active since 4 days but money has not been credited to bank account. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Needs faster loading speed on Android.,neutral_uninformative,curated_benchmark_augmented
+"Urgent attention required: Huge deduction in the name of risk assessment fee, received way less than sanctioned amount.",unexpected_charges,curated_benchmark_augmented
+Installed the app and immediately noticed background access to microphone and call recordings.,privacy_contact_access,curated_benchmark
+"Continuous abusive calls 50 times a day, threatening to come to my office and defame me. Strongly advise avoiding this.",threats_harassment,curated_benchmark_augmented
+"Very bad: Continuous abusive calls 50 times a day, threatening to come to my office and defame me.",threats_harassment,curated_benchmark_augmented
+"Worst customer service, no human executive available to speak to. Check before taking loan.",customer_support,curated_benchmark_augmented
+"App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty. RBI should take action.",repayment_dispute,curated_benchmark_augmented
+Installed the app and immediately noticed background access to microphone and call recordings. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+"Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent. Check before taking loan.",repayment_dispute,curated_benchmark_augmented
+Please help. They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement.,unexpected_charges,curated_benchmark_augmented
+Recovery agent threatened to come to my home with goons for 500 rupees late fee. Really frustrated.,threats_harassment,curated_benchmark_augmented
+Repayment status not updating in app dashboard despite successful deduction from bank. Check before taking loan.,repayment_dispute,curated_benchmark_augmented
+App says loan disbursed successfully but account balance is zero. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+"Please help. Mental torture by recovery staff, sending threatening voice notes on WhatsApp.",threats_harassment,curated_benchmark_augmented
+Pending disbursement for a week. Customer care not resolving the transaction failure. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+Please help. Grievance officer contact mentioned in app does not exist or never responds.,customer_support,curated_benchmark_augmented
+Nobody picks up the helpline number listed on Google Play Store.,customer_support,curated_benchmark
+"I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue.",repayment_dispute,curated_benchmark
+Please help. Privacy policy is a dead link and app demands permanent background location tracking.,privacy_contact_access,curated_benchmark_augmented
+App uploaded my entire phone gallery and contact list to their server immediately after install. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Recovery agents are calling my family members and threatening to morph pictures if I don't pay today. Really frustrated.,threats_harassment,curated_benchmark_augmented
+"Very aggressive recovery team, threatening physical harm and blackmailing.",threats_harassment,curated_benchmark
+Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR. Really frustrated.,positive_experience,curated_benchmark_augmented
+Urgent attention required: App uploaded my entire phone gallery and contact list to their server immediately after install.,privacy_contact_access,curated_benchmark_augmented
+Pending disbursement for a week. Customer care not resolving the transaction failure. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+"I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue. Check before taking loan.",repayment_dispute,curated_benchmark_augmented
+"Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure. Check before taking loan.",unexpected_charges,curated_benchmark_augmented
+Urgent attention required: Discrepancy between loan statement and amount demanded in repayment portal.,repayment_dispute,curated_benchmark_augmented
+"Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days.",misleading_terms,curated_benchmark
+Needs faster loading speed on Android. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+"Beware! Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days.",misleading_terms,curated_benchmark_augmented
+"Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly. Really frustrated.",positive_experience,curated_benchmark_augmented
+They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+"Urgent attention required: Mental torture by recovery staff, sending threatening voice notes on WhatsApp.",threats_harassment,curated_benchmark_augmented
+Please help. Agents using vulgar language and abusing my mother on phone calls even before due date.,threats_harassment,curated_benchmark_augmented
+Please help. Sanction letter generated but payout gateway returned error. Stuck in limbo.,disbursement_failure,curated_benchmark_augmented
+Please help. Scam app! Took 1200 as login fee and disappeared with my money.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: Support ticket closed automatically without resolving the issue.,customer_support,curated_benchmark_augmented
+App says loan disbursed successfully but account balance is zero.,disbursement_failure,curated_benchmark
+Misleading advertisements claiming instant paperless loan with no hidden terms. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Please help. Sudden late payment penalty of 800 rupees added even though payment was made on time.,unexpected_charges,curated_benchmark_augmented
+Beware! Money debited from lender but never credited into my savings account. Bank ref number invalid.,disbursement_failure,curated_benchmark_augmented
+Please help. Pending disbursement for a week. Customer care not resolving the transaction failure.,disbursement_failure,curated_benchmark_augmented
+"Beware! Continuous abusive calls 50 times a day, threatening to come to my office and defame me.",threats_harassment,curated_benchmark_augmented
+"Please help. Very aggressive recovery team, threatening physical harm and blackmailing.",threats_harassment,curated_benchmark_augmented
+Urgent attention required: Customer care acknowledging repayment on email but app still calculating overdue interest.,repayment_dispute,curated_benchmark_augmented
+"False claim of 30 days grace period, demanded full payment on day 7 itself. Really frustrated.",misleading_terms,curated_benchmark_augmented
+"Very bad: Update came today, checking features.",neutral_uninformative,curated_benchmark_augmented
+"I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue. RBI should take action.",repayment_dispute,curated_benchmark_augmented
+"Mental torture by recovery staff, sending threatening voice notes on WhatsApp.",threats_harassment,curated_benchmark
+Repayment timeline misrepresented during loan application walkthrough. RBI should take action.,misleading_terms,curated_benchmark_augmented
+"Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily. Strongly advise avoiding this.",repayment_dispute,curated_benchmark_augmented
+Average app for loans. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+"Urgent attention required: Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent.",repayment_dispute,curated_benchmark_augmented
+Very bad: Excellent support team helped resolve payment query quickly. Highly recommended.,positive_experience,curated_benchmark_augmented
+Beware! Claimed zero processing fee but deducted 30% upfront as handling charges.,misleading_terms,curated_benchmark_augmented
+Very bad: Nobody picks up the helpline number listed on Google Play Store.,customer_support,curated_benchmark_augmented
+Disbursement failed status showing but EMI schedule has already started generating. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Extremely rude support staff who disconnected the call while I was explaining the bug.,customer_support,curated_benchmark_augmented
+Personal data harvested and sold to third party telemarketers without consent. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Disbursal stuck at bank processing stage for over two weeks. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+"Urgent attention required: Very professional platform, no unnecessary phone permissions requested and prompt NOC issued.",positive_experience,curated_benchmark_augmented
+Will update my review after using for a few weeks. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+Extremely rude support staff who disconnected the call while I was explaining the bug. Check before taking loan.,customer_support,curated_benchmark_augmented
+"Double amount deducted during repayment, one failed transaction not refunded yet. Check before taking loan.",repayment_dispute,curated_benchmark_augmented
+Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+"I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue. Really frustrated.",repayment_dispute,curated_benchmark_augmented
+Please help. Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR.,positive_experience,curated_benchmark_augmented
+They accessed my WhatsApp media and storage files without any clear reason. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Repayment status not updating in app dashboard despite successful deduction from bank.,repayment_dispute,curated_benchmark_augmented
+"Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility. Really frustrated.",privacy_contact_access,curated_benchmark_augmented
+Very bad: Money debited from lender but never credited into my savings account. Bank ref number invalid.,disbursement_failure,curated_benchmark_augmented
+Recovery agents are calling my family members and threatening to morph pictures if I don't pay today. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+Please help. Why does a loan app need permission to read all my personal contacts and call logs?,privacy_contact_access,curated_benchmark_augmented
+Beware! Undisclosed document verification fee charged on top of interest.,unexpected_charges,curated_benchmark_augmented
+Disbursal stuck at bank processing stage for over two weeks.,disbursement_failure,curated_benchmark
+"Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent. Strongly advise avoiding this.",repayment_dispute,curated_benchmark_augmented
+Beware! Extremely high interest rates and hidden insurance charges added without consent.,unexpected_charges,curated_benchmark_augmented
+Please help. Demanding advance insurance payment before sending loan to my bank account.,advance_fee_scam,curated_benchmark_augmented
+Please help. Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees.,misleading_terms,curated_benchmark_augmented
+Refuses to function unless I grant permission to read all text messages on device. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Ok app. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+Beware! Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly.,repayment_dispute,curated_benchmark_augmented
+"Urgent attention required: Agreement signed 10 days ago, still showing disbursement in progress with no update.",disbursement_failure,curated_benchmark_augmented
+Beware! Customer care acknowledging repayment on email but app still calculating overdue interest.,repayment_dispute,curated_benchmark_augmented
+Just installed. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+Very bad: Pending disbursement for a week. Customer care not resolving the transaction failure.,disbursement_failure,curated_benchmark_augmented
+Beware! Recovery agents are calling my family members and threatening to morph pictures if I don't pay today.,threats_harassment,curated_benchmark_augmented
+Beware! Demanding advance GST payment via personal Google Pay number before loan release.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: App demands permissions that violate RBI digital lending guidelines on data minimization.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS.,privacy_contact_access,curated_benchmark_augmented
+Asked for processing charges in advance and then switched off their phone. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+Undisclosed document verification fee charged on top of interest. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+Installed the app and immediately noticed background access to microphone and call recordings. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Nice UI but need improvement. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+Claimed zero processing fee but deducted 30% upfront as handling charges.,misleading_terms,curated_benchmark
+Transferred to wrong account number due to app glitch and no one is rectifying it. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Loan closed fully last month but no NOC or loan closure certificate issued yet.,repayment_dispute,curated_benchmark
+"Agreement signed 10 days ago, still showing disbursement in progress with no update. RBI should take action.",disbursement_failure,curated_benchmark_augmented
+Very bad: Loan closed fully last month but no NOC or loan closure certificate issued yet.,repayment_dispute,curated_benchmark_augmented
+Very bad: Refuses to function unless I grant permission to read all text messages on device.,privacy_contact_access,curated_benchmark_augmented
+Urgent attention required: Repayment status not updating in app dashboard despite successful deduction from bank.,repayment_dispute,curated_benchmark_augmented
+Beware! Needs faster loading speed on Android.,neutral_uninformative,curated_benchmark_augmented
+Disbursal stuck at bank processing stage for over two weeks. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Misleading advertisements claiming instant paperless loan with no hidden terms.,misleading_terms,curated_benchmark
+Grievance officer contact mentioned in app does not exist or never responds. Check before taking loan.,customer_support,curated_benchmark_augmented
+"Beware! Sent 5 emails to support regarding payment receipt, zero response in 2 weeks.",customer_support,curated_benchmark_augmented
+Paid 1500 for loan approval certificate but received no money and agent blocked me. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+Nice UI but need improvement.,neutral_uninformative,curated_benchmark
+Recovery agent threatened to come to my home with goons for 500 rupees late fee. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+Very bad: App promised 18% APR but charging over 60% annualized when calculating deductions.,unexpected_charges,curated_benchmark_augmented
+Demanding advance GST payment via personal Google Pay number before loan release. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+"False claim of 30 days grace period, demanded full payment on day 7 itself.",misleading_terms,curated_benchmark
+Will update my review after using for a few weeks. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+Very bad: Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly.,repayment_dispute,curated_benchmark_augmented
+They accessed my WhatsApp media and storage files without any clear reason. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Deducted double EMI from my bank account without explanation or refund. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+"Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility.",privacy_contact_access,curated_benchmark
+Promised 90 days repayment period on Play Store but inside app tenure is only 7 days! RBI should take action.,misleading_terms,curated_benchmark_augmented
+Beware! App demands permissions that violate RBI digital lending guidelines on data minimization.,privacy_contact_access,curated_benchmark_augmented
+Grievance officer contact mentioned in app does not exist or never responds. Really frustrated.,customer_support,curated_benchmark_augmented
+Customer support phone number is permanently switched off and emails bounce back. RBI should take action.,customer_support,curated_benchmark_augmented
+Timely customer service and proper Key Fact Statement provided before signing agreement. Really frustrated.,positive_experience,curated_benchmark_augmented
+Beware! Disbursement failed status showing but EMI schedule has already started generating.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: App crashes repeatedly when trying to reach help section.,customer_support,curated_benchmark_augmented
+Urgent attention required: No escalation matrix or nodal officer details provided anywhere in the app.,customer_support,curated_benchmark_augmented
+Money debited from lender but never credited into my savings account. Bank ref number invalid. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Please help. Surprise foreclosure charges when I tried to close the loan early.,unexpected_charges,curated_benchmark_augmented
+Average app for loans. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+App uploaded my entire phone gallery and contact list to their server immediately after install. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Beware! Ok app.,neutral_uninformative,curated_benchmark_augmented
+Reliable digital lending service with verified bank partners and hassle-free process. Check before taking loan.,positive_experience,curated_benchmark_augmented
+"Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure.",unexpected_charges,curated_benchmark
+Very bad: Will update my review after using for a few weeks.,neutral_uninformative,curated_benchmark_augmented
+Please help. Asking to pay 2000 rupees security deposit first to disburse loan. Total scam!,advance_fee_scam,curated_benchmark_augmented
+Average app for loans. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+Please help. Reliable digital lending service with verified bank partners and hassle-free process.,positive_experience,curated_benchmark_augmented
+They are calling female contacts from my phonebook and using derogatory words. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+Deducted double EMI from my bank account without explanation or refund. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+"Very bad: False claim of 30 days grace period, demanded full payment on day 7 itself.",misleading_terms,curated_benchmark_augmented
+They accessed my WhatsApp media and storage files without any clear reason.,privacy_contact_access,curated_benchmark
+Hidden platform fee and convenience charges added every month.,unexpected_charges,curated_benchmark
+"Beware! Huge deduction in the name of risk assessment fee, received way less than sanctioned amount.",unexpected_charges,curated_benchmark_augmented
+"Please help. Continuous abusive calls 50 times a day, threatening to come to my office and defame me.",threats_harassment,curated_benchmark_augmented
+Beware! Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS.,privacy_contact_access,curated_benchmark_augmented
+Very bad: They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount.,advance_fee_scam,curated_benchmark_augmented
+App says loan disbursed successfully but account balance is zero. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Smooth and transparent loan process. Low interest rate and money credited within 10 minutes.,positive_experience,curated_benchmark_augmented
+Please help. Toll free number is always busy and automated chatbot gives useless generic replies.,customer_support,curated_benchmark_augmented
+Personal data harvested and sold to third party telemarketers without consent. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Hidden platform fee and convenience charges added every month. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+Beware! Surprise foreclosure charges when I tried to close the loan early.,unexpected_charges,curated_benchmark_augmented
+Recovery agents are calling my family members and threatening to morph pictures if I don't pay today. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+"Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days. Really frustrated.",misleading_terms,curated_benchmark_augmented
+"Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily. RBI should take action.",repayment_dispute,curated_benchmark_augmented
+Please help. Recovery agent threatened to come to my home with goons for 500 rupees late fee.,threats_harassment,curated_benchmark_augmented
+Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Transferred to wrong account number due to app glitch and no one is rectifying it. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+Very bad: Let's see how it works.,neutral_uninformative,curated_benchmark_augmented
+Please help. App promised 18% APR but charging over 60% annualized when calculating deductions.,unexpected_charges,curated_benchmark_augmented
+Told me loan is approved 50000 but I must transfer 5000 first as collateral.,advance_fee_scam,curated_benchmark
+"Very bad: Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud.",advance_fee_scam,curated_benchmark_augmented
+"Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days. RBI should take action.",misleading_terms,curated_benchmark_augmented
+Beware! Reliable digital lending service with verified bank partners and hassle-free process.,positive_experience,curated_benchmark_augmented
+Deducted double EMI from my bank account without explanation or refund. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+"Very bad: Great experience with genuine loan terms, received exact amount with documented fee breakdown.",positive_experience,curated_benchmark_augmented
+Urgent attention required: Transferred to wrong account number due to app glitch and no one is rectifying it.,disbursement_failure,curated_benchmark_augmented
+Asking to pay 2000 rupees security deposit first to disburse loan. Total scam! Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+Agents called my employer and threatened violence over loan recovery. Really frustrated.,threats_harassment,curated_benchmark_augmented
+Beware! Advertised 12% annual interest but actual daily rate comes out to more than 150% APR.,misleading_terms,curated_benchmark_augmented
+They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement.,unexpected_charges,curated_benchmark
+"Beware! Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent.",repayment_dispute,curated_benchmark_augmented
+"Beware! Very aggressive recovery team, threatening physical harm and blackmailing.",threats_harassment,curated_benchmark_augmented
+"False claim of 30 days grace period, demanded full payment on day 7 itself. RBI should take action.",misleading_terms,curated_benchmark_augmented
+Amount not received yet I am getting notification that my first repayment date is approaching. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+"Sent 5 emails to support regarding payment receipt, zero response in 2 weeks. RBI should take action.",customer_support,curated_benchmark_augmented
+Please help. Loan closed fully last month but no NOC or loan closure certificate issued yet.,repayment_dispute,curated_benchmark_augmented
+Loan closed fully last month but no NOC or loan closure certificate issued yet. Check before taking loan.,repayment_dispute,curated_benchmark_augmented
+Threatened to leak my private photos to social media if payment not done in 1 hour. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+Repayment status not updating in app dashboard despite successful deduction from bank. Strongly advise avoiding this.,repayment_dispute,curated_benchmark_augmented
+Very bad: Good application.,neutral_uninformative,curated_benchmark_augmented
+Smooth and transparent loan process. Low interest rate and money credited within 10 minutes.,positive_experience,curated_benchmark
+Urgent attention required: Asked for processing charges in advance and then switched off their phone.,advance_fee_scam,curated_benchmark_augmented
+App crashes repeatedly when trying to reach help section. RBI should take action.,customer_support,curated_benchmark_augmented
+Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees. Really frustrated.,misleading_terms,curated_benchmark_augmented
+Please help. No escalation matrix or nodal officer details provided anywhere in the app.,customer_support,curated_benchmark_augmented
+Very bad: Disbursal stuck at bank processing stage for over two weeks.,disbursement_failure,curated_benchmark_augmented
+They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR.,threats_harassment,curated_benchmark
+Will update my review after using for a few weeks. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+Amount not received yet I am getting notification that my first repayment date is approaching.,disbursement_failure,curated_benchmark
+"Beware! Mental torture by recovery staff, sending threatening voice notes on WhatsApp.",threats_harassment,curated_benchmark_augmented
+"Very aggressive recovery team, threatening physical harm and blackmailing. Check before taking loan.",threats_harassment,curated_benchmark_augmented
+Beware! Loan shows approved and active since 4 days but money has not been credited to bank account.,disbursement_failure,curated_benchmark_augmented
+Disbursement failed status showing but EMI schedule has already started generating. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+"Beware! I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue.",repayment_dispute,curated_benchmark_augmented
+Let's see how it works. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+Urgent attention required: Agents using vulgar language and abusing my mother on phone calls even before due date.,threats_harassment,curated_benchmark_augmented
+Beware! Asking to pay 2000 rupees security deposit first to disburse loan. Total scam!,advance_fee_scam,curated_benchmark_augmented
+"Please help. Double amount deducted during repayment, one failed transaction not refunded yet.",repayment_dispute,curated_benchmark_augmented
+Please help. Smooth and transparent loan process. Low interest rate and money credited within 10 minutes.,positive_experience,curated_benchmark_augmented
+"Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud. Check before taking loan.",advance_fee_scam,curated_benchmark_augmented
+Sanction letter states 6 months tenure but forced to repay whole principal within one week.,misleading_terms,curated_benchmark
+Urgent attention required: Customer support phone number is permanently switched off and emails bounce back.,customer_support,curated_benchmark_augmented
+Toll free number is always busy and automated chatbot gives useless generic replies. Really frustrated.,customer_support,curated_benchmark_augmented
+Refuses to function unless I grant permission to read all text messages on device. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Refuses to function unless I grant permission to read all text messages on device. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Customer support phone number is permanently switched off and emails bounce back. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+Surprise foreclosure charges when I tried to close the loan early. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+Please help. APR calculation disclosed on website is completely different from the actual schedule.,misleading_terms,curated_benchmark_augmented
+Discrepancy between loan statement and amount demanded in repayment portal. Really frustrated.,repayment_dispute,curated_benchmark_augmented
+Customer care acknowledging repayment on email but app still calculating overdue interest. Strongly advise avoiding this.,repayment_dispute,curated_benchmark_augmented
+"Please help. Huge deduction in the name of risk assessment fee, received way less than sanctioned amount.",unexpected_charges,curated_benchmark_augmented
+Scam app! Took 1200 as login fee and disappeared with my money. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+"Beware! Great experience with genuine loan terms, received exact amount with documented fee breakdown.",positive_experience,curated_benchmark_augmented
+"Please help. Good app with transparent charges, clear EMI calculation and no hidden surprises.",positive_experience,curated_benchmark_augmented
+Beware! Recovery agent threatened to come to my home with goons for 500 rupees late fee.,threats_harassment,curated_benchmark_augmented
+They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+Please help. Installed the app and immediately noticed background access to microphone and call recordings.,privacy_contact_access,curated_benchmark_augmented
+Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS.,privacy_contact_access,curated_benchmark
+Extremely high interest rates and hidden insurance charges added without consent. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+Why does a loan app need permission to read all my personal contacts and call logs?,privacy_contact_access,curated_benchmark
+"Beware! Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure.",unexpected_charges,curated_benchmark_augmented
+"Good app with transparent charges, clear EMI calculation and no hidden surprises. Really frustrated.",positive_experience,curated_benchmark_augmented
+"Mental torture by recovery staff, sending threatening voice notes on WhatsApp. RBI should take action.",threats_harassment,curated_benchmark_augmented
+Urgent attention required: Sanction letter generated but payout gateway returned error. Stuck in limbo.,disbursement_failure,curated_benchmark_augmented
+Let's see how it works. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+Good application. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+Nice UI but need improvement. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+Promised 90 days repayment period on Play Store but inside app tenure is only 7 days! Check before taking loan.,misleading_terms,curated_benchmark_augmented
+Urgent attention required: Advertised 12% annual interest but actual daily rate comes out to more than 150% APR.,misleading_terms,curated_benchmark_augmented
+"Very bad: Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure.",unexpected_charges,curated_benchmark_augmented
+Beware! Agents using vulgar language and abusing my mother on phone calls even before due date.,threats_harassment,curated_benchmark_augmented
+Needs faster loading speed on Android. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+Agents called my employer and threatened violence over loan recovery. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+Agents called my employer and threatened violence over loan recovery. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+Transferred to wrong account number due to app glitch and no one is rectifying it. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+"Huge deduction in the name of risk assessment fee, received way less than sanctioned amount. Really frustrated.",unexpected_charges,curated_benchmark_augmented
+Beware! Excellent support team helped resolve payment query quickly. Highly recommended.,positive_experience,curated_benchmark_augmented
+Please help. Promised 90 days repayment period on Play Store but inside app tenure is only 7 days!,misleading_terms,curated_benchmark_augmented
+Beware! Smooth and transparent loan process. Low interest rate and money credited within 10 minutes.,positive_experience,curated_benchmark_augmented
+"Beware! Update came today, checking features.",neutral_uninformative,curated_benchmark_augmented
+Surprise foreclosure charges when I tried to close the loan early. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+Beware! Misleading advertisements claiming instant paperless loan with no hidden terms.,misleading_terms,curated_benchmark_augmented
+Excellent support team helped resolve payment query quickly. Highly recommended. Check before taking loan.,positive_experience,curated_benchmark_augmented
+"Urgent attention required: False claim of 30 days grace period, demanded full payment on day 7 itself.",misleading_terms,curated_benchmark_augmented
+Surprise foreclosure charges when I tried to close the loan early. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+Beware! Nobody picks up the helpline number listed on Google Play Store.,customer_support,curated_benchmark_augmented
+Very bad: Extremely rude support staff who disconnected the call while I was explaining the bug.,customer_support,curated_benchmark_augmented
+Extremely rude support staff who disconnected the call while I was explaining the bug. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly. Really frustrated.,repayment_dispute,curated_benchmark_augmented
+Demanding advance GST payment via personal Google Pay number before loan release. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+Please help. Discrepancy between loan statement and amount demanded in repayment portal.,repayment_dispute,curated_benchmark_augmented
+Beware! Sanction letter generated but payout gateway returned error. Stuck in limbo.,disbursement_failure,curated_benchmark_augmented
+Extremely rude support staff who disconnected the call while I was explaining the bug. Really frustrated.,customer_support,curated_benchmark_augmented
+Agents using vulgar language and abusing my mother on phone calls even before due date. Strongly advise avoiding this.,threats_harassment,curated_benchmark_augmented
+Urgent attention required: Recovery agents are calling my family members and threatening to morph pictures if I don't pay today.,threats_harassment,curated_benchmark_augmented
+"Sent 5 emails to support regarding payment receipt, zero response in 2 weeks. Really frustrated.",customer_support,curated_benchmark_augmented
+Very bad: Demanding advance GST payment via personal Google Pay number before loan release.,advance_fee_scam,curated_benchmark_augmented
+Why does a loan app need permission to read all my personal contacts and call logs? Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Please help. They accessed my WhatsApp media and storage files without any clear reason.,privacy_contact_access,curated_benchmark_augmented
+"Very professional platform, no unnecessary phone permissions requested and prompt NOC issued. RBI should take action.",positive_experience,curated_benchmark_augmented
+"Double amount deducted during repayment, one failed transaction not refunded yet. Strongly advise avoiding this.",repayment_dispute,curated_benchmark_augmented
+"Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud. Strongly advise avoiding this.",advance_fee_scam,curated_benchmark_augmented
+Refuses to function unless I grant permission to read all text messages on device. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Why does a loan app need permission to read all my personal contacts and call logs? Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+"Please help. Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent.",repayment_dispute,curated_benchmark_augmented
+Transferred to wrong account number due to app glitch and no one is rectifying it.,disbursement_failure,curated_benchmark
+Urgent attention required: Personal data harvested and sold to third party telemarketers without consent.,privacy_contact_access,curated_benchmark_augmented
+Agents using vulgar language and abusing my mother on phone calls even before due date.,threats_harassment,curated_benchmark
+Scam app! Took 1200 as login fee and disappeared with my money. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Very bad: They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR.,threats_harassment,curated_benchmark_augmented
+Disbursal stuck at bank processing stage for over two weeks. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+"Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud. Really frustrated.",advance_fee_scam,curated_benchmark_augmented
+Beware! APR calculation disclosed on website is completely different from the actual schedule.,misleading_terms,curated_benchmark_augmented
+"Very professional platform, no unnecessary phone permissions requested and prompt NOC issued. Check before taking loan.",positive_experience,curated_benchmark_augmented
+Please help. Let's see how it works.,neutral_uninformative,curated_benchmark_augmented
+Please help. Personal data harvested and sold to third party telemarketers without consent.,privacy_contact_access,curated_benchmark_augmented
+Sanction letter generated but payout gateway returned error. Stuck in limbo. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+Beware! Timely customer service and proper Key Fact Statement provided before signing agreement.,positive_experience,curated_benchmark_augmented
+Please help. Refuses to function unless I grant permission to read all text messages on device.,privacy_contact_access,curated_benchmark_augmented
+Demanding advance insurance payment before sending loan to my bank account. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: Told me loan is approved 50000 but I must transfer 5000 first as collateral.,advance_fee_scam,curated_benchmark_augmented
+"Urgent attention required: Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure.",unexpected_charges,curated_benchmark_augmented
+Personal data harvested and sold to third party telemarketers without consent. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Discrepancy between loan statement and amount demanded in repayment portal.,repayment_dispute,curated_benchmark_augmented
+Support ticket closed automatically without resolving the issue. Check before taking loan.,customer_support,curated_benchmark_augmented
+Disbursement failed status showing but EMI schedule has already started generating. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+Very bad: Asking to pay 2000 rupees security deposit first to disburse loan. Total scam!,advance_fee_scam,curated_benchmark_augmented
+"Good app with transparent charges, clear EMI calculation and no hidden surprises. Check before taking loan.",positive_experience,curated_benchmark_augmented
+Beware! Loan closed fully last month but no NOC or loan closure certificate issued yet.,repayment_dispute,curated_benchmark_augmented
+Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR. Strongly advise avoiding this.,positive_experience,curated_benchmark_augmented
+Undisclosed document verification fee charged on top of interest.,unexpected_charges,curated_benchmark
+Urgent attention required: Recovery agent threatened to come to my home with goons for 500 rupees late fee.,threats_harassment,curated_benchmark_augmented
+Just installed. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+Advertised 12% annual interest but actual daily rate comes out to more than 150% APR. Really frustrated.,misleading_terms,curated_benchmark_augmented
+Loan shows approved and active since 4 days but money has not been credited to bank account. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+They are calling female contacts from my phonebook and using derogatory words. Really frustrated.,threats_harassment,curated_benchmark_augmented
+Please help. Claimed zero processing fee but deducted 30% upfront as handling charges.,misleading_terms,curated_benchmark_augmented
+Asking to pay 2000 rupees security deposit first to disburse loan. Total scam! RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+Please help. Loan shows approved and active since 4 days but money has not been credited to bank account.,disbursement_failure,curated_benchmark_augmented
+"Please help. Worst customer service, no human executive available to speak to.",customer_support,curated_benchmark_augmented
+Please help. Sanction letter states 6 months tenure but forced to repay whole principal within one week.,misleading_terms,curated_benchmark_augmented
+Beware! Told me loan is approved 50000 but I must transfer 5000 first as collateral.,advance_fee_scam,curated_benchmark_augmented
+"Mental torture by recovery staff, sending threatening voice notes on WhatsApp. Check before taking loan.",threats_harassment,curated_benchmark_augmented
+"Good app with transparent charges, clear EMI calculation and no hidden surprises.",positive_experience,curated_benchmark
+Sudden late payment penalty of 800 rupees added even though payment was made on time.,unexpected_charges,curated_benchmark
+Sudden late payment penalty of 800 rupees added even though payment was made on time. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR. RBI should take action.,positive_experience,curated_benchmark_augmented
+Please help. Money debited from lender but never credited into my savings account. Bank ref number invalid.,disbursement_failure,curated_benchmark_augmented
+Very bad: Told me loan is approved 50000 but I must transfer 5000 first as collateral.,advance_fee_scam,curated_benchmark_augmented
+Recovery agents are calling my family members and threatening to morph pictures if I don't pay today.,threats_harassment,curated_benchmark
+Let's see how it works. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+"False claim of 30 days grace period, demanded full payment on day 7 itself. Check before taking loan.",misleading_terms,curated_benchmark_augmented
+Average app for loans.,neutral_uninformative,curated_benchmark
+"Double amount deducted during repayment, one failed transaction not refunded yet. RBI should take action.",repayment_dispute,curated_benchmark_augmented
+Very bad: Personal data harvested and sold to third party telemarketers without consent.,privacy_contact_access,curated_benchmark_augmented
+Deducted double EMI from my bank account without explanation or refund.,unexpected_charges,curated_benchmark
+Loan shows approved and active since 4 days but money has not been credited to bank account. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Nobody picks up the helpline number listed on Google Play Store.,customer_support,curated_benchmark_augmented
+They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+Urgent attention required: Asking for 10% advance deposit claiming it is required by RBI for first time borrowers.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: Ok app.,neutral_uninformative,curated_benchmark_augmented
+"Urgent attention required: Sent 5 emails to support regarding payment receipt, zero response in 2 weeks.",customer_support,curated_benchmark_augmented
+"Urgent attention required: Very aggressive recovery team, threatening physical harm and blackmailing.",threats_harassment,curated_benchmark_augmented
+Please help. Excellent support team helped resolve payment query quickly. Highly recommended.,positive_experience,curated_benchmark_augmented
+Very bad: Loan shows approved and active since 4 days but money has not been credited to bank account.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Pending disbursement for a week. Customer care not resolving the transaction failure.,disbursement_failure,curated_benchmark_augmented
+Customer support phone number is permanently switched off and emails bounce back.,customer_support,curated_benchmark
+App promised 18% APR but charging over 60% annualized when calculating deductions.,unexpected_charges,curated_benchmark
+Beware! Extremely rude support staff who disconnected the call while I was explaining the bug.,customer_support,curated_benchmark_augmented
+"Please help. False claim of 30 days grace period, demanded full payment on day 7 itself.",misleading_terms,curated_benchmark_augmented
+Ok app. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+"Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly. Check before taking loan.",positive_experience,curated_benchmark_augmented
+"Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily.",repayment_dispute,curated_benchmark
+Asked for processing charges in advance and then switched off their phone. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+Repayment timeline misrepresented during loan application walkthrough. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+Please help. App says loan disbursed successfully but account balance is zero.,disbursement_failure,curated_benchmark_augmented
+"Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent.",repayment_dispute,curated_benchmark
+Very bad: App says loan disbursed successfully but account balance is zero.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Disbursal stuck at bank processing stage for over two weeks.,disbursement_failure,curated_benchmark_augmented
+Please help. Threatened to leak my private photos to social media if payment not done in 1 hour.,threats_harassment,curated_benchmark_augmented
+Amount not received yet I am getting notification that my first repayment date is approaching. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+"Beware! Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily.",repayment_dispute,curated_benchmark_augmented
+Beware! They accessed my WhatsApp media and storage files without any clear reason.,privacy_contact_access,curated_benchmark_augmented
+"Very bad: Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days.",misleading_terms,curated_benchmark_augmented
+Asked for processing charges in advance and then switched off their phone.,advance_fee_scam,curated_benchmark
+They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Needs faster loading speed on Android. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+Urgent attention required: Timely customer service and proper Key Fact Statement provided before signing agreement.,positive_experience,curated_benchmark_augmented
+Extremely high interest rates and hidden insurance charges added without consent. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+Beware! Just installed.,neutral_uninformative,curated_benchmark_augmented
+"Very aggressive recovery team, threatening physical harm and blackmailing. Really frustrated.",threats_harassment,curated_benchmark_augmented
+App crashes repeatedly when trying to reach help section. Check before taking loan.,customer_support,curated_benchmark_augmented
+Beware! Asked for processing charges in advance and then switched off their phone.,advance_fee_scam,curated_benchmark_augmented
+Claimed zero processing fee but deducted 30% upfront as handling charges. Really frustrated.,misleading_terms,curated_benchmark_augmented
+Please help. Extremely high interest rates and hidden insurance charges added without consent.,unexpected_charges,curated_benchmark_augmented
+Beware! Discrepancy between loan statement and amount demanded in repayment portal.,repayment_dispute,curated_benchmark_augmented
+Very bad: Privacy policy is a dead link and app demands permanent background location tracking.,privacy_contact_access,curated_benchmark_augmented
+APR calculation disclosed on website is completely different from the actual schedule. RBI should take action.,misleading_terms,curated_benchmark_augmented
+Reliable digital lending service with verified bank partners and hassle-free process. Really frustrated.,positive_experience,curated_benchmark_augmented
+"Good app with transparent charges, clear EMI calculation and no hidden surprises. Strongly advise avoiding this.",positive_experience,curated_benchmark_augmented
+"Huge deduction in the name of risk assessment fee, received way less than sanctioned amount. Check before taking loan.",unexpected_charges,curated_benchmark_augmented
+Surprise foreclosure charges when I tried to close the loan early. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+"Agreement signed 10 days ago, still showing disbursement in progress with no update. Check before taking loan.",disbursement_failure,curated_benchmark_augmented
+Sanction letter generated but payout gateway returned error. Stuck in limbo. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Downloaded today.,neutral_uninformative,curated_benchmark_augmented
+App promised 18% APR but charging over 60% annualized when calculating deductions. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+Sudden late payment penalty of 800 rupees added even though payment was made on time. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+No escalation matrix or nodal officer details provided anywhere in the app. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+Threatened to leak my private photos to social media if payment not done in 1 hour. Really frustrated.,threats_harassment,curated_benchmark_augmented
+Beware! Disbursal stuck at bank processing stage for over two weeks.,disbursement_failure,curated_benchmark_augmented
+Beware! Nice UI but need improvement.,neutral_uninformative,curated_benchmark_augmented
+Hidden platform fee and convenience charges added every month. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+"Beware! Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility.",privacy_contact_access,curated_benchmark_augmented
+"Urgent attention required: App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty.",repayment_dispute,curated_benchmark_augmented
+"Update came today, checking features. Really frustrated.",neutral_uninformative,curated_benchmark_augmented
+Pending disbursement for a week. Customer care not resolving the transaction failure. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+Please help. They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR.,threats_harassment,curated_benchmark_augmented
+Please help. Ok app.,neutral_uninformative,curated_benchmark_augmented
+Please help. Extremely rude support staff who disconnected the call while I was explaining the bug.,customer_support,curated_benchmark_augmented
+Smooth and transparent loan process. Low interest rate and money credited within 10 minutes. RBI should take action.,positive_experience,curated_benchmark_augmented
+Beware! Repayment status not updating in app dashboard despite successful deduction from bank.,repayment_dispute,curated_benchmark_augmented
+Beware! Good application.,neutral_uninformative,curated_benchmark_augmented
+Beware! Agents called my employer and threatened violence over loan recovery.,threats_harassment,curated_benchmark_augmented
+Very bad: Surprise foreclosure charges when I tried to close the loan early.,unexpected_charges,curated_benchmark_augmented
+Beware! Scam app! Took 1200 as login fee and disappeared with my money.,advance_fee_scam,curated_benchmark_augmented
+"Great experience with genuine loan terms, received exact amount with documented fee breakdown. RBI should take action.",positive_experience,curated_benchmark_augmented
+Urgent attention required: APR calculation disclosed on website is completely different from the actual schedule.,misleading_terms,curated_benchmark_augmented
+Very bad: Support ticket closed automatically without resolving the issue.,customer_support,curated_benchmark_augmented
+"Very professional platform, no unnecessary phone permissions requested and prompt NOC issued. Really frustrated.",positive_experience,curated_benchmark_augmented
+Please help. Undisclosed document verification fee charged on top of interest.,unexpected_charges,curated_benchmark_augmented
+Disbursement failed status showing but EMI schedule has already started generating. RBI should take action.,disbursement_failure,curated_benchmark_augmented
+Very bad: Promised 90 days repayment period on Play Store but inside app tenure is only 7 days!,misleading_terms,curated_benchmark_augmented
+Agents using vulgar language and abusing my mother on phone calls even before due date. RBI should take action.,threats_harassment,curated_benchmark_augmented
+Please help. Deducted double EMI from my bank account without explanation or refund.,unexpected_charges,curated_benchmark_augmented
+Pending disbursement for a week. Customer care not resolving the transaction failure. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+Urgent attention required: Demanding advance GST payment via personal Google Pay number before loan release.,advance_fee_scam,curated_benchmark_augmented
+"Beware! False claim of 30 days grace period, demanded full payment on day 7 itself.",misleading_terms,curated_benchmark_augmented
+Please help. Downloaded today.,neutral_uninformative,curated_benchmark_augmented
+Please help. They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount.,advance_fee_scam,curated_benchmark_augmented
+They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+Advertised 12% annual interest but actual daily rate comes out to more than 150% APR. RBI should take action.,misleading_terms,curated_benchmark_augmented
+Asking to pay 2000 rupees security deposit first to disburse loan. Total scam!,advance_fee_scam,curated_benchmark
+"Very bad: Agreement signed 10 days ago, still showing disbursement in progress with no update.",disbursement_failure,curated_benchmark_augmented
+App crashes repeatedly when trying to reach help section.,customer_support,curated_benchmark
+Very bad: Toll free number is always busy and automated chatbot gives useless generic replies.,customer_support,curated_benchmark_augmented
+Urgent attention required: Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR.,positive_experience,curated_benchmark_augmented
+Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees. RBI should take action.,misleading_terms,curated_benchmark_augmented
+Please help. Will update my review after using for a few weeks.,neutral_uninformative,curated_benchmark_augmented
+Very bad: Installed the app and immediately noticed background access to microphone and call recordings.,privacy_contact_access,curated_benchmark_augmented
+Beware! Let's see how it works.,neutral_uninformative,curated_benchmark_augmented
+Threatened to leak my private photos to social media if payment not done in 1 hour.,threats_harassment,curated_benchmark
+Very bad: Ok app.,neutral_uninformative,curated_benchmark_augmented
+Very bad: Undisclosed document verification fee charged on top of interest.,unexpected_charges,curated_benchmark_augmented
+"Very bad: Worst customer service, no human executive available to speak to.",customer_support,curated_benchmark_augmented
+Surprise foreclosure charges when I tried to close the loan early.,unexpected_charges,curated_benchmark
+Agents using vulgar language and abusing my mother on phone calls even before due date. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+App demands permissions that violate RBI digital lending guidelines on data minimization. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Urgent attention required: Threatened to leak my private photos to social media if payment not done in 1 hour.,threats_harassment,curated_benchmark_augmented
+Let's see how it works.,neutral_uninformative,curated_benchmark
+Timely customer service and proper Key Fact Statement provided before signing agreement. RBI should take action.,positive_experience,curated_benchmark_augmented
+Beware! Installed the app and immediately noticed background access to microphone and call recordings.,privacy_contact_access,curated_benchmark_augmented
+Repayment timeline misrepresented during loan application walkthrough.,misleading_terms,curated_benchmark
+Urgent attention required: They accessed my WhatsApp media and storage files without any clear reason.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Disbursement failed status showing but EMI schedule has already started generating.,disbursement_failure,curated_benchmark_augmented
+Misleading advertisements claiming instant paperless loan with no hidden terms. RBI should take action.,misleading_terms,curated_benchmark_augmented
+Asking for 10% advance deposit claiming it is required by RBI for first time borrowers.,advance_fee_scam,curated_benchmark
+They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR. RBI should take action.,threats_harassment,curated_benchmark_augmented
+Beware! No escalation matrix or nodal officer details provided anywhere in the app.,customer_support,curated_benchmark_augmented
+Loan closed fully last month but no NOC or loan closure certificate issued yet. Really frustrated.,repayment_dispute,curated_benchmark_augmented
+"Update came today, checking features. Strongly advise avoiding this.",neutral_uninformative,curated_benchmark_augmented
+"Very bad: I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue.",repayment_dispute,curated_benchmark_augmented
+Very bad: Asking for 10% advance deposit claiming it is required by RBI for first time borrowers.,advance_fee_scam,curated_benchmark_augmented
+Please help. Agents called my employer and threatened violence over loan recovery.,threats_harassment,curated_benchmark_augmented
+Beware! Downloaded today.,neutral_uninformative,curated_benchmark_augmented
+"Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily. Really frustrated.",repayment_dispute,curated_benchmark_augmented
+"Please help. Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility.",privacy_contact_access,curated_benchmark_augmented
+Very bad: Downloaded today.,neutral_uninformative,curated_benchmark_augmented
+"Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit. RBI should take action.",positive_experience,curated_benchmark_augmented
+Grievance officer contact mentioned in app does not exist or never responds. RBI should take action.,customer_support,curated_benchmark_augmented
+They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+"Please help. Very professional platform, no unnecessary phone permissions requested and prompt NOC issued.",positive_experience,curated_benchmark_augmented
+Good application. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS. RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Downloaded today. Strongly advise avoiding this.,neutral_uninformative,curated_benchmark_augmented
+Downloaded today.,neutral_uninformative,curated_benchmark
+"Urgent attention required: Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days.",misleading_terms,curated_benchmark_augmented
+Downloaded today. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+"Huge deduction in the name of risk assessment fee, received way less than sanctioned amount.",unexpected_charges,curated_benchmark
+Customer support phone number is permanently switched off and emails bounce back. Really frustrated.,customer_support,curated_benchmark_augmented
+App promised 18% APR but charging over 60% annualized when calculating deductions. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+Very bad: Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees.,misleading_terms,curated_benchmark_augmented
+Very bad: Customer support phone number is permanently switched off and emails bounce back.,customer_support,curated_benchmark_augmented
+Support ticket closed automatically without resolving the issue. Really frustrated.,customer_support,curated_benchmark_augmented
+Urgent attention required: They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement.,unexpected_charges,curated_benchmark_augmented
+Please help. Asking for 10% advance deposit claiming it is required by RBI for first time borrowers.,advance_fee_scam,curated_benchmark_augmented
+Please help. Repayment timeline misrepresented during loan application walkthrough.,misleading_terms,curated_benchmark_augmented
+Very bad: Extremely high interest rates and hidden insurance charges added without consent.,unexpected_charges,curated_benchmark_augmented
+Customer care acknowledging repayment on email but app still calculating overdue interest. Check before taking loan.,repayment_dispute,curated_benchmark_augmented
+Customer care acknowledging repayment on email but app still calculating overdue interest. Really frustrated.,repayment_dispute,curated_benchmark_augmented
+Please help. Misleading advertisements claiming instant paperless loan with no hidden terms.,misleading_terms,curated_benchmark_augmented
+Beware! Sudden late payment penalty of 800 rupees added even though payment was made on time.,unexpected_charges,curated_benchmark_augmented
+Threatened to leak my private photos to social media if payment not done in 1 hour. RBI should take action.,threats_harassment,curated_benchmark_augmented
+App promised 18% APR but charging over 60% annualized when calculating deductions. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+"App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty. Check before taking loan.",repayment_dispute,curated_benchmark_augmented
+"Please help. Update came today, checking features.",neutral_uninformative,curated_benchmark_augmented
+Paid 1500 for loan approval certificate but received no money and agent blocked me.,advance_fee_scam,curated_benchmark
+"Beware! Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit.",positive_experience,curated_benchmark_augmented
+"Update came today, checking features. Check before taking loan.",neutral_uninformative,curated_benchmark_augmented
+Recovery agents are calling my family members and threatening to morph pictures if I don't pay today. RBI should take action.,threats_harassment,curated_benchmark_augmented
+"Urgent attention required: Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit.",positive_experience,curated_benchmark_augmented
+Agents called my employer and threatened violence over loan recovery.,threats_harassment,curated_benchmark
+Beware! Why does a loan app need permission to read all my personal contacts and call logs?,privacy_contact_access,curated_benchmark_augmented
+Please help. Demanding advance GST payment via personal Google Pay number before loan release.,advance_fee_scam,curated_benchmark_augmented
+"Agreement signed 10 days ago, still showing disbursement in progress with no update. Strongly advise avoiding this.",disbursement_failure,curated_benchmark_augmented
+"Worst customer service, no human executive available to speak to. Strongly advise avoiding this.",customer_support,curated_benchmark_augmented
+Very bad: Claimed zero processing fee but deducted 30% upfront as handling charges.,misleading_terms,curated_benchmark_augmented
+Beware! Repayment timeline misrepresented during loan application walkthrough.,misleading_terms,curated_benchmark_augmented
+App crashes repeatedly when trying to reach help section. Really frustrated.,customer_support,curated_benchmark_augmented
+Beware! Grievance officer contact mentioned in app does not exist or never responds.,customer_support,curated_benchmark_augmented
+Please help. Asked for processing charges in advance and then switched off their phone.,advance_fee_scam,curated_benchmark_augmented
+APR calculation disclosed on website is completely different from the actual schedule. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+"Agreement signed 10 days ago, still showing disbursement in progress with no update.",disbursement_failure,curated_benchmark
+Customer care acknowledging repayment on email but app still calculating overdue interest.,repayment_dispute,curated_benchmark
+App promised 18% APR but charging over 60% annualized when calculating deductions. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+No escalation matrix or nodal officer details provided anywhere in the app. RBI should take action.,customer_support,curated_benchmark_augmented
+"Very bad: Good app with transparent charges, clear EMI calculation and no hidden surprises.",positive_experience,curated_benchmark_augmented
+Please help. Advertised 12% annual interest but actual daily rate comes out to more than 150% APR.,misleading_terms,curated_benchmark_augmented
+Beware! Privacy policy is a dead link and app demands permanent background location tracking.,privacy_contact_access,curated_benchmark_augmented
+Urgent attention required: App promised 18% APR but charging over 60% annualized when calculating deductions.,unexpected_charges,curated_benchmark_augmented
+Beware! App promised 18% APR but charging over 60% annualized when calculating deductions.,unexpected_charges,curated_benchmark_augmented
+Urgent attention required: Grievance officer contact mentioned in app does not exist or never responds.,customer_support,curated_benchmark_augmented
+Nice UI but need improvement. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+"Worst customer service, no human executive available to speak to.",customer_support,curated_benchmark
+Amount not received yet I am getting notification that my first repayment date is approaching. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+Very bad: App uploaded my entire phone gallery and contact list to their server immediately after install.,privacy_contact_access,curated_benchmark_augmented
+Please help. Transferred to wrong account number due to app glitch and no one is rectifying it.,disbursement_failure,curated_benchmark_augmented
+Asking to pay 2000 rupees security deposit first to disburse loan. Total scam! Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Sudden late payment penalty of 800 rupees added even though payment was made on time. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+"Very professional platform, no unnecessary phone permissions requested and prompt NOC issued.",positive_experience,curated_benchmark
+APR calculation disclosed on website is completely different from the actual schedule. Really frustrated.,misleading_terms,curated_benchmark_augmented
+Hidden platform fee and convenience charges added every month. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+Very bad: Average app for loans.,neutral_uninformative,curated_benchmark_augmented
+They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+APR calculation disclosed on website is completely different from the actual schedule. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Disbursement failed status showing but EMI schedule has already started generating.,disbursement_failure,curated_benchmark
+Money debited from lender but never credited into my savings account. Bank ref number invalid. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+"Very bad: App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty.",repayment_dispute,curated_benchmark_augmented
+Sudden late payment penalty of 800 rupees added even though payment was made on time. Really frustrated.,unexpected_charges,curated_benchmark_augmented
+Urgent attention required: Asking to pay 2000 rupees security deposit first to disburse loan. Total scam!,advance_fee_scam,curated_benchmark_augmented
+Very bad: Demanding advance insurance payment before sending loan to my bank account.,advance_fee_scam,curated_benchmark_augmented
+Loan closed fully last month but no NOC or loan closure certificate issued yet. Strongly advise avoiding this.,repayment_dispute,curated_benchmark_augmented
+Urgent attention required: Scam app! Took 1200 as login fee and disappeared with my money.,advance_fee_scam,curated_benchmark_augmented
+Please help. Customer care acknowledging repayment on email but app still calculating overdue interest.,repayment_dispute,curated_benchmark_augmented
+"Urgent attention required: Good app with transparent charges, clear EMI calculation and no hidden surprises.",positive_experience,curated_benchmark_augmented
+Urgent attention required: Deducted double EMI from my bank account without explanation or refund.,unexpected_charges,curated_benchmark_augmented
+Customer support phone number is permanently switched off and emails bounce back. Check before taking loan.,customer_support,curated_benchmark_augmented
+"App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty. Strongly advise avoiding this.",repayment_dispute,curated_benchmark_augmented
+Very bad: No escalation matrix or nodal officer details provided anywhere in the app.,customer_support,curated_benchmark_augmented
+Please help. Nobody picks up the helpline number listed on Google Play Store.,customer_support,curated_benchmark_augmented
+Ok app. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+"Urgent attention required: Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud.",advance_fee_scam,curated_benchmark_augmented
+Beware! Toll free number is always busy and automated chatbot gives useless generic replies.,customer_support,curated_benchmark_augmented
+Good application.,neutral_uninformative,curated_benchmark
+Beware! Support ticket closed automatically without resolving the issue.,customer_support,curated_benchmark_augmented
+Urgent attention required: Good application.,neutral_uninformative,curated_benchmark_augmented
+Urgent attention required: Repayment timeline misrepresented during loan application walkthrough.,misleading_terms,curated_benchmark_augmented
+Timely customer service and proper Key Fact Statement provided before signing agreement. Strongly advise avoiding this.,positive_experience,curated_benchmark_augmented
+Please help. App crashes repeatedly when trying to reach help section.,customer_support,curated_benchmark_augmented
+Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly. RBI should take action.,repayment_dispute,curated_benchmark_augmented
+Downloaded today. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+App demands permissions that violate RBI digital lending guidelines on data minimization. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Asked for processing charges in advance and then switched off their phone. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Timely customer service and proper Key Fact Statement provided before signing agreement. Check before taking loan.,positive_experience,curated_benchmark_augmented
+Discrepancy between loan statement and amount demanded in repayment portal.,repayment_dispute,curated_benchmark
+Please help. Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS.,privacy_contact_access,curated_benchmark_augmented
+Very bad: They charged 1500 GST and processing fee upfront which was not mentioned in Key Fact Statement.,unexpected_charges,curated_benchmark_augmented
+Asking for 10% advance deposit claiming it is required by RBI for first time borrowers. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+"Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly. Strongly advise avoiding this.",positive_experience,curated_benchmark_augmented
+Very bad: APR calculation disclosed on website is completely different from the actual schedule.,misleading_terms,curated_benchmark_augmented
+"Worst customer service, no human executive available to speak to. Really frustrated.",customer_support,curated_benchmark_augmented
+"Very bad: Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily.",repayment_dispute,curated_benchmark_augmented
+Just installed. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+"Please help. Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit.",positive_experience,curated_benchmark_augmented
+Asking for 10% advance deposit claiming it is required by RBI for first time borrowers. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+No escalation matrix or nodal officer details provided anywhere in the app. Really frustrated.,customer_support,curated_benchmark_augmented
+Please help. Support ticket closed automatically without resolving the issue.,customer_support,curated_benchmark_augmented
+Beware! Pending disbursement for a week. Customer care not resolving the transaction failure.,disbursement_failure,curated_benchmark_augmented
+Grievance officer contact mentioned in app does not exist or never responds.,customer_support,curated_benchmark
+Repayment status not updating in app dashboard despite successful deduction from bank. Really frustrated.,repayment_dispute,curated_benchmark_augmented
+Just installed.,neutral_uninformative,curated_benchmark
+Disbursal stuck at bank processing stage for over two weeks. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+Demanding advance GST payment via personal Google Pay number before loan release. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Repayment timeline misrepresented during loan application walkthrough. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Beware! Customer support phone number is permanently switched off and emails bounce back.,customer_support,curated_benchmark_augmented
+Urgent attention required: Disbursement failed status showing but EMI schedule has already started generating.,disbursement_failure,curated_benchmark_augmented
+"Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily. Check before taking loan.",repayment_dispute,curated_benchmark_augmented
+Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly. Strongly advise avoiding this.,repayment_dispute,curated_benchmark_augmented
+"Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud. RBI should take action.",advance_fee_scam,curated_benchmark_augmented
+"Update came today, checking features. RBI should take action.",neutral_uninformative,curated_benchmark_augmented
+Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR. Check before taking loan.,positive_experience,curated_benchmark_augmented
+"Very bad: Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility.",privacy_contact_access,curated_benchmark_augmented
+Amount not received yet I am getting notification that my first repayment date is approaching. Really frustrated.,disbursement_failure,curated_benchmark_augmented
+Please help. App demands permissions that violate RBI digital lending guidelines on data minimization.,privacy_contact_access,curated_benchmark_augmented
+Toll free number is always busy and automated chatbot gives useless generic replies.,customer_support,curated_benchmark
+Let's see how it works. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+"Urgent attention required: Update came today, checking features.",neutral_uninformative,curated_benchmark_augmented
+Ok app.,neutral_uninformative,curated_benchmark
+Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+"Beware! Very professional platform, no unnecessary phone permissions requested and prompt NOC issued.",positive_experience,curated_benchmark_augmented
+Toll free number is always busy and automated chatbot gives useless generic replies. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+"Very bad: Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit.",positive_experience,curated_benchmark_augmented
+Advertised 12% annual interest but actual daily rate comes out to more than 150% APR. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+Urgent attention required: Average app for loans.,neutral_uninformative,curated_benchmark_augmented
+"Please help. Tenure shown before KYC was 12 months, after taking documents tenure changed to 15 days.",misleading_terms,curated_benchmark_augmented
+"Very bad: Mental torture by recovery staff, sending threatening voice notes on WhatsApp.",threats_harassment,curated_benchmark_augmented
+Told me loan is approved 50000 but I must transfer 5000 first as collateral. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+Nobody picks up the helpline number listed on Google Play Store. Really frustrated.,customer_support,curated_benchmark_augmented
+Undisclosed document verification fee charged on top of interest. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+Beware! Refuses to function unless I grant permission to read all text messages on device.,privacy_contact_access,curated_benchmark_augmented
+"Continuous abusive calls 50 times a day, threatening to come to my office and defame me. RBI should take action.",threats_harassment,curated_benchmark_augmented
+Promised 90 days repayment period on Play Store but inside app tenure is only 7 days!,misleading_terms,curated_benchmark
+"Huge deduction in the name of risk assessment fee, received way less than sanctioned amount. RBI should take action.",unexpected_charges,curated_benchmark_augmented
+Grievance officer contact mentioned in app does not exist or never responds. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+Very bad: Just installed.,neutral_uninformative,curated_benchmark_augmented
+"Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit. Really frustrated.",positive_experience,curated_benchmark_augmented
+"Update came today, checking features.",neutral_uninformative,curated_benchmark
+Very bad: Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR.,positive_experience,curated_benchmark_augmented
+"Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure. Really frustrated.",unexpected_charges,curated_benchmark_augmented
+Sanction letter states 6 months tenure but forced to repay whole principal within one week. Really frustrated.,misleading_terms,curated_benchmark_augmented
+Told me loan is approved 50000 but I must transfer 5000 first as collateral. Strongly advise avoiding this.,advance_fee_scam,curated_benchmark_augmented
+Claimed zero processing fee but deducted 30% upfront as handling charges. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+App crashes repeatedly when trying to reach help section. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+Please help. App uploaded my entire phone gallery and contact list to their server immediately after install.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Advertised 12% annual interest but actual daily rate comes out to more than 150% APR.,misleading_terms,curated_benchmark_augmented
+Urgent attention required: Excellent support team helped resolve payment query quickly. Highly recommended.,positive_experience,curated_benchmark_augmented
+Demanding advance insurance payment before sending loan to my bank account. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+"Double amount deducted during repayment, one failed transaction not refunded yet. Really frustrated.",repayment_dispute,curated_benchmark_augmented
+"Please help. App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty.",repayment_dispute,curated_benchmark_augmented
+"Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit. Strongly advise avoiding this.",positive_experience,curated_benchmark_augmented
+"Please help. Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud.",advance_fee_scam,curated_benchmark_augmented
+Very bad: Recovery agents are calling my family members and threatening to morph pictures if I don't pay today.,threats_harassment,curated_benchmark_augmented
+Urgent attention required: Toll free number is always busy and automated chatbot gives useless generic replies.,customer_support,curated_benchmark_augmented
+Urgent attention required: Reliable digital lending service with verified bank partners and hassle-free process.,positive_experience,curated_benchmark_augmented
+Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees.,misleading_terms,curated_benchmark
+"Great experience with genuine loan terms, received exact amount with documented fee breakdown.",positive_experience,curated_benchmark
+Promised 90 days repayment period on Play Store but inside app tenure is only 7 days! Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Smooth and transparent loan process. Low interest rate and money credited within 10 minutes. Really frustrated.,positive_experience,curated_benchmark_augmented
+Support ticket closed automatically without resolving the issue. RBI should take action.,customer_support,curated_benchmark_augmented
+"Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure. RBI should take action.",unexpected_charges,curated_benchmark_augmented
+Smooth and transparent loan process. Low interest rate and money credited within 10 minutes. Check before taking loan.,positive_experience,curated_benchmark_augmented
+Claimed zero processing fee but deducted 30% upfront as handling charges. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Please help. Repayment status not updating in app dashboard despite successful deduction from bank.,repayment_dispute,curated_benchmark_augmented
+Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Beware! Threatened to leak my private photos to social media if payment not done in 1 hour.,threats_harassment,curated_benchmark_augmented
+"Continuous abusive calls 50 times a day, threatening to come to my office and defame me. Really frustrated.",threats_harassment,curated_benchmark_augmented
+Beware! Demanding advance insurance payment before sending loan to my bank account.,advance_fee_scam,curated_benchmark_augmented
+Deducted double EMI from my bank account without explanation or refund. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+"Continuous abusive calls 50 times a day, threatening to come to my office and defame me.",threats_harassment,curated_benchmark
+Excellent support team helped resolve payment query quickly. Highly recommended. Really frustrated.,positive_experience,curated_benchmark_augmented
+Asking for 10% advance deposit claiming it is required by RBI for first time borrowers. Really frustrated.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: Privacy policy is a dead link and app demands permanent background location tracking.,privacy_contact_access,curated_benchmark_augmented
+Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly.,repayment_dispute,curated_benchmark
+Money debited from lender but never credited into my savings account. Bank ref number invalid.,disbursement_failure,curated_benchmark
+Very bad: Customer care acknowledging repayment on email but app still calculating overdue interest.,repayment_dispute,curated_benchmark_augmented
+"Worst customer service, no human executive available to speak to. RBI should take action.",customer_support,curated_benchmark_augmented
+"Very bad: Double amount deducted during repayment, one failed transaction not refunded yet.",repayment_dispute,curated_benchmark_augmented
+Misleading advertisements claiming instant paperless loan with no hidden terms. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+Urgent attention required: Data safety section claims no data shared but my contacts started receiving unsolicited loan SMS.,privacy_contact_access,curated_benchmark_augmented
+Urgent attention required: Hidden platform fee and convenience charges added every month.,unexpected_charges,curated_benchmark_augmented
+"Very aggressive recovery team, threatening physical harm and blackmailing. RBI should take action.",threats_harassment,curated_benchmark_augmented
+"Urgent attention required: Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility.",privacy_contact_access,curated_benchmark_augmented
+Toll free number is always busy and automated chatbot gives useless generic replies. RBI should take action.,customer_support,curated_benchmark_augmented
+Beware! Deducted double EMI from my bank account without explanation or refund.,unexpected_charges,curated_benchmark_augmented
+Urgent attention required: Just installed.,neutral_uninformative,curated_benchmark_augmented
+Installed the app and immediately noticed background access to microphone and call recordings. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Please help. They are calling female contacts from my phonebook and using derogatory words.,threats_harassment,curated_benchmark_augmented
+Agents using vulgar language and abusing my mother on phone calls even before due date. Really frustrated.,threats_harassment,curated_benchmark_augmented
+Urgent attention required: Undisclosed document verification fee charged on top of interest.,unexpected_charges,curated_benchmark_augmented
+Very bad: Agents called my employer and threatened violence over loan recovery.,threats_harassment,curated_benchmark_augmented
+Privacy policy is a dead link and app demands permanent background location tracking. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+Please help. Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly.,repayment_dispute,curated_benchmark_augmented
+Asking to pay 2000 rupees security deposit first to disburse loan. Total scam! Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+"Helpful application for emergencies, transparent tenure of 12 months and easy auto-debit. Check before taking loan.",positive_experience,curated_benchmark_augmented
+"Customer care asked for advance disbursement fee of Rs 999. Do not pay, this is fraud.",advance_fee_scam,curated_benchmark
+Excellent support team helped resolve payment query quickly. Highly recommended. RBI should take action.,positive_experience,curated_benchmark_augmented
+Threatened to leak my private photos to social media if payment not done in 1 hour. Check before taking loan.,threats_harassment,curated_benchmark_augmented
+Very bad: Sanction letter generated but payout gateway returned error. Stuck in limbo.,disbursement_failure,curated_benchmark_augmented
+Please help. Timely customer service and proper Key Fact Statement provided before signing agreement.,positive_experience,curated_benchmark_augmented
+Extremely rude support staff who disconnected the call while I was explaining the bug. RBI should take action.,customer_support,curated_benchmark_augmented
+Very bad: Smooth and transparent loan process. Low interest rate and money credited within 10 minutes.,positive_experience,curated_benchmark_augmented
+Money debited from lender but never credited into my savings account. Bank ref number invalid. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+Nobody picks up the helpline number listed on Google Play Store. RBI should take action.,customer_support,curated_benchmark_augmented
+Scam app! Took 1200 as login fee and disappeared with my money. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+Smooth and transparent loan process. Low interest rate and money credited within 10 minutes. Strongly advise avoiding this.,positive_experience,curated_benchmark_augmented
+Beware! App uploaded my entire phone gallery and contact list to their server immediately after install.,privacy_contact_access,curated_benchmark_augmented
+Why does a loan app need permission to read all my personal contacts and call logs? Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Needs faster loading speed on Android. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+Asked for processing charges in advance and then switched off their phone. RBI should take action.,advance_fee_scam,curated_benchmark_augmented
+Urgent attention required: Demanding advance insurance payment before sending loan to my bank account.,advance_fee_scam,curated_benchmark_augmented
+Undisclosed document verification fee charged on top of interest. RBI should take action.,unexpected_charges,curated_benchmark_augmented
+Advertised 12% annual interest but actual daily rate comes out to more than 150% APR. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Legitimate NBFC partner clearly disclosed. Clear repayment schedule with reasonable APR.,positive_experience,curated_benchmark
+"App server was down on due date so payment delayed by 2 hours, now refusing to waive penalty. Really frustrated.",repayment_dispute,curated_benchmark_augmented
+No escalation matrix or nodal officer details provided anywhere in the app.,customer_support,curated_benchmark
+"Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility. RBI should take action.",privacy_contact_access,curated_benchmark_augmented
+"Very professional platform, no unnecessary phone permissions requested and prompt NOC issued. Strongly advise avoiding this.",positive_experience,curated_benchmark_augmented
+Extremely high interest rates and hidden insurance charges added without consent. Strongly advise avoiding this.,unexpected_charges,curated_benchmark_augmented
+Sanction letter states 6 months tenure but forced to repay whole principal within one week. Check before taking loan.,misleading_terms,curated_benchmark_augmented
+"Beware! Double amount deducted during repayment, one failed transaction not refunded yet.",repayment_dispute,curated_benchmark_augmented
+Please help. Recovery agents are calling my family members and threatening to morph pictures if I don't pay today.,threats_harassment,curated_benchmark_augmented
+Beware! Will update my review after using for a few weeks.,neutral_uninformative,curated_benchmark_augmented
+Urgent attention required: Sanction letter states 6 months tenure but forced to repay whole principal within one week.,misleading_terms,curated_benchmark_augmented
+Recovery agent threatened to come to my home with goons for 500 rupees late fee. RBI should take action.,threats_harassment,curated_benchmark_augmented
+Demanding advance insurance payment before sending loan to my bank account. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+"Continuous abusive calls 50 times a day, threatening to come to my office and defame me. Check before taking loan.",threats_harassment,curated_benchmark_augmented
+"Please help. Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly.",positive_experience,curated_benchmark_augmented
+Very bad: App demands permissions that violate RBI digital lending guidelines on data minimization.,privacy_contact_access,curated_benchmark_augmented
+"Very bad: Paid through Bharat BillPay, payment reconciliation failed and recovery notices being sent.",repayment_dispute,curated_benchmark_augmented
+Very bad: Why does a loan app need permission to read all my personal contacts and call logs?,privacy_contact_access,curated_benchmark_augmented
+"I repaid full loan via UPI and have bank transaction UTR, but app is still showing overdue. Strongly advise avoiding this.",repayment_dispute,curated_benchmark_augmented
+"Please help. Applied for 10000 but only 6500 received, deducted 3500 as hidden processing fee without disclosure.",unexpected_charges,curated_benchmark_augmented
+Sanction letter generated but payout gateway returned error. Stuck in limbo. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+Sanction letter states 6 months tenure but forced to repay whole principal within one week. Strongly advise avoiding this.,misleading_terms,curated_benchmark_augmented
+Urgent attention required: Amount not received yet I am getting notification that my first repayment date is approaching.,disbursement_failure,curated_benchmark_augmented
+"Beware! Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly.",positive_experience,curated_benchmark_augmented
+Told me loan is approved 50000 but I must transfer 5000 first as collateral. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+Very bad: Agents using vulgar language and abusing my mother on phone calls even before due date.,threats_harassment,curated_benchmark_augmented
+Pending disbursement for a week. Customer care not resolving the transaction failure.,disbursement_failure,curated_benchmark
+"False claim of 30 days grace period, demanded full payment on day 7 itself. Strongly advise avoiding this.",misleading_terms,curated_benchmark_augmented
+"Double amount deducted during repayment, one failed transaction not refunded yet.",repayment_dispute,curated_benchmark
+Urgent attention required: Loan shows approved and active since 4 days but money has not been credited to bank account.,disbursement_failure,curated_benchmark_augmented
+"Very bad: Huge deduction in the name of risk assessment fee, received way less than sanctioned amount.",unexpected_charges,curated_benchmark_augmented
+Urgent attention required: Will update my review after using for a few weeks.,neutral_uninformative,curated_benchmark_augmented
+Please help. Needs faster loading speed on Android.,neutral_uninformative,curated_benchmark_augmented
+Toll free number is always busy and automated chatbot gives useless generic replies. Check before taking loan.,customer_support,curated_benchmark_augmented
+Ok app. RBI should take action.,neutral_uninformative,curated_benchmark_augmented
+They accessed my WhatsApp media and storage files without any clear reason. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Just installed. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+App demands permissions that violate RBI digital lending guidelines on data minimization.,privacy_contact_access,curated_benchmark
+Urgent attention required: Nice UI but need improvement.,neutral_uninformative,curated_benchmark_augmented
+Scam app! Took 1200 as login fee and disappeared with my money.,advance_fee_scam,curated_benchmark
+Sanction letter states 6 months tenure but forced to repay whole principal within one week. RBI should take action.,misleading_terms,curated_benchmark_augmented
+Very bad: Sanction letter states 6 months tenure but forced to repay whole principal within one week.,misleading_terms,curated_benchmark_augmented
+Beware! App crashes repeatedly when trying to reach help section.,customer_support,curated_benchmark_augmented
+They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount.,advance_fee_scam,curated_benchmark
+"Genuine RBI registered lender, interest rates are fair and CIBIL score updated correctly. RBI should take action.",positive_experience,curated_benchmark_augmented
+Nobody picks up the helpline number listed on Google Play Store. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+"Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility. Check before taking loan.",privacy_contact_access,curated_benchmark_augmented
+Support ticket closed automatically without resolving the issue. Strongly advise avoiding this.,customer_support,curated_benchmark_augmented
+App demands permissions that violate RBI digital lending guidelines on data minimization. Strongly advise avoiding this.,privacy_contact_access,curated_benchmark_augmented
+"Very bad: Very aggressive recovery team, threatening physical harm and blackmailing.",threats_harassment,curated_benchmark_augmented
+"Suspicious app asking for access to SMS, location, microphone, and contacts just to check eligibility. Strongly advise avoiding this.",privacy_contact_access,curated_benchmark_augmented
+Beware! Sanction letter states 6 months tenure but forced to repay whole principal within one week.,misleading_terms,curated_benchmark_augmented
+Please help. Average app for loans.,neutral_uninformative,curated_benchmark_augmented
+Timely customer service and proper Key Fact Statement provided before signing agreement.,positive_experience,curated_benchmark
+Demanding advance GST payment via personal Google Pay number before loan release.,advance_fee_scam,curated_benchmark
+Urgent attention required: They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR.,threats_harassment,curated_benchmark_augmented
+App says loan disbursed successfully but account balance is zero. Check before taking loan.,disbursement_failure,curated_benchmark_augmented
+App uploaded my entire phone gallery and contact list to their server immediately after install.,privacy_contact_access,curated_benchmark
+Undisclosed document verification fee charged on top of interest. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+Loan shows approved and active since 4 days but money has not been credited to bank account. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+Beware! They asked for Rs 3500 advance processing fee via UPI to unfreeze my loan amount.,advance_fee_scam,curated_benchmark_augmented
+Made repayment on time but app marked as defaulted and reported to CIBIL bureau incorrectly. Check before taking loan.,repayment_dispute,curated_benchmark_augmented
+Very bad: Reliable digital lending service with verified bank partners and hassle-free process.,positive_experience,curated_benchmark_augmented
+Repayment status not updating in app dashboard despite successful deduction from bank. RBI should take action.,repayment_dispute,curated_benchmark_augmented
+Privacy policy is a dead link and app demands permanent background location tracking. Really frustrated.,privacy_contact_access,curated_benchmark_augmented
+Please help. Amount not received yet I am getting notification that my first repayment date is approaching.,disbursement_failure,curated_benchmark_augmented
+"Very bad: Very professional platform, no unnecessary phone permissions requested and prompt NOC issued.",positive_experience,curated_benchmark_augmented
+Beware! App says loan disbursed successfully but account balance is zero.,disbursement_failure,curated_benchmark_augmented
+"Very bad: Sent 5 emails to support regarding payment receipt, zero response in 2 weeks.",customer_support,curated_benchmark_augmented
+Very bad: Deducted double EMI from my bank account without explanation or refund.,unexpected_charges,curated_benchmark_augmented
+"Sent 5 emails to support regarding payment receipt, zero response in 2 weeks. Strongly advise avoiding this.",customer_support,curated_benchmark_augmented
+Downloaded today. Check before taking loan.,neutral_uninformative,curated_benchmark_augmented
+Extremely high interest rates and hidden insurance charges added without consent.,unexpected_charges,curated_benchmark
+"Urgent attention required: Paid EMI 3 days ago through NetBanking, payment not reflected and charging late penalty daily.",repayment_dispute,curated_benchmark_augmented
+"Mental torture by recovery staff, sending threatening voice notes on WhatsApp. Strongly advise avoiding this.",threats_harassment,curated_benchmark_augmented
+Why does a loan app need permission to read all my personal contacts and call logs? RBI should take action.,privacy_contact_access,curated_benchmark_augmented
+Transferred to wrong account number due to app glitch and no one is rectifying it. Strongly advise avoiding this.,disbursement_failure,curated_benchmark_augmented
+Paid 1500 for loan approval certificate but received no money and agent blocked me. Check before taking loan.,advance_fee_scam,curated_benchmark_augmented
+App uploaded my entire phone gallery and contact list to their server immediately after install. Check before taking loan.,privacy_contact_access,curated_benchmark_augmented
+Very bad: Sudden late payment penalty of 800 rupees added even though payment was made on time.,unexpected_charges,curated_benchmark_augmented
+Beware! Bait and switch loan offer: pre-approved limit of 1 lakh reduced to 3000 with huge fees.,misleading_terms,curated_benchmark_augmented
+Beware! They are sending abusive WhatsApp messages to my contacts and threatening to file fake police FIR.,threats_harassment,curated_benchmark_augmented
+Nobody picks up the helpline number listed on Google Play Store. Check before taking loan.,customer_support,curated_benchmark_augmented
+They are calling female contacts from my phonebook and using derogatory words. RBI should take action.,threats_harassment,curated_benchmark_augmented
+Extremely high interest rates and hidden insurance charges added without consent. Check before taking loan.,unexpected_charges,curated_benchmark_augmented
+Loan shows approved and active since 4 days but money has not been credited to bank account.,disbursement_failure,curated_benchmark
+Average app for loans. Really frustrated.,neutral_uninformative,curated_benchmark_augmented
+Urgent attention required: Loan closed fully last month but no NOC or loan closure certificate issued yet.,repayment_dispute,curated_benchmark_augmented
+Urgent attention required: Extremely high interest rates and hidden insurance charges added without consent.,unexpected_charges,curated_benchmark_augmented

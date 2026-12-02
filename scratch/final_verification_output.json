@@ -1,0 +1,138 @@
+{
+  "dbVerification": {
+    "configuredPath": "C:\\Users\\Samarthsm\\OneDrive\\Documents\\Desktop\\LoanGuard-AI\\data\\loanguard.db",
+    "existsOnDisk": true,
+    "sizeBytes": 3112960,
+    "sizeFormatted": "2.97 MB"
+  },
+  "records": {
+    "totalUsers": 4,
+    "usersSample": [
+      {
+        "id": "usr_d90cd9ad-7e57-4140-98b8-4445ab325cd9",
+        "first_name": "Ananya",
+        "last_name": "Deshmukh",
+        "email": "borrower2_1795427635773@vertexsecurity.org",
+        "age": null,
+        "occupation": null,
+        "created_at": "2026-11-23T09:53:55.819Z"
+      },
+      {
+        "id": "usr_e8dbed3c-1d5a-4fad-a71c-474d08e2a4a9",
+        "first_name": "Vikram",
+        "last_name": "Aditya",
+        "email": "borrower_1795427774378@vertexsecurity.org",
+        "age": 26,
+        "occupation": "Software Engineer",
+        "created_at": "2026-11-23T09:56:14.473Z"
+      },
+      {
+        "id": "usr_fa755d56-8e5e-435b-8684-10037a3ba60d",
+        "first_name": "Ananya",
+        "last_name": "Deshmukh",
+        "email": "borrower2_1795427774669@vertexsecurity.org",
+        "age": null,
+        "occupation": null,
+        "created_at": "2026-11-23T09:56:14.721Z"
+      }
+    ],
+    "totalStudentLoans": 4,
+    "studentLoansSample": [
+      {
+        "id": "STU-30572996",
+        "applicant_name": "Vikram Aditya",
+        "college": "National Institute of Technology Karnataka",
+        "course_name": "B.Tech Computer Science",
+        "requested_amount": 500000,
+        "status": "Enquiry Submitted",
+        "user_id": "usr_e8dbed3c-1d5a-4fad-a71c-474d08e2a4a9",
+        "created_at": "2026-11-23T09:56:14.578Z"
+      },
+      {
+        "id": "STU-3C00C44C",
+        "applicant_name": "Test Student",
+        "college": "IIT Delhi",
+        "course_name": "Computer Science",
+        "requested_amount": 200000,
+        "status": "Enquiry Submitted",
+        "user_id": "guest-user",
+        "created_at": "2026-11-23T09:07:41.496Z"
+      },
+      {
+        "id": "STU-7913D411",
+        "applicant_name": "Samarth Sandeep Malagali",
+        "college": "anjuman institute of technology and management",
+        "course_name": "cse",
+        "requested_amount": 150000,
+        "status": "Enquiry Submitted",
+        "user_id": "guest-user",
+        "created_at": "2026-11-23T09:18:39.201Z"
+      }
+    ]
+  },
+  "tableAudit": {
+    "legacyStudentRequestsCount": 4,
+    "loanApplicationsCount": 6,
+    "dedicatedStudentLoanApplicationsCount": 4,
+    "dedicatedPersonalLoanApplicationsCount": 1,
+    "sourceOfTruthStrategy": "Synchronized dual-write: dedicated tables (student_loan_applications / personal_loan_applications) act as the authoritative domain store for user dashboards, while loan_applications preserves cross-cutting historical records without deleting data."
+  },
+  "kreditBee": {
+    "brandName": "KreditBee",
+    "operatingCompanyLSP": "Finnovation Tech Solutions Pvt Ltd",
+    "legalBalanceSheetLender": "Krazybee Services Private Limited",
+    "registrationNumber": "N-14.03282",
+    "officialWebsite": "https://www.kreditbee.in",
+    "coLendersCount": 18,
+    "sampleCoLenders": [
+      "Poonawalla Fincorp Limited",
+      "Vivriti Capital Limited",
+      "Northern Arc Capital Limited",
+      "InCred Financial Services Limited"
+    ],
+    "adityaBirlaIsolatedAsPartner": true,
+    "status": "VERIFIED_REGULATED_ENTITY"
+  },
+  "unknownAppGuard": {
+    "appName": "RandomUnknownApp2026",
+    "legalLenderReturned": "Lender identity could not be independently verified.",
+    "exactWordingMatched": true,
+    "riskClassification": "CAUTION",
+    "labeledAsProvenFraudulent": false
+  },
+  "cibilCompliance": {
+    "fabricatesCibilScore": false
+  },
+  "redirectLinks": [
+    {
+      "app": "KreditBee",
+      "expected": "https://www.kreditbee.in",
+      "actual": "https://www.kreditbee.in",
+      "verified": true
+    },
+    {
+      "app": "Navi",
+      "expected": "https://navi.com",
+      "actual": "https://navi.com",
+      "verified": true
+    },
+    {
+      "app": "Fibe",
+      "expected": "https://www.fibe.in",
+      "actual": "https://www.fibe.in",
+      "verified": true
+    },
+    {
+      "app": "CASHe",
+      "expected": "https://www.cashe.co.in",
+      "actual": "https://www.cashe.co.in",
+      "verified": true
+    },
+    {
+      "app": "Moneyview",
+      "expected": "https://moneyview.in",
+      "actual": "https://moneyview.in",
+      "verified": true
+    }
+  ]
+}

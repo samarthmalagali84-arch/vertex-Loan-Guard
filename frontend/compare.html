@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Loans — VERTEX</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="dark">
+    <header class="navbar-wrapper">
+      <div class="container navbar">
+        <a href="index.html" class="brand-logo">
+          <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+          <div class="brand-text-wrap">
+            <span class="brand-name">VERTEX</span>
+            <span class="brand-tagline">DEALS WITH SCAMS</span>
+          </div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="scan.html" class="nav-link">Scan App</a>
+          <a href="lenders.html" class="nav-link">Lenders</a>
+          <a href="trust.html" class="nav-link">Trust Center</a>
+          <a href="student.html" class="nav-link">Student Assist</a>
+          <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+          <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell container" style="max-width: 1100px; padding: 48px 24px 80px;">
+        <div class="page-header" style="text-align: center; margin-bottom: 36px;">
+            <div class="hero-badge" style="margin-bottom: 12px;">
+                <span class="hero-badge-dot"></span>
+                TRANSPARENCY BENCHMARK
+            </div>
+            <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 12px;">Compare Potential <span class="gradient-text">Loan Options</span></h1>
+            <p class="hero-description" style="max-width: 680px; margin: 0 auto; color: var(--text-secondary);">Do NOT simply accept the first offer. Compare certified interest rates, fees, and regulatory credentials before committing.</p>
+        </div>
+        
+        <div class="content-card" style="background: var(--bg-card); border: 1px solid var(--border-purple); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-card); overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left; min-width: 600px;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border-purple); color: var(--vertex-lime);">
+                        <th style="padding: 1rem 0.8rem;">Partner</th>
+                        <th style="padding: 1rem 0.8rem;">Actual Lender</th>
+                        <th style="padding: 1rem 0.8rem;">APR Range</th>
+                        <th style="padding: 1rem 0.8rem;">Pros</th>
+                        <th style="padding: 1rem 0.8rem;">Cons</th>
+                    </tr>
+                </thead>
+                <tbody id="compareTableBody">
+                    <tr><td colspan="5" style="padding:1.5rem; text-align:center; color:var(--text-secondary);">Loading comparison data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer-wrap">
+      <div class="container">
+        <div class="footer-disclaimer-box">
+          <strong>VERTEX REGULATORY DISCLAIMER:</strong> VERTEX is an independent technology prototype designed to help users understand digital lending risks, verify lender information and compare potential lending options. VERTEX is not itself an RBI-regulated lender and does not guarantee loan approval. Final loan approval, pricing, eligibility, documentation and disbursement are determined by the applicable lender.
+        </div>
+        <div class="footer-bottom-row">
+          <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+          <div class="footer-bottom-links">
+            <a href="trust.html">Trust Center</a>
+            <a href="lenders.html">Lenders</a>
+            <a href="student.html">Student Assist</a>
+            <a href="emergency.html">Emergency Help</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+        async function loadComparisons() {
+            try {
+                const response = await fetch('/api/partners/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await response.json();
+                const tbody = document.getElementById('compareTableBody');
+                
+                if (data.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="padding:1.5rem; text-align:center; color:var(--text-secondary);">No data available</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = data.map(p => `
+                    <tr style="border-bottom: 1px solid var(--border-subtle);">
+                        <td style="padding: 1rem 0.8rem;"><strong>${p.partner_name}</strong> <br> <span class="badge ${p.regulatory_status === 'VERIFIED' ? 'success' : 'warning'}">${p.regulatory_status}</span></td>
+                        <td style="padding: 1rem 0.8rem; color:#e2e8f0;">${p.actual_lender}</td>
+                        <td style="padding: 1rem 0.8rem; font-weight:700; color:var(--vertex-lime);">${p.apr_min}% - ${p.apr_max}%</td>
+                        <td style="padding: 1rem 0.8rem; font-size:0.88rem; color:var(--vertex-lime);">${p.pros ? JSON.parse(p.pros).join('<br>') : ''}</td>
+                        <td style="padding: 1rem 0.8rem; font-size:0.88rem; color:#ef4444;">${p.cons ? JSON.parse(p.cons).join('<br>') : ''}</td>
+                    </tr>
+                `).join('');
+            } catch(e) {
+                document.getElementById('compareTableBody').innerHTML = '<tr><td colspan="5" style="padding:1.5rem; text-align:center; color:#ef4444;">Backend unavailable</td></tr>';
+            }
+        }
+        loadComparisons();
+    </script>
+    <script src="js/theme.js"></script>
+    <script src="js/scamscope-chat.js?v=20261002-2"></script>
+</body>
+</html>

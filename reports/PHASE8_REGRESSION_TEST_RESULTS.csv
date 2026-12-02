@@ -1,0 +1,3 @@
+component,endpoint,status,details
+"Message Scanner","POST /api/messages/scan","PASSED","Risk Band: HIGH_RISK, Score: 98, Classification: HIGH_RISK_SCAM_EXTORTION"
+"Backend Health & DB","GET /api/health","PASSED","DB: connected, Provider: gemini"

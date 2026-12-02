@@ -1,0 +1,12 @@
+# LoanGuard AI — Python Machine Learning & Detection Engine Dependencies
+numpy>=2.0.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+scipy>=1.10.0
+joblib>=1.4.0
+kaggle>=1.6.0
+fastapi>=0.110.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+requests>=2.31.0
+groq>=1.0.0

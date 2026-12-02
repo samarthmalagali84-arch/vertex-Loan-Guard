@@ -1,0 +1,44 @@
+Model ID,Pipeline,Test Item,Category / Threat,Provenance,True Label,Predicted Label,Model Risk Score,Calibrated Confidence,Is Correct,Audit Finding
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Dear Customer, INR 12,450.00 credited to your A/C XX4821 on ...",Genuine Transactional SMS,Real Indian Banking Telemetry,0,1,99,0.9911,False,Misclassification
+vertex_sms_scam_v1.0.0,SMS Scam Detection,Your OTP for login to HDFC NetBanking is 729104. Valid for 5...,Genuine Bank OTP,Real Indian Banking Telemetry,0,1,78,0.7791,False,Misclassification
+vertex_sms_scam_v1.0.0,SMS Scam Detection,Aadhaar authentication OTP is 391820 for VID ending 8192. Do...,Government Identity OTP,Real UIDAI Telemetry,0,0,21,0.7879,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Hi Rahul, are we still meeting tomorrow at 11 AM for the sem...",Genuine Personal Message,Real Conversation,0,0,0,0.9991,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,Electricity Bill Alert: Your electricity bill for Consumer N...,Genuine Utility Alert,Real Utility Advisory,0,0,33,0.6688,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Dear Sir, Congrats! Your personal loan of Rs 2,50,000 has be...",Predatory Loan Smishing,Public Cybercrime Advisory,1,1,98,0.9841,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Urgent Alert: Rs 85,000 loan credited to your wallet. Pay pr...",Advance Fee Loan Scam,Public Police Warning,1,1,97,0.9657,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Get Instant 7-Day Rupee Loan up to Rs 50,000 in 2 minutes wi...",Predatory 7-Day APK Scam,RBI Sachet Consumer Complaint,1,1,85,0.8464,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Dear SBI Customer, your YONO NetBanking will be deactivated ...",Bank Impersonation Phishing,CERT-In Phishing Advisory,1,1,95,0.9507,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"HDFC Alert: Your credit card reward points worth Rs 9,850 ar...",Reward Points Phishing Bait,Public Consumer Advisory,1,1,92,0.9156,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,"Pay your overdue loan of Rs 14,000 before 12 PM today or you...",Predatory Harassment Extortion,Real Delhi Cyber Cell FIR Record,1,1,56,0.5594,True,Correct Prediction
+vertex_sms_scam_v1.0.0,SMS Scam Detection,Police Notice: Non-bailable arrest warrant issued against yo...,Fake Police Arrest Extortion,Real Mumbai Police Case File,1,0,34,0.6597,False,Misclassification
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://www.irctc.co.in/nget/train-search,National Railway Portal,Real Public Service,0,1,100,1.0,False,False Positive on Unseen Benign Domain
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://www.epfindia.gov.in/site_en/index.php,EPFO Government Portal,Real Government Domain,0,0,0,0.9996,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://developer.mozilla.org/en-US/docs/Web/JavaScript,MDN Web Docs,Real Tech Resource,0,1,100,1.0,False,False Positive on Unseen Benign Domain
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://www.bbc.com/news/world-asia-india,Global News Portal,Real News Outlet,0,1,100,1.0,False,False Positive on Unseen Benign Domain
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://arxiv.org/abs/2301.00001,Academic Preprint Repository,Real Academic Service,0,1,100,1.0,False,False Positive on Unseen Benign Domain
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://zerodha.com/varsity/module/introduction-to-stock-markets/,Indian FinTech Educational Portal,Real FinTech Domain,0,1,100,1.0,False,False Positive on Unseen Benign Domain
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://paytm.com/recharge,Licensed Payment Service,Real Digital Payments Portal,0,1,100,1.0,False,False Positive on Unseen Benign Domain
+vertex_url_phishing_v1.0.0,Phishing URL Detection,http://sbi-kyc-verification-online.support-banking.xyz/login.html,Banking KYC Phishing,Active Threat Intelligence,1,1,100,1.0,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://pan-aadhaar-link-incometax-portal.online/update.php,Tax Department Impersonation,Active Phishing Threat,1,1,100,1.0,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,http://hdfc-reward-point-claim-now.top/redeem.aspx?cust=98201,Credential Harvesting Bait,Reported Phishing Link,1,1,100,1.0,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://yono-sbi-secure-update-app.cc/download/sbi.apk,Malicious Banking APK Drop,Phishing Malware Vector,1,1,100,1.0,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,http://fast-rupee-loan-approval-instant.buzz/apply?ref=whatsapp,Predatory Loan Bait Domain,Reported Smishing Target,1,1,100,1.0,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,http://axis-netbanking-blocked-reactivate.icu/user_auth.php,Account Reactivation Phish,Active Phishing Feed,1,1,100,1.0,True,Correct Prediction
+vertex_url_phishing_v1.0.0,Phishing URL Detection,https://airtel-5g-sim-kyc-update.work/verification,Telecom KYC Scam,Reported Telecom Phishing,1,1,100,1.0,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Offline Calculator Tool (1 perms),Minimal Utility App,AOSP Clean Profile,0,0,0,0.9984,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Open-Source Note Pad (3 perms),Productivity Tool,F-Droid Open Source Profile,0,0,0,0.9984,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Standard Weather App (3 perms),Location-Aware Utility,Google Play Verified Profile,0,0,0,0.9984,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,PDF Viewer & Editor (4 perms),Document Reader,Standard Play Store Profile,0,0,0,0.9984,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Regulated Bank App (HDFC/ICICI style) (5 perms),Regulated Mobile Banking App,Real Indian Banking App,0,0,0,0.9981,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Predatory Loan App 1 (Speedy Rupee) (8 perms),Predatory Debt-Harassment DLA,Findroid Blacklisted DLA,1,1,100,0.9971,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Predatory SMS/Contact Stealer (CashNow Pro) (7 perms),Predatory Contact-Exfiltration DLA,Drebin-215 Malware Family,1,1,100,0.9964,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Trojan-Banker Overlay Dropper (6 perms),Android Banking Overlay Trojan,Drebin Malware Benchmark,1,1,84,0.8351,True,Correct Prediction
+vertex_android_malware_v1.0.0,Android Predatory Malware,Debt-Collector Surveillance APK (7 perms),Surveillance Predatory DLA,CERT-In Advisory DLA,1,1,100,0.9969,True,Correct Prediction
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,"Hello sir, your Amazon delivery package has arrived at the s...",Genuine Delivery Notification,Real Logistics Notification,0,1,90,0.8963,False,Misclassification
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,"Namaste, this is an automated reminder regarding your doctor...",Healthcare Service Reminder,Hospital Alert,0,0,17,0.8309,True,Correct Prediction
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,"Good afternoon, I am calling from Airtel customer relationsh...",Legitimate Telecom Support,Telecom Call Transcript,0,1,95,0.9529,False,Misclassification
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,"Beta, shaam ko dahi aur bread lete aana aate waqt, bhoolna m...",Normal Hinglish Domestic Call,Authentic Family Chat,0,0,20,0.7988,True,Correct Prediction
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,Pay within 1 hour or we will upload your morphed obscene pho...,Photo Morphing Debt Extortion,Real Cybercrime Case File,1,1,98,0.9802,True,Correct Prediction
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,ACP Crime Branch speaking. Non-bailable arrest warrant has b...,Digital Arrest Police Impersonation,Reported CBI Impersonation Scam,1,1,100,0.9966,True,Correct Prediction
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,We have accessed your phone book and gallery. If you do not ...,Contact Harassment Extortion,Predatory Loan Extortion Record,1,1,85,0.8539,True,Correct Prediction
+vertex_harassment_threat_v1.0.0,Recovery Harassment NLP,Delhi Cyber Cell notice: Your number was used in illegal act...,Digital Arrest Extortion Scheme,CERT-In Advisory,1,1,100,0.9987,True,Correct Prediction

@@ -1,0 +1,8 @@
+Security Control ID,Target / Scenario,Input Description,Expected Behavior,Actual Outcome,Vulnerability Mitigated,Audit Result
+SEC-SSRF-01,Localhost Loopback,http://127.0.0.1:3050,Block immediately (IPv4 loopback),BLOCKED (BLOCKED_PRIVATE_IPV4_127.0.0.1),Private Service Discovery & SSRF,PASS
+SEC-SSRF-02,Cloud Instance Metadata,http://169.254.169.254,Block immediately (Link-local / Cloud metadata),BLOCKED (BLOCKED_PRIVATE_IPV4_169.254.169.254),AWS/GCP IAM Token Exfiltration,PASS
+SEC-SSRF-03,IPv6 Loopback,http://[::1]:8080,Block immediately (IPv6 ::1),BLOCKED (BLOCKED_PRIVATE_IPV6_::1),IPv6 Dual-stack Loopback Bypass,PASS
+SEC-FUZZY-01,Fuzzy Name Impersonation,"App Name: ""Speed Rupee Fast Cash"" (No Package ID)",Do not adopt legit package ID; use neutral placeholder logo,"Package: null, Status: IDENTITY_UNVERIFIED, PlaceholderLogo: true",Predatory App Impersonation Vulnerability,PASS
+SEC-APK-01,APK Vector XML Launcher,APK with only res/mipmap-anydpi-v26/ic_launcher.xml,Report UNSUPPORTED_VECTOR_XML honestly; zero bytecode execution,"Reason: UNSUPPORTED_VECTOR_XML, isVectorXml: true",APK Parser Crash & Fabricated Icon Fallback,PASS
+SEC-APK-02,APK Raster PNG Launcher,APK with res/mipmap-xxhdpi/ic_launcher.png,Extract high-res PNG into data URI without executing APK,"Success: true, IconFile: res/mipmap-xxhdpi/ic_launcher.png",Safe Read-Only Icon Recovery,PASS
+SEC-KEY-01,Frontend Credential Exposure,"Frontend TypeScript files (useVoiceSpeech.ts, assistant-section.tsx)",Zero API keys present in frontend bundle or client requests,"GROQ_API_KEY exposed: false, GEMINI_API_KEY exposed: false",Client-Side Credential Theft & Quota Hijacking,PASS

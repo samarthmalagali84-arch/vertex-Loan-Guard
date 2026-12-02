@@ -1,0 +1,156 @@
+{
+  "manifest_version": "3.0.0",
+  "last_updated": "2026-11-22T15:05:52.963351+00:00",
+  "datasets": {
+    "authentic_indian_sms_corpus": {
+      "dataset_id": "authentic_indian_sms_v1",
+      "name": "Authentic Indian Telecom SMS Scam & Spam Collection",
+      "provenance_type": "authentic_external_dataset",
+      "is_synthetic": false,
+      "sources": [
+        "https://huggingface.co/datasets/anmolshrivastav/scam-ham-india",
+        "https://github.com/junioralive/india-spam-sms-classification"
+      ],
+      "licenses": [
+        "Apache-2.0",
+        "MIT"
+      ],
+      "record_count": 2251,
+      "intended_use": "Training and evaluating real-world Indian telecom spam, phishing, financial marketing, and ham messages.",
+      "limitations": "Collected from telecom mobile inboxes; general spam exceeds specialized recovery extortion texts."
+    },
+    "audited_synthetic_sms_corpus": {
+      "dataset_id": "audited_synthetic_sms_v1",
+      "name": "Audited Synthetic Indian Financial Scam Corpus (Ridham115)",
+      "provenance_type": "audited_synthetic_academic_corpus",
+      "is_synthetic": true,
+      "sources": [
+        "https://huggingface.co/datasets/Ridham115/indian-scam-sms-synthetic-audited"
+      ],
+      "licenses": [
+        "CC BY 4.0"
+      ],
+      "record_count": 1580,
+      "intended_use": "Evaluating regional linguistic styles (Hinglish, Bengali, Telugu, Tamil) and hard negative patterns for advance fee scams, fake KYC, and fake bank OTPs.",
+      "limitations": "Synthetic generated text audited for label noise; must be evaluated separately from authentic real-world telemetry."
+    },
+    "curated_seed_test_fixtures": {
+      "dataset_id": "curated_seed_fixtures_v1",
+      "name": "Curated Predatory Lending Incident Test Fixtures",
+      "provenance_type": "curated_seed_test_fixture",
+      "is_synthetic": true,
+      "sources": [
+        "ScamScope Forensic Test Suite based on RBI Sachet & Cyber Crime advisories"
+      ],
+      "licenses": [
+        "Internal Research & Audit"
+      ],
+      "record_count": 59,
+      "intended_use": "Ensuring deterministic rule and classifier regression coverage on severe extortion, photo blackmail, and predatory fees.",
+      "limitations": "Small curated corpus; used as regression test fixtures and regex validation baseline."
+    },
+    "unified_labeled_threat_corpus": {
+      "dataset_id": "unified_threat_corpus_v2",
+      "name": "Unified Labeled Threat & SMS Scam Corpus",
+      "provenance_type": "multi_provenance_tagged",
+      "record_count": 3889,
+      "intended_use": "Comparative multi-class model training with strict provenance tracking."
+    },
+    "authoritative_regulatory_advisories": {
+      "dataset_id": "rbi_sachet_advisories_v1",
+      "name": "Official RBI, PIB & Sachet Digital Lending Advisories",
+      "provenance_type": "authoritative_regulatory_notice",
+      "is_synthetic": false,
+      "sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=50840",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=1888127",
+        "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12382&Mode=0"
+      ],
+      "licenses": [
+        "Government of India Open Data / Public Domain"
+      ],
+      "record_count": 3,
+      "intended_use": "Authoritative ground-truth reference for regulatory violations, DLA requirements, and banned practices."
+    },
+    "uci_sms_spam_corpus": {
+      "dataset_id": "uci_sms_spam_v1",
+      "name": "UCI SMS Spam Collection Benchmark",
+      "provenance_type": "authentic_external_benchmark",
+      "is_synthetic": false,
+      "sources": [
+        "https://archive.ics.uci.edu/dataset/228/sms+spam+collection"
+      ],
+      "licenses": [
+        "CC BY 4.0"
+      ],
+      "record_count": 5147,
+      "intended_use": "Baseline SMS spam classification benchmark."
+    },
+    "caller_threat_intelligence": {
+      "dataset_id": "caller_threat_intelligence_v1",
+      "name": "Privacy-Conscious Caller Threat Intelligence Test Registry",
+      "provenance_type": "curated_seed_test_fixture",
+      "is_synthetic": true,
+      "record_count": 6,
+      "intended_use": "Testing phone number normalization, SHA-256 hashing, and single-report safeguards."
+    },
+    "social_consumer_complaints": {
+      "dataset_id": "social_consumer_complaints_v1",
+      "name": "Social Media & Public Grievance Complaint Test Registry",
+      "provenance_type": "curated_seed_test_fixture",
+      "is_synthetic": true,
+      "record_count": 3,
+      "intended_use": "Testing complaint category mapping and grievance dispute workflows."
+    },
+    "findroid_bd_400": {
+      "dataset_id": "findroid_bd_400_v1",
+      "name": "FinDroid-BD-400 Android FinTech and Banking-Trojan Dataset",
+      "provenance_type": "third_party_real_android_benchmark",
+      "is_synthetic": false,
+      "sources": [
+        "Local attached archive: findroid-bd-400-master.zip"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "record_count": 311,
+      "intended_use": "Training and evaluation of static Android fintech/malware security features.",
+      "limitations": "Research corpus; the release manifest explicitly notes simulated artifact hashes. It is not evidence of lending fraud.",
+      "processed_file": "android_security/findroid_bd_400.csv"
+    },
+    "killerloanapps_tracker": {
+      "dataset_id": "killerloanapps_tracker_v2026",
+      "name": "KillerLoanApps Multi-Jurisdiction Storefront Risk-Signal Tracker",
+      "provenance_type": "third_party_historical_and_live_storefront_signals",
+      "is_synthetic": false,
+      "sources": [
+        "Local attached archive: killerloanapps-main.zip"
+      ],
+      "licenses": [
+        "Not disclosed in attached archive"
+      ],
+      "record_count": 1476,
+      "intended_use": "Historical and live evidence review for app-listing metadata and permission-risk signals.",
+      "limitations": "Risk signals are not fraud verdicts. Storefront listing reports, risk scores, and historical deletions do not prove fraud, harassment, or illegal conduct. Treat all outputs as exposure evidence requiring corroboration.",
+      "processed_file": "app_risk_signals/killerloanapps_storefront_signals.csv"
+    },
+    "mh_100k_android_malware": {
+      "dataset_id": "mh_100k_android_malware_v1",
+      "name": "MH-100K Android Malware Historical Benchmark",
+      "provenance_type": "third_party_historical_android_malware_benchmark",
+      "is_synthetic": false,
+      "sources": [
+        "Local attached archive: MH-100K-dataset.zip",
+        "AndroZoo",
+        "VirusTotal metadata"
+      ],
+      "licenses": [
+        "CC BY 4.0"
+      ],
+      "record_count": 101975,
+      "intended_use": "Historical Android malware feature and benchmark research.",
+      "limitations": "Historical samples span 2010-2022 and do not identify loan-app fraud or lending misconduct.",
+      "processed_file": "android_security/mh_100k_labels.csv"
+    }
+  }
+}

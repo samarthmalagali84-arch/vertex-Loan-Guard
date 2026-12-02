@@ -1,0 +1,11 @@
+dataset_id,dataset_name,total_records,duplicate_records,duplicate_percentage,dedup_method
+uci_sms,UCI SMS Spam Collection,5572,403,7.23%,Normalized string matching on text
+phishtank,PhishTank Valid Phishing Feed,42758,0,0.00%,Exact row vector match across 8 columns
+drebin_215,Drebin-215 Android Malware Features,15036,7775,51.71%,Exact row vector match across 216 columns
+findroid_db,Findroid BD-400 Database,15016,0,0.0%,Relational SQLite schema with primary keys
+findroid_csv,Findroid BD-400 CSV Release,311,0,0.00%,Exact row vector match across 307 columns
+tuandromd,TUANDROMD Permissions Dataset,4465,3802,85.15%,Exact row vector match across 242 columns
+android_permissions_malware,Android Permissions Malware CSV,6000,2793,46.55%,Exact row vector match across 27 columns
+rbi_dla_registry,RBI Digital Lending Apps Master Registry,2930,0,0.0%,Authoritative JSON dictionary by unique entity ID
+rbi_sachet_alerts,RBI Sachet Public Alerts,5,0,0.0%,Authoritative JSON dictionary by unique entity ID
+indian_cyber_scam,Indian Cyber Scam & Extortion Corpus,10000,378,3.78%,Exact row vector match across 8 columns

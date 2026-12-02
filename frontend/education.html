@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education Finance — VERTEX</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <style>
+    .page-shell{max-width:1180px;margin:auto;padding:56px 24px 80px}.page-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:24px}.content-card{background:var(--bg-card);border:1px solid var(--border-purple);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-card)}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font-size:.88rem;font-weight:700;color:#e2e8f0}.field input,.field select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.04);color:#fff}.check-row{display:flex!important;flex-direction:row!important;gap:10px;color:var(--text-secondary);font-size:.84rem}.check-row input{width:auto}.partner-card{border:1px solid var(--border-subtle);border-radius:14px;padding:18px;background:rgba(255,255,255,.025);margin-top:14px}.page-header{margin-bottom:28px}@media(max-width:860px){.page-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="navbar-wrapper">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/vertex-symbol.png" alt="Vertex Logo" class="brand-symbol">
+        <div class="brand-text-wrap">
+          <span class="brand-name">VERTEX</span>
+          <span class="brand-tagline">DEALS WITH SCAMS</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="scan.html" class="nav-link">Scan App</a>
+        <a href="lenders.html" class="nav-link">Lenders</a>
+        <a href="trust.html" class="nav-link">Trust Center</a>
+        <a href="student.html" class="nav-link">Student Assist</a>
+        <a href="emergency.html" class="nav-link nav-link-emergency">🚨 Emergency Help</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="scan.html" class="btn-primary btn-sm">Scan App</a>
+        <button class="mobile-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-header">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>HIGHER-EDUCATION FINANCE</div>
+      <h1 style="font-size:2.5rem;margin:12px 0">Education <span class="gradient-text">Finance</span></h1>
+      <p class="hero-description">Plan an education loan through evidence-based partner comparison. VERTEX does not issue loans or approve applications.</p>
+    </div>
+    <div class="page-grid">
+      <section class="content-card">
+        <form id="eduForm" class="form-grid">
+          <div class="field full"><label for="eduName">Applicant Name</label><input id="eduName" required></div>
+          <div class="field"><label for="eduCourse">Course Name</label><input id="eduCourse" required></div>
+          <div class="field"><label for="eduInst">Institution Name</label><input id="eduInst" required></div>
+          <div class="field"><label for="eduAmount">Amount Required (₹)</label><input id="eduAmount" type="number" min="50000" required></div>
+          <div class="field"><label for="eduScore">Credit Score Range</label><select id="eduScore"><option value="">Unknown / not checked</option><option value="650">650–699</option><option value="700">700–749</option><option value="750">750–799</option><option value="800">800+</option></select></div>
+          <div class="field full check-row"><input id="eduConsent" type="checkbox" required><label for="eduConsent">I confirm this is a demo application and consent to saving it locally.</label></div>
+          <div class="field full"><button class="btn-primary" type="submit" style="width:100%">Save Application & Find Partners</button></div>
+        </form>
+        <div id="eduResult" style="display:none;margin-top:20px"></div>
+      </section>
+      <aside class="content-card">
+        <h3>Before Applying</h3>
+        <div class="partner-card"><strong>Check the Key Fact Statement</strong><p style="font-size:.84rem;color:var(--text-secondary);margin-top:6px">Review APR, processing fees, moratorium interest, late penalties and prepayment terms.</p></div>
+        <div class="partner-card"><strong>Verify the actual lender</strong><p style="font-size:.84rem;color:var(--text-secondary);margin-top:6px">Confirm the NBFC or bank, app partnership and grievance officer through official sources.</p></div>
+        <div class="partner-card"><strong>Protect documents</strong><p style="font-size:.84rem;color:var(--text-secondary);margin-top:6px">Do not share KYC, OTPs or bank credentials during a prototype submission.</p></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer-wrap">
+    <div class="container">
+      <div class="footer-disclaimer-box">
+        <strong>VERTEX REGULATORY DISCLAIMER:</strong> Education-finance guidance is not a loan offer. VERTEX is an independent technology prototype and not an RBI-regulated lender.
+      </div>
+      <div class="footer-bottom-row">
+        <span>© 2026 VERTEX Technologies Inc. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="trust.html">Trust Center</a>
+          <a href="lenders.html">Lenders</a>
+          <a href="student.html">Student Assist</a>
+          <a href="emergency.html">Emergency Help</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('eduForm').addEventListener('submit', async e=>{
+      e.preventDefault();
+      const payload={applicantName:eduName.value,creditScore:eduScore.value,amount:eduAmount.value,courseName:eduCourse.value,institutionName:eduInst.value,purpose:'Education',partnerName:'Education finance partner search',actualLender:'To be verified by applicant',consent:eduConsent.checked};
+      const res=await fetch('/api/partners/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data=await res.json();
+      const out=document.getElementById('eduResult');
+      out.style.display='block';
+      if(!res.ok){out.innerHTML=`<p style="color:var(--status-danger)">${data.error||'Submission failed'}</p>`;return;}
+      out.innerHTML=`<div class="partner-card"><h3>Application Saved</h3><p style="margin-top:8px"><strong>Reference:</strong> ${data.applicationId}</p><p><strong>Status:</strong> ${data.status}</p><p style="color:var(--text-secondary);font-size:.84rem;margin-top:10px">Stored locally in the VERTEX database. No loan is issued or approved.</p></div>`;
+    });
+  </script>
+  <script src="js/theme.js"></script>
+  <script src="js/scamscope-chat.js?v=20261122"></script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<USER_REQUEST>
+# VERTEX — BACKEND RESTORATION, CORRECT LENDER IDENTIFICATION AND UI CORRECTION
+
+Act as a senior full-stack engineer, backend architect, database engineer and financial technology specialist.
+
+I have an existing project named VERTEX — Deals With Scams.
+
+I have an older working backend and a newly modified frontend UI.
+
+MY MOST IMPORTANT REQUIREMENT:
+
+USE THE OLD WORKING BACKEND LOGIC AND OLD DATA-SOURCE INTEGRATIONS.
+
+USE THE NEW UI ONLY AS THE FRONTEND DESIGN.
+
+DO NOT REBUILD THE SCANNER, LENDER VERIFICATION ENGINE OR RISK ASSESSMENT ENGINE FROM SCRATCH.
+
+Do not replace working backend functionality with dummy data, static JSON, hardcoded results or randomly generated information.
+
+# PART 1 — INSPECT AND RESTORE THE OLD BACKEND
+
+Before changing anything:
+
+1. Inspect the complete project.
+2. Locate the previous backend implementation.
+3. Inspect the previous API endpoints.
+4. Inspect the previous lender verification service.
+5. Inspect the previous application identification logic.
+6. Inspect the previous risk assessment engine.
+7. Inspect the lender matching and partner verification logic.
+8. Inspect the previous database and its existing records.
+9. Inspect existing configuration and environment variables.
+10. Identify which modules are working and which are broken.
+
+Preserve the old working backend.
+
+Reuse its existing:
+- Node.js and Express services.
+- SQLite database.
+- Scanner functionality.
+- Risk assessment engine.
+- Lender verification logic.
+- Partner matching.
+- Research and evidence retrieval.
+- Reports and admin functionality.
+- Existing API endpoints.
+
+Connect the new React UI to those existing services.
+
+Do not create a second database unnecessarily.
+
+Do not delete old database records.
+
+If the old backend is missing from the current project directory, STOP and report exactly what is missing. Do not silently invent a replacement backend.
+
+# PART 2 — FIX KREDITBEE AND LENDER IDENTIFICATION
+
+This is a critical bug.
+
+I scanned KreditBee, but the application returned Aditya Birla as the lender and provided an unrelated lender link.
+
+Investigate and fix the root cause.
+
+Create an accurate identity-resolution process.
+
+For every scanned application, identify separately:
+
+1. Actual application brand.
+2. Official application logo.
+3. Application package name.
+4. Google Play Store identity.
+5. Official website.
+6. Legal company operating the application.
+7. Actual lending bank or NBFC.
+8. Other disclosed lending partners.
+9. Verification evidence.
+
+Never confuse:
+- Brand name.
+- Application owner.
+- Loan service provider.
+- Actual regulated lender.
+- Lending partner.
+
+KreditBee must not automatically be matched with Aditya Birla.
+
+Only show Aditya Birla or any other company if an actual relationship with the particular application and loan offer is supported by reliable evidence.
+
+Use exact application identifiers, package names, official disclosures and source verification.
+
+Do not match lenders based only on similar company names, generic search results or keywords.
+
+If the actual lender cannot be confirmed, show:
+
+"Lender identity could not be independently verified."
+
+Do not invent lender names.
+
+# PART 3 — OFFICIAL APP LOGO AND COMPANY INFORMATION
+
+Whenever someone scans an application, show its actual identity.
+
+Display:
+
+- Official app logo.
+- App name.
+- Company name.
+- Legal lending entity.
+- Lending partners.
+- Official website.
+- Official Play Store listing.
+- Verification status.
+
+Logo retrieval priority:
+
+1. Verified official application-store listing.
+2. Official company website.
+3. Verified official company media source.
+
+Do not use unrelated logos, AI-generated logos or logos belonging to similarly named companies.
+
+If an official logo cannot be verified, display a neutral placeholder.
+
+Never use an unverified image as an official logo.
+
+The scanned app name and displayed logo must belong to the same identified application.
+
+# PART 4 — SCANNER SEPARATION
+
+My current application has incorrectly combined different scanning features.
+
+Separate them into four independent modules with their own navigation items, pages, components, API calls and result dashboards.
+
+A. LOAN APPLICATION SCANNER
+
+Purpose:
+Identify fake, suspicious and legitimate loan applications.
+
+Input:
+- Application name.
+- Play Store URL.
+- Application website.
+- Package name where available.
+
+Output:
+- Official app logo.
+- Application identity.
+- Legal lender.
+- Lending partners.
+- RBI verification.
+- Risk score.
+- Risk bar graph.
+- Suspicious indicators.
+- Financial transparency.
+- Official application link.
+- Safety recommendation.
+
+B. WHATSAPP AND SMS MESSAGE SCANNER
+
+Create a completely separate page.
+
+Allow:
+- Paste WhatsApp message.
+- Paste SMS.
+- Upload screenshot.
+- Upload supported message export.
+
+Analyse:
+- Fake loan offers.
+- Fraudulent payment links.
+- Threats.
+- Harassment.
+- Blackmail.
+- Fake recovery agents.
+- OTP requests.
+- Phishing.
+
+Show highlighted suspicious text, risk classification and solutions.
+
+Do not automatically access private WhatsApp messages.
+
+C. APK SECURITY SCANNER
+
+Create another independent page.
+
+Allow users to upload APK files.
+
+Analyse:
+- Permissions.
+- Suspicious URLs.
+- Package information.
+- Signing information.
+- Potential malware indicators.
+- Contacts and SMS access.
+- Location access.
+- Background activity indicators.
+
+Show the security report and suggested actions.
+
+Use isolated file analysis. Never execute untrusted APK files on the main server.
+
+D. FAKE CALL AND HARASSMENT DETECTOR
+
+Create a separate page.
+
+Allow users to:
+- Enter phone number.
+- Describe suspicious calls.
+- Upload call screenshots.
+- Voluntarily provide legally obtained call evidence.
+
+Analyse:
+- Fake loan approval calls.
+- Fraudulent recovery calls.
+- Threatening calls.
+- Abusive calls.
+- Impersonation.
+- Repeated harassment.
+
+Show risk indicators, recommendations and official reporting links.
+
+Do not combine these four scanners into one page or one result component.
+
+# PART 5 — SIGNUP AND LOGIN
+
+Rebuild authentication using the real backend database.
+
+SIGNUP PAGE:
+
+Collect:
+
+1. First name.
+2. Middle name (optional).
+3. Last name.
+4. Email address.
+5. Mobile number.
+6. Age.
+7. Occupation.
+8. Password.
+9. Confirm password.
+
+Add:
+- Input validation.
+- Email verification.
+- Mobile verification only when an OTP service is configured.
+- Password strength indicator.
+- Password confirmation.
+- Duplicate account detection.
+- Terms and privacy consent.
+
+LOGIN PAGE:
+
+Only require:
+- Email address.
+- Password.
+
+Add:
+- Forgot password.
+- Secure logout.
+- Session handling.
+- Remember-me functionality only with secure token handling.
+
+Store user profiles in the existing SQL database.
+
+Never store plaintext passwords.
+
+Do not ask for unnecessary information during login.
+
+Do not automatically create fake user accounts.
+
+# PART 6 — REAL USER DATA STORAGE
+
+I want to know exactly where all submitted loan information is stored.
+
+Inspect the actual database.
+
+Identify and document:
+
+- Database file path.
+- Database table names.
+- User profile records.
+- Student loan application records.
+- Personal loan enquiry records.
+- Uploaded document storage.
+- Scan history.
+- Reports.
+- Authentication records.
+
+Create or repair the following database tables if they do not already exist:
+
+users
+student_loan_applications
+personal_loan_applications
+scans
+scan_evidence
+lenders
+fraud_reports
+
+Use proper relationships and foreign keys.
+
+Every private application must be associated with the authenticated user.
+
+Never trust a user ID supplied by the frontend.
+
+Get the user ID from the authenticated session.
+
+Make sure:
+- Data survives browser refresh.
+- Data survives backend restart.
+- Users see their own submitted information.
+- Other users cannot access their records.
+- Sensitive data is protected.
+- Unnecessary information is not collected.
+- Passwords are hashed.
+- User data can be exported or deleted according to the application's privacy policy.
+
+Do not use localStorage or hardcoded JavaScript arrays as the main storage for loan applications.
+
+# PART 7 — MY LOAN APPLICATIONS DASHBOARD
+
+Create a section called:
+
+"My Applications"
+
+Separate it into:
+
+1. Student Loan Applications.
+2. Personal Loan Applications.
+
+For each application display:
+- Application reference.
+- Requested amount.
+- Submission date.
+- Current status.
+- Lender options.
+- Verification information.
+- Application details.
+
+Allow users to view their submitted information.
+
+If an application is only an enquiry, label it "Enquiry Submitted", not "Loan Applied" or "Approved".
+
+Only show genuine statuses returned by the backend.
+
+# PART 8 — STUDENT LOAN AND PERSONAL LOAN MATCHING
+
+Restore the previous lender matching logic.
+
+Do not replace it with static lender names.
+
+Use actual lender eligibility information and verified sources.
+
+Show:
+- Lender name.
+- Actual lending company.
+- Official logo.
+- Eligibility conditions.
+- Loan amount range.
+- Interest rate.
+- APR.
+- Processing fees.
+- Repayment conditions.
+- Official application link.
+
+CIBIL checking must only happen through an authorized integration with explicit user consent.
+
+Never invent CIBIL scores.
+
+Never claim that a user is eligible without sufficient information.
+
+The final loan application must be completed directly through the verified lender's official platform.
+
+# PART 9 — UI DESIGN
+
+Preserve the newly modified VERTEX design.
+
+Do not redesign it unnecessarily.
+
+Make these corrections:
+- Separate the four scanners.
+- Display correct official app logos.
+- Show accurate lender identity.
+- Create proper signup and login pages.
+- Add My Applications.
+- Add My Account.
+- Improve scan result layout.
+- Remove irrelevant technical information.
+- Remove demo records and fake counters.
+- Remove unnecessary floating keyboard widgets.
+
+Do not expose:
+- Dataset names.
+- Programming details.
+- Internal APIs.
+- Database structure.
+- Debug logs.
+- Internal model information.
+
+These belong in protected developer/admin environments only.
+
+# PART 10 — TEST EVERYTHING
+
+Perform real integration tests.
+
+Test these cases:
+
+1. Scan KreditBee.
+2. Check whether its logo belongs to the actual application.
+3. Check its official website.
+4. Check its legal company information.
+5. Verify actual lending partners from reliable evidence.
+6. Ensure Aditya Birla is not returned without evidence.
+7. Scan another regulated loan application.
+8. Scan an unknown application.
+9. Test an unverified application.
+10. Test WhatsApp message scanning.
+11. Test APK scanning.
+12. Test fake call reporting.
+13. Register a new account.
+14. Log in with email and password.
+15. Submit a student loan enquiry.
+16. Restart the backend.
+17. Check whether the student loan record still exists.
+18. Log in as another user and verify that the first user's records are inaccessible.
+
+For every test, provide actual results.
+
+Do not mark a feature completed merely because its UI exists.
+
+# FINAL REQUIREMENT
+
+My objective is:
+
+OLD BACKEND + OLD WORKING LOGIC + OLD VERIFICATION SERVICES + NEW VERTEX UI.
+
+I do not want a newly invented demo backend.
+
+I do not want random lender matches.
+
+I do not want fake application logos.
+
+I do not want fake CIBIL scores.
+
+I do not want fake user records.
+
+I want a real, connected and reliable product.
+
+Complete the integration and provide a report showing exactly what was restored, changed, tested and where user data is stored.  # VERTEX DATABASE FORENSIC AUDIT
+
+Do not modify the database initially.
+
+Inspect the actual running project's backend and identify where user and loan information is stored.
+
+Report:
+
+1. Actual database engine.
+2. Exact database file location.
+3. Actual SQL table names.
+4. User registration storage.
+5. Student loan application storage.
+6. Personal loan enquiry storage.
+7. Scan result storage.
+8. Whether records persist after restart.
+9. Whether records are linked to authenticated user IDs.
+10. Whether any information is stored only in localStorage or sessionStorage.
+11. Whether any forms use hardcoded demo responses.
+12. Whether uploaded documents are stored and protected.
+13. Whether private information is accessible to other users.
+
+Inspect the existing code and database records. Do not guess.
+
+Then fix any missing persistent storage without deleting existing records.
+
+Create a database documentation file called VERTEX_DATABASE_REPORT.md.
+
+Include actual table names, database location, storage relationships, API endpoints and privacy protections.
+
+Never include real passwords, tokens, OTPs, private documents or personal user information in the report.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-23T14:54:48+05:30.
+
+The user's current state is as follows:
+Active Document: c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\backend\database\seed_rbi_lenders.js (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 6
+Other open documents:
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\backend\database\seed_rbi_dla.js.bak (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\backend\database\schema.sql (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\ml_engine\data\manifests\dataset_manifest.json (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\ml_engine\test_e2e_scenarios.js (LANGUAGE_UNSPECIFIED)
+- c:\Users\Samarthsm\OneDrive\Documents\Desktop\LoanGuard-AI\backend\tests\test_e2e_scenarios.js (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

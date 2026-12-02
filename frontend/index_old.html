@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamScope - Detect scams. Verify lenders.</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .trust-strip { display: flex; justify-content: space-around; padding: 2rem 5%; background: var(--bg-glass); backdrop-filter: blur(8px); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); font-weight: bold; color: var(--success); flex-wrap: wrap; gap: 1rem; }
+        .vs-section { display: flex; justify-content: center; align-items: center; gap: 3rem; margin: 4rem 0; flex-wrap: wrap; }
+        .app-3d-card { width: 300px; padding: 2rem; border-radius: 16px; background: var(--bg-glass); border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); text-align: center; position: relative; }
+        .app-3d-card.suspicious { border-color: var(--danger); box-shadow: 0 8px 32px rgba(211,47,47,0.2); }
+        .app-3d-card.verified { border-color: var(--success); box-shadow: 0 8px 32px rgba(46,125,50,0.2); }
+        .vs-text { font-size: 2rem; font-weight: bold; color: var(--text-muted); }
+        
+        .how-it-works { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 4rem 2rem; text-align: center; }
+        .step { flex: 1; min-width: 150px; background: var(--bg-glass); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); font-weight: bold; }
+        .arrow { color: var(--accent-color); font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+        <nav class="navbar">
+        <div class="logo">ScamScope</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="scan.html">Scan</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="loans.html">Find Loan</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li><a href="student.html">Student</a></li>
+            <li><a href="education.html">Edu</a></li>
+            <li><a href="emergency.html" style="color:var(--danger); font-weight:bold;">🚨 Get Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- 3D Hero Section -->
+    <header class="hero-container">
+        <div class="hero-content">
+            <h1>BEFORE YOU BORROW,<br>VERIFY FIRST.</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--text-muted);">Detect suspicious loan apps, verify lenders, understand loan costs and borrow responsibly.</p>
+            <div style="display:flex; gap:1rem;">
+                <a href="scan.html" class="btn btn-primary">Scan Loan App</a>
+                <a href="loans.html" class="btn btn-secondary">Find Verified Loan</a>
+            </div>
+        </div>
+        <div class="hero-3d-scene">
+            <div class="floating-obj obj-shield">⛨</div>
+            <div class="floating-obj obj-card1">
+                <h4 style="color:var(--success);">Verified Partner</h4>
+                <p style="font-size:0.8rem;">Actual Lender Identified</p>
+                <div style="width:100%; height:4px; background:var(--success); margin-top:10px;"></div>
+            </div>
+            <div class="floating-obj obj-card2" style="border-color:var(--danger);">
+                <h4 style="color:var(--danger);">Suspicious App</h4>
+                <p style="font-size:0.8rem;">High-Risk Indicators</p>
+                <div style="width:100%; height:4px; background:var(--danger); margin-top:10px;"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="trust-strip">
+        <span>✓ Lender Verification</span>
+        <span>✓ Risk Analysis</span>
+        <span>✓ Transparent Loan Costs</span>
+        <span>✓ Customer Experience</span>
+    </div>
+
+    <!-- 3D Fraud VS Verified -->
+    <section class="page-section text-center">
+        <h2>KNOW THE DIFFERENCE</h2>
+        <div class="vs-section">
+            <div class="app-3d-card suspicious">
+                <div style="font-size: 3rem;">⚠️</div>
+                <h3 style="color: var(--danger); margin: 1rem 0;">Suspicious App</h3>
+                <ul style="list-style:none; padding:0; text-align:left; font-size:0.9rem; color:var(--text-muted);">
+                    <li>✕ Unknown developer</li>
+                    <li>✕ Excessive permissions</li>
+                    <li>✕ Fake payment requests</li>
+                    <li>✕ High-risk indicators</li>
+                </ul>
+            </div>
+            <div class="vs-text">VS</div>
+            <div class="app-3d-card verified">
+                <div style="font-size: 3rem;">⛨</div>
+                <h3 style="color: var(--success); margin: 1rem 0;">Verified App</h3>
+                <ul style="list-style:none; padding:0; text-align:left; font-size:0.9rem; color:var(--text-muted);">
+                    <li>✓ Verification badge</li>
+                    <li>✓ Identified lender</li>
+                    <li>✓ Transparent terms</li>
+                    <li>✓ Grievance information</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section style="background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="page-section">
+            <h2 class="text-center mb-2">HOW IT WORKS</h2>
+            <div class="how-it-works">
+                <div class="step">1. Scan App</div>
+                <div class="arrow">→</div>
+                <div class="step">2. Verify Lender</div>
+                <div class="arrow">→</div>
+                <div class="step">3. Understand Risk</div>
+                <div class="arrow">→</div>
+                <div class="step">4. Compare Options</div>
+                <div class="arrow">→</div>
+                <div class="step">5. Borrow Responsibly</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exploded Analysis Demo -->
+    <section class="page-section text-center">
+        <h2>EXPLODED APP ANALYSIS</h2>
+        <p style="margin-bottom: 2rem; color:var(--text-muted);">Hover to view analysis layers.</p>
+        <div class="exploded-container" onmouseover="this.classList.add('active')" onmouseout="this.classList.remove('active')">
+            <div class="exploded-layer layer-5"><strong>5. RISK ENGINE</strong> <br> <small>Final Aggregated Score</small></div>
+            <div class="exploded-layer layer-4"><strong>4. CUSTOMER EXPERIENCE</strong> <br> <small>User reported issues & reviews</small></div>
+            <div class="exploded-layer layer-3"><strong>3. LOAN TERMS</strong> <br> <small>APR, Fees & Processing analysis</small></div>
+            <div class="exploded-layer layer-2"><strong>2. REGULATORY VERIFICATION</strong> <br> <small>Actual Lender Identity</small></div>
+            <div class="exploded-layer layer-1"><strong>1. APP IDENTITY</strong> <br> <small>Package & Developer</small></div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="page-section">
+        <h2 class="text-center mb-2">COMPREHENSIVE SAFETY PLATFORM</h2>
+        <div class="grid-3">
+            <div class="glass-panel text-center">
+                <h3>Compare Loans</h3>
+                <p style="font-size:0.9rem; margin: 1rem 0; color:var(--text-muted);">View premium glass cards highlighting verified lenders, pros, cons, and actual APRs before you apply.</p>
+                <a href="compare.html" class="btn btn-secondary">Compare Now</a>
+            </div>
+            <div class="glass-panel text-center">
+                <h3>Student Assist</h3>
+                <p style="font-size:0.9rem; margin: 1rem 0; color:var(--text-muted);">Simulate emergency requests with clear demonstration of terms. Understand the responsibility of borrowing.</p>
+                <a href="student.html" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="glass-panel text-center">
+                <h3>Education Finance</h3>
+                <p style="font-size:0.9rem; margin: 1rem 0; color:var(--text-muted);">Higher-study funding options from verified lending partners. Compare moratoriums and collaterals.</p>
+                <a href="education.html" class="btn btn-secondary">Find Partners</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo logo">ScamScope</div>
+            <p>"Detect scams. Verify lenders. Understand the cost. Borrow responsibly."</p>
+            <p class="footer-disclaimer">ScamScope is an independent technology prototype designed to help users understand digital lending risks, verify lender information and compare potential lending options. ScamScope is not itself an RBI-regulated lender and does not guarantee loan approval. Final loan approval, pricing, eligibility, documentation and disbursement are determined by the applicable lender.</p>
+        </div>
+    </footer>
+    <script src="js/theme.js"></script>
+    <script src="js/main-3d.js"></script>
+    <script src="js/scamscope-chat.js?v=20261002-2"></script>
+</body>
+</html>
