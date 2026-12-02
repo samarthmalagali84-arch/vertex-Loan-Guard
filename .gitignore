@@ -18,3 +18,7 @@ reports/*.pdf
 # Backup files
 *.bak
 *.backup
+
+.next/
+node_modules/
+.env
