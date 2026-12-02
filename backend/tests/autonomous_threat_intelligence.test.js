@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ScamScope — Autonomous Threat Intelligence & Borrower Protection Test Suite
  * Tests:
  * 1. Dataset schemas, manifest integrity, and deduplication
@@ -230,7 +230,7 @@ async function runTests() {
         const testPhone = "+919876500001";
         const crypto = require('crypto');
         const testPhoneHash = crypto.createHash('sha256').update(testPhone).digest('hex');
-        db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(testPhoneHash);
+        await db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(testPhoneHash);
 
         const res13 = await request(server, 'POST', '/api/threats/report', {
             channel: "CALLER",

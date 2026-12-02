@@ -16,11 +16,13 @@
 
 const fs = require('fs');
 const path = require('path');
+const db = require('../database/database');
 const { indexKnowledgeBase, searchRegulatoryKnowledge, buildGroundedPromptContext } = require('../services/ragService');
 
 async function runRagTests() {
+    await db.initialize();
     console.log('========================================================');
-    console.log(' VERTEX — Module 3: Regulatory RAG with SQLite FTS5 Tests');
+    console.log(' VERTEX — Module 3: Regulatory RAG Tests');
     console.log('========================================================\n');
 
     const testResults = [];
@@ -43,7 +45,7 @@ async function runRagTests() {
 
     try {
         // Test 1: Indexing & active chunks count
-        const indexRes = indexKnowledgeBase({ force: true });
+        const indexRes = await indexKnowledgeBase({ force: true });
         if (indexRes.totalActiveChunks >= 20) {
             recordTest(
                 'RAG-01',
@@ -65,7 +67,7 @@ async function runRagTests() {
         }
 
         // Test 2: Incremental reindexing (0 changed files)
-        const incRes = indexKnowledgeBase({ force: false });
+        const incRes = await indexKnowledgeBase({ force: false });
         if (incRes.indexedFiles === 0) {
             recordTest(
                 'RAG-02',
@@ -88,7 +90,7 @@ async function runRagTests() {
 
         // Test 3: RBI Digital Lending - Device permissions & direct disbursement
         const q3 = 'device permissions contacts camera KYC';
-        const res3 = searchRegulatoryKnowledge(q3, 3);
+        const res3 = await searchRegulatoryKnowledge(q3, 3);
         const match3 = res3.matches && res3.matches.some(m => /permission|contacts|camera/i.test(m.content));
         if (res3.hasEvidence && match3) {
             recordTest(
@@ -112,7 +114,7 @@ async function runRagTests() {
 
         // Test 4: Debt Recovery - Permissible hours & harassment
         const q4 = 'recovery agent calling hours harassment 19:00';
-        const res4 = searchRegulatoryKnowledge(q4, 3);
+        const res4 = await searchRegulatoryKnowledge(q4, 3);
         const match4 = res4.matches && res4.matches.some(m => /08:00|19:00|harassment/i.test(m.content));
         if (res4.hasEvidence && match4) {
             recordTest(
@@ -136,7 +138,7 @@ async function runRagTests() {
 
         // Test 5: Cybercrime Helpline 1930 & Golden Hour
         const q5 = '1930 helpline golden hour freeze funds UTR';
-        const res5 = searchRegulatoryKnowledge(q5, 3);
+        const res5 = await searchRegulatoryKnowledge(q5, 3);
         const match5 = res5.matches && res5.matches.some(m => /1930|golden hour|freeze/i.test(m.content));
         if (res5.hasEvidence && match5) {
             recordTest(
@@ -160,7 +162,7 @@ async function runRagTests() {
 
         // Test 6: Student Loan Protections & PM Vidyalakshmi
         const q6 = 'student education loan moratorium PM Vidyalakshmi';
-        const res6 = searchRegulatoryKnowledge(q6, 3);
+        const res6 = await searchRegulatoryKnowledge(q6, 3);
         const match6 = res6.matches && res6.matches.some(m => /moratorium|vidyalakshmi|student/i.test(m.content));
         if (res6.hasEvidence && match6) {
             recordTest(
@@ -184,7 +186,7 @@ async function runRagTests() {
 
         // Test 7: RBI Ombudsman Scheme & Compensation
         const q7 = 'RBI ombudsman complaint compensation 20 lakhs GRO 30 days';
-        const res7 = searchRegulatoryKnowledge(q7, 3);
+        const res7 = await searchRegulatoryKnowledge(q7, 3);
         const match7 = res7.matches && res7.matches.some(m => /ombudsman|compensation|lakhs/i.test(m.content));
         if (res7.hasEvidence && match7) {
             recordTest(
@@ -208,7 +210,7 @@ async function runRagTests() {
 
         // Test 8: Irrelevant query (No matching documents, no hallucinated citations)
         const q8 = 'quantum entanglement astrophysics interstellar wormhole';
-        const res8 = searchRegulatoryKnowledge(q8, 3);
+        const res8 = await searchRegulatoryKnowledge(q8, 3);
         const grounded8 = buildGroundedPromptContext(q8, res8);
         if (!res8.hasEvidence && res8.matches.length === 0 && !grounded8.hasGrounding) {
             recordTest(
@@ -240,7 +242,7 @@ async function runRagTests() {
 
     // Generate CSV
     const csvHeader = 'test_id,category,query,expected_behavior,status,details\n';
-    const csvRows = testResults.map(r => 
+    const csvRows = testResults.map(r =>
         `"${r.testId}","${r.category}","${r.query}","${r.expectedBehavior}","${r.status}","${r.details}"`
     ).join('\n');
 

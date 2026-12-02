@@ -3,16 +3,16 @@ const router = express.Router();
 const db = require('../database/database');
 const crypto = require('crypto');
 
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
     try {
-        const partners = db.prepare("SELECT * FROM partner_offers WHERE status = 'VERIFIED' ORDER BY apr_min ASC").all();
+        const partners = await db.prepare("SELECT * FROM partner_offers WHERE status = 'VERIFIED' ORDER BY apr_min ASC").all();
         res.json(partners);
     } catch (err) {
         res.status(500).json({ error: 'Database error', message: err.message });
     }
 });
 
-router.post('/search', (req, res) => {
+router.post('/search', async (req, res) => {
     const { minScore, amount, query: searchKeyword } = req.body || {};
     let query = "SELECT * FROM partner_offers WHERE status = 'VERIFIED'";
     const params = [];
@@ -26,16 +26,16 @@ router.post('/search', (req, res) => {
         params.push(parseInt(amount, 10) || 0);
     }
     if (searchKeyword && String(searchKeyword).trim()) {
-        query += " AND (partner_name LIKE ? OR actual_lender LIKE ? OR app_name LIKE ?)";
+        query += " AND (LOWER(partner_name) LIKE LOWER(?) OR LOWER(actual_lender) LIKE LOWER(?) OR LOWER(app_name) LIKE LOWER(?))";
         const term = `%${String(searchKeyword).trim()}%`;
         params.push(term, term, term);
     }
 
     try {
-        let partners = db.prepare(query).all(...params);
+        let partners = await db.prepare(query).all(...params);
         // Fallback: if no matches for strict criteria, return general verified partners so user is never stranded
         if (!partners || partners.length === 0) {
-            partners = db.prepare("SELECT * FROM partner_offers WHERE status = 'VERIFIED' LIMIT 4").all();
+            partners = await db.prepare("SELECT * FROM partner_offers WHERE status = 'VERIFIED' LIMIT 4").all();
         }
         res.json(partners);
     } catch (err) {
@@ -43,7 +43,7 @@ router.post('/search', (req, res) => {
     }
 });
 
-router.post('/applications', (req, res) => {
+router.post('/applications', async (req, res) => {
     const {
         applicantName,
         age,
@@ -70,7 +70,7 @@ router.post('/applications', (req, res) => {
     const createdAt = new Date().toISOString();
 
     try {
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO loan_applications (
                 application_id, applicant_name, age, credit_score, requested_amount,
                 course_name, institution_name, purpose, partner_name, actual_lender,
@@ -95,16 +95,16 @@ router.post('/applications', (req, res) => {
             applicationId,
             status: 'SUBMITTED',
             createdAt,
-            message: 'Your demo application was saved locally. It is not a loan approval.'
+            message: 'Your demo application was saved. It is not a loan approval.'
         });
     } catch (err) {
         res.status(500).json({ error: 'Database error', message: err.message });
     }
 });
 
-router.get('/applications/:id', (req, res) => {
+router.get('/applications/:id', async (req, res) => {
     try {
-        const application = db.prepare(`
+        const application = await db.prepare(`
             SELECT application_id, applicant_name, age, credit_score, requested_amount,
                    course_name, institution_name, purpose, partner_name, actual_lender,
                    status, consent_recorded, created_at, reviewed_at

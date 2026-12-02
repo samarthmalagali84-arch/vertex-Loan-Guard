@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default:
           "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         brand:
-          "bg-brand text-black font-semibold shadow-md shadow-brand/20 hover:brightness-110 hover:shadow-brand/40 border border-brand/50",
+          "bg-brand text-white font-semibold shadow-md shadow-brand/20 hover:brightness-110 hover:shadow-brand/40 border border-brand/50",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
@@ -23,7 +23,7 @@ const buttonVariants = cva(
         link:
           "text-primary underline-offset-4 hover:underline",
         cyber:
-          "relative overflow-hidden border border-brand/40 bg-black/60 text-brand shadow-[0_0_15px_rgba(74,222,128,0.15)] hover:border-brand hover:shadow-[0_0_25px_rgba(74,222,128,0.3)]",
+          "relative overflow-hidden border border-brand/40 bg-indigo-50/90 dark:bg-slate-900/80 text-[#3B44E0] dark:text-indigo-300 shadow-sm hover:border-brand hover:bg-indigo-100/80 dark:hover:bg-slate-800",
       },
       size: {
         default: "h-10 px-4 py-2",

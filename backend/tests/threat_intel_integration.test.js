@@ -7,6 +7,7 @@
  * - reports/sachet_integration_tests.csv
  */
 
+const db = require('../database/database');
 const { queryFindroidIntelligence, querySachetAlerts, evaluateThreatIntelligence } = require('../services/threatIntelService');
 const { assessLoanApplication } = require('../services/lenderVerificationEngine');
 const fs = require('fs');
@@ -145,6 +146,7 @@ sachetTests.push({
 
 // Test S4: Full Loan Assessment with Sachet Alert integration
 async function testFullAssessment() {
+    await db.initialize();
     const assessRes = await assessLoanApplication({
         appName: 'Wonder Loan',
         packageName: 'com.wonder.loan.cash'

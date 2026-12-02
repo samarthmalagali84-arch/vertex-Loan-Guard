@@ -1,21 +1,5 @@
 /**
  * VERTEX — Secure App Identity Verification Service
- * 
- * MODULE 1 IMPLEMENTATION:
- * 1. Never verifies an app solely because its displayed name resembles a registered app.
- * 2. Requires exact package identity for an app-level match.
- * 3. Independently verifies the developer and lender relationship where reliable source data exists.
- * 4. Incorporates APK signing certificate extraction (non-executing read-only).
- * 5. Treats missing certificate data as UNKNOWN, never as malicious.
- * 6. Identifies possible repackaged or impersonating applications.
- * 7. Keeps lender regulatory status strictly separate from app authenticity.
- * 
- * Explicit App Identity Statuses:
- * - VERIFIED_APP_IDENTITY
- * - VERIFIED_LENDER_ONLY
- * - POSSIBLE_IMPERSONATION
- * - IDENTITY_UNVERIFIED
- * - CONFLICTING_EVIDENCE
  */
 
 const fs = require('fs');
@@ -37,7 +21,7 @@ try {
             website: d.official_website,
             primaryLender: d.primary_lender_name,
             license: d.primary_lender_license,
-            knownCertificates: d.known_certificates || [] // Array of known SHA-256 cert hashes if on record
+            knownCertificates: d.known_certificates || []
         }));
     }
 } catch (e) {
@@ -49,17 +33,11 @@ const GENERIC_FINANCIAL_WORDS = new Set([
     'quick', 'easy', 'alpha', 'beta', 'finance', 'financial', 'pay', 'money', 'pocket', 'wallet'
 ]);
 
-/**
- * Normalizes alphanumeric tokens for fuzzy brand checking
- */
 function cleanToken(str) {
     if (!str || typeof str !== 'string') return '';
     return str.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-/**
- * Extracts apex domain (e.g. 'kreditbee.in' from 'https://www.kreditbee.in/personal-loans')
- */
 function extractApexDomain(str) {
     if (!str || typeof str !== 'string') return '';
     let clean = str.trim().toLowerCase();
@@ -78,97 +56,73 @@ function extractApexDomain(str) {
     }
 }
 
-/**
- * Looks up package in canonical rbi_dla_directory table by domain/URL
- */
-function queryDlaDirectoryByDomain(apexDomain) {
+async function queryDlaDirectoryByDomain(apexDomain) {
     if (!apexDomain || apexDomain.length < 4) return [];
     try {
-        return db.prepare(`
+        return await db.all(`
             SELECT * FROM rbi_dla_directory 
             WHERE LOWER(store_url) LIKE ?
                OR LOWER(lender_website) LIKE ?
                OR LOWER(grievance_email) LIKE ?
-        `).all(`%${apexDomain}%`, `%${apexDomain}%`, `%@${apexDomain}%`);
+        `, `%${apexDomain}%`, `%${apexDomain}%`, `%@${apexDomain}%`);
     } catch (e) {
         return [];
     }
 }
 
-/**
- * Looks up package in canonical rbi_dla_directory table
- */
-function queryDlaDirectoryByPackage(pkg) {
+async function queryDlaDirectoryByPackage(pkg) {
     if (!pkg) return [];
     try {
-        return db.prepare(`
+        return await db.all(`
             SELECT * FROM rbi_dla_directory 
             WHERE LOWER(package_name) = ?
-        `).all(pkg.toLowerCase().trim());
+        `, pkg.toLowerCase().trim());
     } catch (e) {
         return [];
     }
 }
 
-/**
- * Looks up package in canonical rbi_dla_directory by app name
- */
-function queryDlaDirectoryByAppName(appName) {
+async function queryDlaDirectoryByAppName(appName) {
     if (!appName || appName.trim().length < 3) return [];
     try {
         const clean = appName.trim().toLowerCase();
         const brand = appName.split(/[:\-\s(]/)[0].trim().toLowerCase();
-        
+
         if (GENERIC_FINANCIAL_WORDS.has(brand) || brand.length < 4) {
-            return db.prepare(`
+            return await db.all(`
                 SELECT * FROM rbi_dla_directory 
                 WHERE LOWER(app_name) = ?
                 LIMIT 10
-            `).all(clean);
+            `, clean);
         }
 
-        return db.prepare(`
+        return await db.all(`
             SELECT * FROM rbi_dla_directory 
             WHERE LOWER(app_name) = ? OR LOWER(app_name) = ?
             LIMIT 10
-        `).all(clean, brand);
+        `, clean, brand);
     } catch (e) {
         return [];
     }
 }
 
-/**
- * Looks up regulated lender in lenders table
- */
-function queryLenderByName(lenderName) {
+async function queryLenderByName(lenderName) {
     if (!lenderName || lenderName.trim().length < 4) return null;
     try {
         const clean = lenderName.trim().toLowerCase();
         if (GENERIC_FINANCIAL_WORDS.has(clean)) return null;
 
-        return db.prepare(`
+        return await db.get(`
             SELECT * FROM lenders 
             WHERE LOWER(name) = ? OR LOWER(company_name) = ?
             LIMIT 1
-        `).get(clean, clean);
+        `, clean, clean);
     } catch (e) {
         return null;
     }
 }
 
-/**
- * Core Identity Verification Function
- * 
- * @param {object} scannedApp
- * @param {string} scannedApp.name - Display title of the app
- * @param {string} scannedApp.package - Package identifier (e.g. com.kreditbee.android)
- * @param {string} [scannedApp.developer] - Claimed developer name
- * @param {string} [scannedApp.lenderName] - Claimed regulated lender name
- * @param {string} [scannedApp.certificateFingerprint] - Extracted SHA-256 cert hash
- * @param {string|Buffer} [scannedApp.apkPathOrBuffer] - Optional APK to extract cert from
- * @returns {object} Rigorous identity evaluation
- */
-function matchIdentity(scannedApp = {}) {
+async function matchIdentity(scannedApp = {}) {
     const rawName = String(scannedApp.name || scannedApp.appName || '').trim();
     const rawPackage = String(scannedApp.package || scannedApp.packageName || '').toLowerCase().trim();
     const rawDeveloper = String(scannedApp.developer || scannedApp.developerName || '').trim();
@@ -176,27 +130,20 @@ function matchIdentity(scannedApp = {}) {
     const rawWebsite = String(scannedApp.websiteUrl || scannedApp.url || scannedApp.website || '').trim();
     let certFingerprint = scannedApp.certificateFingerprint || null;
 
-    // Detect if rawName is actually a URL
     const isNameAUrl = rawName.startsWith('http://') || rawName.startsWith('https://') || (rawName.includes('.') && !rawName.includes(' ') && (rawName.endsWith('.in') || rawName.endsWith('.com') || rawName.endsWith('.org') || rawName.endsWith('.co.in') || rawName.includes('/')));
     const effectiveWebsite = rawWebsite || (isNameAUrl ? rawName : '');
     const apexDomain = extractApexDomain(effectiveWebsite);
 
-    // If APK path or buffer is passed, extract certificate non-executively
-    let certExtractionDetails = null;
     if (!certFingerprint && (scannedApp.apkPathOrBuffer || scannedApp.apkPath)) {
         const extractRes = extractApkCertificate(scannedApp.apkPathOrBuffer || scannedApp.apkPath);
         if (extractRes.success) {
             certFingerprint = extractRes.certificateFingerprint;
-            certExtractionDetails = extractRes;
-        } else {
-            certExtractionDetails = extractRes;
         }
     }
 
     const cleanScannedName = isNameAUrl ? '' : cleanToken(rawName);
     const hasPackage = Boolean(rawPackage && rawPackage.includes('.'));
 
-    // Default response structure
     const evaluation = {
         appIdentityStatus: 'IDENTITY_UNVERIFIED',
         lenderRegulatoryStatus: 'UNVERIFIED_OR_UNLISTED_LENDER',
@@ -224,7 +171,6 @@ function matchIdentity(scannedApp = {}) {
         return evaluation;
     }
 
-    // Step 1: Check Seed Known DLAs
     const seedPackageMatch = hasPackage ? officialSeedApps.find(s => s.package === rawPackage) : null;
     const seedDomainMatch = apexDomain ? officialSeedApps.find(s => s.website && extractApexDomain(s.website) === apexDomain) : null;
     const seedNameMatch = cleanScannedName ? officialSeedApps.find(s => {
@@ -240,13 +186,13 @@ function matchIdentity(scannedApp = {}) {
         return false;
     }) : null;
 
-    // Step 2: Query SQLite Database rbi_dla_directory
-    const dbPackageRows = hasPackage ? queryDlaDirectoryByPackage(rawPackage) : [];
-    const dbDomainRows = apexDomain ? queryDlaDirectoryByDomain(apexDomain) : [];
-    const dbNameRows = cleanScannedName ? queryDlaDirectoryByAppName(rawName) : [];
+    const [dbPackageRows, dbDomainRows, dbNameRows, lenderRow] = await Promise.all([
+        hasPackage ? queryDlaDirectoryByPackage(rawPackage) : Promise.resolve([]),
+        apexDomain ? queryDlaDirectoryByDomain(apexDomain) : Promise.resolve([]),
+        cleanScannedName ? queryDlaDirectoryByAppName(rawName) : Promise.resolve([]),
+        rawLender ? queryLenderByName(rawLender) : (cleanScannedName ? queryLenderByName(rawName) : Promise.resolve(null))
+    ]);
 
-    // Step 3: Query Regulated Lenders Directory
-    const lenderRow = rawLender ? queryLenderByName(rawLender) : (cleanScannedName ? queryLenderByName(rawName) : null);
     if (lenderRow) {
         evaluation.lenderRegulatoryStatus = lenderRow.type === 'BANK' ? 'VERIFIED_SCHEDULED_BANK' : 'VERIFIED_REGULATED_NBFC';
         evaluation.verifiedLenderName = lenderRow.name;
@@ -261,7 +207,6 @@ function matchIdentity(scannedApp = {}) {
         const coLenders = [...new Set(allMatchingRows.map(r => r.lender_name).filter(Boolean))];
         evaluation.coLenders = coLenders;
 
-        // Primary row with package if possible
         const rowWithPackage = allMatchingRows.find(r => r.package_name && r.package_name.trim().length > 3);
         const primaryRow = rowWithPackage || allMatchingRows[0] || {};
         const officialPkg = rowWithPackage ? rowWithPackage.package_name : (seedDomainMatch ? seedDomainMatch.package : null);
@@ -275,7 +220,6 @@ function matchIdentity(scannedApp = {}) {
         evaluation.verifiedLenderName = officialLender;
         evaluation.lenderRegulatoryStatus = (primaryRow.entity_type === 'BANK') ? 'VERIFIED_SCHEDULED_BANK' : 'VERIFIED_REGULATED_NBFC';
 
-        // If package was provided, check for spoofing or match
         if (hasPackage) {
             const allAllowedPackages = new Set(allMatchingRows.map(r => (r.package_name || '').toLowerCase()).filter(Boolean));
             if (seedDomainMatch && seedDomainMatch.package) allAllowedPackages.add(seedDomainMatch.package.toLowerCase());
@@ -313,13 +257,11 @@ function matchIdentity(scannedApp = {}) {
         evaluation.coLenders = [...new Set(dbPackageRows.map(r => r.lender_name).filter(Boolean))];
         evaluation.lenderRegulatoryStatus = (officialRecord.entity_type === 'BANK') ? 'VERIFIED_SCHEDULED_BANK' : 'VERIFIED_REGULATED_NBFC';
 
-        // Developer Consistency Verification
         let devContradiction = false;
         if (rawDeveloper) {
             const cleanScannedDev = cleanToken(rawDeveloper);
             const cleanOfficialDev = cleanToken(officialDevName);
             if (cleanOfficialDev && !cleanScannedDev.includes(cleanOfficialDev) && !cleanOfficialDev.includes(cleanScannedDev)) {
-                // If developer doesn't match developer, check if developer matches the lender name
                 const cleanOfficialLender = cleanToken(officialLender);
                 if (!cleanScannedDev.includes(cleanOfficialLender) && !cleanOfficialLender.includes(cleanScannedDev)) {
                     devContradiction = true;
@@ -330,7 +272,6 @@ function matchIdentity(scannedApp = {}) {
             }
         }
 
-        // Certificate Fingerprint Check
         let certTamperDetected = false;
         if (certFingerprint && seedPackageMatch && seedPackageMatch.knownCertificates && seedPackageMatch.knownCertificates.length > 0) {
             const matchesKnownCert = seedPackageMatch.knownCertificates.includes(certFingerprint.toLowerCase());
@@ -373,13 +314,11 @@ function matchIdentity(scannedApp = {}) {
     }
 
     // SCENARIO 2: BRAND RESEMBLANCE WITH UNAUTHORIZED / DIFFERENT PACKAGE ID (POSSIBLE_IMPERSONATION)
-    // Rule: Never verify an application solely because its displayed name resembles a registered application.
     if ((seedNameMatch || dbNameRows.length > 0) && hasPackage) {
         const targetOfficial = seedNameMatch || dbNameRows[0];
         const officialPkg = seedNameMatch ? seedNameMatch.package : targetOfficial.package_name;
         const officialAppName = seedNameMatch ? seedNameMatch.name : targetOfficial.app_name;
 
-        // If package is known and differs from official package
         if (officialPkg && officialPkg.toLowerCase() !== rawPackage) {
             evaluation.appIdentityStatus = 'POSSIBLE_IMPERSONATION';
             evaluation.confidence = 'HIGH';
@@ -397,8 +336,7 @@ function matchIdentity(scannedApp = {}) {
         evaluation.confidence = 'MEDIUM';
         evaluation.verifiedLenderName = lenderRow.name;
         evaluation.lenderRegulatoryStatus = lenderRow.type === 'BANK' ? 'VERIFIED_SCHEDULED_BANK' : 'VERIFIED_REGULATED_NBFC';
-        
-        // Corroborate official application and developer from seed/DLA records
+
         if (seedNameMatch || dbNameRows.length > 0) {
             const matched = seedNameMatch || dbNameRows[0];
             evaluation.nameResemblanceMatch = true;
@@ -417,7 +355,7 @@ function matchIdentity(scannedApp = {}) {
         return evaluation;
     }
 
-    // SCENARIO 4: BRAND NAME MATCHED BUT NO PACKAGE WAS SUPPLIED (VERIFIED_LENDER_ONLY or INSUFFICIENT_EVIDENCE)
+    // SCENARIO 4: BRAND NAME MATCHED BUT NO PACKAGE WAS SUPPLIED
     if ((seedNameMatch || dbNameRows.length > 0) && !hasPackage) {
         const matched = seedNameMatch || dbNameRows[0];
         evaluation.appIdentityStatus = 'VERIFIED_LENDER_ONLY';
@@ -434,7 +372,6 @@ function matchIdentity(scannedApp = {}) {
     }
 
     // SCENARIO 5: UNLISTED ENTITY & UNVERIFIED APP (IDENTITY_UNVERIFIED)
-    // Rule: Never treat an unlisted lender as automatically fraudulent.
     evaluation.appIdentityStatus = 'IDENTITY_UNVERIFIED';
     evaluation.lenderRegulatoryStatus = 'UNVERIFIED_OR_UNLISTED_LENDER';
     evaluation.confidence = 'LOW';

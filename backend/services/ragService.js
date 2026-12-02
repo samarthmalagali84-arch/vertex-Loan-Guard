@@ -1,55 +1,63 @@
 /**
  * VERTEX — Regulatory RAG (Retrieval-Augmented Generation) Service
- * 
- * Powered by SQLite FTS5 in the canonical database: data/loanguard.db
- * Provides BM25 indexed retrieval over official RBI circulars, consumer protection
- * rules, cybercrime reporting SOPs, and debt collection guidelines.
+ *
+ * Dual-dialect retrieval:
+ * - Neon PostgreSQL: tsvector / ts_rank full-text index on `knowledge_base_chunks`
+ * - Local SQLite: FTS5 / bm25 virtual table `knowledge_base_fts`
  */
 
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
-const Database = require('better-sqlite3');
+const db = require('../database/database');
 
-const CANONICAL_DB_PATH = path.resolve(__dirname, '../../data/loanguard.db');
 const KNOWLEDGE_BASE_DIR = path.resolve(__dirname, '../../knowledge_base');
 
-let dbInstance = null;
-
-function getDb() {
-    if (!dbInstance) {
-        if (!fs.existsSync(CANONICAL_DB_PATH)) {
-            throw new Error(`Canonical database not found at ${CANONICAL_DB_PATH}`);
-        }
-        dbInstance = new Database(CANONICAL_DB_PATH);
-        initFtsSchema(dbInstance);
-    }
-    return dbInstance;
-}
-
 /**
- * Initializes the FTS5 virtual table and metadata tracking table if not present.
+ * Ensures RAG tables exist cleanly.
  */
-function initFtsSchema(db) {
-    db.exec(`
-        CREATE TABLE IF NOT EXISTS knowledge_base_metadata (
-            file_path TEXT PRIMARY KEY,
-            file_hash TEXT NOT NULL,
-            chunk_count INTEGER NOT NULL,
-            updated_at TEXT NOT NULL
-        );
+async function ensureRagSchema() {
+    await db.initialize();
+    if (db.dialect === 'postgres') {
+        await db.exec(`
+            CREATE TABLE IF NOT EXISTS knowledge_base_metadata (
+                file_path TEXT PRIMARY KEY,
+                file_hash TEXT NOT NULL,
+                chunk_count INTEGER NOT NULL,
+                updated_at TEXT NOT NULL
+            );
 
-        CREATE VIRTUAL TABLE IF NOT EXISTS knowledge_base_fts USING fts5(
-            doc_id UNINDEXED,
-            title,
-            category,
-            section,
-            content,
-            source_path UNINDEXED,
-            updated_at UNINDEXED,
-            tokenize = 'porter unicode61'
-        );
-    `);
+            CREATE TABLE IF NOT EXISTS knowledge_base_chunks (
+                doc_id TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                category TEXT NOT NULL,
+                section TEXT NOT NULL,
+                content TEXT NOT NULL,
+                source_path TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+        `);
+    } else {
+        await db.exec(`
+            CREATE TABLE IF NOT EXISTS knowledge_base_metadata (
+                file_path TEXT PRIMARY KEY,
+                file_hash TEXT NOT NULL,
+                chunk_count INTEGER NOT NULL,
+                updated_at TEXT NOT NULL
+            );
+
+            CREATE VIRTUAL TABLE IF NOT EXISTS knowledge_base_fts USING fts5(
+                doc_id UNINDEXED,
+                title,
+                category,
+                section,
+                content,
+                source_path UNINDEXED,
+                updated_at UNINDEXED,
+                tokenize = 'porter unicode61'
+            );
+        `);
+    }
 }
 
 /**
@@ -112,11 +120,12 @@ function parseMarkdownSections(filePath, content) {
  * Indexes or updates all markdown and text documents in the knowledge_base directory.
  * Supports incremental re-indexing based on SHA-256 hash checking.
  */
-function indexKnowledgeBase({ force = false } = {}) {
-    const db = getDb();
+async function indexKnowledgeBase({ force = false } = {}) {
+    await ensureRagSchema();
+
     if (!fs.existsSync(KNOWLEDGE_BASE_DIR)) {
         console.warn(`[RAG Service] Knowledge base dir not found: ${KNOWLEDGE_BASE_DIR}`);
-        return { indexedFiles: 0, totalChunks: 0 };
+        return { indexedFiles: 0, totalChunks: 0, totalActiveChunks: 0 };
     }
 
     function getFilesRecursively(dir) {
@@ -136,16 +145,11 @@ function indexKnowledgeBase({ force = false } = {}) {
     const files = getFilesRecursively(KNOWLEDGE_BASE_DIR);
     let indexedFiles = 0;
     let totalChunksIndexed = 0;
+    const chunksTable = db.dialect === 'postgres' ? 'knowledge_base_chunks' : 'knowledge_base_fts';
 
-    const checkStmt = db.prepare('SELECT file_hash FROM knowledge_base_metadata WHERE file_path = ?');
-    const deleteMetaStmt = db.prepare('DELETE FROM knowledge_base_metadata WHERE file_path = ?');
-    const deleteFtsStmt = db.prepare('DELETE FROM knowledge_base_fts WHERE source_path = ?');
-    const insertMetaStmt = db.prepare('INSERT INTO knowledge_base_metadata (file_path, file_hash, chunk_count, updated_at) VALUES (?, ?, ?, ?)');
-    const insertFtsStmt = db.prepare('INSERT INTO knowledge_base_fts (doc_id, title, category, section, content, source_path, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)');
-
-    const transaction = db.transaction(() => {
+    await db.transaction(async (tx) => {
         if (force) {
-            db.exec('DELETE FROM knowledge_base_fts; DELETE FROM knowledge_base_metadata;');
+            await tx.exec(`DELETE FROM ${chunksTable}; DELETE FROM knowledge_base_metadata;`);
         }
 
         for (const file of files) {
@@ -154,22 +158,23 @@ function indexKnowledgeBase({ force = false } = {}) {
             const relativePath = path.relative(KNOWLEDGE_BASE_DIR, file).replace(/\\/g, '/');
 
             if (!force) {
-                const existing = checkStmt.get(relativePath);
+                const existing = await tx.get('SELECT file_hash FROM knowledge_base_metadata WHERE file_path = ?', relativePath);
                 if (existing && existing.file_hash === fileHash) {
                     continue; // Unchanged, skip
                 }
             }
 
-            // Remove previous entries for this file
-            deleteFtsStmt.run(relativePath);
-            deleteMetaStmt.run(relativePath);
+            await tx.run(`DELETE FROM ${chunksTable} WHERE source_path = ?`, relativePath);
+            await tx.run('DELETE FROM knowledge_base_metadata WHERE file_path = ?', relativePath);
 
             const chunks = parseMarkdownSections(file, rawContent);
             const now = new Date().toISOString();
 
-            chunks.forEach((chunk, idx) => {
+            for (let idx = 0; idx < chunks.length; idx++) {
+                const chunk = chunks[idx];
                 const docId = `${relativePath}#chunk-${idx + 1}`;
-                insertFtsStmt.run(
+                await tx.run(
+                    `INSERT INTO ${chunksTable} (doc_id, title, category, section, content, source_path, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
                     docId,
                     chunk.title,
                     chunk.category,
@@ -178,17 +183,21 @@ function indexKnowledgeBase({ force = false } = {}) {
                     chunk.sourcePath,
                     now
                 );
-            });
+            }
 
-            insertMetaStmt.run(relativePath, fileHash, chunks.length, now);
+            await tx.run(
+                'INSERT INTO knowledge_base_metadata (file_path, file_hash, chunk_count, updated_at) VALUES (?, ?, ?, ?)',
+                relativePath,
+                fileHash,
+                chunks.length,
+                now
+            );
             indexedFiles++;
             totalChunksIndexed += chunks.length;
         }
     });
 
-    transaction();
-
-    const countRow = db.prepare('SELECT count(*) as total FROM knowledge_base_fts').get();
+    const countRow = await db.get(`SELECT count(*) as total FROM ${chunksTable}`);
     return {
         indexedFiles,
         totalChunksIndexed,
@@ -197,59 +206,99 @@ function indexKnowledgeBase({ force = false } = {}) {
 }
 
 /**
- * Sanitizes user input into valid SQLite FTS5 query tokens.
+ * Extracts sanitized search terms from user query.
  */
-function sanitizeFtsQuery(userQuery) {
-    if (!userQuery || typeof userQuery !== 'string') return '';
-    
-    // Remove punctuation, operators, keep alphanumerics
-    const cleaned = userQuery
+function extractQueryTerms(userQuery) {
+    if (!userQuery || typeof userQuery !== 'string') return [];
+    return userQuery
         .replace(/[^\w\s]/g, ' ')
         .split(/\s+/)
         .map(w => w.trim().toLowerCase())
-        .filter(w => w.length > 2); // skip trivial words
-
-    if (cleaned.length === 0) return '';
-
-    // Join with OR and prefix matching for flexible recall
-    // e.g. "recovery harassment 1930" -> '(recovery* OR harassment* OR 1930*)'
-    const tokens = cleaned.map(w => `${w}*`);
-    return tokens.join(' OR ');
+        .filter(w => w.length > 2);
 }
 
 /**
- * Queries the knowledge base with BM25 ranking.
+ * Sanitizes user input into valid SQLite FTS5 query tokens.
+ */
+function sanitizeFtsQuery(userQuery) {
+    const cleaned = extractQueryTerms(userQuery);
+    if (cleaned.length === 0) return '';
+    return cleaned.map(w => `${w}*`).join(' OR ');
+}
+
+/**
+ * Sanitizes user input into valid PostgreSQL tsquery expression.
+ */
+function sanitizePostgresTsQuery(userQuery) {
+    const cleaned = extractQueryTerms(userQuery)
+        .map(w => w.replace(/[^a-z0-9]/g, ''))
+        .filter(w => w.length > 2);
+    if (cleaned.length === 0) return '';
+    return cleaned.map(w => `${w}:*`).join(' | ');
+}
+
+/**
+ * Queries the knowledge base with BM25 (SQLite) or ts_rank (Postgres).
  * Returns relevant passages or explicit indication if no evidence is found.
  */
-function searchRegulatoryKnowledge(userQuery, limit = 3) {
-    const db = getDb();
-    const ftsQuery = sanitizeFtsQuery(userQuery);
-
-    if (!ftsQuery) {
-        return {
-            hasEvidence: false,
-            matches: [],
-            reason: 'NO_SEARCHABLE_TERMS'
-        };
-    }
+async function searchRegulatoryKnowledge(userQuery, limit = 3) {
+    await ensureRagSchema();
 
     try {
-        const queryStmt = db.prepare(`
-            SELECT 
-                doc_id,
-                title,
-                category,
-                section,
-                content,
-                source_path,
-                bm25(knowledge_base_fts) AS bm25_rank
-            FROM knowledge_base_fts
-            WHERE knowledge_base_fts MATCH ?
-            ORDER BY bm25_rank ASC
-            LIMIT ?
-        `);
+        let rows = [];
+        if (db.dialect === 'postgres') {
+            const pgTsQuery = sanitizePostgresTsQuery(userQuery);
+            if (!pgTsQuery) {
+                return {
+                    hasEvidence: false,
+                    matches: [],
+                    reason: 'NO_SEARCHABLE_TERMS'
+                };
+            }
 
-        const rows = queryStmt.all(ftsQuery, limit);
+            rows = await db.all(`
+                SELECT
+                    doc_id,
+                    title,
+                    category,
+                    section,
+                    content,
+                    source_path,
+                    ts_rank(
+                        to_tsvector('english', coalesce(title, '') || ' ' || coalesce(category, '') || ' ' || coalesce(section, '') || ' ' || coalesce(content, '')),
+                        to_tsquery('english', ?)
+                    ) AS relevance_rank
+                FROM knowledge_base_chunks
+                WHERE to_tsvector('english', coalesce(title, '') || ' ' || coalesce(category, '') || ' ' || coalesce(section, '') || ' ' || coalesce(content, ''))
+                      @@ to_tsquery('english', ?)
+                ORDER BY relevance_rank DESC
+                LIMIT ?
+            `, pgTsQuery, pgTsQuery, limit);
+        } else {
+            const ftsQuery = sanitizeFtsQuery(userQuery);
+            if (!ftsQuery) {
+                return {
+                    hasEvidence: false,
+                    matches: [],
+                    reason: 'NO_SEARCHABLE_TERMS'
+                };
+            }
+
+            rows = await db.all(`
+                SELECT 
+                    doc_id,
+                    title,
+                    category,
+                    section,
+                    content,
+                    source_path,
+                    bm25(knowledge_base_fts) AS bm25_rank
+                FROM knowledge_base_fts
+                WHERE knowledge_base_fts MATCH ?
+                ORDER BY bm25_rank ASC
+                LIMIT ?
+            `, ftsQuery, limit);
+        }
 
         if (!rows || rows.length === 0) {
             return {
@@ -266,7 +315,9 @@ function searchRegulatoryKnowledge(userQuery, limit = 3) {
             section: r.section,
             content: r.content,
             sourcePath: r.source_path,
-            relevanceScore: Math.abs(r.bm25_rank)
+            relevanceScore: r.relevance_rank !== undefined
+                ? Number(r.relevance_rank)
+                : Math.abs(Number(r.bm25_rank || 0))
         }));
 
         return {
@@ -295,7 +346,7 @@ function buildGroundedPromptContext(query, searchResult) {
         };
     }
 
-    let citations = searchResult.matches.map((m, idx) => {
+    const citations = searchResult.matches.map((m, idx) => {
         return `[DOCUMENT ${idx + 1}]: ${m.title} — Section: "${m.section}" (Source: ${m.sourcePath})\n${m.content}\n`;
     }).join('\n');
 
@@ -321,7 +372,8 @@ INSTRUCTIONS:
 }
 
 module.exports = {
-    getDb,
+    getDb: () => db,
+    ensureRagSchema,
     indexKnowledgeBase,
     searchRegulatoryKnowledge,
     buildGroundedPromptContext

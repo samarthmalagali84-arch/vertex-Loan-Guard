@@ -17,7 +17,6 @@
  *    - limitations
  */
 
-const Database = require('better-sqlite3');
 const path = require('path');
 const fs = require('fs');
 
@@ -27,6 +26,7 @@ let findroidDb = null;
 
 try {
     if (fs.existsSync(findroidPath)) {
+        const Database = require('better-sqlite3');
         findroidDb = new Database(findroidPath, { readonly: true, fileMustExist: true });
     } else {
         console.warn('[THREAT_INTEL] Findroid DB not found at:', findroidPath);

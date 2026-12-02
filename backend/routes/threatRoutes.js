@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 const db = require('../database/database');
@@ -164,7 +164,7 @@ router.post('/loan-document', async (req, res) => {
  * Multi-channel borrower reporting portal:
  * Allows reporting predatory apps, calls, SMS, WhatsApp threats, and unexpected fees.
  */
-router.post('/report', (req, res) => {
+router.post('/report', async (req, res) => {
     try {
         const {
             channel, report_channel,
@@ -205,13 +205,13 @@ router.post('/report', (req, res) => {
         // Duplicate-Report Control: Check if same IP origin already reported this target recently
         let existing = null;
         if (phoneHash) {
-            existing = db.prepare(`
+            existing = await db.prepare(`
                 SELECT id, status, duplicate_count FROM user_reports
                 WHERE ip_hash = ? AND phone_hash = ?
                 ORDER BY created_at DESC LIMIT 1
             `).get(ipHash, phoneHash);
         } else if (cleanPkg) {
-            existing = db.prepare(`
+            existing = await db.prepare(`
                 SELECT id, status, duplicate_count FROM user_reports
                 WHERE ip_hash = ? AND package_name = ?
                 ORDER BY created_at DESC LIMIT 1
@@ -220,7 +220,7 @@ router.post('/report', (req, res) => {
 
         if (existing) {
             // Deduplicate: Increment duplicate count without creating false independent corroboration
-            db.prepare(`
+            await db.prepare(`
                 UPDATE user_reports
                 SET duplicate_count = COALESCE(duplicate_count, 0) + 1
                 WHERE id = ?
@@ -245,7 +245,7 @@ router.post('/report', (req, res) => {
         const reportId = 'LG-THR-' + new Date().getFullYear() + '-' + crypto.randomBytes(3).toString('hex').toUpperCase();
         const now = new Date().toISOString();
 
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO user_reports (
                 id, app_name, package_name, store_url,
                 concern_type, amount_involved, is_harassment,
@@ -261,22 +261,22 @@ router.post('/report', (req, res) => {
         // Corroboration verification check: Count distinct independent reporter IPs
         let distinctCount = 1;
         if (phoneHash) {
-            const countRow = db.prepare(`
+            const countRow = await db.prepare(`
                 SELECT COUNT(DISTINCT ip_hash) as distinct_ips FROM user_reports WHERE phone_hash = ?
             `).get(phoneHash);
             distinctCount = countRow ? countRow.distinct_ips : 1;
             if (distinctCount >= 3) {
-                db.prepare(`
+                await db.prepare(`
                     UPDATE user_reports SET status = 'CORROBORATED' WHERE phone_hash = ?
                 `).run(phoneHash);
             }
         } else if (cleanPkg) {
-            const countRow = db.prepare(`
+            const countRow = await db.prepare(`
                 SELECT COUNT(DISTINCT ip_hash) as distinct_ips FROM user_reports WHERE package_name = ?
             `).get(cleanPkg);
             distinctCount = countRow ? countRow.distinct_ips : 1;
             if (distinctCount >= 3) {
-                db.prepare(`
+                await db.prepare(`
                     UPDATE user_reports SET status = 'CORROBORATED' WHERE package_name = ?
                 `).run(cleanPkg);
             }
@@ -284,7 +284,7 @@ router.post('/report', (req, res) => {
 
         // Link into Evidence Attribution Layer
         try {
-            evidenceLinkingService.linkUserSubmission({
+            await evidenceLinkingService.linkUserSubmission({
                 reportId,
                 channel: cleanChannel,
                 appName: cleanAppName,
@@ -330,10 +330,10 @@ router.post('/report', (req, res) => {
  * GET /api/threats/app-evidence/:appIdentifier
  * Returns all linked phone numbers, messages, and harassment evidence for a loan app.
  */
-router.get('/app-evidence/:appIdentifier', (req, res) => {
+router.get('/app-evidence/:appIdentifier', async (req, res) => {
     try {
         const appIdentifier = req.params.appIdentifier;
-        const linked = evidenceLinkingService.getAppLinkedEvidence({
+        const linked = await evidenceLinkingService.getAppLinkedEvidence({
             appName: appIdentifier,
             packageName: appIdentifier
         });
@@ -354,7 +354,7 @@ router.get('/app-evidence/:appIdentifier', (req, res) => {
  * POST /api/threats/dispute
  * Allows users or entities to submit a dispute, correction, or withdrawal.
  */
-router.post('/dispute', (req, res) => {
+router.post('/dispute', async (req, res) => {
     try {
         const { reportId, report_id, requesterEmail, reason, details } = req.body;
         const targetId = reportId || report_id;
@@ -369,7 +369,7 @@ router.post('/dispute', (req, res) => {
         const disputeId = 'LG-DIS-' + new Date().getFullYear() + '-' + crypto.randomBytes(3).toString('hex').toUpperCase();
         const now = new Date().toISOString();
 
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO correction_requests (
                 id, target_type, target_identifier, requester_email,
                 organization, correction_type, details, status, created_at

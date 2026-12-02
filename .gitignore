@@ -1,24 +1,45 @@
+# Dependencies & runtimes
 node_modules/
-.env
-data/*.db
-data/*.sqlite
-reports/*.pdf
-.DS_Store
+.venv/
+venv/
+__pycache__/
+*.pyc
 
+# Build & deployment artifacts
+.next/
+dist/
+build/
+out/
+.vercel/
+*.tsbuildinfo
 
 # Environment secrets
+.env
 .env.*
 !.env.example
 
-# All database files
+# Databases
 *.db
+*.db-*
 *.sqlite
 *.sqlite3
+data/*.db
+data/*.sqlite
+third_party/anythingllm/server/storage/
 
-# Backup files
-*.bak
+# Backups, logs, archives & temporary scratch files
+**/*.bak*
+*.bak*
 *.backup
-
-.next/
-node_modules/
-.env
+.bak_priority_fixes/
+backend_backup_phase1/
+backend_backup_phase7/
+_backup_phase_baseline/
+legacy_chatbot_backup/
+*.log
+*.rar
+*.zip
+*.7z
+scratch/
+reports/*.pdf
+.DS_Store

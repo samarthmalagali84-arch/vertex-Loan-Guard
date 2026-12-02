@@ -95,19 +95,19 @@ async function checkLenderOrAppTool(userMessage) {
     }
 
     try {
-        // Query canonical SQLite RBI DLA table
-        const dlaRows = db.prepare(`
+        // Query canonical RBI DLA table
+        const dlaRows = await db.prepare(`
             SELECT app_name, package_name, lender_name, entity_type 
             FROM rbi_dla_directory 
-            WHERE app_name LIKE ? OR package_name LIKE ? OR lender_name LIKE ?
+            WHERE LOWER(app_name) LIKE LOWER(?) OR LOWER(package_name) LIKE LOWER(?) OR LOWER(lender_name) LIKE LOWER(?)
             LIMIT 5
         `).all(`%${queryTerm}%`, `%${queryTerm}%`, `%${queryTerm}%`);
 
         // Query NBFC / Bank master registry
-        const lenderRows = db.prepare(`
+        const lenderRows = await db.prepare(`
             SELECT name, company_name, rbi_status, registration_number 
             FROM lenders 
-            WHERE name LIKE ? OR company_name LIKE ?
+            WHERE LOWER(name) LIKE LOWER(?) OR LOWER(company_name) LIKE LOWER(?)
             LIMIT 5
         `).all(`%${queryTerm}%`, `%${queryTerm}%`);
 
@@ -146,8 +146,8 @@ function isRegulatoryQuery(text) {
 /**
  * Generate fallback response if Gemini or external LLM is temporarily unavailable
  */
-function generateFallbackResponse(userMessage, toolResult, webResearch, langCode) {
-    const ragResult = ragService.searchRegulatoryKnowledge(userMessage, 3);
+async function generateFallbackResponse(userMessage, toolResult, webResearch, langCode) {
+    const ragResult = await ragService.searchRegulatoryKnowledge(userMessage, 3);
     let groundedPrefix = '';
 
     const sources = (ragResult && ragResult.hasEvidence && ragResult.matches.length > 0)
@@ -274,7 +274,7 @@ router.get('/status', async (req, res) => {
             status: 'operational',
             providers: ['Google News RSS', 'Wikipedia API', 'CERT-In & RBI Feeds']
         },
-        canonicalDatabase: 'data/loanguard.db (connected)'
+        canonicalDatabase: `${db.mode} (${db.dialect})`
     });
 });
 
@@ -337,7 +337,7 @@ async function handleChat(req, res) {
     // 2. Regulatory RAG: Check if query relates to lending rules, KFS, harassment, student loans
     if (isRegulatoryQuery(userPrompt)) {
         classifiedIntent = classifiedIntent === 'LENDER_VERIFICATION' ? 'MIXED' : 'REGULATORY_RAG';
-        regulatoryRagResult = ragService.searchRegulatoryKnowledge(userPrompt, 3);
+        regulatoryRagResult = await ragService.searchRegulatoryKnowledge(userPrompt, 3);
         if (regulatoryRagResult && regulatoryRagResult.hasEvidence && regulatoryRagResult.matches.length > 0) {
             sourcesUsed.push('VERTEX Knowledge Documents');
             regulatoryRagResult.matches.forEach(m => {
@@ -428,7 +428,7 @@ async function handleChat(req, res) {
         console.warn('[LLM SERVICE FAIL] Falling back to grounded local safety engine:', llmErr.message);
 
         // Resilient Fallback Engine
-        const fallback = generateFallbackResponse(userPrompt, toolResult, webResearchResult, detectedLang);
+        const fallback = await generateFallbackResponse(userPrompt, toolResult, webResearchResult, detectedLang);
         return res.json({
             success: true,
             reply: fallback.reply,

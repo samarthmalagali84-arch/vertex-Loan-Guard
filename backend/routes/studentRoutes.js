@@ -3,7 +3,7 @@ const router = express.Router();
 const db = require('../database/database');
 const crypto = require('crypto');
 
-router.post('/apply', (req, res) => {
+router.post('/apply', async (req, res) => {
     const { name, age, college, course, semester, amount, purpose, reason, studentIdFileName } = req.body;
     
     if (!name || !college || !amount) {
@@ -31,7 +31,7 @@ router.post('/apply', (req, res) => {
             INSERT INTO student_requests (application_id, name, age, college, course, semester, student_id_file, requested_amount, purpose, reason, status, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         `);
-        stmt.run(appId, name, parseInt(age) || 0, college, course || '', semester || '', String(studentIdFileName || '').trim().slice(0, 255), parseFloat(amount), purpose, reason, status, date);
+        await stmt.run(appId, name, parseInt(age) || 0, college, course || '', semester || '', String(studentIdFileName || '').trim().slice(0, 255), parseFloat(amount), purpose, reason, status, date);
         
         let emi = (parseFloat(amount) / 3).toFixed(2);
         

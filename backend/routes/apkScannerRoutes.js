@@ -174,7 +174,7 @@ router.post('/scan', async (req, res) => {
 
         // Persist scan
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO apk_scans (
                     id, user_id, app_name, package_name, file_name, file_size_kb,
                     risk_score, risk_band, danger_permissions, all_permissions,
@@ -254,10 +254,10 @@ router.post('/scan', async (req, res) => {
 /**
  * GET /api/apk/history
  */
-router.get('/history', (req, res) => {
+router.get('/history', async (req, res) => {
     try {
         const userId = req.query.userId || 'guest-user';
-        const scans = db.prepare(`
+        const scans = await db.prepare(`
             SELECT id, app_name, package_name, risk_score, risk_band, safety_verdict, created_at
             FROM apk_scans
             WHERE user_id = ?

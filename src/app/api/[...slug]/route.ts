@@ -1,0 +1,254 @@
+import { NextRequest } from "next/server";
+import path from "path";
+import { EventEmitter } from "events";
+import { IncomingMessage } from "http";
+import { PassThrough } from "stream";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+type ExpressHandler = ((req: unknown, res: unknown) => void) & {
+  ready?: Promise<void>;
+};
+
+let cachedApp: ExpressHandler | null = null;
+
+function getExpressApp(): ExpressHandler {
+  if (!cachedApp) {
+    const runtimeRequire = eval("require") as NodeRequire;
+    const serverEntry = path.join(process.cwd(), "backend", "server.js");
+    cachedApp = runtimeRequire(serverEntry) as ExpressHandler;
+  }
+  return cachedApp;
+}
+
+/**
+ * Builds an Express-compatible response object whose methods are own properties
+ * so Express 5's `Object.setPrototypeOf(res, app.response)` never strips them.
+ */
+function createServerlessResponse(
+  onComplete: (payload: { status: number; headers: Headers; body: Buffer }) => void
+) {
+  const res = new EventEmitter() as EventEmitter & {
+    statusCode: number;
+    statusMessage: string;
+    headersSent: boolean;
+    finished: boolean;
+    writableEnded: boolean;
+    locals: Record<string, unknown>;
+    setHeader: (name: string, value: string | string[] | number) => unknown;
+    getHeader: (name: string) => string | string[] | undefined;
+    getHeaderNames: () => string[];
+    getHeaders: () => Record<string, string | string[]>;
+    hasHeader: (name: string) => boolean;
+    removeHeader: (name: string) => void;
+    writeHead: (
+      statusCode: number,
+      reasonOrHeaders?: string | Record<string, string | string[] | number>,
+      maybeHeaders?: Record<string, string | string[] | number>
+    ) => unknown;
+    write: (chunk: unknown, encoding?: BufferEncoding) => boolean;
+    end: (chunk?: unknown, encoding?: BufferEncoding | (() => void), cb?: () => void) => unknown;
+    flushHeaders: () => void;
+    cork: () => void;
+    uncork: () => void;
+  };
+
+  const headersMap: Record<string, string | string[]> = {};
+  const chunks: Buffer[] = [];
+
+  res.statusCode = 200;
+  res.statusMessage = "OK";
+  res.headersSent = false;
+  res.finished = false;
+  res.writableEnded = false;
+  res.locals = Object.create(null);
+
+  res.setHeader = (name, value) => {
+    const key = name.toLowerCase();
+    headersMap[key] = Array.isArray(value) ? value.map(String) : String(value);
+    return res;
+  };
+
+  res.getHeader = (name) => headersMap[name.toLowerCase()];
+  res.getHeaderNames = () => Object.keys(headersMap);
+  res.getHeaders = () => ({ ...headersMap });
+  res.hasHeader = (name) => Object.prototype.hasOwnProperty.call(headersMap, name.toLowerCase());
+  res.removeHeader = (name) => {
+    delete headersMap[name.toLowerCase()];
+  };
+
+  res.writeHead = (statusCode, reasonOrHeaders, maybeHeaders) => {
+    res.statusCode = statusCode;
+    const hdrs =
+      typeof reasonOrHeaders === "object" && reasonOrHeaders !== null
+        ? reasonOrHeaders
+        : maybeHeaders;
+    if (hdrs) {
+      for (const [k, v] of Object.entries(hdrs)) {
+        res.setHeader(k, v);
+      }
+    }
+    res.headersSent = true;
+    return res;
+  };
+
+  res.write = (chunk, encoding) => {
+    if (chunk !== undefined && chunk !== null) {
+      const buf = Buffer.isBuffer(chunk)
+        ? chunk
+        : Buffer.from(String(chunk), typeof encoding === "string" ? encoding : "utf8");
+      chunks.push(buf);
+    }
+    res.headersSent = true;
+    return true;
+  };
+
+  res.end = (chunk, encoding, cb) => {
+    if (res.finished) return res;
+    if (typeof chunk === "function") {
+      chunk();
+    } else if (chunk !== undefined && chunk !== null) {
+      res.write(chunk, typeof encoding === "string" ? encoding : "utf8");
+    }
+    res.headersSent = true;
+    res.finished = true;
+    res.writableEnded = true;
+
+    const outHeaders = new Headers();
+    for (const [key, val] of Object.entries(headersMap)) {
+      if (Array.isArray(val)) {
+        for (const item of val) outHeaders.append(key, String(item));
+      } else if (val !== undefined) {
+        outHeaders.set(key, String(val));
+      }
+    }
+
+    onComplete({
+      status: res.statusCode,
+      headers: outHeaders,
+      body: Buffer.concat(chunks),
+    });
+    res.emit("finish");
+    if (typeof encoding === "function") encoding();
+    if (typeof cb === "function") cb();
+    return res;
+  };
+
+  res.flushHeaders = () => {
+    res.headersSent = true;
+  };
+  res.cork = () => {};
+  res.uncork = () => {};
+
+  return res;
+}
+
+async function handleProxy(req: NextRequest): Promise<Response> {
+  let app: ExpressHandler;
+  try {
+    app = getExpressApp();
+    if (app.ready) {
+      await app.ready;
+    }
+  } catch (initErr) {
+    return Response.json(
+      {
+        status: "error",
+        error: "DATABASE_CONFIGURATION_ERROR",
+        database: "disconnected",
+        message:
+          initErr instanceof Error
+            ? initErr.message
+            : "Backend initialization failed",
+      },
+      { status: 503 }
+    );
+  }
+
+  const rawBody =
+    req.method === "GET" || req.method === "HEAD"
+      ? Buffer.alloc(0)
+      : Buffer.from(await req.arrayBuffer());
+
+  const url = new URL(req.url);
+  const pathAndQuery = `${url.pathname}${url.search}`;
+  const headersObj: Record<string, string> = {};
+  req.headers.forEach((value, key) => {
+    headersObj[key.toLowerCase()] = value;
+  });
+  if (rawBody.length > 0 && !headersObj["content-length"]) {
+    headersObj["content-length"] = String(rawBody.length);
+  }
+
+  const forwardedIp =
+    headersObj["x-forwarded-for"]?.split(",")[0]?.trim() || "127.0.0.1";
+
+  const mockSocket = Object.assign(new PassThrough(), {
+    remoteAddress: forwardedIp,
+    encrypted: url.protocol === "https:",
+  });
+
+  const incoming = new IncomingMessage(mockSocket as never) as IncomingMessage & {
+    originalUrl: string;
+    ip: string;
+  };
+  incoming.method = req.method;
+  incoming.url = pathAndQuery;
+  incoming.originalUrl = pathAndQuery;
+  incoming.headers = headersObj;
+  incoming.ip = forwardedIp;
+
+  return new Promise<Response>((resolve, reject) => {
+    const res = createServerlessResponse(({ status, headers, body }) => {
+      const responseBody =
+        status === 204 || status === 304 ? null : new Uint8Array(body);
+      resolve(
+        new Response(responseBody, {
+          status,
+          headers,
+        })
+      );
+    });
+
+    res.on("error", reject);
+
+    try {
+      app(incoming, res);
+      // Feed buffered body via IncomingMessage.push() on nextTick after Express body-parser hooks stream
+      process.nextTick(() => {
+        if (rawBody.length > 0) {
+          incoming.push(rawBody);
+        }
+        incoming.push(null);
+      });
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+export async function GET(req: NextRequest) {
+  return handleProxy(req);
+}
+
+export async function POST(req: NextRequest) {
+  return handleProxy(req);
+}
+
+export async function PUT(req: NextRequest) {
+  return handleProxy(req);
+}
+
+export async function PATCH(req: NextRequest) {
+  return handleProxy(req);
+}
+
+export async function DELETE(req: NextRequest) {
+  return handleProxy(req);
+}
+
+export async function OPTIONS(req: NextRequest) {
+  return handleProxy(req);
+}

@@ -71,7 +71,7 @@ function extractDomain(url) {
 /**
  * Search local authoritative RBI registries with strict identity resolution
  */
-function findAuthoritativeLender(query, packageName, websiteUrl, developerName, certFingerprint) {
+async function findAuthoritativeLender(query, packageName, websiteUrl, developerName, certFingerprint) {
     if (packageName && typeof packageName === 'object') {
         const opts = packageName;
         packageName = opts.packageName || opts.package;
@@ -114,7 +114,7 @@ function findAuthoritativeLender(query, packageName, websiteUrl, developerName, 
     const cleanPkg = (packageName || '').trim().toLowerCase();
 
     // Call unified Secure App Identity Verification Service
-    const identityRes = matchIdentity({
+    const identityRes = await matchIdentity({
         name: cleanQuery,
         package: cleanPkg,
         websiteUrl: websiteUrl,
@@ -177,10 +177,10 @@ function findAuthoritativeLender(query, packageName, websiteUrl, developerName, 
         // Check co-lenders from rbi_dla_directory if empty
         if (result.packageName && result.coLenders.length === 0) {
             try {
-                const partnerRows = db.prepare(`
+                const partnerRows = await db.all(`
                     SELECT DISTINCT lender_name FROM rbi_dla_directory
                     WHERE LOWER(package_name) = ?
-                `).all(result.packageName.toLowerCase());
+                `, result.packageName.toLowerCase());
                 const coLenders = partnerRows.map(r => r.lender_name).filter(l => l && !l.toLowerCase().includes(result.legalLenderName.toLowerCase().split(' ')[0]));
                 result.coLenders = Array.from(new Set(coLenders));
 
@@ -189,9 +189,9 @@ function findAuthoritativeLender(query, packageName, websiteUrl, developerName, 
 
         // Fetch grievance info from lenders table
         try {
-            const lenderRow = db.prepare(`
+            const lenderRow = await db.get(`
                 SELECT * FROM lenders WHERE LOWER(name) LIKE ? LIMIT 1
-            `).get(`%${result.legalLenderName.split(' ')[0].toLowerCase()}%`);
+            `, `%${result.legalLenderName.split(' ')[0].toLowerCase()}%`);
             if (lenderRow) {
                 result.entityType = lenderRow.type || result.entityType;
                 result.cin = lenderRow.cin || null;
@@ -222,9 +222,9 @@ function findAuthoritativeLender(query, packageName, websiteUrl, developerName, 
         result.warning = 'VERIFIED LENDER ONLY: The lender is an authentic RBI-regulated institution, but this specific application package is not documented in the RBI DLA directory. Ensure you download only from the lender\'s official website.';
 
         try {
-            const lenderRow = db.prepare(`
+            const lenderRow = await db.get(`
                 SELECT * FROM lenders WHERE LOWER(name) LIKE ? LIMIT 1
-            `).get(`%${result.legalLenderName.split(' ')[0].toLowerCase()}%`);
+            `, `%${result.legalLenderName.split(' ')[0].toLowerCase()}%`);
             if (lenderRow) {
                 result.cin = lenderRow.cin || null;
                 result.officialWebsite = lenderRow.official_website || null;
@@ -235,10 +235,10 @@ function findAuthoritativeLender(query, packageName, websiteUrl, developerName, 
 
         if (result.packageName) {
             try {
-                const partnerRows = db.prepare(`
+                const partnerRows = await db.all(`
                     SELECT DISTINCT lender_name FROM rbi_dla_directory
                     WHERE LOWER(package_name) = ?
-                `).all(result.packageName.toLowerCase());
+                `, result.packageName.toLowerCase());
                 result.coLenders = partnerRows.map(r => r.lender_name).filter(Boolean);
             } catch (e) {}
         }
@@ -312,7 +312,7 @@ async function assessLoanApplication(params) {
     }
 
     // Step 1: Real Regulatory Cross-Reference
-    const regCheck = findAuthoritativeLender(
+    const regCheck = await findAuthoritativeLender(
         targetQuery,
         packageName,
         websiteUrl,
@@ -330,7 +330,7 @@ async function assessLoanApplication(params) {
     if (packageName) {
         // 24-Hour TTL Cache Check
         try {
-            const cached = db.prepare("SELECT result_json, expires_at FROM external_evidence_cache WHERE provider = 'playstore' AND target = ?").get(packageName);
+            const cached = await db.get("SELECT result_json, expires_at FROM external_evidence_cache WHERE provider = 'playstore' AND target = ? ORDER BY created_at DESC LIMIT 1", packageName);
             if (cached && new Date(cached.expires_at) > new Date()) {
                 const parsed = JSON.parse(cached.result_json);
                 playData = parsed.playData;
@@ -364,13 +364,20 @@ async function assessLoanApplication(params) {
                 // Save to 24-hour cache
                 try {
                     const cacheId = `play_${packageName}_${Date.now()}`;
+                    const nowCacheIso = new Date().toISOString();
                     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
                     const payload = JSON.stringify({ playData, declaredPermissions, playReviews });
-                    db.prepare(`
-                        INSERT OR REPLACE INTO external_evidence_cache 
+                    await db.run(`
+                        INSERT INTO external_evidence_cache 
                         (id, provider, target, target_type, result_json, status, checked_at, expires_at, created_at, updated_at) 
-                        VALUES (?, 'playstore', ?, 'package_id', ?, 'CONFIRMED', datetime('now'), ?, datetime('now'), datetime('now'))
-                    `).run(cacheId, packageName, payload, expiresAt);
+                        VALUES (?, 'playstore', ?, 'package_id', ?, 'CONFIRMED', ?, ?, ?, ?)
+                        ON CONFLICT (id) DO UPDATE SET
+                            result_json = EXCLUDED.result_json,
+                            status = EXCLUDED.status,
+                            checked_at = EXCLUDED.checked_at,
+                            expires_at = EXCLUDED.expires_at,
+                            updated_at = EXCLUDED.updated_at
+                    `, cacheId, packageName, payload, nowCacheIso, expiresAt, nowCacheIso, nowCacheIso);
                 } catch { }
             }
         }
@@ -606,10 +613,10 @@ async function assessLoanApplication(params) {
     let factor5Score = 0;
     let factor5Reason = "";
     let factor5Status = "GREEN";
-    const scamReports = db.prepare(`
+    const scamReports = await db.get(`
         SELECT COUNT(*) as c FROM scam_reports 
         WHERE LOWER(app_name) LIKE ? OR LOWER(developer) LIKE ?
-    `).get(`%${targetQuery}%`, `%${targetQuery}%`);
+    `, `%${targetQuery.toLowerCase()}%`, `%${targetQuery.toLowerCase()}%`);
 
     const reportCount = scamReports ? scamReports.c : 0;
 
@@ -970,7 +977,7 @@ async function assessLoanApplication(params) {
     };
 
     try {
-        db.prepare(`
+        await db.run(`
             INSERT INTO scans (
                 id, user_id, app_name, package_name, input_query, input_type,
                 company_and_lender_details, risk_score, risk_band, risk_classification,
@@ -978,7 +985,7 @@ async function assessLoanApplication(params) {
                 evidence_and_source_urls, loan_offer_analysis, recommendation,
                 recommendation_details, scan_timestamp, created_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `).run(
+        `,
             scanId,
             scanRecord.userId,
             scanRecord.appName,
@@ -1003,10 +1010,10 @@ async function assessLoanApplication(params) {
         // Also persist evidence records to scan_evidence table
         for (const ev of evidenceSources) {
             try {
-                db.prepare(`
+                await db.run(`
                     INSERT INTO scan_evidence (id, scan_id, evidence_type, source_title, source_url, summary, verified, created_at)
                     VALUES (?, ?, 'REGULATORY_SOURCE', ?, ?, ?, ?, ?)
-                `).run(
+                `,
                     'ev_' + Math.random().toString(36).substring(2, 9),
                     scanId,
                     ev.title,

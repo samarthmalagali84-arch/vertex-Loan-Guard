@@ -4,7 +4,7 @@ const db = require('../database/database');
  * Middleware to authenticate requests via session token
  * Accepts: 'Authorization: Bearer <token>' or 'x-auth-token: <token>'
  */
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
     const authHeader = req.headers.authorization || req.headers['x-auth-token'] || '';
     let token = '';
 
@@ -23,14 +23,14 @@ function requireAuth(req, res, next) {
 
     try {
         const nowIso = new Date().toISOString();
-        const session = db.prepare(`
+        const session = await db.get(`
             SELECT s.token, s.user_id, s.expires_at,
                    u.first_name, u.middle_name, u.last_name, u.email,
                    u.mobile_number, u.age, u.occupation
             FROM user_sessions s
             JOIN users u ON s.user_id = u.id
             WHERE s.token = ? AND s.expires_at > ?
-        `).get(token, nowIso);
+        `, token, nowIso);
 
         if (!session) {
             return res.status(401).json({
@@ -61,7 +61,7 @@ function requireAuth(req, res, next) {
  * Optional authentication middleware:
  * Populates req.user if a valid token is provided, otherwise req.user = null without failing.
  */
-function optionalAuth(req, res, next) {
+async function optionalAuth(req, res, next) {
     const authHeader = req.headers.authorization || req.headers['x-auth-token'] || '';
     let token = '';
 
@@ -78,14 +78,14 @@ function optionalAuth(req, res, next) {
 
     try {
         const nowIso = new Date().toISOString();
-        const session = db.prepare(`
+        const session = await db.get(`
             SELECT s.token, s.user_id, s.expires_at,
                    u.first_name, u.middle_name, u.last_name, u.email,
                    u.mobile_number, u.age, u.occupation
             FROM user_sessions s
             JOIN users u ON s.user_id = u.id
             WHERE s.token = ? AND s.expires_at > ?
-        `).get(token, nowIso);
+        `, token, nowIso);
 
         if (session) {
             req.user = {

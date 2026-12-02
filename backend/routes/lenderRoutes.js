@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
 
@@ -6,7 +6,7 @@ const db = require('../database/database');
  * GET /api/lenders/search
  * Search lenders across authoritative RBI registries and DLA directory.
  */
-router.get('/search', (req, res) => {
+router.get('/search', async (req, res) => {
     const { q, page = 1, limit = 20 } = req.query;
     const queryTerm = (q || '').trim();
     const offset = (Math.max(1, parseInt(page)) - 1) * Math.min(50, Math.max(1, parseInt(limit)));
@@ -15,19 +15,19 @@ router.get('/search', (req, res) => {
     try {
         if (!queryTerm) {
             // Return top verified lenders from registry with their DLA counts
-            const lenders = db.prepare(`
+            const lenders = await db.prepare(`
                 SELECT 
                     l.id, l.name, l.type, l.rbi_status, l.registration_number,
                     l.verification_date, l.source, l.grievance_email, l.grievance_phone,
                     COUNT(d.id) as documented_dla_count
                 FROM lenders l
                 LEFT JOIN rbi_dla_directory d ON LOWER(d.lender_name) LIKE LOWER('%' || l.name || '%')
-                GROUP BY l.id
+                GROUP BY l.id, l.name, l.type, l.rbi_status, l.registration_number, l.verification_date, l.source, l.grievance_email, l.grievance_phone
                 ORDER BY documented_dla_count DESC, l.name ASC
                 LIMIT ? OFFSET ?
             `).all(maxLimit, offset);
 
-            const total = db.prepare('SELECT COUNT(*) as count FROM lenders').get().count;
+            const total = (await db.prepare('SELECT COUNT(*) as count FROM lenders').get()).count;
 
             return res.json({
                 data: lenders,
@@ -40,13 +40,13 @@ router.get('/search', (req, res) => {
         }
 
         // Search query across lender name, registration number, DLA app name, or package ID
-        const lenders = db.prepare(`
+        const lenders = await db.prepare(`
             SELECT DISTINCT
                 l.id, l.name, l.type, l.rbi_status, l.registration_number,
                 l.verification_date, l.source, l.grievance_email, l.grievance_phone,
                 (SELECT COUNT(*) FROM rbi_dla_directory d WHERE LOWER(d.lender_name) LIKE LOWER('%' || l.name || '%')) as documented_dla_count
             FROM lenders l
-            WHERE l.name LIKE ? OR l.type LIKE ? OR l.registration_number LIKE ?
+            WHERE LOWER(l.name) LIKE LOWER(?) OR LOWER(l.type) LIKE LOWER(?) OR LOWER(l.registration_number) LIKE LOWER(?)
             UNION
             SELECT DISTINCT
                 (9000 + d.sr_no) as id, d.lender_name as name, d.entity_type as type,
@@ -55,7 +55,7 @@ router.get('/search', (req, res) => {
                 d.grievance_email, d.grievance_phone,
                 1 as documented_dla_count
             FROM rbi_dla_directory d
-            WHERE d.lender_name LIKE ? OR d.app_name LIKE ? OR d.package_name LIKE ?
+            WHERE LOWER(d.lender_name) LIKE LOWER(?) OR LOWER(d.app_name) LIKE LOWER(?) OR LOWER(d.package_name) LIKE LOWER(?)
             LIMIT ? OFFSET ?
         `).all(
             `%${queryTerm}%`, `%${queryTerm}%`, `%${queryTerm}%`,
@@ -63,14 +63,14 @@ router.get('/search', (req, res) => {
             maxLimit, offset
         );
 
-        const countRow = db.prepare(`
+        const countRow = await db.prepare(`
             SELECT COUNT(*) as count FROM (
                 SELECT l.id FROM lenders l
-                WHERE l.name LIKE ? OR l.type LIKE ? OR l.registration_number LIKE ?
+                WHERE LOWER(l.name) LIKE LOWER(?) OR LOWER(l.type) LIKE LOWER(?) OR LOWER(l.registration_number) LIKE LOWER(?)
                 UNION
                 SELECT (9000 + d.sr_no) as id FROM rbi_dla_directory d
-                WHERE d.lender_name LIKE ? OR d.app_name LIKE ? OR d.package_name LIKE ?
-            )
+                WHERE LOWER(d.lender_name) LIKE LOWER(?) OR LOWER(d.app_name) LIKE LOWER(?) OR LOWER(d.package_name) LIKE LOWER(?)
+            ) AS combined_lenders
         `).get(
             `%${queryTerm}%`, `%${queryTerm}%`, `%${queryTerm}%`,
             `%${queryTerm}%`, `%${queryTerm}%`, `%${queryTerm}%`
@@ -96,17 +96,17 @@ router.get('/search', (req, res) => {
  * GET /api/lenders/:id
  * Retrieve a complete, source-backed lender profile.
  */
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
     try {
         const id = parseInt(req.params.id);
         let lender = null;
 
         if (id < 9000) {
-            lender = db.prepare('SELECT * FROM lenders WHERE id = ?').get(id);
+            lender = await db.prepare('SELECT * FROM lenders WHERE id = ?').get(id);
         } else {
             // Lookup from rbi_dla_directory using sr_no
             const srNo = id - 9000;
-            const dlaRow = db.prepare('SELECT * FROM rbi_dla_directory WHERE sr_no = ?').get(srNo);
+            const dlaRow = await db.prepare('SELECT * FROM rbi_dla_directory WHERE sr_no = ?').get(srNo);
             if (dlaRow) {
                 lender = {
                     id,
@@ -128,7 +128,7 @@ router.get('/:id', (req, res) => {
         }
 
         // Fetch all verified DLAs associated with this legal lender
-        const associatedDlas = db.prepare(`
+        const associatedDlas = await db.prepare(`
             SELECT sr_no, app_name, owner_lsp_name, is_self_owned, platform, store_url, package_name
             FROM rbi_dla_directory
             WHERE LOWER(lender_name) LIKE LOWER(?)

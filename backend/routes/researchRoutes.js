@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const gplay = require('google-play-scraper').default || require('google-play-scraper');
 const crypto = require('crypto');
@@ -49,12 +49,12 @@ router.post('/', async (req, res) => {
     res.json({ jobId, status: 'queued' });
 });
 
-router.get('/debug/:id', (req, res) => {
+router.get('/debug/:id', async (req, res) => {
     const job = jobs.get(req.params.id);
     if (!job) return res.status(404).json({ error: 'Job not found' });
     
     const today = new Date().toISOString().split('T')[0];
-    const usageRow = db.prepare('SELECT * FROM gemini_usage WHERE date = ?').get(today) || {};
+    const usageRow = (await db.prepare('SELECT * FROM gemini_usage WHERE date = ?').get(today)) || {};
     
     res.json({
         identifier: job.diagnostics?.cacheLookupKey,
@@ -78,14 +78,14 @@ router.get('/:id', (req, res) => {
     res.json(job);
 });
 
-router.get('/cache/:identifier', (req, res) => {
+router.get('/cache/:identifier', async (req, res) => {
     const id = req.params.identifier;
     const stmt = db.prepare('SELECT * FROM research_cache WHERE normalized_app_identifier = ? OR package_id = ? ORDER BY created_at DESC LIMIT 1');
-    const row = stmt.get(id, id);
+    const row = await stmt.get(id, id);
     if (!row) return res.status(404).json({ error: 'Cache miss' });
     const parsedResult = JSON.parse(row.report_json);
     if (!parsedResult.userVerdict) {
-        parsedResult.userVerdict = calculateVerdict(parsedResult, []);
+        parsedResult.userVerdict = await calculateVerdict(parsedResult, []);
     }
     res.json({
         cached: true,
@@ -112,9 +112,9 @@ router.post('/cache/:identifier/refresh', (req, res) => {
     res.json({ jobId, status: 'queued' });
 });
 
-router.delete('/cache/:identifier', (req, res) => {
+router.delete('/cache/:identifier', async (req, res) => {
     const stmt = db.prepare('DELETE FROM research_cache WHERE normalized_app_identifier = ? OR package_id = ?');
-    const info = stmt.run(req.params.identifier, req.params.identifier);
+    const info = await stmt.run(req.params.identifier, req.params.identifier);
     res.json({ success: true, deleted: info.changes });
 });
 
@@ -248,7 +248,7 @@ async function startResearchTask(jobId) {
         if (!job.forceRefresh) {
             updateProgress('🗄️ CHECKING LOCAL EVIDENCE CACHE...');
             const cacheStmt = db.prepare('SELECT * FROM research_cache WHERE normalized_app_identifier = ? OR package_id = ? ORDER BY created_at DESC LIMIT 1');
-            const cachedRow = cacheStmt.get(normalizedIdentifier, normalizedIdentifier);
+            const cachedRow = await cacheStmt.get(normalizedIdentifier, normalizedIdentifier);
             
             if (cachedRow) {
                 const now = new Date();
@@ -268,7 +268,7 @@ async function startResearchTask(jobId) {
                         status: 'FRESH'
                     };
                     if (!job.result.userVerdict) {
-                        job.result.userVerdict = calculateVerdict(job.result, []);
+                        job.result.userVerdict = await calculateVerdict(job.result, []);
                     }
                     job.status = 'completed';
                     return;
@@ -349,7 +349,7 @@ async function startResearchTask(jobId) {
                 fallbackReason: job.error
             };
             if (!job.result.userVerdict) {
-                job.result.userVerdict = calculateVerdict(job.result, []);
+                job.result.userVerdict = await calculateVerdict(job.result, []);
             }
             job.status = 'completed';
         } else {
@@ -573,7 +573,7 @@ async function performLiveResearch(packageName, researchQuery, normalizedIdentif
             _stagesAttempted: Object.keys(stages),
             _failureReasons: Object.entries(stages).filter(([k,v]) => v.status === 'FAILED').map(([k,v]) => `${k}: ${v.error}`)
         };
-        emptyReport.userVerdict = calculateVerdict(emptyReport, evidencePack);
+        emptyReport.userVerdict = await calculateVerdict(emptyReport, evidencePack);
         return emptyReport;
     }
 
@@ -632,9 +632,9 @@ Return a JSON document matching this schema exactly:
     const today = new Date().toISOString().split('T')[0];
     const limit = parseInt(process.env.GEMINI_DAILY_SOFT_LIMIT) || 15;
     
-    db.prepare('INSERT OR IGNORE INTO gemini_usage (date, model, request_count, success_count, count_429, count_503) VALUES (?, ?, 0, 0, 0, 0)').run(today, 'gemini-3.8-flash');
+    await db.prepare('INSERT INTO gemini_usage (date, model, request_count, success_count, count_429, count_503) VALUES (?, ?, 0, 0, 0, 0) ON CONFLICT (date) DO NOTHING').run(today, 'gemini-3.8-flash');
     
-    const usageRow = db.prepare('SELECT * FROM gemini_usage WHERE date = ?').get(today);
+    const usageRow = await db.prepare('SELECT * FROM gemini_usage WHERE date = ?').get(today);
     
     if (usageRow.request_count >= limit) {
         stages.ai = { status: 'QUOTA_REACHED', usage: usageRow.request_count, limit };
@@ -657,7 +657,7 @@ Return a JSON document matching this schema exactly:
         console.log('[AI] 503 cooldown expired, retrying...');
     }
     
-    db.prepare('UPDATE gemini_usage SET request_count = request_count + 1, last_request_at = ? WHERE date = ?').run(new Date().toISOString(), today);
+    await db.prepare('UPDATE gemini_usage SET request_count = request_count + 1, last_request_at = ? WHERE date = ?').run(new Date().toISOString(), today);
     
     const aiStart = Date.now();
     let response;
@@ -669,17 +669,17 @@ Return a JSON document matching this schema exactly:
                 responseMimeType: "application/json"
             }
         });
-        db.prepare('UPDATE gemini_usage SET success_count = success_count + 1 WHERE date = ?').run(today);
+        await db.prepare('UPDATE gemini_usage SET success_count = success_count + 1 WHERE date = ?').run(today);
         stages.ai = { status: 'SUCCESS', duration: Date.now() - aiStart, evidenceItemsSent: evidencePack.length };
     } catch (apiError) {
         console.error('[AI ERROR RAW]:', apiError.message || apiError.toString());
         let errStr = apiError.toString();
         if (errStr.includes('429') || errStr.includes('RESOURCE_EXHAUSTED') || errStr.includes('quota')) {
-            db.prepare('UPDATE gemini_usage SET count_429 = count_429 + 1 WHERE date = ?').run(today);
+            await db.prepare('UPDATE gemini_usage SET count_429 = count_429 + 1 WHERE date = ?').run(today);
             stages.ai = { status: 'ERROR_429', duration: Date.now() - aiStart };
             throw new Error(JSON.stringify({ error: { message: 'RESOURCE_EXHAUSTED: Gemini HTTP 429.' }}));
         } else if (errStr.includes('503') || errStr.includes('high demand') || errStr.includes('unavailable')) {
-            db.prepare('UPDATE gemini_usage SET count_503 = count_503 + 1 WHERE date = ?').run(today);
+            await db.prepare('UPDATE gemini_usage SET count_503 = count_503 + 1 WHERE date = ?').run(today);
             stages.ai = { status: 'ERROR_503', duration: Date.now() - aiStart };
             throw new Error(JSON.stringify({ error: { message: 'TEMPORARILY_UNAVAILABLE: Gemini HTTP 503.' }}));
         }
@@ -730,7 +730,7 @@ Return a JSON document matching this schema exactly:
     
     // Generate verdict
     updateProgress('⚖️ GENERATING VERDICT...');
-    aiResult.userVerdict = calculateVerdict(aiResult, evidencePack);
+    aiResult.userVerdict = await calculateVerdict(aiResult, evidencePack);
 
     // Cache
     updateProgress('🗄️ SAVING TO CACHE...');
@@ -746,14 +746,26 @@ Return a JSON document matching this schema exactly:
     };
     
     const stmt = db.prepare(`
-        INSERT OR REPLACE INTO research_cache (
+        INSERT INTO research_cache (
             cache_id, normalized_app_identifier, package_id, input_url, app_name, 
             report_json, evidence_json, sources_json, research_provider, 
             researched_at, expires_at, created_at, updated_at
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (cache_id) DO UPDATE SET
+            normalized_app_identifier = excluded.normalized_app_identifier,
+            package_id = excluded.package_id,
+            input_url = excluded.input_url,
+            app_name = excluded.app_name,
+            report_json = excluded.report_json,
+            evidence_json = excluded.evidence_json,
+            sources_json = excluded.sources_json,
+            research_provider = excluded.research_provider,
+            researched_at = excluded.researched_at,
+            expires_at = excluded.expires_at,
+            updated_at = excluded.updated_at
     `);
     
-    stmt.run(
+    await stmt.run(
         crypto.randomUUID(),
         normalizedIdentifier,
         packageName || '',

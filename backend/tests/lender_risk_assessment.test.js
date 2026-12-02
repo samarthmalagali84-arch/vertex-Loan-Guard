@@ -17,6 +17,7 @@ const { analyzeLoanOffer } = require('../services/loanOfferAnalyser');
 const db = require('../database/database');
 
 async function runTests() {
+    await db.initialize();
     console.log("==================================================================");
     console.log("⚡ VERTEX AI LENDER RISK ASSESSMENT — AUTOMATED TEST SUITE");
     console.log("==================================================================");
@@ -127,7 +128,7 @@ async function runTests() {
             appName: "Test Audit Persistence App",
             userId: "test-user-123"
         });
-        const row = db.prepare('SELECT * FROM scans WHERE id = ?').get(testScan.scanId);
+        const row = await db.prepare('SELECT * FROM scans WHERE id = ?').get(testScan.scanId);
         assert.ok(row, "Scan should be saved in database");
         assert.strictEqual(row.app_name, "Test Audit Persistence App");
         assert.strictEqual(row.user_id, "test-user-123");

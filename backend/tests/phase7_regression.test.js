@@ -20,6 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const Database = require('better-sqlite3');
 
+const db = require('../database/database');
 const appIdentityMatcher = require('../services/appIdentityMatcher');
 const lenderEngine = require('../services/lenderVerificationEngine');
 const threatIntelService = require('../services/threatIntelService');
@@ -54,13 +55,14 @@ async function runRegressionSuite() {
     }
 
     try {
+        await db.initialize();
         // -------------------------------------------------------------
         // TEST 1: Fake app with genuine lender name
         // -------------------------------------------------------------
         const t1App = 'KreditBee';
         const t1Pkg = 'com.fake.kreditbee';
-        const t1Match = appIdentityMatcher.matchIdentity({ name: t1App, package: t1Pkg });
-        const t1Engine = lenderEngine.findAuthoritativeLender(t1App, { packageName: t1Pkg });
+        const t1Match = await appIdentityMatcher.matchIdentity({ name: t1App, package: t1Pkg });
+        const t1Engine = await lenderEngine.findAuthoritativeLender(t1App, { packageName: t1Pkg });
 
         if (t1Match.appIdentityStatus === 'POSSIBLE_IMPERSONATION' && !t1Engine.isVerified && t1Engine.identityStatus === 'POSSIBLE_IMPERSONATION') {
             recordTest(
@@ -139,7 +141,7 @@ async function runRegressionSuite() {
         // -------------------------------------------------------------
         const t4App = 'Sunrise Calculator Pro';
         const t4Pkg = 'org.sunrise.tools.calculator';
-        const t4Match = appIdentityMatcher.matchIdentity({ name: t4App, package: t4Pkg });
+        const t4Match = await appIdentityMatcher.matchIdentity({ name: t4App, package: t4Pkg });
         const t4Threat = threatIntelService.evaluateThreatIntelligence({ packageName: t4Pkg, appName: t4App });
 
         if (t4Match.appIdentityStatus === 'IDENTITY_UNVERIFIED' && !t4Threat.hasConfirmedThreat) {
@@ -193,8 +195,8 @@ async function runRegressionSuite() {
         // -------------------------------------------------------------
         const t6App = 'CASHe Instant Personal Loan';
         const t6Pkg = 'com.cashe.predatory.clone';
-        const t6Match = appIdentityMatcher.matchIdentity({ name: t6App, package: t6Pkg });
-        const t6Engine = lenderEngine.findAuthoritativeLender(t6App, { packageName: t6Pkg });
+        const t6Match = await appIdentityMatcher.matchIdentity({ name: t6App, package: t6Pkg });
+        const t6Engine = await lenderEngine.findAuthoritativeLender(t6App, { packageName: t6Pkg });
 
         if (t6Match.appIdentityStatus === 'POSSIBLE_IMPERSONATION' && !t6Engine.isVerified && t6Engine.identityStatus === 'POSSIBLE_IMPERSONATION') {
             recordTest(
@@ -220,7 +222,7 @@ async function runRegressionSuite() {
         // TEST 7: Chatbot answering from RBI document (RAG citation)
         // -------------------------------------------------------------
         const t7Query = 'recovery agent calling hours harassment 19:00';
-        const t7Rag = ragService.searchRegulatoryKnowledge(t7Query, 3);
+        const t7Rag = await ragService.searchRegulatoryKnowledge(t7Query, 3);
         const t7Prompt = ragService.buildGroundedPromptContext(t7Query, t7Rag);
 
         if (t7Rag.hasEvidence && t7Prompt.hasGrounding && t7Prompt.citations.length > 0) {
@@ -247,7 +249,7 @@ async function runRegressionSuite() {
         // TEST 8: Chatbot answering without supporting document
         // -------------------------------------------------------------
         const t8Query = 'photosynthesis carbon fixation chloroplast stroma';
-        const t8Rag = ragService.searchRegulatoryKnowledge(t8Query, 3);
+        const t8Rag = await ragService.searchRegulatoryKnowledge(t8Query, 3);
         const t8Prompt = ragService.buildGroundedPromptContext(t8Query, t8Rag);
 
         if (!t8Rag.hasEvidence && !t8Prompt.hasGrounding && t8Prompt.systemAddendum.includes('DOES NOT contain any specific supporting documents')) {

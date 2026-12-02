@@ -53,7 +53,7 @@ const config: Config = {
           foreground: 'hsl(var(--card-foreground))',
         },
         brand: {
-          DEFAULT: 'var(--brand)',
+          DEFAULT: 'hsl(var(--brand) / <alpha-value>)',
           glow: 'var(--brand-glow)',
         },
         'accent-solid': 'var(--accent-solid)',

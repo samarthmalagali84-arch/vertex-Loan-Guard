@@ -1,17 +1,18 @@
 const fs = require('fs');
 const path = require('path');
 
-function seedRbiDla(db) {
+async function seedRbiDla(db) {
     try {
         // 1. Seed RBI DLA Directory
-        const existingCount = db.prepare('SELECT COUNT(*) as count FROM rbi_dla_directory').get().count;
+        const existingRow = await db.get('SELECT COUNT(*) as count FROM rbi_dla_directory');
+        const existingCount = existingRow ? existingRow.count : 0;
         const dlaJsonPath = path.join(__dirname, '../../ml_engine/data/authoritative/rbi_dla_registry.json');
 
         if (existingCount === 0 && fs.existsSync(dlaJsonPath)) {
             const rawData = fs.readFileSync(dlaJsonPath, 'utf8');
             const entries = JSON.parse(rawData);
 
-            const insertStmt = db.prepare(`
+            const insertSql = `
                 INSERT INTO rbi_dla_directory (
                     sr_no, lender_name, lender_website, entity_type,
                     app_name, owner_lsp_name, is_self_owned, platform,
@@ -19,11 +20,12 @@ function seedRbiDla(db) {
                     grievance_email, grievance_phone, grievance_mobile,
                     source, source_type, imported_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `);
+            `;
 
-            const insertTx = db.transaction((items) => {
-                for (const item of items) {
-                    insertStmt.run(
+            await db.transaction(async (tx) => {
+                for (const item of entries) {
+                    await tx.run(
+                        insertSql,
                         item.sr_no,
                         item.lender_name,
                         item.lender_website || null,
@@ -45,20 +47,21 @@ function seedRbiDla(db) {
                 }
             });
 
-            insertTx(entries);
-            console.log(`[SEED] Seeded ${entries.length} official RBI DLA directory records into SQLite.`);
+            console.log(`[SEED] Seeded ${entries.length} official RBI DLA directory records.`);
         }
 
         // 2. Seed Data Sources Registry & Freshness Tracking
-        const sourcesCount = db.prepare('SELECT COUNT(*) as count FROM data_sources_registry').get().count;
+        const sourcesRow = await db.get('SELECT COUNT(*) as count FROM data_sources_registry');
+        const sourcesCount = sourcesRow ? sourcesRow.count : 0;
         if (sourcesCount === 0) {
-            const insertSource = db.prepare(`
+            const insertSourceSql = `
                 INSERT INTO data_sources_registry (
                     id, source_name, official_url, info_type,
                     retrieval_type, record_count, last_checked_at,
                     status, freshness_threshold_days, description
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `);
+                ON CONFLICT (id) DO NOTHING
+            `;
 
             const sources = [
                 {
@@ -135,9 +138,10 @@ function seedRbiDla(db) {
                 }
             ];
 
-            const insertSourceTx = db.transaction((items) => {
-                for (const item of items) {
-                    insertSource.run(
+            await db.transaction(async (tx) => {
+                for (const item of sources) {
+                    await tx.run(
+                        insertSourceSql,
                         item.id,
                         item.source_name,
                         item.official_url,
@@ -152,7 +156,6 @@ function seedRbiDla(db) {
                 }
             });
 
-            insertSourceTx(sources);
             console.log(`[SEED] Seeded ${sources.length} authoritative data sources into data_sources_registry.`);
         }
     } catch (err) {

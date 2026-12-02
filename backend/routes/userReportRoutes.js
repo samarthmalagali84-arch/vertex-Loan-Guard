@@ -22,7 +22,7 @@ const CATEGORIES = {
  * POST /api/reports/submit
  * Builds and saves a structured incident dossier.
  */
-router.post('/submit', (req, res) => {
+router.post('/submit', async (req, res) => {
     try {
         const {
             category = 'FAKE_APP',
@@ -85,15 +85,18 @@ Generated On: ${createdAt}
         `.trim();
 
         // Save to user_reports
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO user_reports (
-                id, user_id, category, target_name, target_phone, target_url,
+                id, user_id, app_name, concern_type, report_date, category, target_name, target_phone, target_url,
                 narrative, evidence_items, dossier_summary, official_portal, portal_url,
                 status, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'DOSSIER_PREPARED', ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'DOSSIER_PREPARED', ?)
         `).run(
             reportId,
             userId,
+            String(targetName).trim().slice(0, 255),
+            category,
+            createdAt,
             category,
             String(targetName).trim().slice(0, 255),
             targetPhone ? String(targetPhone).trim().slice(0, 50) : null,
@@ -141,10 +144,10 @@ Generated On: ${createdAt}
 /**
  * GET /api/reports/history
  */
-router.get('/history', (req, res) => {
+router.get('/history', async (req, res) => {
     try {
         const userId = req.query.userId || 'guest-user';
-        const reports = db.prepare(`
+        const reports = await db.prepare(`
             SELECT id, category, target_name, target_phone, official_portal, status, created_at
             FROM user_reports
             WHERE user_id = ?
@@ -160,9 +163,9 @@ router.get('/history', (req, res) => {
 /**
  * GET /api/reports/:id
  */
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
     try {
-        const report = db.prepare(`
+        const report = await db.prepare(`
             SELECT * FROM user_reports WHERE id = ?
         `).get(req.params.id);
 

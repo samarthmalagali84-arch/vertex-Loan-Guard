@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 const db = require('../database/database');
@@ -74,9 +74,9 @@ router.get('/overview', (req, res) => {
  * GET /api/trust/sources
  * Lists all authoritative and empirical data sources actually queried by ScamScope.
  */
-router.get('/sources', (req, res) => {
+router.get('/sources', async (req, res) => {
     try {
-        const sources = db.prepare(`
+        const sources = await db.prepare(`
             SELECT * FROM data_sources_registry
             ORDER BY id ASC
         `).all();
@@ -150,9 +150,9 @@ router.get('/sources', (req, res) => {
  * GET /api/trust/sources/:id
  * Retrieve specific data source by ID.
  */
-router.get('/sources/:id', (req, res) => {
+router.get('/sources/:id', async (req, res) => {
     try {
-        const source = db.prepare('SELECT * FROM data_sources_registry WHERE id = ?').get(req.params.id);
+        const source = await db.prepare('SELECT * FROM data_sources_registry WHERE id = ?').get(req.params.id);
         if (!source) {
             return res.status(404).json({ error: 'SOURCE_NOT_FOUND', message: 'Data source not found in registry.' });
         }
@@ -191,7 +191,7 @@ router.get('/privacy', (req, res) => {
  * POST /api/trust/deletion-request
  * Allows users to submit a formal data deletion request.
  */
-router.post('/deletion-request', (req, res) => {
+router.post('/deletion-request', async (req, res) => {
     const clientIp = req.ip || req.connection.remoteAddress || '127.0.0.1';
     if (!checkRateLimit(clientIp)) {
         return res.status(429).json({ error: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests. Please wait a minute.' });
@@ -210,14 +210,14 @@ router.post('/deletion-request', (req, res) => {
     const now = new Date().toISOString();
 
     try {
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO privacy_deletion_requests (id, identifier_type, identifier_value, reason, status, submitted_at, completed_at)
             VALUES (?, ?, ?, ?, 'PROCESSED', ?, ?)
         `).run(requestId, cleanType, cleanValue, cleanReason, now, now);
 
         // Remove any matching search query cache if applicable
         if (cleanType.toUpperCase() === 'QUERY' || cleanType.toUpperCase() === 'PACKAGE_NAME') {
-            db.prepare('DELETE FROM analysis_history WHERE package_name = ? OR query = ?').run(cleanValue, cleanValue);
+            await db.prepare('DELETE FROM analysis_history WHERE package_name = ? OR query = ?').run(cleanValue, cleanValue);
         }
 
         res.json({
@@ -236,7 +236,7 @@ router.post('/deletion-request', (req, res) => {
  * POST /api/trust/correction
  * Submit a dispute or correction request for an app or lender finding.
  */
-router.post('/correction', (req, res) => {
+router.post('/correction', async (req, res) => {
     const clientIp = req.ip || req.connection.remoteAddress || '127.0.0.1';
     if (!checkRateLimit(clientIp)) {
         return res.status(429).json({ error: 'RATE_LIMIT_EXCEEDED', message: 'Too many requests. Please wait a minute.' });
@@ -260,7 +260,7 @@ router.post('/correction', (req, res) => {
     const cleanEvidence = evidenceUrl ? String(evidenceUrl).trim().slice(0, 500) : null;
 
     // Check for duplicate pending correction for same identifier
-    const existing = db.prepare(`
+    const existing = await db.prepare(`
         SELECT id, created_at FROM correction_requests
         WHERE target_identifier = ? AND details = ? AND status = 'PENDING_REVIEW'
         LIMIT 1
@@ -278,7 +278,7 @@ router.post('/correction', (req, res) => {
     const now = new Date().toISOString();
 
     try {
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO correction_requests (
                 id, target_type, target_identifier, requester_email,
                 organization, correction_type, details, evidence_url,
@@ -305,10 +305,10 @@ router.post('/correction', (req, res) => {
  * GET /api/trust/correction/:id
  * Check the real-time status of a submitted correction request.
  */
-router.get('/correction/:id', (req, res) => {
+router.get('/correction/:id', async (req, res) => {
     try {
         const id = String(req.params.id || '').trim();
-        const record = db.prepare(`
+        const record = await db.prepare(`
             SELECT id, target_type, target_identifier, correction_type, status, created_at
             FROM correction_requests
             WHERE id = ?

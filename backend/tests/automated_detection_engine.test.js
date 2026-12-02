@@ -1,4 +1,4 @@
-﻿const assert = require('assert');
+const assert = require('assert');
 const http = require('http');
 const express = require('express');
 const path = require('path');
@@ -184,7 +184,7 @@ async function runTests() {
 
         // 11B: Expired cache triggers fresh retrieval
         const pastDate = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString();
-        db.prepare(`UPDATE analysis_history SET expires_at = ? WHERE package_name = ?`).run(pastDate, 'com.kreditbee.android');
+        await db.prepare(`UPDATE analysis_history SET expires_at = ? WHERE package_name = ?`).run(pastDate, 'com.kreditbee.android');
         const res11B = await request('POST', '/api/analyze', {
             packageName: 'com.kreditbee.android',
             forceRefresh: false

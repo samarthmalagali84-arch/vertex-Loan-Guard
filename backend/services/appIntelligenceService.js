@@ -2,25 +2,8 @@ const evidenceLinkingService = require('./evidenceLinkingService');
 const killerLoanAppsLoader = require('./killerLoanAppsLoader');
 const db = require('../database/database');
 
-/**
- * ScamScope — Unified App-Centric Threat Intelligence Service
- * Aggregates all 9 evidence pillars into one comprehensive loan-app report:
- * 
- * 1. Official RBI DLA directory & Regulated Lender Relationships
- * 2. Google Play Developer Identity & Live Store Metrics
- * 3. Public & Consent-Submitted Spam-Call Reports with Attribution
- * 4. WhatsApp / SMS Predatory Recovery & Phishing Evidence with Attribution
- * 5. Harassment, Intimidation & Contact-List Misuse Allegations
- * 6. Advance-Fee Scams, Phishing & Impersonation Clones
- * 7. Financial Transparency, APR & Loan Agreement Disclosures
- * 8. APK Static Permission & Spyware Indicators
- * 9. Evidence Sources, Freshness Dates & Attribution Confidence
- */
 class AppIntelligenceService {
-    /**
-     * Builds the unified 9-pillar threat intelligence dossier for an application.
-     */
-    buildUnifiedDossier({
+    async buildUnifiedDossier({
         appName,
         packageName,
         developer,
@@ -33,18 +16,15 @@ class AppIntelligenceService {
         const identifiedLender = (mlResult && mlResult.identified_lender) || (localDbMatch ? localDbMatch.lender_name : 'Unverified / Not Identified');
         const documentedPartners = (mlResult && mlResult.documented_lending_partners) || [];
 
-        // 1. Fetch Linked Call, Message & Harassment Evidence
-        const linkedEvidence = evidenceLinkingService.getAppLinkedEvidence({
+        const linkedEvidence = await evidenceLinkingService.getAppLinkedEvidence({
             appName: resolvedAppName,
             packageName: resolvedPackage,
             identifiedLender,
             documentedPartners
         });
 
-        // 1b. Safe KillerLoanApps Storefront Risk Signals (Exposure evidence only, never a fraud verdict)
         const storefrontSignals = (mlResult && mlResult.storefront_risk_signals) || killerLoanAppsLoader.lookup(resolvedPackage, resolvedAppName);
 
-        // 2. Check for Loan Document / KFS Analysis in local history
         let financialTransparency = {
             evaluated: false,
             status: "NOT_EVALUATED",
@@ -54,12 +34,12 @@ class AppIntelligenceService {
         };
 
         try {
-            const cachedDoc = db.prepare(`
+            const cachedDoc = await db.get(`
                 SELECT analysis_json FROM analysis_history 
-                WHERE (app_name LIKE ? OR package_name = ?)
-                  AND analysis_json LIKE '%extracted_terms%'
+                WHERE (LOWER(app_name) LIKE LOWER(?) OR package_name = ?)
+                  AND LOWER(analysis_json) LIKE '%extracted_terms%'
                 ORDER BY created_at DESC LIMIT 1
-            `).get(`%${resolvedAppName}%`, resolvedPackage || '__NONE__');
+            `, `%${resolvedAppName}%`, resolvedPackage || '__NONE__');
 
             if (cachedDoc) {
                 const parsedDoc = JSON.parse(cachedDoc.analysis_json);
@@ -73,11 +53,10 @@ class AppIntelligenceService {
                     };
                 }
             }
-        } catch (e) {}
+        } catch (e) { }
 
-        // 3. Check Technical Security / APK Findings
         const secAssessment = (mlResult && mlResult.technical_security_assessment) || {};
-        let apkSecurity = {
+        const apkSecurity = {
             evaluated: Boolean(secAssessment.evaluated),
             status: secAssessment.evaluated ? "EVALUATED" : "NOT_EVALUATED",
             risk_level: secAssessment.risk_level || "NOT_EVALUATED",
@@ -88,7 +67,6 @@ class AppIntelligenceService {
                 : "No APK file uploaded for static bytecode analysis. Store web listings do not expose AndroidManifest.xml permissions."
         };
 
-        // 4. Synthesize Harassment & Recovery Conduct Evidence
         const reviewSummary = (mlResult && mlResult.review_complaint_summary) || {};
         const reviewFraudSignals = reviewSummary.fraud_indicators_detected || [];
         const hasSevereReviewExtortion = reviewFraudSignals.some(f => f.severity === 'CRITICAL');
@@ -99,7 +77,7 @@ class AppIntelligenceService {
         const userClaimedCallersCount = linkedEvidence.caller_findings.user_claimed_count || 0;
 
         let harassmentThreatState = "NO MAJOR ISSUES DETECTED";
-        let harassmentFindings = [];
+        const harassmentFindings = [];
 
         if (hasSevereReviewExtortion || stronglySupportedCallersCount > 0 || stronglySupportedMessagesCount > 0) {
             harassmentThreatState = "HIGH RISK";
@@ -124,8 +102,6 @@ class AppIntelligenceService {
             harassmentFindings.push("No documented contact list harvesting, morphed photo blackmail, or abusive collection threats detected.");
         }
 
-        // 5. Determine Overall Classification (Strictly 4 mandated categories)
-        // HIGH RISK / CAUTION / NO MAJOR ISSUES DETECTED / INSUFFICIENT EVIDENCE
         const regStatus = (mlResult && mlResult.regulatory_verification_status) || 'UNVERIFIED_UNKNOWN_ENTITY';
         let finalClassification = "INSUFFICIENT EVIDENCE";
         let finalExplanation = "";
@@ -171,7 +147,6 @@ class AppIntelligenceService {
             }
         }
 
-        // 6. Assemble the 9-Pillar Threat Intelligence Dossier
         return {
             pillar_1_app_identity: {
                 title: resolvedAppName,

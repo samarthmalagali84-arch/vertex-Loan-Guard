@@ -177,7 +177,7 @@ router.post('/scan', async (req, res) => {
 
         // Store scan record in database
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO message_scans (
                     id, user_id, channel, message_text, screenshot_name,
                     classification, risk_score, risk_band, detected_threats,
@@ -249,10 +249,10 @@ router.post('/scan', async (req, res) => {
  * GET /api/messages/history
  * Returns previous message scans for the user.
  */
-router.get('/history', (req, res) => {
+router.get('/history', async (req, res) => {
     try {
         const userId = req.query.userId || 'guest-user';
-        const scans = db.prepare(`
+        const scans = await db.prepare(`
             SELECT id, channel, classification, risk_score, risk_band, message_text, created_at
             FROM message_scans
             WHERE user_id = ?

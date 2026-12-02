@@ -105,7 +105,7 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
   };
 
   return (
-    <div className="p-6 rounded-2xl bg-card/80 border border-border/70 backdrop-blur-md shadow-xl space-y-6">
+    <div className="p-6 rounded-2xl bg-white dark:bg-card/80 border border-slate-200 dark:border-border/70 shadow-lg space-y-6">
       {/* Header with App Logo and Verification Badge */}
       <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border/40">
         <div className="flex items-center gap-4">
@@ -160,7 +160,7 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
               Exact App Identity Verified
             </Badge>
           ) : (details.appIdentityStatus === 'VERIFIED_LENDER_ONLY' || details.identityStatus === 'VERIFIED_LENDER_ONLY') ? (
-            <Badge className="px-2.5 py-1 font-mono text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            <Badge className="px-2.5 py-1 font-mono text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/40">
               <ShieldCheck className="h-3 w-3 mr-1" />
               Regulated Lender (App Unlisted)
             </Badge>
@@ -170,7 +170,7 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
               Name Impersonation Detected
             </Badge>
           ) : isConflicting ? (
-            <Badge className="px-2.5 py-1 font-mono text-[11px] font-semibold bg-red-500/20 text-red-300 border border-red-500/40">
+            <Badge className="px-2.5 py-1 font-mono text-[11px] font-semibold bg-red-50 dark:bg-red-500/20 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-500/40">
               <ShieldAlert className="h-3 w-3 mr-1" />
               Conflicting Identity Evidence
             </Badge>
@@ -202,24 +202,24 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
 
       {/* App Identity Security Warning (Impersonation / Conflicting / Unverified) */}
       {details.identityStatus === 'POSSIBLE_IMPERSONATION' && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/40 text-red-300 space-y-1.5">
-          <div className="flex items-center gap-2 font-bold text-xs font-mono uppercase text-red-400">
+        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/40 text-red-800 dark:text-red-300 space-y-1.5">
+          <div className="flex items-center gap-2 font-bold text-xs font-mono uppercase text-red-700 dark:text-red-400">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>High Risk Alert: Potential Name Impersonation Detected</span>
           </div>
-          <p className="text-xs text-red-200/90 leading-relaxed">
+          <p className="text-xs text-red-700 dark:text-red-200/90 leading-relaxed">
             The application title closely resembles a genuine regulated entity, but the package identifier or developer profile does not match the official RBI-registered publisher. Never install or provide permissions to unverified APK packages.
           </p>
         </div>
       )}
 
       {details.identityStatus === 'CONFLICTING_EVIDENCE' && (
-        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/40 text-amber-300 space-y-1.5">
-          <div className="flex items-center gap-2 font-bold text-xs font-mono uppercase text-amber-400">
+        <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/40 text-amber-800 dark:text-amber-300 space-y-1.5">
+          <div className="flex items-center gap-2 font-bold text-xs font-mono uppercase text-amber-700 dark:text-amber-400">
             <AlertCircle className="h-4 w-4 shrink-0" />
             <span>Caution: Conflicting Application Identity Evidence</span>
           </div>
-          <p className="text-xs text-amber-200/90 leading-relaxed">
+          <p className="text-xs text-amber-800 dark:text-amber-200/90 leading-relaxed">
             There is a discrepancy between the reported developer name, app title, and official directory entries. Further manual corroboration is required.
           </p>
         </div>
@@ -227,9 +227,9 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
 
       {/* Threat Intelligence Alert Banner */}
       {details.threatIntelligence && details.threatIntelligence.isThreat && (
-        <div className="p-4 rounded-xl bg-red-500/15 border border-red-500/50 text-red-300 space-y-2">
+        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/50 text-red-800 dark:text-red-300 space-y-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-xs font-mono uppercase text-red-400">
+            <div className="flex items-center gap-2 font-bold text-xs font-mono uppercase text-red-700 dark:text-red-400">
               <ShieldAlert className="h-4 w-4 shrink-0" />
               <span>Confirmed Threat Intelligence Match ({details.threatIntelligence.verificationStatus || 'PREDATORY_SYNDICATE'})</span>
             </div>
@@ -239,14 +239,14 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
             <ul className="text-xs space-y-1">
               {details.threatIntelligence.evidence.map((ev: string, idx: number) => (
                 <li key={idx} className="flex items-start gap-1.5">
-                  <span className="font-bold text-red-400">•</span>
+                  <span className="font-bold text-red-600 dark:text-red-400">•</span>
                   <span>{ev}</span>
                 </li>
               ))}
             </ul>
           )}
           {details.threatIntelligence.sources && details.threatIntelligence.sources.length > 0 && (
-            <div className="text-[10px] text-red-300/80 font-mono pt-1">
+            <div className="text-[10px] text-red-700 dark:text-red-300/80 font-mono pt-1">
               Authoritative intelligence sources: {details.threatIntelligence.sources.join(', ')}
             </div>
           )}
@@ -361,11 +361,11 @@ export function LenderCard({ details, sources, onOpenRedirectModal }: LenderCard
                     <td className="py-2 pr-3 font-mono text-[11px] text-muted-foreground max-w-[220px] truncate" title={item.value}>{item.value}</td>
                     <td className="py-2 px-2 text-center">
                       <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${
-                        item.status === 'Confirmed' ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' :
-                        item.status === 'Conflicting' ? 'bg-red-500/15 text-red-400 border-red-500/30' :
-                        item.status === 'Not found' ? 'bg-slate-500/15 text-slate-300 border-slate-500/30' :
-                        item.status === 'Unknown' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
-                        'bg-muted/40 text-muted-foreground border-border/40'
+                        item.status === 'Confirmed' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/30' :
+                        item.status === 'Conflicting' ? 'bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 border-red-200 dark:border-red-500/30' :
+                        item.status === 'Not found' ? 'bg-slate-100 dark:bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-500/30' :
+                        item.status === 'Unknown' ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30' :
+                        'bg-muted text-muted-foreground border-border'
                       }`}>
                         {item.status}
                       </span>

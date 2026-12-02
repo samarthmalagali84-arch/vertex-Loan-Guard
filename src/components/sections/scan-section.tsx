@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -58,7 +58,9 @@ export function ScanSection() {
   const [redirectUrl, setRedirectUrl] = useState("");
   const [redirectDomain, setRedirectDomain] = useState("");
 
-  const runScan = async (overrideParams?: {
+  const lastQuickScanRef = useRef<string>("");
+
+  const runScan = useCallback(async (overrideParams?: {
     appName?: string;
     websiteUrl?: string;
     offerText?: string;
@@ -148,7 +150,46 @@ export function ScanSection() {
       setLoading(false);
       setProgressStep("");
     }
-  };
+  }, [appName, inputUrl, offerText]);
+
+  const applyAndScanQuery = useCallback((rawQuery: string) => {
+    const trimmed = rawQuery.trim();
+    if (!trimmed) return;
+    if (/^https?:\/\//i.test(trimmed) || trimmed.includes("play.google.com") || (/\.(com|in|co\.in|org|net)\b/i.test(trimmed) && !trimmed.includes(" "))) {
+      setActiveTab("url");
+      setInputUrl(trimmed);
+      setAppName("");
+      runScan({ websiteUrl: trimmed, appName: "", offerText: "" });
+    } else {
+      setActiveTab("name");
+      setAppName(trimmed);
+      setInputUrl("");
+      runScan({ appName: trimmed, websiteUrl: "", offerText: "" });
+    }
+  }, [runScan]);
+
+  useEffect(() => {
+    const handleQuickScan = (event: Event) => {
+      const customEvent = event as CustomEvent<{ query?: string }>;
+      const query = customEvent.detail?.query?.trim();
+      if (query) {
+        applyAndScanQuery(query);
+      }
+    };
+
+    window.addEventListener("vertex-quick-scan", handleQuickScan);
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get("q")?.trim();
+      if (qParam && lastQuickScanRef.current !== qParam) {
+        lastQuickScanRef.current = qParam;
+        applyAndScanQuery(qParam);
+      }
+    }
+
+    return () => window.removeEventListener("vertex-quick-scan", handleQuickScan);
+  }, [applyAndScanQuery]);
 
   const handleOpenRedirect = (url: string, domain: string) => {
     setRedirectUrl(url);
@@ -157,19 +198,16 @@ export function ScanSection() {
   };
 
   return (
-    <section id="scan" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="scan" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-12">
+      <div className="flex flex-col items-center text-center mb-10">
         <Badge variant="brand" className="mb-3 px-3.5 py-1 font-mono text-xs">
           <ShieldCheck className="h-3.5 w-3.5 mr-1" />
           VERTEX Autonomous Risk Engine
         </Badge>
 
-        <h2
-          className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-foreground"
-          style={{ fontFamily: "'Bookman Old Style', 'Bookman', 'URW Bookman L', 'Palatino Linotype', serif" }}
-        >
-          AI-Powered Lender Risk & Verification
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          AI-Powered Lender Risk &amp; Verification
         </h2>
 
         <p className="mt-4 text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed font-sans">
@@ -179,15 +217,15 @@ export function ScanSection() {
 
       {/* Main Input Card */}
       <div className="max-w-4xl mx-auto">
-        <Card className="border-border/80 bg-card/70 backdrop-blur-xl shadow-2xl p-6 sm:p-8">
+        <Card className="border-slate-200 dark:border-border/80 bg-white dark:bg-card/80 shadow-xl p-6 sm:p-8 rounded-2xl">
           {/* Input Mode Selector Tabs */}
-          <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-border/40 pb-4">
+          <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-border/60 pb-4">
             <button
               onClick={() => setActiveTab("name")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
                 activeTab === "name"
-                  ? "bg-brand text-black shadow-md shadow-brand/20"
-                  : "bg-muted/40 text-muted-foreground hover:text-foreground"
+                  ? "bg-brand text-white shadow-md shadow-brand/20"
+                  : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
               <Search className="h-3.5 w-3.5" />
@@ -198,8 +236,8 @@ export function ScanSection() {
               onClick={() => setActiveTab("url")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
                 activeTab === "url"
-                  ? "bg-brand text-black shadow-md shadow-brand/20"
-                  : "bg-muted/40 text-muted-foreground hover:text-foreground"
+                  ? "bg-brand text-white shadow-md shadow-brand/20"
+                  : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
               <LinkIcon className="h-3.5 w-3.5" />
@@ -210,8 +248,8 @@ export function ScanSection() {
               onClick={() => setActiveTab("offer")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
                 activeTab === "offer"
-                  ? "bg-brand text-black shadow-md shadow-brand/20"
-                  : "bg-muted/40 text-muted-foreground hover:text-foreground"
+                  ? "bg-brand text-white shadow-md shadow-brand/20"
+                  : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -380,14 +418,14 @@ export function ScanSection() {
 
           {/* Recommendation Banner */}
           <div
-            className={`p-6 rounded-2xl border backdrop-blur-md ${
+            className={`p-6 rounded-2xl border ${
               result.riskBand === "GREY" || result.riskClassification === "INSUFFICIENT_EVIDENCE" || result.riskClassification === "INSUFFICIENT DATA"
-                ? "bg-slate-500/10 border-slate-500/30 text-slate-300"
+                ? "bg-slate-50 dark:bg-slate-500/10 border-slate-200 dark:border-slate-500/30 text-slate-700 dark:text-slate-300"
                 : result.riskBand === "GREEN" || result.riskScore <= 40
-                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300"
                 : result.riskBand === "AMBER" || result.riskScore <= 65
-                ? "bg-amber-500/10 border-amber-500/30 text-amber-300"
-                : "bg-red-500/10 border-red-500/30 text-red-300"
+                ? "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300"
+                : "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-red-800 dark:text-red-300"
             }`}
           >
             <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
@@ -402,12 +440,12 @@ export function ScanSection() {
                   <Badge
                     className={`font-mono text-xs font-bold ${
                       result.riskBand === "GREEN"
-                        ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                        ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40"
                         : result.riskBand === "AMBER"
-                        ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                        ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40"
                         : result.riskBand === "RED"
-                        ? "bg-red-500/20 text-red-300 border-red-500/40"
-                        : "bg-slate-500/20 text-slate-300 border-slate-500/40"
+                        ? "bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300 border-red-300 dark:border-red-500/40"
+                        : "bg-slate-200 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-500/40"
                     }`}
                   >
                     Risk Band: {result.riskBand}

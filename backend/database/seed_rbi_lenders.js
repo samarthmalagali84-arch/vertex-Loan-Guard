@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-function seedRbiLenders(db) {
+async function seedRbiLenders(db) {
     try {
         const lendersJsonPath = path.join(__dirname, '../../ml_engine/data/authoritative/rbi_regulated_lenders.json');
         if (!fs.existsSync(lendersJsonPath)) return;
@@ -9,19 +9,25 @@ function seedRbiLenders(db) {
         const rawData = fs.readFileSync(lendersJsonPath, 'utf8');
         const lenders = JSON.parse(rawData);
 
-        const checkStmt = db.prepare('SELECT COUNT(*) as count FROM lenders WHERE registration_number = ?');
-        const insertStmt = db.prepare(`
+        const existingTotalRow = await db.get('SELECT COUNT(*) as count FROM lenders');
+        if (existingTotalRow && existingTotalRow.count >= lenders.length) {
+            return;
+        }
+
+        const checkSql = 'SELECT COUNT(*) as count FROM lenders WHERE registration_number = ?';
+        const insertSql = `
             INSERT INTO lenders (
                 name, type, rbi_status, registration_number, 
                 verification_date, source, grievance_email, grievance_phone
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        `);
+        `;
 
-        const insertTx = db.transaction((items) => {
-            for (const item of items) {
-                const existing = checkStmt.get(item.license_number);
+        await db.transaction(async (tx) => {
+            for (const item of lenders) {
+                const existing = await tx.get(checkSql, item.license_number);
                 if (!existing || existing.count === 0) {
-                    insertStmt.run(
+                    await tx.run(
+                        insertSql,
                         item.name,
                         item.type,
                         item.rbi_status,
@@ -35,8 +41,8 @@ function seedRbiLenders(db) {
             }
         });
 
-        insertTx(lenders);
-        console.log(`[SEED] Seeded authoritative RBI lenders into database. Total count now:`, db.prepare('SELECT count(*) as count FROM lenders').get().count);
+        const totalRow = await db.get('SELECT count(*) as count FROM lenders');
+        console.log(`[SEED] Seeded authoritative RBI lenders into database. Total count now:`, totalRow?.count || 0);
     } catch (err) {
         console.error('[SEED] Error seeding RBI lenders:', err.message);
     }

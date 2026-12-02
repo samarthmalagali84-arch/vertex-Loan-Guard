@@ -29,10 +29,64 @@ const seed = require('./database/seed');
 const seedRbiLenders = require('./database/seed_rbi_lenders');
 const seedRbiDla = require('./database/seed_rbi_dla');
 const seedPartners = require('./database/seed_partners');
-seed(db);
-seedRbiLenders(db);
-seedRbiDla(db);
-seedPartners(db);
+
+let initError = null;
+let initialized = false;
+
+async function initializeBackend() {
+    if (initialized) return;
+    await db.initialize();
+
+    const seedState = await db.get(`
+        SELECT
+            (SELECT COUNT(*) FROM lenders) AS lenders,
+            (SELECT COUNT(*) FROM rbi_dla_directory) AS dla,
+            (SELECT COUNT(*) FROM partner_offers) AS partners,
+            (SELECT COUNT(*) FROM data_sources_registry) AS sources
+    `).catch(() => null);
+
+    if (!seedState || seedState.lenders === 0) {
+        await seed(db);
+        await seedRbiLenders(db);
+    }
+    if (!seedState || seedState.dla === 0 || seedState.sources === 0) {
+        await seedRbiDla(db);
+    }
+    if (!seedState || seedState.partners < 6) {
+        await seedPartners(db);
+    }
+    initialized = true;
+}
+
+const initPromise = initializeBackend().catch((err) => {
+    initError = err;
+    console.error('❌ Database initialization failed:', err.message);
+    if (require.main === module) {
+        process.exit(1);
+    }
+});
+
+app.ready = initPromise;
+app.db = db;
+
+app.use('/api', async (req, res, next) => {
+    if (req.path === '/health') return next();
+    try {
+        await initPromise;
+        if (initError) {
+            return res.status(503).json({
+                error: 'Database unavailable',
+                message: initError.message
+            });
+        }
+        return next();
+    } catch (err) {
+        return res.status(503).json({
+            error: 'Database initialization failed',
+            message: err.message
+        });
+    }
+});
 
 // Diagnostic Version Endpoint (STEP 14)
 app.get('/api/debug/version', (req, res) => {
@@ -47,13 +101,36 @@ app.get('/api/debug/version', (req, res) => {
 });
 
 // API Routes
-app.get('/api/health', (req, res) => {
-    res.json({
-        status: 'ok',
-        aiProvider: 'gemini',
-        aiConfigured: !!process.env.GEMINI_API_KEY,
-        database: 'connected'
-    });
+app.get('/api/health', async (req, res) => {
+    try {
+        await initPromise;
+        if (initError) {
+            return res.status(503).json({
+                status: 'degraded',
+                aiProvider: 'gemini',
+                aiConfigured: !!process.env.GEMINI_API_KEY,
+                database: 'error',
+                error: initError.message
+            });
+        }
+        const health = await db.healthCheck();
+        return res.json({
+            status: 'ok',
+            aiProvider: 'gemini',
+            aiConfigured: !!process.env.GEMINI_API_KEY,
+            database: health.ok ? 'connected' : 'error',
+            dialect: health.dialect,
+            mode: health.mode
+        });
+    } catch (err) {
+        return res.status(503).json({
+            status: 'error',
+            aiProvider: 'gemini',
+            aiConfigured: !!process.env.GEMINI_API_KEY,
+            database: 'disconnected',
+            error: err.message
+        });
+    }
 });
 
 app.get('/api/diagnostics', (req, res) => {
@@ -69,7 +146,7 @@ app.get('/api/research-test', async (req, res) => {
     try {
         const { GoogleGenAI } = require('@google/genai');
         const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-        
+
         const response = await ai.models.generateContent({
             model: 'gemini-3.8-flash',
             contents: 'Research KreditBee in India. Identify its official website, developer/company information, lending partner information, and provide the URLs of the sources you used. Clearly distinguish facts from claims.',
@@ -136,7 +213,7 @@ app.get('/api/groq-research-test', async (req, res) => {
         });
 
         const data = await response.json();
-        
+
         if (!response.ok) {
             return res.json({
                 success: false,
@@ -150,7 +227,7 @@ app.get('/api/groq-research-test', async (req, res) => {
 
         let sources = [];
         const executedTools = data.choices[0]?.message?.executed_tools || [];
-        
+
         executedTools.forEach(tool => {
             if (tool.search_results && tool.search_results.results) {
                 tool.search_results.results.forEach(result => {
@@ -248,9 +325,18 @@ app.use((req, res) => {
 });
 
 if (require.main === module) {
-    app.listen(PORT, () => {
-        console.log(`⚡ ScamScope backend started on port ${PORT}`);
-        console.log(`⚡ Canonical database: ${path.resolve(__dirname, '../data/loanguard.db')}`);
+    initPromise.then(() => {
+        if (initError) {
+            console.error('❌ Cannot start server cleanly:', initError.message);
+            process.exit(1);
+        }
+        app.listen(PORT, () => {
+            console.log(`⚡ ScamScope backend started on port ${PORT}`);
+            console.log(`⚡ Active database dialect: ${db.dialect} (${db.mode})`);
+        });
+    }).catch((err) => {
+        console.error('❌ Fatal startup error:', err.message);
+        process.exit(1);
     });
 }
 

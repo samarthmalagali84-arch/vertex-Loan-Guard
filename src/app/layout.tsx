@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     creator: "@vertex_defense",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: "/icon.svg",
   },
 };
 
@@ -59,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-brand selection:text-black">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-brand selection:text-white">
         <Providers>
           {/* Animated Ambient Space Canvas */}
           <AnimatedBackground />

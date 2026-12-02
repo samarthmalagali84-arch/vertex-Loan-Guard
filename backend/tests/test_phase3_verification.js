@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ScamScope — Phase 3 Comprehensive Verification & Reliability Test Suite
  * Executes end-to-end HTTP tests through backend routes:
  * 1. Registered lender with strong negative evidence (/api/analyze)
@@ -114,7 +114,7 @@ async function runPhase3Verification() {
         // SCENARIO 2: Registered lender with clean/minimal evidence
         // ---------------------------------------------------------
         try {
-            db.prepare('DELETE FROM analysis_history WHERE package_name = ?').run('com.kreditbee.android');
+            await db.prepare('DELETE FROM analysis_history WHERE package_name = ?').run('com.kreditbee.android');
             const res = await request(server, 'POST', '/api/analyze', {
                 appName: "KreditBee: Personal Loans, UPI",
                 packageName: "com.kreditbee.android",
@@ -278,7 +278,7 @@ async function runPhase3Verification() {
             const phoneHash = crypto.createHash('sha256').update(testPhone).digest('hex');
 
             // Clean previous test entry if any
-            db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(phoneHash);
+            await db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(phoneHash);
 
             // 1. First submission via API
             const rep1 = await request(server, 'POST', '/api/threats/report', {
@@ -322,8 +322,8 @@ async function runPhase3Verification() {
             assert.ok(disRes.body.disputeId.startsWith('LG-DIS-'));
 
             // Clean up test rows
-            db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(phoneHash);
-            db.prepare('DELETE FROM correction_requests WHERE id = ?').run(disRes.body.disputeId);
+            await db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(phoneHash);
+            await db.prepare('DELETE FROM correction_requests WHERE id = ?').run(disRes.body.disputeId);
 
             recordPass('Scenario 12: Duplicate report controls & dispute workflow', 'Verified duplicate submission was caught and incremented duplicateCount without inflating distinct corroborations; dispute logged with LG-DIS ID.');
         } catch (err) {

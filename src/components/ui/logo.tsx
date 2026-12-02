@@ -1,5 +1,6 @@
+"use client";
+
 import React from "react";
-import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -8,60 +9,51 @@ interface LogoProps {
   size?: number;
 }
 
-/**
- * Brand Logo component:
- * - Symbol: Stylized geometric lime green emblem (K-polygon) exactly matching reference
- * - Name: "VERTEX" in bold modern geometric font with tagline "DEALS WITH SCAMS"
- */
-export function Logo({ className, showText = true, size = 38 }: LogoProps) {
+export function Logo({ className, showText = true, size = 36 }: LogoProps) {
   return (
-    <Link
-      href="/"
-      className={cn(
-        "group flex items-center gap-3 transition-transform duration-200 active:scale-95",
-        className
-      )}
-      aria-label="VERTEX Home"
-    >
-      {/* Lime Green Geometric K Symbol Emblem */}
+    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <div
-        className="relative flex items-center justify-center shrink-0 rounded-lg p-0.5"
-        style={{ width: size, height: size }}
+        className="relative flex items-center justify-center rounded-xl text-white shadow-sm shrink-0"
+        style={{
+          width: size,
+          height: size,
+          background: "linear-gradient(135deg, #3B44E0 0%, #5E66F7 55%, #7B5CF0 100%)",
+        }}
+        aria-hidden="true"
       >
         <svg
-          viewBox="0 0 100 100"
-          width="100%"
-          height="100%"
+          width={Math.round(size * 0.56)}
+          height={Math.round(size * 0.56)}
+          viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="drop-shadow-[0_0_8px_rgba(132,204,22,0.4)] group-hover:drop-shadow-[0_0_12px_rgba(132,204,22,0.8)] transition-all duration-300"
         >
-          {/* Main green geometric emblem */}
-          <polygon
-            points="12,12 50,12 50,44 76,14 96,14 62,50 96,86 76,86 50,56 50,88 12,88"
-            fill="#84cc16"
+          <path
+            d="M12 2.5L4 6V11.8C4 16.95 7.41 21.74 12 23C16.59 21.74 20 16.95 20 11.8V6L12 2.5Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
           />
-          {/* Inner negative cut */}
-          <polygon
-            points="50,44 76,14 62,50 76,86 50,56"
-            fill="#09090b"
+          <path
+            d="M9 10.5L12 15.5L15.5 9.5"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       </div>
 
       {showText && (
-        <div className="flex flex-col">
-          <span
-            className="text-xl font-bold tracking-wider text-foreground uppercase group-hover:text-brand transition-colors leading-none"
-            style={{ fontFamily: "'Bookman Old Style', 'Bookman', 'URW Bookman L', 'Palatino Linotype', serif" }}
-          >
+        <div className="flex flex-col leading-none">
+          <span className="text-[15px] font-extrabold tracking-tight text-slate-900 dark:text-white">
             VERTEX
           </span>
-          <span className="text-[8.5px] font-bold tracking-[0.22em] text-lime-400 uppercase opacity-95 leading-tight mt-0.5">
-            DEALS WITH SCAMS
+          <span className="text-[9px] font-semibold tracking-[0.16em] uppercase text-[#4953F5] dark:text-indigo-300 mt-0.5">
+            Deals With Scams
           </span>
         </div>
       )}
-    </Link>
+    </div>
   );
 }

@@ -1,132 +1,276 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ScrollDownIcon } from "@/components/shell/scroll-down-icon";
-import { siteConfig } from "@/data/config";
-import { ShieldCheck, ArrowRight, Database, Search } from "lucide-react";
+import {
+  ShieldCheck,
+  Search,
+  ArrowRight,
+  Database,
+  CheckCircle2,
+  AlertTriangle,
+  Lock,
+} from "lucide-react";
+
+const QUICK_SAMPLES = [
+  { label: "KreditBee", query: "KreditBee" },
+  { label: "Navi", query: "Navi" },
+  { label: "com.wonder.loan.cash", query: "com.wonder.loan.cash" },
+];
 
 export function HeroSection() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [quickQuery, setQuickQuery] = useState("");
+
+  const triggerHeroScan = (targetValue?: string) => {
+    const query = (targetValue ?? quickQuery).trim();
+    if (!query) {
+      if (pathname === "/") {
+        document.getElementById("scan")?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        router.push("/scan");
+      }
+      return;
+    }
+
+    if (pathname === "/") {
+      window.dispatchEvent(
+        new CustomEvent("vertex-quick-scan", { detail: { query } })
+      );
+      document.getElementById("scan")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      router.push(`/scan?q=${encodeURIComponent(query)}`);
+    }
+  };
+
   return (
-    <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-8 pb-16 overflow-hidden">
-      {/* Background radial gradient glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand/10 rounded-full blur-[140px] pointer-events-none" />
+    <section
+      id="hero"
+      aria-label="Hero Loan Safety Scanner"
+      className="relative w-full overflow-hidden text-white"
+      style={{
+        background:
+          "linear-gradient(135deg, #3B44E0 0%, #4953F5 30%, #5E66F7 55%, #7B5CF0 80%, #9B6DFA 100%)",
+      }}
+    >
+      {/* Fine 48px Architectural Grid Overlay (white lines @ 0.4 opacity inside 0.18 layer) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          opacity: 0.18,
+          backgroundImage:
+            "linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+      />
 
-      <div className="max-w-4xl mx-auto text-center z-10 flex flex-col items-center">
-        {/* Status Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: -15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <Badge
-            variant="glow"
-            className="mb-6 px-4 py-1.5 text-xs font-mono font-medium tracking-wide flex items-center gap-2"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand" />
-            </span>
-            <span>ScamScope Threat Telemetry v2.4 Live</span>
-          </Badge>
-        </motion.div>
+      {/* Foreground Container */}
+      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-36 md:pt-16 md:pb-44">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Bold Headline + Prominent Live Scan Action */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm px-3.5 py-1.5 text-xs font-medium text-white/95">
+              <ShieldCheck className="h-3.5 w-3.5 text-white shrink-0" />
+              <span>RBI DLA &amp; NBFC Registry Verification Engine</span>
+            </div>
 
-        {/* Main Heading with Bookman Font */}
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground leading-[1.1] max-w-4xl"
-          style={{ fontFamily: "'Bookman Old Style', 'Bookman', 'URW Bookman L', 'Palatino Linotype', serif" }}
-        >
-          Autonomous Borrower Defense & Threat Intelligence
-        </motion.h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08] text-white">
+              Verify Any Loan App{" "}
+              <span className="text-indigo-100">Before You Borrow.</span>
+            </h1>
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-6 text-base sm:text-lg lg:text-xl text-muted-foreground leading-relaxed max-w-2xl font-sans"
-        >
-          {siteConfig.description.long}
-        </motion.p>
+            <p className="text-base sm:text-lg text-white/88 max-w-2xl leading-relaxed">
+              Cross-check lenders against RBI Digital Lending directories, audit Android APK permissions, inspect scam messages, and review transparent borrower safeguard guidance.
+            </p>
 
-        {/* Primary Call to Action buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-4"
-        >
-          <Link href="/#scan">
-            <Button
-              variant="brand"
-              size="lg"
-              className="gap-2 rounded-xl text-base font-semibold shadow-[0_0_20px_rgba(74,222,128,0.35)] hover:shadow-[0_0_35px_rgba(74,222,128,0.6)]"
+            {/* Prominent Working Scan Action */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                triggerHeroScan();
+              }}
+              className="rounded-2xl bg-white p-2 shadow-2xl border border-white/60 flex flex-col sm:flex-row gap-2 max-w-2xl"
             >
-              <ShieldCheck className="h-5 w-5" />
-              <span>Launch App Scanner</span>
-            </Button>
-          </Link>
+              <div className="relative flex-1 flex items-center">
+                <Search className="h-4 w-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+                <input
+                  type="text"
+                  value={quickQuery}
+                  onChange={(e) => setQuickQuery(e.target.value)}
+                  placeholder="App name, Play Store URL, website domain, or package ID..."
+                  aria-label="Enter loan app name, URL, or package ID to scan"
+                  className="w-full h-11 pl-10 pr-3 rounded-xl bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+              <Button
+                type="submit"
+                size="lg"
+                className="h-11 px-6 rounded-xl text-white font-semibold text-sm shadow-md shrink-0 hover:opacity-95 transition-opacity"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #3B44E0 0%, #4953F5 60%, #7B5CF0 100%)",
+                }}
+              >
+                Scan Loan App
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </form>
 
-          <Link href="/lenders">
-            <Button
-              variant="outline"
-              size="lg"
-              className="gap-2 rounded-xl text-base backdrop-blur-md"
-            >
-              <Search className="h-5 w-5 text-muted-foreground" />
-              <span>Verified Lenders</span>
-            </Button>
-          </Link>
+            {/* Quick Example Chips & Secondary Actions */}
+            <div className="flex flex-wrap items-center gap-2 text-xs text-white/85 pt-1">
+              <span className="font-medium text-white/75">Try scanning:</span>
+              {QUICK_SAMPLES.map((sample) => (
+                <button
+                  key={sample.label}
+                  type="button"
+                  onClick={() => {
+                    setQuickQuery(sample.query);
+                    triggerHeroScan(sample.query);
+                  }}
+                  className="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-mono text-[11px] transition-colors"
+                >
+                  {sample.label}
+                </button>
+              ))}
+            </div>
 
-          <Link href="/trust">
-            <Button
-              variant="ghost"
-              size="lg"
-              className="gap-2 rounded-xl text-base text-muted-foreground hover:text-foreground"
-            >
-              <Database className="h-5 w-5 text-brand" />
-              <span>Threat Datasets</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-        </motion.div>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/lenders"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition-colors"
+              >
+                <Database className="h-3.5 w-3.5" />
+                Verified Lender Directory
+              </Link>
+              <Link
+                href="/trust"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-white transition-colors"
+              >
+                <Lock className="h-3.5 w-3.5" />
+                Trust &amp; Data Sources
+              </Link>
+            </div>
+          </div>
 
-        {/* Quick Provenance Metrics Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-3xl"
-        >
-          <div className="p-4 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md">
-            <div className="font-mono text-2xl font-bold text-foreground">101,975</div>
-            <div className="text-xs text-muted-foreground mt-0.5">MH-100K Samples</div>
-          </div>
-          <div className="p-4 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md">
-            <div className="font-mono text-2xl font-bold text-brand">1,476</div>
-            <div className="text-xs text-muted-foreground mt-0.5">Storefront Signals</div>
-          </div>
-          <div className="p-4 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md">
-            <div className="font-mono text-2xl font-bold text-foreground">311</div>
-            <div className="text-xs text-muted-foreground mt-0.5">FinDroid Benchmarks</div>
-          </div>
-          <div className="p-4 rounded-2xl border border-border/50 bg-card/40 backdrop-blur-md">
-            <div className="font-mono text-2xl font-bold text-sky-400">100%</div>
-            <div className="text-xs text-muted-foreground mt-0.5">Corroborated Analysis</div>
-          </div>
-        </motion.div>
+          {/* Right Column: Safety-Report Preview Card (explicitly illustrative) */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl bg-white text-slate-900 shadow-2xl border border-white/70 p-5 sm:p-6 space-y-4">
+              {/* Header + Clear Illustrative Label */}
+              <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase text-[#3B44E0]">
+                    Illustrative Sample Report Preview
+                  </span>
+                  <h2 className="text-lg font-bold text-slate-900 mt-2">
+                    Sample Borrower Safety Dossier
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Structured output shown by live scanner checks below
+                  </p>
+                </div>
+                <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-center shrink-0">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+                    Band
+                  </div>
+                  <div className="text-xs font-extrabold text-emerald-800">
+                    LOW RISK
+                  </div>
+                </div>
+              </div>
 
-        {/* Scroll indicator */}
-        <div className="mt-16">
-          <ScrollDownIcon />
+              {/* Sample Forensic Signals */}
+              <div className="space-y-2.5 text-xs">
+                <div className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+                  <div className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-semibold text-slate-900">
+                        RBI DLA &amp; NBFC Entity Check
+                      </div>
+                      <div className="text-slate-500 mt-0.5">
+                        Separates legal balance-sheet lender from operating LSP
+                      </div>
+                    </div>
+                  </div>
+                  <span className="rounded-md bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 text-[10px] shrink-0">
+                    MATCHED
+                  </span>
+                </div>
+
+                <div className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+                  <div className="flex items-start gap-2.5">
+                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-semibold text-slate-900">
+                        Permission &amp; Key Fact Audit
+                      </div>
+                      <div className="text-slate-500 mt-0.5">
+                        Flags contact/call-log overreach, upfront fees &amp; &lt;90d tenure
+                      </div>
+                    </div>
+                  </div>
+                  <span className="rounded-md bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 text-[10px] shrink-0">
+                    AUDITED
+                  </span>
+                </div>
+
+                <div className="flex items-start justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200/70 p-3">
+                  <div className="flex items-start gap-2.5">
+                    <Database className="h-4 w-4 text-[#4953F5] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-semibold text-slate-900">
+                        Evidence &amp; Source Provenance
+                      </div>
+                      <div className="text-slate-500 mt-0.5">
+                        Missing store/registry fields stay UNVERIFIED, never guessed
+                      </div>
+                    </div>
+                  </div>
+                  <span className="rounded-md bg-indigo-100 text-[#3B44E0] font-semibold px-2 py-0.5 text-[10px] shrink-0">
+                    6 FACTORS
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-1 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100">
+                <span>Run a real lookup to inspect live records</span>
+                <button
+                  type="button"
+                  onClick={() => triggerHeroScan("KreditBee")}
+                  className="font-semibold text-[#3B44E0] hover:underline inline-flex items-center gap-1"
+                >
+                  Inspect KreditBee
+                  <ArrowRight className="h-3 w-3" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Exact 144px Bottom White Fade Overlay for Smooth Seamless Transition */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 dark:hidden"
+        style={{
+          height: "144px",
+          background:
+            "linear-gradient(to top, #fff 0%, rgba(255,255,255,.88) 12%, rgba(255,255,255,.65) 28%, rgba(255,255,255,.4) 45%, rgba(255,255,255,.2) 62%, rgba(255,255,255,.08) 78%, rgba(255,255,255,.02) 92%, transparent 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden dark:block absolute bottom-0 left-0 right-0 z-10"
+        style={{
+          height: "144px",
+          background:
+            "linear-gradient(to top, hsl(222 47% 5%) 0%, rgba(7,11,19,.85) 18%, rgba(7,11,19,.4) 50%, transparent 100%)",
+        }}
+      />
     </section>
   );
 }

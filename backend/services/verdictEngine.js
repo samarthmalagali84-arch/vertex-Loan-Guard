@@ -1,34 +1,30 @@
-﻿const { matchIdentity } = require('./appIdentityMatcher');
+const { matchIdentity } = require('./appIdentityMatcher');
 
-function calculateVerdict(aiReport, evidencePack) {
+async function calculateVerdict(aiReport, evidencePack) {
     let severity = 'LOW';
     let verdict = 'INSUFFICIENT_EVIDENCE';
     let headline = 'Unable to determine safety level';
     let summary = 'There is not enough verifiable evidence to produce a safety verdict.';
     let reasons = [];
     let recommendedActions = [];
-    
-    // Convert AI report structure to app format for matcher
+
     const scannedApp = {
         name: aiReport.app?.name,
         package: aiReport.app?.package,
         developer: aiReport.developer?.name
     };
 
-    const identityMatch = matchIdentity(scannedApp);
+    const identityMatch = await matchIdentity(scannedApp);
 
     let fraudSignalsCount = 0;
     let highRiskSignalsCount = 0;
-    let externalRiskCount = 0;
-    
-    // Check external technical signals
+
     if (aiReport.technicalSecuritySignals) {
         for (const [provider, result] of Object.entries(aiReport.technicalSecuritySignals)) {
             if (result.status === 'AVAILABLE') {
                 const f = (result.finding || '').toLowerCase();
                 if (f.includes('malicious') || f.includes('abuse') || f.includes('threat')) {
                     fraudSignalsCount++;
-                    externalRiskCount++;
                     reasons.push(`${provider} reported: ${result.finding}`);
                 } else if (f.includes('suspicious') || f.includes('low trust')) {
                     highRiskSignalsCount++;
@@ -38,7 +34,6 @@ function calculateVerdict(aiReport, evidencePack) {
         }
     }
 
-    // Check AI risk signals
     if (aiReport.riskSignals && Array.isArray(aiReport.riskSignals)) {
         for (const signal of aiReport.riskSignals) {
             const sigLevel = (signal.severity || signal.riskLevel || '').toUpperCase();
@@ -49,7 +44,6 @@ function calculateVerdict(aiReport, evidencePack) {
         }
     }
 
-    // Check regulatory status
     const regulatoryStatus = (aiReport.regulatory?.status || '').toUpperCase();
     if (regulatoryStatus.includes('NOT_AVAILABLE') || regulatoryStatus === 'UNKNOWN') {
         highRiskSignalsCount++;
@@ -59,13 +53,12 @@ function calculateVerdict(aiReport, evidencePack) {
         reasons.push(`Regulatory status anomaly: ${aiReport.regulatory.status}`);
     }
 
-    // Determine Base Verdict
     if (identityMatch.matchStatus === 'IDENTITY_MISMATCH') {
         verdict = 'IDENTITY_MISMATCH';
         severity = 'HIGH';
         headline = '⚠️ This does not appear to be the official application';
         summary = identityMatch.reasons[0];
-        reasons = identityMatch.reasons; // prioritize this
+        reasons = identityMatch.reasons;
         recommendedActions = [
             'Do not enter PAN, Aadhaar, bank credentials, OTPs, UPI PINs, or make payments until the application\'s identity is independently verified.',
             '[OPEN VERIFIED OFFICIAL APP]',
@@ -132,10 +125,9 @@ function calculateVerdict(aiReport, evidencePack) {
         ];
     }
 
-    // Calculate evidence completeness
     let evidenceFields = 0;
-    let totalFields = 9; // Core identity, Developer, Package, Official source, Lender, RBI association, Reviews, Privacy, Contact
-    
+    const totalFields = 9;
+
     if (aiReport.app?.name && !aiReport.app.name.includes('NOT_AVAILABLE')) evidenceFields++;
     if (aiReport.developer?.name && !aiReport.developer.name.includes('NOT_AVAILABLE')) evidenceFields++;
     if (aiReport.app?.package && !aiReport.app.package.includes('NOT_AVAILABLE')) evidenceFields++;
@@ -153,7 +145,7 @@ function calculateVerdict(aiReport, evidencePack) {
         severity,
         headline,
         summary,
-        reasons: reasons.slice(0, 5), // top 5
+        reasons: reasons.slice(0, 5),
         recommendedActions,
         confidence: evidenceFields > 5 ? 'HIGH' : 'LOW',
         evidenceCount: evidenceFields,

@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
 const gplay = require('google-play-scraper').default || require('google-play-scraper');
@@ -46,7 +46,7 @@ router.post('/', async (req, res) => {
     // 1. Search Local Database for known apps & lenders
     let localDbMatch = null;
     try {
-        localDbMatch = db.prepare(`
+        localDbMatch = await db.prepare(`
             SELECT la.*, l.name as lender_name, l.rbi_status, l.registration_number, l.type as lender_type
             FROM loan_apps la
             LEFT JOIN lenders l ON la.verified_lender_id = l.id
@@ -58,18 +58,18 @@ router.post('/', async (req, res) => {
         console.warn(`[LOCAL DB CHECK] Warning: ${dbErr.message}`);
     }
 
-    // 2. Check SQLite Cache for Fresh Analysis
+    // 2. Check Database Cache for Fresh Analysis
     const hasCustomEvidence = (req.body.reviews && Array.isArray(req.body.reviews) && req.body.reviews.length > 0) ||
                               (req.body.declaredPermissions && Array.isArray(req.body.declaredPermissions) && req.body.declaredPermissions.length > 0);
     if (!forceRefresh && !hasCustomEvidence) {
         try {
             const cachedRow = resolvedPackage
-                ? db.prepare(`
+                ? await db.prepare(`
                     SELECT * FROM analysis_history 
                     WHERE package_name = ?
                     ORDER BY created_at DESC LIMIT 1
                 `).get(resolvedPackage)
-                : db.prepare(`
+                : await db.prepare(`
                     SELECT * FROM analysis_history 
                     WHERE normalized_identifier = ?
                     ORDER BY created_at DESC LIMIT 1
@@ -118,7 +118,7 @@ router.post('/', async (req, res) => {
             checkedSources.push({ source: "Google Play Store Metadata", status: "VERIFIED_LIVE", package_id: resolvedPackage });
             if (playData) {
                 try {
-                    db.prepare('UPDATE data_sources_registry SET last_checked_at = ? WHERE id = ?').run(
+                    await db.prepare('UPDATE data_sources_registry SET last_checked_at = ? WHERE id = ?').run(
                         new Date().toISOString(),
                         'GOOGLE_PLAY_STORE_METADATA'
                     );
@@ -131,7 +131,7 @@ router.post('/', async (req, res) => {
                 checkedSources.push({ source: "Google Play Store Metadata", status: "VERIFIED_LIVE_GLOBAL", package_id: resolvedPackage });
                 if (playData) {
                     try {
-                        db.prepare('UPDATE data_sources_registry SET last_checked_at = ? WHERE id = ?').run(
+                        await db.prepare('UPDATE data_sources_registry SET last_checked_at = ? WHERE id = ?').run(
                             new Date().toISOString(),
                             'GOOGLE_PLAY_STORE_METADATA'
                         );
@@ -305,7 +305,7 @@ router.post('/', async (req, res) => {
     }
 
     // 5B. Build Unified 9-Pillar Threat Intelligence Dossier
-    const unifiedDossier = appIntelligenceService.buildUnifiedDossier({
+    const unifiedDossier = await appIntelligenceService.buildUnifiedDossier({
         appName: resolvedAppName,
         packageName: resolvedPackage,
         developer: req.body.developer || (playData ? playData.developer : null),
@@ -360,12 +360,12 @@ router.post('/', async (req, res) => {
         };
     }
 
-    // 6. Persist into SQLite History (Deduplicated with TTL)
+    // 6. Persist into Analysis History (Deduplicated with TTL)
     const nowIso = new Date().toISOString();
     const expiresIso = new Date(Date.now() + CACHE_TTL_DAYS * 24 * 60 * 60 * 1000).toISOString();
 
     try {
-        const existingRecord = db.prepare(`
+        const existingRecord = await db.prepare(`
             SELECT id FROM analysis_history 
             WHERE (package_name = ? AND package_name IS NOT NULL AND package_name != '')
                OR normalized_identifier = ?
@@ -375,7 +375,7 @@ router.post('/', async (req, res) => {
         if (existingRecord) {
             analysisId = existingRecord.id;
             mlResult.analysis_id = analysisId;
-            db.prepare(`
+            await db.prepare(`
                 UPDATE analysis_history SET
                     request_id = ?, query = ?, app_name = ?, package_name = ?,
                     developer = ?, claimed_lender = ?, identified_lender = ?,
@@ -401,7 +401,7 @@ router.post('/', async (req, res) => {
                 existingRecord.id
             );
         } else {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO analysis_history (
                     id, request_id, query, normalized_identifier, app_name, 
                     package_name, developer, claimed_lender, identified_lender, 
@@ -441,10 +441,10 @@ router.post('/', async (req, res) => {
  * GET /api/analyze/:id
  * Retrieve specific historical analysis by ID
  */
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
     const { id } = req.params;
     try {
-        const row = db.prepare('SELECT * FROM analysis_history WHERE id = ?').get(id);
+        const row = await db.prepare('SELECT * FROM analysis_history WHERE id = ?').get(id);
         if (!row) {
             return res.status(404).json({ error: 'NOT_FOUND', message: 'Analysis record not found.' });
         }

@@ -2,19 +2,37 @@
  * Seeds comprehensive verified lending partners into partner_offers table.
  * All entries reflect registered entities with transparent disclosures.
  */
-module.exports = function seedPartners(db) {
+module.exports = async function seedPartners(db) {
     try {
-        const count = db.prepare("SELECT count(*) as count FROM partner_offers").get().count;
-        if (count >= 6) return;
+        const row = await db.get("SELECT count(*) as count FROM partner_offers");
+        if (row && row.count >= 6) return;
 
-        const insertPartner = db.prepare(`
-            INSERT OR REPLACE INTO partner_offers (
+        const upsertSql = `
+            INSERT INTO partner_offers (
                 id, partner_name, app_name, actual_lender, regulatory_status,
                 min_credit_score, max_credit_score, min_loan_amount, max_loan_amount,
                 tenure_min, tenure_max, apr_min, apr_max, processing_fee,
                 verification_date, status, pros, cons
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `);
+            ON CONFLICT (id) DO UPDATE SET
+                partner_name = EXCLUDED.partner_name,
+                app_name = EXCLUDED.app_name,
+                actual_lender = EXCLUDED.actual_lender,
+                regulatory_status = EXCLUDED.regulatory_status,
+                min_credit_score = EXCLUDED.min_credit_score,
+                max_credit_score = EXCLUDED.max_credit_score,
+                min_loan_amount = EXCLUDED.min_loan_amount,
+                max_loan_amount = EXCLUDED.max_loan_amount,
+                tenure_min = EXCLUDED.tenure_min,
+                tenure_max = EXCLUDED.tenure_max,
+                apr_min = EXCLUDED.apr_min,
+                apr_max = EXCLUDED.apr_max,
+                processing_fee = EXCLUDED.processing_fee,
+                verification_date = EXCLUDED.verification_date,
+                status = EXCLUDED.status,
+                pros = EXCLUDED.pros,
+                cons = EXCLUDED.cons
+        `;
 
         const partners = [
             {
@@ -127,13 +145,19 @@ module.exports = function seedPartners(db) {
             }
         ];
 
-        partners.forEach(p => {
-            insertPartner.run(
-                p.id, p.name, p.app, p.lender, p.status,
-                p.minScore, p.maxScore, p.minAmt, p.maxAmt,
-                p.tenureMin, p.tenureMax, p.aprMin, p.aprMax, p.fee,
-                '2026-11-20', 'VERIFIED', p.pros, p.cons
-            );
+        await db.transaction(async (tx) => {
+            for (const p of partners) {
+                await tx.run(
+                    upsertSql,
+                    p.id, p.name, p.app, p.lender, p.status,
+                    p.minScore, p.maxScore, p.minAmt, p.maxAmt,
+                    p.tenureMin, p.tenureMax, p.aprMin, p.aprMax, p.fee,
+                    '2026-11-20', 'VERIFIED', p.pros, p.cons
+                );
+            }
+            if (tx.dialect === 'postgres') {
+                await tx.exec("SELECT setval(pg_get_serial_sequence('partner_offers', 'id'), COALESCE((SELECT MAX(id) FROM partner_offers), 1))");
+            }
         });
 
         console.log(`[SEED] Seeded ${partners.length} verified loan partners.`);

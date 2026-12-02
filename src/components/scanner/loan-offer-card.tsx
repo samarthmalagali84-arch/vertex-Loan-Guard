@@ -112,7 +112,7 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
 
         <div className="p-3 rounded-xl bg-background/50 border border-border/40">
           <p className="text-muted-foreground font-mono text-[10px] uppercase">Effective Cost</p>
-          <p className="font-bold text-sm text-amber-400 mt-0.5">
+          <p className="font-bold text-sm text-amber-700 dark:text-amber-400 mt-0.5">
             {terms.effectiveLoanCost}
           </p>
         </div>
@@ -137,8 +137,8 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
                 key={idx}
                 className={`p-3 rounded-xl text-xs flex items-start gap-2.5 border ${
                   flag.severity === "CRITICAL"
-                    ? "bg-red-500/10 border-red-500/30 text-red-300"
-                    : "bg-amber-500/10 border-amber-500/30 text-amber-300"
+                    ? "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-red-800 dark:text-red-300"
+                    : "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300"
                 }`}
               >
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />

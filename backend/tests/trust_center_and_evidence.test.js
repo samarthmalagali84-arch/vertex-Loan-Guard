@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ScamScope — Feature 8: Trust Center & Evidence Verification Test Suite
  * Validates the 12 critical acceptance requirements:
  * 1. Known lender with strong identity match
@@ -218,7 +218,7 @@ async function runTrustAcceptanceTests() {
         assert.ok(res10b.status === 400 || res10b.status === 200);
 
         // Verify table still exists and is untouched
-        const countRow = db.prepare("SELECT COUNT(*) as count FROM rbi_dla_directory").get();
+        const countRow = await db.prepare("SELECT COUNT(*) as count FROM rbi_dla_directory").get();
         assert.ok(countRow.count >= 2900);
         console.log(`✓ Scenario 10 Passed: SQL injection payloads safely escaped; database integrity preserved (${countRow.count} rows intact).`);
         passed++;
@@ -322,7 +322,7 @@ async function runTrustAcceptanceTests() {
 
         assert.strictEqual(tsA, tsB, `Opening Trust Center must NOT modify verification timestamp (A: ${tsA}, B: ${tsB})`);
 
-        const dbRow = db.prepare("SELECT last_checked_at FROM data_sources_registry WHERE id = 'GOOGLE_PLAY_STORE_METADATA'").get();
+        const dbRow = await db.prepare("SELECT last_checked_at FROM data_sources_registry WHERE id = 'GOOGLE_PLAY_STORE_METADATA'").get();
         assert.strictEqual(dbRow.last_checked_at, tsA, "Database last_checked_at must remain completely unmodified by Trust Center reads.");
         console.log("✓ Scenario 16 Passed: Repeatedly querying Trust Center does not advance or fake live verification timestamps.");
         passed++;

@@ -1,30 +1,33 @@
 import { HeroSection } from "@/components/sections/hero-section";
 import { ScanSection } from "@/components/sections/scan-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
 import { AssistantSection } from "@/components/sections/assistant-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
-import { ProjectsSection } from "@/components/sections/projects-section";
 import { ContactSection } from "@/components/sections/contact-section";
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full space-y-12 sm:space-y-20">
-      {/* 1. Hero Section */}
+    <div className="flex flex-col w-full bg-white dark:bg-background">
+      {/* 1. Vivid Blue-to-Violet Hero with 48px Grid, Prominent Scan Action, Sample Safety Preview & 144px Fade to White */}
       <HeroSection />
 
-      {/* 2. Central Live Threat & Lender Verification Scanner */}
-      <ScanSection />
+      {/* Crisp White Content Canvas Below Hero */}
+      <div className="w-full bg-white dark:bg-background">
+        {/* 2. Live Forensic Lender & Loan Scanner */}
+        <ScanSection />
 
-      {/* 3. Central AI Safety & Threat Intelligence Assistant */}
-      <AssistantSection />
+        {/* 3. Comprehensive Scam Protection Modules */}
+        <ProjectsSection />
 
-      {/* 4. Consumer Protection Framework & Security Milestones */}
-      <ExperienceSection />
+        {/* 4. Multilingual AI Research & Borrower Safety Assistant */}
+        <AssistantSection />
 
-      {/* 5. Production Systems & Verified Defense Modules */}
-      <ProjectsSection />
+        {/* 5. Regulatory Verification Methodology */}
+        <ExperienceSection />
 
-      {/* 6. Grievance Intake & Emergency Contact Form */}
-      <ContactSection />
+        {/* 6. Fraud Reporting & Contact */}
+        <ContactSection />
+      </div>
     </div>
   );
 }

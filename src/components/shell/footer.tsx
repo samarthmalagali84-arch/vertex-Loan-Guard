@@ -33,7 +33,7 @@ function LinkedinIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border/40 bg-background/90 backdrop-blur-xl py-12 md:py-16 text-muted-foreground z-10">
+    <footer className="relative border-t border-slate-200 dark:border-border/40 bg-slate-50/90 dark:bg-background/90 py-12 md:py-16 text-slate-600 dark:text-muted-foreground z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-12">
           {/* Col 1: Brand & Mission */}

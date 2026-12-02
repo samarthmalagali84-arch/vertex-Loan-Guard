@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
 const crypto = require('crypto');
@@ -25,7 +25,7 @@ function isRateLimited(ip) {
  * POST /api/reports
  * Submit suspicious loan application report.
  */
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
     const clientIp = req.ip || req.connection.remoteAddress || '127.0.0.1';
     if (isRateLimited(clientIp)) {
         return res.status(429).json({
@@ -75,12 +75,13 @@ router.post('/', (req, res) => {
 
     try {
         // Check for duplicate recent submission of same app + concern from same IP hash
-        const existingRecent = db.prepare(`
+        const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+        const existingRecent = await db.prepare(`
             SELECT id FROM user_reports
             WHERE app_name = ? AND concern_type = ? AND ip_hash = ?
-              AND created_at > datetime('now', '-5 minutes')
+              AND created_at > ?
             LIMIT 1
-        `).get(cleanAppName, cleanConcern, ipHash);
+        `).get(cleanAppName, cleanConcern, ipHash, fiveMinutesAgo);
 
         if (existingRecent) {
             return res.status(409).json({
@@ -91,7 +92,7 @@ router.post('/', (req, res) => {
         }
 
         // Insert into user_reports
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO user_reports (
                 id, app_name, package_name, store_url,
                 concern_type, amount_involved, is_harassment,
@@ -105,7 +106,7 @@ router.post('/', (req, res) => {
         );
 
         // Also insert into scam_reports for backward compatibility with legacy endpoints/tests
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO scam_reports (
                 id, app_name, developer, website, lender, reason,
                 amount_involved, report_date, harassment, description
@@ -131,10 +132,10 @@ router.post('/', (req, res) => {
  * GET /api/reports/:id
  * Retrieve sanitized report status without disclosing private reporter info.
  */
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
     try {
         const id = String(req.params.id || '').trim();
-        const report = db.prepare(`
+        const report = await db.prepare(`
             SELECT id, app_name, package_name, concern_type, amount_involved, is_harassment, status, report_date
             FROM user_reports
             WHERE id = ?
@@ -155,7 +156,7 @@ router.get('/:id', (req, res) => {
         }
 
         // Legacy fallback
-        const legacyReport = db.prepare("SELECT * FROM scam_reports WHERE id = ?").get(id);
+        const legacyReport = await db.prepare("SELECT * FROM scam_reports WHERE id = ?").get(id);
         if (legacyReport) {
             return res.json({
                 reportId: legacyReport.id,

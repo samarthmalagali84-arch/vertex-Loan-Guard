@@ -25,7 +25,7 @@ function verifyPassword(password, storedHash) {
 /**
  * POST /api/auth/signup
  */
-router.post('/signup', (req, res) => {
+router.post('/signup', async (req, res) => {
     try {
         const {
             firstName,
@@ -79,7 +79,7 @@ router.post('/signup', (req, res) => {
         }
 
         // Check duplicate
-        const existing = db.prepare('SELECT id FROM users WHERE LOWER(email) = ?').get(cleanEmail);
+        const existing = await db.prepare('SELECT id FROM users WHERE LOWER(email) = ?').get(cleanEmail);
         if (existing) {
             return res.status(409).json({
                 error: 'ACCOUNT_EXISTS',
@@ -91,7 +91,7 @@ router.post('/signup', (req, res) => {
         const passwordHash = hashPassword(password);
         const createdAt = new Date().toISOString();
 
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO users (
                 id, first_name, middle_name, last_name, email,
                 mobile_number, age, occupation, password_hash, created_at
@@ -113,7 +113,7 @@ router.post('/signup', (req, res) => {
         const sessionToken = crypto.randomBytes(32).toString('hex');
         const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO user_sessions (token, user_id, expires_at, created_at)
             VALUES (?, ?, ?, ?)
         `).run(sessionToken, userId, expiresAt, createdAt);
@@ -146,7 +146,7 @@ router.post('/signup', (req, res) => {
 /**
  * POST /api/auth/login
  */
-router.post('/login', (req, res) => {
+router.post('/login', async (req, res) => {
     try {
         const { email, password, rememberMe } = req.body || {};
 
@@ -158,7 +158,7 @@ router.post('/login', (req, res) => {
         }
 
         const cleanEmail = String(email).trim().toLowerCase();
-        const user = db.prepare(`
+        const user = await db.prepare(`
             SELECT id, first_name, middle_name, last_name, email,
                    mobile_number, age, occupation, password_hash, created_at
             FROM users
@@ -178,7 +178,7 @@ router.post('/login', (req, res) => {
         const expiresAt = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString();
         const createdAt = new Date().toISOString();
 
-        db.prepare(`
+        await db.prepare(`
             INSERT INTO user_sessions (token, user_id, expires_at, created_at)
             VALUES (?, ?, ?, ?)
         `).run(sessionToken, user.id, expiresAt, createdAt);
@@ -221,7 +221,7 @@ router.get('/me', requireAuth, (req, res) => {
 /**
  * POST /api/auth/logout
  */
-router.post('/logout', (req, res) => {
+router.post('/logout', async (req, res) => {
     try {
         const authHeader = req.headers.authorization || req.headers['x-auth-token'] || '';
         let token = '';
@@ -232,7 +232,7 @@ router.post('/logout', (req, res) => {
         }
 
         if (token) {
-            db.prepare('DELETE FROM user_sessions WHERE token = ?').run(token);
+            await db.prepare('DELETE FROM user_sessions WHERE token = ?').run(token);
         }
 
         return res.json({

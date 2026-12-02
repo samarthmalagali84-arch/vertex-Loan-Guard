@@ -21,32 +21,35 @@ class BaseProvider {
                 const url = new URL(target);
                 return url.origin + url.pathname;
             }
-        } catch(e) {}
+        } catch (e) { }
         return target.toLowerCase().trim();
     }
 
-    checkCircuitBreaker() {
-        const row = db.prepare('SELECT * FROM provider_usage WHERE provider = ?').get(this.name);
+    async checkCircuitBreaker() {
+        const row = await db.get('SELECT * FROM provider_usage WHERE provider = ?', this.name);
         if (row && row.count_429 > 0) {
             const last429 = new Date(row.last_429_at);
             const now = new Date();
-            if (now - last429 < 15 * 60 * 1000) { // 15 mins cooldown
-                return true; // Circuit breaker open (blocked)
+            if (now - last429 < 15 * 60 * 1000) {
+                return true;
             } else {
-                db.prepare('UPDATE provider_usage SET count_429 = 0 WHERE provider = ?').run(this.name);
+                await db.run('UPDATE provider_usage SET count_429 = 0 WHERE provider = ?', this.name);
             }
         }
         return false;
     }
 
-    record429() {
-        db.prepare('INSERT OR IGNORE INTO provider_usage (provider) VALUES (?)').run(this.name);
-        db.prepare('UPDATE provider_usage SET count_429 = count_429 + 1, last_429_at = ? WHERE provider = ?').run(new Date().toISOString(), this.name);
+    async record429() {
+        await db.run('INSERT INTO provider_usage (provider) VALUES (?) ON CONFLICT (provider) DO NOTHING', this.name);
+        await db.run('UPDATE provider_usage SET count_429 = count_429 + 1, last_429_at = ? WHERE provider = ?', new Date().toISOString(), this.name);
     }
 
     async getCache(normalizedTarget) {
-        const stmt = db.prepare('SELECT * FROM external_evidence_cache WHERE provider = ? AND target = ? ORDER BY created_at DESC LIMIT 1');
-        const row = stmt.get(this.name, normalizedTarget);
+        const row = await db.get(
+            'SELECT * FROM external_evidence_cache WHERE provider = ? AND target = ? ORDER BY created_at DESC LIMIT 1',
+            this.name,
+            normalizedTarget
+        );
         if (row) {
             if (new Date() < new Date(row.expires_at)) {
                 return JSON.parse(row.result_json);
@@ -58,12 +61,18 @@ class BaseProvider {
     async setCache(normalizedTarget, result) {
         const now = new Date();
         const expires = new Date(now.getTime() + this.getCacheTTL() * 1000);
-        
-        db.prepare(`
-            INSERT OR REPLACE INTO external_evidence_cache (
+
+        await db.run(`
+            INSERT INTO external_evidence_cache (
                 id, provider, target, target_type, result_json, status, checked_at, expires_at, created_at, updated_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `).run(
+            ON CONFLICT (id) DO UPDATE SET
+                result_json = EXCLUDED.result_json,
+                status = EXCLUDED.status,
+                checked_at = EXCLUDED.checked_at,
+                expires_at = EXCLUDED.expires_at,
+                updated_at = EXCLUDED.updated_at
+        `,
             crypto.randomUUID(),
             this.name,
             normalizedTarget,
@@ -101,7 +110,7 @@ class BaseProvider {
             return defaultResponse;
         }
 
-        if (this.checkCircuitBreaker()) {
+        if (await this.checkCircuitBreaker()) {
             defaultResponse.status = 'RATE_LIMITED';
             defaultResponse.error = 'Circuit breaker active due to recent 429s.';
             return defaultResponse;
@@ -111,26 +120,26 @@ class BaseProvider {
         const cached = await this.getCache(normalizedTarget);
         if (cached) {
             cached.latencyMs = Date.now() - startTime;
-            cached.status = cached.status === 'RATE_LIMITED' ? 'AVAILABLE' : cached.status; // Prevent cached rate limits blocking info if we retry
+            cached.status = cached.status === 'RATE_LIMITED' ? 'AVAILABLE' : cached.status;
             return cached;
         }
 
         try {
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), this.getTimeout());
-            
+
             const result = await this.performCheck(input, normalizedTarget, controller.signal);
             clearTimeout(timeoutId);
-            
+
             result.checkedAt = new Date().toISOString();
             result.latencyMs = Date.now() - startTime;
-            
+
             if (result.status !== 'RATE_LIMITED' && result.status !== 'ERROR') {
                 await this.setCache(normalizedTarget, result);
             } else if (result.status === 'RATE_LIMITED') {
-                this.record429();
+                await this.record429();
             }
-            
+
             return result;
         } catch (error) {
             defaultResponse.status = error.name === 'AbortError' ? 'SOURCE_UNAVAILABLE' : 'ERROR';
@@ -140,7 +149,6 @@ class BaseProvider {
         }
     }
 
-    // To be overridden
     async performCheck(input, normalizedTarget, signal) {
         throw new Error('Not implemented');
     }

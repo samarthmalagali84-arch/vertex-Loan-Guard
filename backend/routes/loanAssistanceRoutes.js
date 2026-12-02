@@ -18,7 +18,7 @@ function calculateEmi(principal, annualRatePct, tenureMonths) {
 /**
  * POST /api/loans/student-apply
  */
-router.post('/student-apply', optionalAuth, (req, res) => {
+router.post('/student-apply', optionalAuth, async (req, res) => {
     try {
         const {
             applicantName,
@@ -67,12 +67,12 @@ router.post('/student-apply', optionalAuth, (req, res) => {
         const finalEligibilityScore = Math.min(96, Math.max(40, eligibilityScore));
 
         // Find verified student education lenders
-        const matchedLenders = db.prepare(`
+        const matchedLenders = await db.prepare(`
             SELECT id, partner_name, app_name, actual_lender, regulatory_status,
                    min_loan_amount, max_loan_amount, tenure_min, tenure_max,
                    apr_min, apr_max, processing_fee, pros, cons
             FROM partner_offers
-            WHERE status = 'VERIFIED' AND (partner_name LIKE '%Education%' OR partner_name LIKE '%Scholar%' OR partner_name LIKE '%Credila%' OR partner_name LIKE '%Avanse%' OR max_loan_amount >= ?)
+            WHERE status = 'VERIFIED' AND (LOWER(partner_name) LIKE LOWER('%Education%') OR LOWER(partner_name) LIKE LOWER('%Scholar%') OR LOWER(partner_name) LIKE LOWER('%Credila%') OR LOWER(partner_name) LIKE LOWER('%Avanse%') OR max_loan_amount >= ?)
             ORDER BY apr_min ASC
             LIMIT 4
         `).all(amountNum);
@@ -86,7 +86,7 @@ router.post('/student-apply', optionalAuth, (req, res) => {
 
         // 1. Insert into dedicated student_loan_applications table
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO student_loan_applications (
                     id, user_id, applicant_name, email, phone, age,
                     college, course_name, semester, requested_amount,
@@ -116,7 +116,7 @@ router.post('/student-apply', optionalAuth, (req, res) => {
 
         // 2. Also insert into legacy loan_applications table
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO loan_applications (
                     application_id, user_id, applicant_name, email, phone,
                     loan_type, age, credit_score, requested_amount, tenure_months,
@@ -185,7 +185,7 @@ router.post('/student-apply', optionalAuth, (req, res) => {
 /**
  * POST /api/loans/personal-apply
  */
-router.post('/personal-apply', optionalAuth, (req, res) => {
+router.post('/personal-apply', optionalAuth, async (req, res) => {
     try {
         const {
             applicantName,
@@ -236,12 +236,12 @@ router.post('/personal-apply', optionalAuth, (req, res) => {
         }
 
         // Match verified personal loan partners
-        const matchedLenders = db.prepare(`
+        const matchedLenders = await db.prepare(`
             SELECT id, partner_name, app_name, actual_lender, regulatory_status,
                    min_loan_amount, max_loan_amount, tenure_min, tenure_max,
                    apr_min, apr_max, processing_fee, pros, cons
             FROM partner_offers
-            WHERE status = 'VERIFIED' AND (partner_name LIKE '%Personal%' OR partner_name LIKE '%Flexi%' OR partner_name LIKE '%Kredit%' OR max_loan_amount >= ?)
+            WHERE status = 'VERIFIED' AND (LOWER(partner_name) LIKE LOWER('%Personal%') OR LOWER(partner_name) LIKE LOWER('%Flexi%') OR LOWER(partner_name) LIKE LOWER('%Kredit%') OR max_loan_amount >= ?)
             ORDER BY apr_min ASC
             LIMIT 4
         `).all(amountNum);
@@ -255,7 +255,7 @@ router.post('/personal-apply', optionalAuth, (req, res) => {
 
         // 1. Insert into dedicated personal_loan_applications table
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO personal_loan_applications (
                     id, user_id, applicant_name, email, phone,
                     monthly_income, existing_obligations, credit_score,
@@ -288,7 +288,7 @@ router.post('/personal-apply', optionalAuth, (req, res) => {
 
         // 2. Also insert into legacy loan_applications table
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO loan_applications (
                     application_id, user_id, applicant_name, email, phone,
                     loan_type, age, credit_score, requested_amount, tenure_months,
@@ -356,9 +356,9 @@ router.post('/personal-apply', optionalAuth, (req, res) => {
  * GET /api/loans/my-applications
  * Secure endpoint retrieving authenticated user's submitted applications
  */
-router.get('/my-applications', requireAuth, (req, res) => {
+router.get('/my-applications', requireAuth, async (req, res) => {
     try {
-        const studentApps = db.prepare(`
+        const studentApps = await db.prepare(`
             SELECT id as applicationId, applicant_name as applicantName, requested_amount as requestedAmount,
                    college, course_name as courseName, semester, purpose, partner_name as partnerName,
                    actual_lender as actualLender, eligibility_score as eligibilityScore,
@@ -368,7 +368,7 @@ router.get('/my-applications', requireAuth, (req, res) => {
             ORDER BY created_at DESC
         `).all(req.user.id);
 
-        const personalApps = db.prepare(`
+        const personalApps = await db.prepare(`
             SELECT id as applicationId, applicant_name as applicantName, requested_amount as requestedAmount,
                    monthly_income as monthlyIncome, tenure_months as tenureMonths, purpose,
                    partner_name as partnerName, actual_lender as actualLender,
@@ -397,10 +397,10 @@ router.get('/my-applications', requireAuth, (req, res) => {
 /**
  * GET /api/loans/history
  */
-router.get('/history', optionalAuth, (req, res) => {
+router.get('/history', optionalAuth, async (req, res) => {
     try {
         const userId = req.user ? req.user.id : (req.query.userId || 'guest-user');
-        const apps = db.prepare(`
+        const apps = await db.prepare(`
             SELECT application_id, loan_type, applicant_name, requested_amount,
                    institution_name, course_name, partner_name, actual_lender,
                    eligibility_score, affordability_band, status, created_at

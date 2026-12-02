@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
-import { Sun, Moon, ShieldCheck, Menu, X, ArrowUpRight } from "lucide-react";
+import { Sun, Moon, ShieldCheck, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
@@ -33,47 +33,58 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setIsLoggedIn(typeof window !== "undefined" && !!localStorage.getItem("vertex_auth_token"));
+    setIsLoggedIn(
+      typeof window !== "undefined" && !!localStorage.getItem("vertex_auth_token")
+    );
   }, [pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 12);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "sticky top-0 left-0 right-0 z-50 w-full transition-all duration-200 border-b",
+        "bg-white/95 dark:bg-slate-950/95 backdrop-blur-md text-slate-900 dark:text-slate-100",
         scrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/40 py-3 shadow-lg shadow-black/5"
-          : "bg-transparent py-5"
+          ? "border-slate-200 dark:border-white/10 shadow-sm"
+          : "border-slate-200/80 dark:border-white/10"
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand Logo */}
-        <Logo size={40} />
+        <Link href="/" className="shrink-0 focus:outline-none">
+          <Logo showText size={34} />
+        </Link>
 
-        {/* Desktop Nav - Major Options Only */}
-        <nav className="hidden md:flex items-center space-x-1 lg:space-x-2 rounded-full border border-border/50 bg-background/50 backdrop-blur-md px-4 py-1.5 shadow-sm">
+        {/* Desktop Nav */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden xl:flex items-center gap-0.5 rounded-full bg-slate-100/80 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 px-1.5 py-1"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(item.href) && !item.href.includes("#");
-
+                : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200",
+                  "px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors",
                   isActive
-                    ? "bg-brand/15 text-brand font-semibold shadow-[0_0_12px_rgba(74,222,128,0.25)]"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                    ? "bg-white dark:bg-slate-800 text-[#3B44E0] dark:text-indigo-300 shadow-xs font-semibold"
+                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                 )}
               >
                 {item.label}
@@ -82,88 +93,125 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right CTA & Controls */}
-        <div className="flex items-center space-x-3">
-          {/* Light/Dark Toggle */}
-          <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="p-2 rounded-full border border-border/60 bg-background/50 text-muted-foreground hover:text-foreground hover:border-brand/50 transition-all active:scale-95"
-            aria-label="Toggle theme"
-            suppressHydrationWarning
-          >
-            {!mounted ? (
-              <span className="block h-4 w-4" />
-            ) : theme === "dark" ? (
-              <Sun className="h-4 w-4 text-amber-400" />
-            ) : (
-              <Moon className="h-4 w-4 text-brand" />
-            )}
-          </button>
+        {/* Right Controls */}
+        <div className="flex items-center gap-2 shrink-0">
+          {mounted && (
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              aria-label="Toggle color theme"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4 text-slate-700" />
+              )}
+            </button>
+          )}
 
-          {/* Auth Link */}
           {isLoggedIn ? (
             <Link href="/my-applications" className="hidden sm:inline-block">
-              <Button variant="outline" size="sm" className="rounded-full text-xs font-semibold border-border/60">
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-medium"
+              >
                 Dashboard
               </Button>
             </Link>
           ) : (
             <Link href="/login" className="hidden sm:inline-block">
-              <Button variant="ghost" size="sm" className="rounded-full text-xs font-semibold text-muted-foreground hover:text-foreground">
-                Log In
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-lg border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-medium"
+              >
+                Sign In
               </Button>
             </Link>
           )}
 
-          {/* Primary Action Button */}
           <Link href="/scan" className="hidden sm:inline-block">
             <Button
-              variant="brand"
               size="sm"
-              className="gap-1.5 rounded-full shadow-[0_0_15px_rgba(74,222,128,0.3)] hover:shadow-[0_0_25px_rgba(74,222,128,0.5)] transition-all font-semibold"
+              className="rounded-lg text-white font-semibold text-xs px-4 shadow-sm hover:opacity-95 transition-opacity"
+              style={{
+                background:
+                  "linear-gradient(135deg, #3B44E0 0%, #4953F5 60%, #7B5CF0 100%)",
+              }}
             >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Scan App</span>
+              <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
+              Scan App
             </Button>
           </Link>
 
-          {/* Mobile hamburger */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg border border-border text-foreground hover:bg-muted"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="xl:hidden p-2 rounded-lg border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 transition-colors"
             aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Responsive Tablet & Mobile Nav */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-border bg-background/95 backdrop-blur-2xl px-6 py-6 space-y-4">
-          <div className="flex flex-col space-y-2">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg text-sm font-medium text-foreground hover:bg-brand/10 hover:text-brand flex items-center justify-between transition-colors"
-              >
-                <span>{item.label}</span>
-                <ArrowUpRight className="h-4 w-4 opacity-50" />
-              </Link>
-            ))}
+        <div className="xl:hidden bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-white/10 shadow-lg px-4 py-4 space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={cn(
+                    "block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                    isActive
+                      ? "bg-indigo-50 dark:bg-indigo-950/60 text-[#3B44E0] dark:text-indigo-300 font-semibold"
+                      : "text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
-
-          <div className="pt-4 border-t border-border/50">
+          <div className="pt-2 flex flex-wrap gap-2 border-t border-slate-100 dark:border-white/10">
             <Link
-              href="/#scan"
+              href={isLoggedIn ? "/my-applications" : "/login"}
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full block"
+              className="flex-1 min-w-[140px]"
             >
-              <Button variant="brand" className="w-full gap-2 font-semibold">
-                <ShieldCheck className="h-4 w-4" />
-                Scan Loan Application Now
+              <Button variant="outline" className="w-full text-xs">
+                {isLoggedIn ? "Dashboard" : "Sign In"}
+              </Button>
+            </Link>
+            <Link
+              href="/scan"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex-1 min-w-[140px]"
+            >
+              <Button
+                className="w-full text-white text-xs font-semibold"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #3B44E0 0%, #4953F5 60%, #7B5CF0 100%)",
+                }}
+              >
+                <ShieldCheck className="h-4 w-4 mr-1.5" />
+                Launch Loan Scanner
               </Button>
             </Link>
           </div>

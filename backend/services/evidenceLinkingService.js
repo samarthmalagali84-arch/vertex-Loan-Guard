@@ -1,21 +1,7 @@
-﻿const crypto = require('crypto');
+const crypto = require('crypto');
 const db = require('../database/database');
 
-/**
- * ScamScope — Evidence Linking & Attribution Service
- * Connects phone calls, SMS/WhatsApp messages, user complaints, APK scans,
- * and loan agreements to specific digital lending apps with transparent attribution status:
- * 
- * - VERIFIED_LINK: Documented in official RBI DLA directory, corporate filings, or verified domains.
- * - STRONGLY_SUPPORTED_LINK: Corroborated across 3+ independent reporting origins (IP/Device).
- * - USER_CLAIMED_LINK: Single or uncorroborated user submission claiming an app association.
- * - UNVERIFIED_LINK: Generic scam or spam evidence without corroborated app attribution.
- * - CONTRADICTED_LINK: Formally disputed, debunked, or proven to belong to an unrelated entity.
- */
 class EvidenceLinkingService {
-    /**
-     * Hash phone numbers using SHA-256 for privacy-preserving storage and matching.
-     */
     hashPhone(phone) {
         if (!phone) return null;
         const clean = phone.replace(/[^0-9]/g, '');
@@ -23,9 +9,6 @@ class EvidenceLinkingService {
         return crypto.createHash('sha256').update(clean).digest('hex');
     }
 
-    /**
-     * Mask phone numbers to preserve privacy (e.g. +91 98****3210).
-     */
     maskPhone(phone) {
         if (!phone) return 'Protected Number';
         const clean = phone.replace(/[^0-9]/g, '');
@@ -38,29 +21,25 @@ class EvidenceLinkingService {
         return 'Protected Number';
     }
 
-    /**
-     * Resolves all linked evidence for a given application.
-     */
-    getAppLinkedEvidence({ appName, packageName, identifiedLender, documentedPartners = [] }) {
+    async getAppLinkedEvidence({ appName, packageName, identifiedLender, documentedPartners = [] }) {
         const cleanApp = (appName || '').trim().toLowerCase();
         const cleanPkg = (packageName || '').trim().toLowerCase();
-        const cleanLender = (identifiedLender || '').trim().toLowerCase();
 
-        // 1. Retrieve official contacts from RBI DLA directory (VERIFIED_LINKS)
+        // 1. Retrieve official contacts from RBI DLA directory
         const verifiedContacts = [];
         try {
-            const officialRows = db.prepare(`
+            const officialRows = await db.all(`
                 SELECT lender_name, app_name, owner_lsp_name, grievance_officer, 
                        grievance_email, grievance_phone, grievance_mobile, lender_website
                 FROM rbi_dla_directory
-                WHERE (package_name = ? AND package_name IS NOT NULL AND package_name != '')
+                WHERE (LOWER(package_name) = ? AND package_name IS NOT NULL AND package_name != '')
                    OR LOWER(app_name) = ?
                    OR (owner_lsp_name IS NOT NULL AND LOWER(owner_lsp_name) LIKE ?)
                 LIMIT 20
-            `).all(cleanPkg || '__NONE__', cleanApp || '__NONE__', `%${cleanApp}%`);
+            `, cleanPkg || '__NONE__', cleanApp || '__NONE__', `%${cleanApp}%`);
 
             const seenContacts = new Set();
-            officialRows.forEach(row => {
+            for (const row of officialRows) {
                 if (row.grievance_phone && !seenContacts.has(row.grievance_phone)) {
                     seenContacts.add(row.grievance_phone);
                     verifiedContacts.push({
@@ -83,18 +62,18 @@ class EvidenceLinkingService {
                         attribution_reason: 'Published in official RBI Digital Lending Apps Directory under registered entity disclosures'
                     });
                 }
-            });
+            }
         } catch (e) {
             console.warn('[EVIDENCE LINKING] Official contacts lookup failed:', e.message);
         }
 
-        // 2. Retrieve user-submitted reports for this app or package
+        // 2. Retrieve user-submitted reports
         const callerReports = [];
         const messageReports = [];
         const harassmentComplaints = [];
 
         try {
-            const reports = db.prepare(`
+            const reports = await db.all(`
                 SELECT id, app_name, package_name, concern_type, amount_involved, 
                        is_harassment, description, status, report_date, phone_hash, 
                        evidence_type, duplicate_count, created_at,
@@ -105,11 +84,10 @@ class EvidenceLinkingService {
                    OR (package_name IS NULL AND LOWER(app_name) LIKE ?)
                 ORDER BY created_at DESC
                 LIMIT 50
-            `).all(cleanApp || '__NONE__', cleanPkg || '__NONE__', `%${cleanApp}%`);
+            `, cleanApp || '__NONE__', cleanPkg || '__NONE__', `%${cleanApp}%`);
 
-            reports.forEach(r => {
-                // Check if this record is formally disputed
-                const dispute = db.prepare('SELECT status FROM correction_requests WHERE target_identifier = ?').get(r.id);
+            for (const r of reports) {
+                const dispute = await db.get('SELECT status FROM correction_requests WHERE target_identifier = ?', r.id);
                 const isContradicted = dispute && dispute.status === 'RESOLVED';
 
                 let attributionStatus = 'USER_CLAIMED_LINK';
@@ -139,26 +117,26 @@ class EvidenceLinkingService {
 
                 if (r.evidence_type === 'AUDIO_RECORDING' || r.phone_hash) {
                     callerReports.push(item);
-                } else if (r.evidence_type === 'SMS_SCREENSHOT' || r.concern_type.includes('MESSAGE')) {
+                } else if (r.evidence_type === 'SMS_SCREENSHOT' || (r.concern_type && r.concern_type.includes('MESSAGE'))) {
                     messageReports.push(item);
                 }
 
                 if (r.is_harassment) {
                     harassmentComplaints.push(item);
                 }
-            });
+            }
         } catch (e) {
             console.warn('[EVIDENCE LINKING] User reports lookup failed:', e.message);
         }
 
         // 3. Retrieve linked explicit entries from app_evidence_links
         try {
-            const manualLinks = db.prepare(`
+            const manualLinks = await db.all(`
                 SELECT * FROM app_evidence_links
                 WHERE app_identifier = ? OR package_name = ?
-            `).all(cleanApp, cleanPkg);
+            `, cleanApp, cleanPkg);
 
-            manualLinks.forEach(ml => {
+            for (const ml of manualLinks) {
                 if (ml.evidence_type === 'PHONE_CALL') {
                     callerReports.push({
                         report_id: ml.evidence_id || ml.id,
@@ -180,12 +158,11 @@ class EvidenceLinkingService {
                         source_origin: ml.source_origin
                     });
                 }
-            });
+            }
         } catch (e) {
             console.warn('[EVIDENCE LINKING] app_evidence_links lookup failed:', e.message);
         }
 
-        // 4. Summarize Caller Findings
         const stronglySupportedCallers = callerReports.filter(c => c.attribution_status === 'STRONGLY_SUPPORTED_LINK');
         const userClaimedCallers = callerReports.filter(c => c.attribution_status === 'USER_CLAIMED_LINK');
         let callerThreatState = 'NO MAJOR ISSUES DETECTED';
@@ -201,7 +178,6 @@ class EvidenceLinkingService {
             callerSummary = `Official lender grievance telephony contact documented: ${verifiedContacts.map(c => c.contact).join(', ')}.`;
         }
 
-        // 5. Summarize Messaging Findings
         const stronglySupportedMessages = messageReports.filter(m => m.attribution_status === 'STRONGLY_SUPPORTED_LINK');
         const userClaimedMessages = messageReports.filter(m => m.attribution_status === 'USER_CLAIMED_LINK');
         let messageThreatState = 'NO MAJOR ISSUES DETECTED';
@@ -251,10 +227,7 @@ class EvidenceLinkingService {
         };
     }
 
-    /**
-     * Records a new linked evidence entry when a user submits a report.
-     */
-    linkUserSubmission({ reportId, channel, appName, packageName, phoneNumber, evidenceType, description, isHarassment, ipHash }) {
+    async linkUserSubmission({ reportId, channel, appName, packageName, phoneNumber, evidenceType, description, isHarassment, ipHash }) {
         if (!appName && !packageName && !phoneNumber) return null;
 
         const cleanApp = (appName || '').trim().toLowerCase();
@@ -263,17 +236,16 @@ class EvidenceLinkingService {
         const linkId = 'LG-LINK-' + crypto.randomUUID();
         const nowIso = new Date().toISOString();
 
-        // 1. Check if phone number matches official RBI DLA directory
         let attributionStatus = 'USER_CLAIMED_LINK';
         let attributionReason = 'User-submitted incident report claiming association; pending independent multi-party corroboration.';
 
         if (phoneNumber) {
             try {
-                const officialMatch = db.prepare(`
+                const officialMatch = await db.get(`
                     SELECT lender_name, app_name 
                     FROM rbi_dla_directory 
                     WHERE grievance_phone LIKE ? OR grievance_mobile LIKE ?
-                `).get(`%${phoneNumber.slice(-10)}%`, `%${phoneNumber.slice(-10)}%`);
+                `, `%${phoneNumber.slice(-10)}%`, `%${phoneNumber.slice(-10)}%`);
 
                 if (officialMatch) {
                     attributionStatus = 'VERIFIED_LINK';
@@ -282,14 +254,13 @@ class EvidenceLinkingService {
             } catch (e) {}
         }
 
-        // 2. Check corroboration threshold (>= 3 distinct IP origins)
         if (attributionStatus !== 'VERIFIED_LINK' && phoneHash) {
             try {
-                const reporterCount = db.prepare(`
+                const reporterCount = await db.get(`
                     SELECT COUNT(DISTINCT ip_hash) as cnt 
                     FROM user_reports 
                     WHERE phone_hash = ?
-                `).get(phoneHash);
+                `, phoneHash);
 
                 if (reporterCount && reporterCount.cnt >= 3) {
                     attributionStatus = 'STRONGLY_SUPPORTED_LINK';
@@ -298,15 +269,14 @@ class EvidenceLinkingService {
             } catch (e) {}
         }
 
-        // 3. Save into app_evidence_links
         try {
-            db.prepare(`
+            await db.run(`
                 INSERT INTO app_evidence_links (
                     id, app_identifier, package_name, evidence_type, 
                     evidence_id, target_value, attribution_status, 
                     attribution_reason, confidence, source_origin, created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            `).run(
+            `,
                 linkId,
                 cleanApp || cleanPkg || 'unknown_entity',
                 cleanPkg || null,

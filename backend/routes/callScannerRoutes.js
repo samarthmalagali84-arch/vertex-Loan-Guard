@@ -130,7 +130,7 @@ router.post('/check', async (req, res) => {
 
         // Persist to call_scans table
         try {
-            db.prepare(`
+            await db.prepare(`
                 INSERT INTO call_scans (
                     id, user_id, phone_number, caller_claim, call_category,
                     risk_level, conversation_notes, detected_tactics, recommended_action,
@@ -194,10 +194,10 @@ router.post('/check', async (req, res) => {
 /**
  * GET /api/calls/history
  */
-router.get('/history', (req, res) => {
+router.get('/history', async (req, res) => {
     try {
         const userId = req.query.userId || 'guest-user';
-        const calls = db.prepare(`
+        const calls = await db.prepare(`
             SELECT id, phone_number, caller_claim, call_category, risk_level, created_at
             FROM call_scans
             WHERE user_id = ?

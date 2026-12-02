@@ -10,6 +10,7 @@
  * 6. Missing certificate -> Treated as unknown, not malicious
  */
 
+const db = require('../database/database');
 const { matchIdentity } = require('../services/appIdentityMatcher');
 const { findAuthoritativeLender } = require('../services/lenderVerificationEngine');
 const fs = require('fs');
@@ -34,8 +35,11 @@ function recordTest(id, name, expectedStatus, actualStatus, pass, details) {
     });
 }
 
+(async () => {
+await db.initialize();
+
 // TEST 1: Correct official package
-const t1 = matchIdentity({
+const t1 = await matchIdentity({
     name: 'KreditBee',
     package: 'com.kreditbee.android',
     developer: 'Finnovation Tech Solutions Pvt Ltd'
@@ -50,7 +54,7 @@ recordTest(
 );
 
 // TEST 2: Fake package with genuine app name (Impersonation Attack)
-const t2 = matchIdentity({
+const t2 = await matchIdentity({
     name: 'KreditBee',
     package: 'com.kreditbee.scam_instant_loan'
 });
@@ -64,7 +68,7 @@ recordTest(
 );
 
 // TEST 3: Genuine lender with unknown / no app package
-const t3 = matchIdentity({
+const t3 = await matchIdentity({
     name: 'Krazybee Services Private Limited'
 });
 recordTest(
@@ -77,7 +81,7 @@ recordTest(
 );
 
 // TEST 4: Unknown lender and unknown app
-const t4 = matchIdentity({
+const t4 = await matchIdentity({
     name: 'InstantQuickCash7Day999',
     package: 'com.instant.fastcash999'
 });
@@ -91,7 +95,7 @@ recordTest(
 );
 
 // TEST 5: Conflicting developer information on official package
-const t5 = matchIdentity({
+const t5 = await matchIdentity({
     name: 'KreditBee',
     package: 'com.kreditbee.android',
     developer: 'Shady Unknown Syndicates Offshore Ltd'
@@ -106,7 +110,7 @@ recordTest(
 );
 
 // TEST 6: Missing certificate treated as unknown (not malicious)
-const t6 = matchIdentity({
+const t6 = await matchIdentity({
     name: 'KreditBee',
     package: 'com.kreditbee.android'
     // certFingerprint omitted
@@ -121,7 +125,7 @@ recordTest(
 );
 
 // TEST 7: findAuthoritativeLender integration test on impersonation
-const t7 = findAuthoritativeLender('KreditBee', 'com.fake.kreditbee');
+const t7 = await findAuthoritativeLender('KreditBee', 'com.fake.kreditbee');
 recordTest(
     'TEST_APP_IDENTITY_07',
     'findAuthoritativeLender blocks impersonating package',
@@ -140,4 +144,6 @@ console.log(`\nSuccessfully wrote ${testResults.length} test cases to ${csvPath}
 
 const allPassed = testResults.every(r => r.result === 'PASS');
 console.log(`\nMODULE 1 RESULT: ${allPassed ? 'ALL 7 TESTS PASSED!' : 'SOME TESTS FAILED'}`);
+await db.close();
 process.exit(allPassed ? 0 : 1);
+})();

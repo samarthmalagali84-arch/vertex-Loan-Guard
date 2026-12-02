@@ -100,6 +100,7 @@ export function AssistantSection() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedSourcesId, setExpandedSourcesId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatScrollRef = useRef<HTMLDivElement>(null);
 
   const {
     selectedLang,
@@ -128,10 +129,14 @@ export function AssistantSection() {
   } = useVoiceSpeech();
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const container = chatScrollRef.current;
+    if (container) {
+      container.scrollTop = container.scrollHeight;
+    }
   };
 
   useEffect(() => {
+    if (messages.length <= 1 && !isLoading && !interimTranscript) return;
     scrollToBottom();
   }, [messages, isLoading, interimTranscript]);
 
@@ -363,7 +368,7 @@ export function AssistantSection() {
         </div>
 
         {/* Message Scroll Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
           {messages.map((m) => (
             <div
               key={m.id}
@@ -392,12 +397,12 @@ export function AssistantSection() {
                         key={idx}
                         className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-medium border ${
                           src === "General AI"
-                            ? "bg-blue-950/40 border-blue-500/40 text-blue-300"
+                            ? "bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-500/40 text-blue-800 dark:text-blue-300"
                             : src === "Live Web Research"
-                            ? "bg-cyan-950/40 border-cyan-500/40 text-cyan-300"
+                            ? "bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-500/40 text-cyan-800 dark:text-cyan-300"
                             : src === "VERTEX Database"
-                            ? "bg-emerald-950/40 border-emerald-500/40 text-emerald-300"
-                            : "bg-purple-950/40 border-purple-500/40 text-purple-300"
+                            ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300"
+                            : "bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-500/40 text-purple-800 dark:text-purple-300"
                         }`}
                       >
                         {src === "General AI" && <Cpu className="h-3 w-3" />}
@@ -415,8 +420,8 @@ export function AssistantSection() {
                   <div
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
                       m.toolExecution.isRegistered
-                        ? "bg-emerald-950/40 border-emerald-500/40 text-emerald-400"
-                        : "bg-amber-950/40 border-amber-500/40 text-amber-400"
+                        ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-400"
+                        : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-500/40 text-amber-800 dark:text-amber-400"
                     }`}
                   >
                     {m.toolExecution.isRegistered ? (
@@ -436,8 +441,8 @@ export function AssistantSection() {
                 <div
                   className={`p-4 rounded-2xl text-sm leading-relaxed ${
                     m.role === "user"
-                      ? "bg-brand text-black font-medium shadow-md shadow-brand/10"
-                      : "bg-background/80 border border-border/60 text-foreground/90 backdrop-blur-md prose prose-invert prose-sm max-w-none shadow-sm"
+                      ? "bg-brand text-white font-medium shadow-md shadow-brand/10"
+                      : "bg-white dark:bg-background/80 border border-slate-200 dark:border-border/60 text-slate-800 dark:text-foreground/90 prose dark:prose-invert prose-sm max-w-none shadow-sm"
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{m.content}</p>

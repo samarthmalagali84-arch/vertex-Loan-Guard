@@ -85,10 +85,10 @@ router.post('/', async (req, res) => {
  * GET /api/scans/history
  * Retrieve recent scan records
  */
-router.get('/history', (req, res) => {
+router.get('/history', async (req, res) => {
     try {
         const limit = Math.min(50, Math.max(1, parseInt(req.query.limit) || 10));
-        const rows = db.prepare(`
+        const rows = await db.prepare(`
             SELECT id, user_id, app_name, package_name, input_query, input_type,
                    risk_score, risk_band, risk_classification, verification_status,
                    evidence_coverage, recommendation, scan_timestamp, created_at
@@ -111,10 +111,10 @@ router.get('/history', (req, res) => {
  * GET /api/scans/:id
  * Retrieve a specific scan by ID
  */
-router.get('/:id', (req, res) => {
+router.get('/:id', async (req, res) => {
     try {
         const { id } = req.params;
-        const row = db.prepare('SELECT * FROM scans WHERE id = ?').get(id);
+        const row = await db.prepare('SELECT * FROM scans WHERE id = ?').get(id);
 
         if (!row) {
             return res.status(404).json({ error: 'NOT_FOUND', message: 'Scan record not found.' });

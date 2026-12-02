@@ -1,4 +1,4 @@
-﻿const assert = require('assert');
+const assert = require('assert');
 const http = require('http');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -80,7 +80,7 @@ async function runTests() {
         // -------------------------------------------------------------
         try {
             // Clean cache to force fresh real evaluation
-            db.prepare('DELETE FROM analysis_history WHERE LOWER(app_name) LIKE ? OR package_name = ?').run('%fatakpay%', 'com.fatakpay');
+            await db.prepare('DELETE FROM analysis_history WHERE LOWER(app_name) LIKE ? OR package_name = ?').run('%fatakpay%', 'com.fatakpay');
 
             const res = await request(server, 'POST', '/api/analyze', { query: 'FatakPay', forceRefresh: true });
             assert.strictEqual(res.status, 200);
@@ -174,7 +174,7 @@ async function runTests() {
         try {
             const testPhone = '+919988776655';
             const phoneHash = crypto.createHash('sha256').update(testPhone).digest('hex');
-            db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(phoneHash);
+            await db.prepare('DELETE FROM user_reports WHERE phone_hash = ?').run(phoneHash);
 
             const rep = await request(server, 'POST', '/api/threats/report', {
                 channel: 'PHONE_CALL',
@@ -187,7 +187,7 @@ async function runTests() {
             assert.strictEqual(rep.body.status, 'UNVERIFIED_PENDING_REVIEW');
 
             // Verify evidence linking: Unassociated caller is USER_CLAIMED_LINK or UNVERIFIED_LINK, NOT VERIFIED_LINK
-            const linkRow = db.prepare('SELECT * FROM app_evidence_links WHERE target_value = ?').get(phoneHash);
+            const linkRow = await db.prepare('SELECT * FROM app_evidence_links WHERE target_value = ?').get(phoneHash);
             if (linkRow) {
                 assert.notStrictEqual(linkRow.attribution_status, 'VERIFIED_LINK');
             }
@@ -207,8 +207,8 @@ async function runTests() {
         try {
             const targetApp = 'ShadyLoanTrapApp';
             const cleanTarget = targetApp.toLowerCase();
-            db.prepare('DELETE FROM user_reports WHERE LOWER(app_name) = ?').run(cleanTarget);
-            db.prepare('DELETE FROM app_evidence_links WHERE app_identifier = ?').run(cleanTarget);
+            await db.prepare('DELETE FROM user_reports WHERE LOWER(app_name) = ?').run(cleanTarget);
+            await db.prepare('DELETE FROM app_evidence_links WHERE app_identifier = ?').run(cleanTarget);
 
             const msgRep = await request(server, 'POST', '/api/threats/report', {
                 channel: 'MESSAGE',
@@ -223,7 +223,7 @@ async function runTests() {
             assert.strictEqual(msgRep.body.status, 'UNVERIFIED_PENDING_REVIEW');
 
             // Verify attribution status is USER_CLAIMED_LINK (single report)
-            const link = db.prepare('SELECT * FROM app_evidence_links WHERE app_identifier = ?').get(cleanTarget);
+            const link = await db.prepare('SELECT * FROM app_evidence_links WHERE app_identifier = ?').get(cleanTarget);
             assert.ok(link, 'Evidence link must be recorded in app_evidence_links');
             assert.strictEqual(link.attribution_status, 'USER_CLAIMED_LINK');
 
@@ -255,7 +255,7 @@ async function runTests() {
         // -------------------------------------------------------------
         try {
             // A. Check official contacts from RBI DLA directory receive VERIFIED_LINK
-            const kreditEvidence = evidenceLinkingService.getAppLinkedEvidence({
+            const kreditEvidence = await evidenceLinkingService.getAppLinkedEvidence({
                 appName: 'KreditBee',
                 packageName: 'com.kreditbee.android'
             });
