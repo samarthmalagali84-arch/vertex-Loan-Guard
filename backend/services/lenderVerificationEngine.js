@@ -1,8 +1,7 @@
 const db = require('../database/database');
 const fs = require('fs');
 const path = require('path');
-const gplayModule = require('google-play-scraper');
-const gplay = gplayModule.default || gplayModule;
+const gplay = require('./gplayClient');
 const { analyzeLoanOffer } = require('./loanOfferAnalyser');
 const modelInference = require('./modelInferenceService');
 const { matchIdentity } = require('./appIdentityMatcher');

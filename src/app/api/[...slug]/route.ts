@@ -9,7 +9,7 @@ import "dotenv";
 import "express";
 import "cors";
 import "pg";
-import "google-play-scraper";
+import gplayModule from "google-play-scraper";
 import { GoogleGenAI } from "@google/genai";
 
 export const runtime = "nodejs";
@@ -29,9 +29,15 @@ function getExpressApp(): ExpressHandler {
     if (typeof GoogleGenAI !== "function") {
       throw new Error("Missing @google/genai runtime dependency");
     }
-    (globalThis as { __VERTEX_GOOGLE_GENAI__?: { GoogleGenAI: typeof GoogleGenAI } }).__VERTEX_GOOGLE_GENAI__ = {
+    (globalThis as {
+      __VERTEX_GOOGLE_GENAI__?: { GoogleGenAI: typeof GoogleGenAI };
+      __VERTEX_GOOGLE_PLAY_SCRAPER__?: unknown;
+    }).__VERTEX_GOOGLE_GENAI__ = {
       GoogleGenAI,
     };
+    const gplayNamespace = gplayModule as unknown as { default?: unknown };
+    (globalThis as { __VERTEX_GOOGLE_PLAY_SCRAPER__?: unknown }).__VERTEX_GOOGLE_PLAY_SCRAPER__ =
+      gplayNamespace && gplayNamespace.default ? gplayNamespace.default : gplayModule;
     const runtimeRequire = eval("require") as NodeRequire;
     const serverEntry = path.join(process.cwd(), "backend", "server.js");
     cachedApp = runtimeRequire(serverEntry) as ExpressHandler;

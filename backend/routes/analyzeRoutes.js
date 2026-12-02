@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const crypto = require('crypto');
-const gplay = require('google-play-scraper').default || require('google-play-scraper');
+const gplay = require('../services/gplayClient');
 const db = require('../database/database');
 const mlClient = require('../services/mlInferenceClient');
 const appIntelligenceService = require('../services/appIntelligenceService');

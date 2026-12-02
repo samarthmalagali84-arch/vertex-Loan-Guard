@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const gplay = require('google-play-scraper').default || require('google-play-scraper');
+const gplay = require('../services/gplayClient');
 const crypto = require('crypto');
 const db = require('../database/database');
 const { GoogleGenAI } = globalThis.__VERTEX_GOOGLE_GENAI__ || require('@google/genai');
