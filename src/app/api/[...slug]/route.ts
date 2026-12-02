@@ -25,9 +25,13 @@ let cachedApp: ExpressHandler | null = null;
 function getExpressApp(): ExpressHandler {
   if (!cachedApp) {
     // Keep @google/genai external import non-tree-shakeable for @vercel/nft tracing
+    // and expose it for CommonJS backend routes without tracing dist/node/index.cjs inside a pnpm symlink
     if (typeof GoogleGenAI !== "function") {
       throw new Error("Missing @google/genai runtime dependency");
     }
+    (globalThis as { __VERTEX_GOOGLE_GENAI__?: { GoogleGenAI: typeof GoogleGenAI } }).__VERTEX_GOOGLE_GENAI__ = {
+      GoogleGenAI,
+    };
     const runtimeRequire = eval("require") as NodeRequire;
     const serverEntry = path.join(process.cwd(), "backend", "server.js");
     cachedApp = runtimeRequire(serverEntry) as ExpressHandler;

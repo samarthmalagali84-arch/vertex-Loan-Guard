@@ -144,7 +144,7 @@ app.get('/api/diagnostics', (req, res) => {
 
 app.get('/api/research-test', async (req, res) => {
     try {
-        const { GoogleGenAI } = require('@google/genai');
+        const { GoogleGenAI } = globalThis.__VERTEX_GOOGLE_GENAI__ || require('@google/genai');
         const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
         const response = await ai.models.generateContent({

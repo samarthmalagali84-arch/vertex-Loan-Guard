@@ -39,7 +39,6 @@ const nextConfig: NextConfig = {
       './ml_engine/data/authoritative/**/*',
       './ml_engine/data/manifests/**/*',
       './ml_engine/data/processed/app_risk_signals/killerloanapps_storefront_signals.csv',
-      './node_modules/@google/genai/dist/node/index.cjs',
     ],
   },
   images: {
