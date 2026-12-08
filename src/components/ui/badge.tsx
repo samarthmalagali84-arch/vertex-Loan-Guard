@@ -3,20 +3,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80",
+          "border-purple-400/40 bg-purple-600/25 text-purple-100 shadow-sm",
         brand:
-          "border-brand/40 bg-brand/10 text-brand shadow-sm",
+          "border-purple-400/45 bg-purple-500/15 text-purple-200 shadow-[0_0_16px_-4px_rgba(168,85,247,0.45)]",
+        gold:
+          "border-amber-400/45 bg-amber-500/15 text-amber-200 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)]",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "border-purple-500/25 bg-purple-950/60 text-purple-200/85",
         destructive:
-          "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
-        outline: "text-foreground border-border/80",
-        glow: "border-brand/60 bg-brand/15 text-brand shadow-[0_0_12px_rgba(74,222,128,0.35)]",
+          "border-rose-500/45 bg-rose-500/20 text-rose-200",
+        outline:
+          "border-purple-400/35 bg-transparent text-purple-100",
+        glow:
+          "border-purple-400/60 bg-purple-500/20 text-purple-100 shadow-[0_0_16px_rgba(168,85,247,0.45)]",
       },
     },
     defaultVariants: {

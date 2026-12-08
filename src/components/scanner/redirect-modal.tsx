@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ShieldAlert, ExternalLink, X, Lock, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ExternalLink, X, Lock, AlertTriangle } from "lucide-react";
 
 interface RedirectModalProps {
   isOpen: boolean;
@@ -17,7 +17,7 @@ export function RedirectModal({ isOpen, onClose, targetUrl, domain }: RedirectMo
   if (!isOpen) return null;
 
   const isHttps = targetUrl.startsWith("https://");
-  const isSuspicious = !isHttps || /bit\.ly|tinyurl|t\.co|mediafire|apk/i.test(targetUrl);
+  const isSuspicious = !isHttps || /bit\.ly|tinyurl|t\.co|mediafire|\.apk$/i.test(targetUrl);
 
   const handleProceed = () => {
     if (isSuspicious) return;
@@ -26,82 +26,86 @@ export function RedirectModal({ isOpen, onClose, targetUrl, domain }: RedirectMo
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in-0 duration-200">
-      <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-6 shadow-2xl text-card-foreground space-y-6">
-        <div className="flex items-center justify-between pb-4 border-b border-border/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+      <div className="w-full max-w-lg rounded-3xl bb-glass border border-purple-400/40 p-6 shadow-2xl text-white space-y-6">
+        <div className="flex items-center justify-between pb-4 border-b border-purple-500/20">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-brand/10 text-brand">
+            <div className="p-2 rounded-xl bg-purple-600/20 border border-purple-400/35 text-purple-300">
               <Lock className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-heading text-lg font-bold">External Official Lender Portal</h3>
-              <p className="text-xs text-muted-foreground">Pre-navigation security & authenticity check</p>
+              <h3 className="text-lg font-bold">Official External Link Check</h3>
+              <p className="text-xs text-purple-200/70">Verify the destination address before leaving BorrowBeacon</p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-md text-muted-foreground hover:text-foreground"
+            aria-label="Close redirect modal"
+            className="p-1.5 rounded-lg text-purple-200/70 hover:text-white hover:bg-purple-500/20"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="space-y-4 text-xs">
-          {/* Destination Domain Verification Box */}
-          <div className="p-4 rounded-xl bg-muted/40 border border-border/50 space-y-1.5">
-            <span className="font-mono uppercase text-[10px] text-muted-foreground">Verified Destination Domain</span>
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-sm font-bold text-foreground break-all">{domain}</span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-[10px] font-bold">
-                HTTPS SECURE
+          <div className="p-4 rounded-xl bg-[#0a0616]/85 border border-purple-500/25 space-y-1.5">
+            <span className="uppercase text-[10px] font-semibold tracking-wider text-purple-300">
+              Destination Domain
+            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-white break-all">{domain}</span>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                  isHttps
+                    ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/35"
+                    : "bg-rose-500/15 text-rose-300 border border-rose-500/35"
+                }`}
+              >
+                {isHttps ? "HTTPS" : "NOT HTTPS"}
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground pt-1 truncate">
-              Full URL: <span className="font-mono text-foreground/80">{targetUrl}</span>
+            <p className="text-[11px] text-purple-200/75 pt-1 break-all">
+              URL: {targetUrl}
             </p>
           </div>
 
-          {/* Security Advisory Notice */}
-          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 space-y-2">
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/35 text-amber-200 space-y-2">
             <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle className="h-4 w-4 shrink-0" />
-              <span>Borrower Safeguard Protocol:</span>
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
+              <span>Borrower Safety Checklist:</span>
             </div>
-            <ul className="list-disc pl-4 space-y-1 text-[11px] text-amber-200/90 leading-relaxed">
-              <li>VERTEX does not transmit your personal data, credentials, or loan application to external sites.</li>
-              <li>Always verify that the address bar displays the official registered corporate domain.</li>
-              <li>Never enter bank passwords, UPI PINs, or OTPs into unverified web forms.</li>
+            <ul className="list-disc pl-4 space-y-1 text-[11px] text-amber-100/90 leading-relaxed">
+              <li>BorrowBeacon never transmits your personal details or account credentials to external lenders automatically.</li>
+              <li>Confirm the browser address bar matches the verified domain before logging in.</li>
+              <li>Never share bank passwords, UPI PINs, or OTPs outside official regulated portals.</li>
             </ul>
           </div>
 
-          {/* Explicit User Confirmation Checkbox */}
-          <div className="flex items-start gap-2.5 pt-1">
+          <label className="flex items-start gap-2.5 pt-1 cursor-pointer">
             <input
               type="checkbox"
-              id="confirmRedirect"
               checked={confirmed}
               onChange={(e) => setConfirmed(e.target.checked)}
-              className="mt-0.5 rounded border-input text-brand focus:ring-brand"
+              className="mt-0.5 rounded border-purple-400 bg-[#0a0616] text-purple-500 focus:ring-purple-400"
             />
-            <label htmlFor="confirmRedirect" className="text-xs text-foreground cursor-pointer leading-snug">
-              I understand that I am navigating to an external regulated lender domain and will independently review the Key Fact Statement.
-            </label>
-          </div>
+            <span className="text-xs text-purple-100/90 leading-snug">
+              I confirm I am opening this external link independently and will verify the Key Fact Statement before borrowing.
+            </span>
+          </label>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-2 border-t border-border/40">
+        <div className="flex items-center justify-end gap-3 pt-2 border-t border-purple-500/20">
           <Button variant="outline" size="sm" onClick={onClose} className="rounded-xl px-4">
             Cancel
           </Button>
           <Button
-            variant="brand"
             size="sm"
             disabled={!confirmed || isSuspicious}
             onClick={handleProceed}
-            className="gap-2 rounded-xl px-6 font-semibold shadow-md shadow-brand/20"
+            className="gap-2 rounded-xl px-5"
           >
-            <span>Proceed to {domain}</span>
+            <span>Open Official Site</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </Button>
         </div>

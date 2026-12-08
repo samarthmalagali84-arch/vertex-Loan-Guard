@@ -3,6 +3,7 @@ const router = express.Router();
 const db = require('../database/database');
 const crypto = require('crypto');
 const modelInference = require('../services/modelInferenceService');
+const { optionalAuth } = require('../middleware/auth');
 
 /**
  * Heuristics for suspicious caller behavior and harassment patterns
@@ -43,7 +44,7 @@ const CALL_RISK_TACTICS = [
 /**
  * POST /api/calls/check
  */
-router.post('/check', async (req, res) => {
+router.post('/check', optionalAuth, async (req, res) => {
     try {
         const {
             phoneNumber,
@@ -52,6 +53,7 @@ router.post('/check', async (req, res) => {
             conversationNotes = '',
             userId = 'guest-user'
         } = req.body || {};
+        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
 
         if (!phoneNumber || String(phoneNumber).trim().length < 8) {
             return res.status(400).json({
@@ -138,7 +140,7 @@ router.post('/check', async (req, res) => {
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             `).run(
                 scanId,
-                userId,
+                effectiveUserId,
                 cleanPhone,
                 callerClaim,
                 callCategory,

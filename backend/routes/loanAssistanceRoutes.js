@@ -157,7 +157,7 @@ router.post('/student-apply', optionalAuth, async (req, res) => {
             creditScoreGuidance: {
                 message: 'Optional Credit Bureau Check',
                 status: 'CONSENT_PROTECTED',
-                note: 'VERTEX does not scrape credit bureaus or demand CIBIL passwords. To check your official credit score without impacting eligibility, use authorized RBI-licensed credit bureaus (CIBIL, Experian, CRIF, Equifax) directly.',
+                note: 'BorrowBeacon does not scrape credit bureaus or demand CIBIL passwords. To check your official credit score without impacting eligibility, use authorized RBI-licensed credit bureaus (CIBIL, Experian, CRIF, Equifax) directly.',
                 isSoftEnquiry: true
             },
             suitableLenders: matchedLenders.map(l => ({
@@ -173,7 +173,7 @@ router.post('/student-apply', optionalAuth, async (req, res) => {
                 cons: JSON.parse(l.cons || '[]'),
                 officialPortalUrl: 'https://www.vidyalakshmi.co.in'
             })),
-            disclaimer: 'VERTEX provides indicative eligibility guidance based on verified institutional standards. VERTEX is not an RBI-regulated lender and does not approve loans directly. Final sanction requires direct application with the regulated lender.',
+            disclaimer: 'BorrowBeacon provides indicative eligibility guidance based on verified institutional standards. BorrowBeacon is not an RBI-regulated lender and does not approve loans directly. Final sanction requires direct application with the regulated lender.',
             createdAt
         });
 
@@ -343,7 +343,7 @@ router.post('/personal-apply', optionalAuth, async (req, res) => {
                 pros: JSON.parse(l.pros || '[]'),
                 cons: JSON.parse(l.cons || '[]')
             })),
-            disclaimer: 'VERTEX does not provide quick money or encourage unsustainable borrowings. Compare official APRs and only borrow what you can afford to repay.',
+            disclaimer: 'BorrowBeacon does not provide quick money or encourage unsustainable borrowings. Compare official APRs and only borrow what you can afford to repay.',
             createdAt
         });
 

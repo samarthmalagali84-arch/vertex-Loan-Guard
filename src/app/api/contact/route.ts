@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     if (!apiKey) {
       // In development / local environment where RESEND_API_KEY is not yet populated,
       // simulate success and log to console
-      console.log("[VERTEX Contact Intake]", { name, email, subject, message });
+      console.log("[BorrowBeacon Contact Intake]", { name, email, subject, message });
       return NextResponse.json({
         success: true,
         message: "Message recorded locally (RESEND_API_KEY not configured).",
@@ -37,10 +37,10 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
-      from: `VERTEX Defense <onboarding@resend.dev>`,
+      from: `BorrowBeacon <onboarding@resend.dev>`,
       to: [siteConfig.email],
       replyTo: email,
-      subject: `[VERTEX Intake] ${subject} from ${name}`,
+      subject: `[BorrowBeacon Intake] ${subject} from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
     });
 

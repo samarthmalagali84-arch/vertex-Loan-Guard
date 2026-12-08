@@ -8,9 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { RiskGauge } from "@/components/scanner/risk-gauge";
 import { FactorBarChart, RiskFactor } from "@/components/scanner/factor-bar-chart";
-import { LenderCard, CompanyAndLenderDetails, EvidenceSource } from "@/components/scanner/lender-card";
+import {
+  LenderCard,
+  CompanyAndLenderDetails,
+  EvidenceSource,
+} from "@/components/scanner/lender-card";
 import { LoanOfferCard, LoanOfferAnalysis } from "@/components/scanner/loan-offer-card";
 import { RedirectModal } from "@/components/scanner/redirect-modal";
+import { getAuthHeaders } from "@/lib/auth-client";
 import {
   ShieldCheck,
   Search,
@@ -20,12 +25,15 @@ import {
   FileText,
   Link as LinkIcon,
   CheckCircle2,
+  Lock,
+  MessageSquare,
 } from "lucide-react";
 
 interface ScanResponse {
   scanId: string;
   appName: string;
   packageName?: string;
+  verificationStatus?: string;
   riskScore: number;
   riskBand: string;
   riskClassification: string;
@@ -42,6 +50,46 @@ interface ScanResponse {
   scanTimestamp: string;
 }
 
+function getStrictBorrowingGuidance(result: ScanResponse): {
+  tone: "safe" | "danger" | "caution";
+  headline: string;
+} {
+  const threat = result.companyAndLenderDetails?.threatIntelligence;
+  const isSerious =
+    result.riskBand === "RED" ||
+    result.riskScore >= 60 ||
+    result.companyAndLenderDetails?.appIdentityStatus === "POSSIBLE_IMPERSONATION" ||
+    result.companyAndLenderDetails?.identityStatus === "POSSIBLE_IMPERSONATION" ||
+    Boolean(threat?.exactMatch || threat?.packageMatch || result.loanOfferAnalysis?.hasCriticalFlags);
+
+  if (isSerious) {
+    return {
+      tone: "danger",
+      headline: "Do not proceed. This app shows significant warning signs.",
+    };
+  }
+
+  const isRegulated = Boolean(
+    result.verificationStatus === "VERIFIED_APP_IDENTITY" ||
+      result.verificationStatus === "VERIFIED_REGULATED_ENTITY" ||
+      result.verificationStatus === "VERIFIED_LENDER_ONLY" ||
+      result.companyAndLenderDetails?.entityType === "NBFC" ||
+      result.companyAndLenderDetails?.entityType === "BANK"
+  );
+
+  if (isRegulated && result.riskScore <= 40 && result.riskBand !== "GREY") {
+    return {
+      tone: "safe",
+      headline: "Consider borrowing only after reviewing the loan terms.",
+    };
+  }
+
+  return {
+    tone: "caution",
+    headline: "Unable to verify this lender. Proceed with caution.",
+  };
+}
+
 export function ScanSection() {
   const [activeTab, setActiveTab] = useState<"name" | "url" | "offer">("name");
   const [appName, setAppName] = useState("");
@@ -49,146 +97,143 @@ export function ScanSection() {
   const [offerText, setOfferText] = useState("");
 
   const [loading, setLoading] = useState(false);
-  const [progressStep, setProgressStep] = useState<string>("");
+  const [progressStep, setProgressStep] = useState("");
   const [result, setResult] = useState<ScanResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Redirect confirmation modal state
   const [redirectModalOpen, setRedirectModalOpen] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState("");
   const [redirectDomain, setRedirectDomain] = useState("");
 
   const lastQuickScanRef = useRef<string>("");
 
-  const runScan = useCallback(async (overrideParams?: {
-    appName?: string;
-    websiteUrl?: string;
-    offerText?: string;
-  }) => {
-    const targetApp = overrideParams?.appName ?? appName;
-    const targetUrl = overrideParams?.websiteUrl ?? inputUrl;
-    const targetOffer = overrideParams?.offerText ?? offerText;
+  const runScan = useCallback(
+    async (overrideParams?: {
+      appName?: string;
+      websiteUrl?: string;
+      offerText?: string;
+    }) => {
+      const targetApp = (overrideParams?.appName ?? appName).trim();
+      const targetUrl = (overrideParams?.websiteUrl ?? inputUrl).trim();
+      const targetOffer = (overrideParams?.offerText ?? offerText).trim();
 
-    if (!targetApp.trim() && !targetUrl.trim() && !targetOffer.trim()) {
-      setError("Please enter a loan application name, company, official URL, or loan offer text.");
-      return;
-    }
-
-    setLoading(true);
-    setError(null);
-    setProgressStep("Querying RBI Regulated NBFC & DLA Directories...");
-
-    const progressTimer1 = setTimeout(() => {
-      setProgressStep("Cross-referencing storefront & developer telemetry...");
-    }, 400);
-
-    const progressTimer2 = setTimeout(() => {
-      setProgressStep("Auditing permissions & financial transparency...");
-    }, 800);
-
-    const progressTimer3 = setTimeout(() => {
-      setProgressStep("Calculating 6-factor dynamic risk score...");
-    }, 1200);
-
-    try {
-      const res = await fetch("/api/scans", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          appName: targetApp || undefined,
-          websiteUrl: targetUrl && !targetUrl.includes("play.google.com") ? targetUrl : undefined,
-          playStoreUrl: targetUrl && targetUrl.includes("play.google.com") ? targetUrl : undefined,
-          rawLoanOfferText: targetOffer || undefined,
-        }),
-      });
-
-      clearTimeout(progressTimer1);
-      clearTimeout(progressTimer2);
-      clearTimeout(progressTimer3);
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.message || data.error || "Assessment failed.");
+      if (!targetApp && !targetUrl && !targetOffer) {
+        setError("Enter a loan app name, Play Store link, website, package ID, or offer terms.");
+        return;
       }
 
-      // Format response cleanly
-      const normalizedResult: ScanResponse = {
-        scanId: data.scanId || `scan_${Date.now()}`,
-        appName: data.appName || data.appProfile?.name || targetApp || "Target Application",
-        packageName: data.packageName || data.appProfile?.package || undefined,
-        riskScore: typeof data.riskScore === "number" ? data.riskScore : (data.trustSnapshot?.finalScore ?? 50),
-        riskBand: data.riskBand || (data.trustSnapshot?.overallRiskCategory === "HIGH RISK" ? "RED" : "AMBER"),
-        riskClassification: data.riskClassification || data.trustSnapshot?.overallRiskCategory || "CAUTION",
-        riskFactorBreakdown: Array.isArray(data.riskFactorBreakdown) ? data.riskFactorBreakdown : [],
-        companyAndLenderDetails: data.companyAndLenderDetails || {
-          brandName: data.appName || targetApp,
-          legalLenderName: data.trustSnapshot?.lender || "Unknown Entity",
-          entityType: data.trustSnapshot?.lenderType || "Unclassified",
-          rbiStatus: data.trustSnapshot?.regulatory || "Verification Pending",
-          registrationNumber: "Unavailable",
-          officialWebsite: data.appProfile?.developerWebsite || null,
-        },
-        evidenceCoverage: typeof data.evidenceCoverage === "number" ? data.evidenceCoverage : 65,
-        evidenceSources: Array.isArray(data.evidenceSources) ? data.evidenceSources : [],
-        loanOfferAnalysis: data.loanOfferAnalysis || undefined,
-        recommendation: data.recommendation || data.trustSnapshot?.overallRiskCategory || "CAUTION",
-        recommendationDetails: data.recommendationDetails || {
-          summary: data.trustSnapshot?.explanation || "Review loan documentation carefully.",
-          nextSteps: data.trustSnapshot?.recommendations || [
-            "Verify registration on RBI website.",
-            "Review Key Fact Statement before sharing KYC.",
-          ],
-        },
-        scanTimestamp: data.scanTimestamp || new Date().toISOString(),
-      };
+      setLoading(true);
+      setError(null);
+      setProgressStep("Checking RBI lender and digital lending directories...");
 
-      setResult(normalizedResult);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to connect to assessment engine.");
-    } finally {
-      setLoading(false);
-      setProgressStep("");
-    }
-  }, [appName, inputUrl, offerText]);
+      const t1 = setTimeout(() => {
+        setProgressStep("Checking public store and threat records...");
+      }, 450);
+      const t2 = setTimeout(() => {
+        setProgressStep("Evaluating permissions, reviews, and loan details...");
+      }, 900);
 
-  const applyAndScanQuery = useCallback((rawQuery: string) => {
-    const trimmed = rawQuery.trim();
-    if (!trimmed) return;
-    if (/^https?:\/\//i.test(trimmed) || trimmed.includes("play.google.com") || (/\.(com|in|co\.in|org|net)\b/i.test(trimmed) && !trimmed.includes(" "))) {
-      setActiveTab("url");
-      setInputUrl(trimmed);
-      setAppName("");
-      runScan({ websiteUrl: trimmed, appName: "", offerText: "" });
-    } else {
-      setActiveTab("name");
-      setAppName(trimmed);
-      setInputUrl("");
-      runScan({ appName: trimmed, websiteUrl: "", offerText: "" });
-    }
-  }, [runScan]);
+      try {
+        const res = await fetch("/api/scans", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...getAuthHeaders(),
+          },
+          body: JSON.stringify({
+            appName: targetApp || undefined,
+            websiteUrl:
+              targetUrl && !targetUrl.includes("play.google.com") ? targetUrl : undefined,
+            playStoreUrl:
+              targetUrl && targetUrl.includes("play.google.com") ? targetUrl : undefined,
+            rawLoanOfferText: targetOffer || undefined,
+          }),
+        });
+
+        clearTimeout(t1);
+        clearTimeout(t2);
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.message || data.error || "Unable to complete loan app scan.");
+        }
+
+        const normalizedResult: ScanResponse = {
+          scanId: data.scanId || `scan_${Date.now()}`,
+          appName: data.appName || data.appProfile?.name || targetApp || "Submitted Loan App",
+          packageName: data.packageName || data.appProfile?.package || undefined,
+          verificationStatus: data.verificationStatus || data.trustSnapshot?.regulatory,
+          riskScore:
+            typeof data.riskScore === "number"
+              ? data.riskScore
+              : data.trustSnapshot?.finalScore ?? 50,
+          riskBand: data.riskBand || "AMBER",
+          riskClassification:
+            data.riskClassification || data.trustSnapshot?.overallRiskCategory || "CAUTION",
+          riskFactorBreakdown: Array.isArray(data.riskFactorBreakdown)
+            ? data.riskFactorBreakdown
+            : [],
+          companyAndLenderDetails: data.companyAndLenderDetails || {
+            brandName: data.appName || targetApp || "Loan App",
+            legalLenderName: data.trustSnapshot?.lender || undefined,
+            entityType: data.trustSnapshot?.lenderType || undefined,
+            rbiStatus: data.trustSnapshot?.regulatory || "UNVERIFIED",
+          },
+          evidenceCoverage:
+            typeof data.evidenceCoverage === "number" ? data.evidenceCoverage : 50,
+          evidenceSources: Array.isArray(data.evidenceSources) ? data.evidenceSources : [],
+          loanOfferAnalysis: data.loanOfferAnalysis || undefined,
+          recommendation: data.recommendation || "CAUTION",
+          recommendationDetails: data.recommendationDetails || {
+            summary:
+              data.trustSnapshot?.explanation || "Review available loan details carefully.",
+            nextSteps: data.trustSnapshot?.recommendations || [],
+          },
+          scanTimestamp: data.scanTimestamp || new Date().toISOString(),
+        };
+
+        setResult(normalizedResult);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to complete scan.");
+      } finally {
+        setLoading(false);
+        setProgressStep("");
+      }
+    },
+    [appName, inputUrl, offerText]
+  );
+
+  const applyAndScanQuery = useCallback(
+    (rawQuery: string) => {
+      const trimmed = rawQuery.trim();
+      if (!trimmed) return;
+      if (
+        /^https?:\/\//i.test(trimmed) ||
+        trimmed.includes("play.google.com") ||
+        (/\.(com|in|co\.in|org|net)\b/i.test(trimmed) && !trimmed.includes(" "))
+      ) {
+        setActiveTab("url");
+        setInputUrl(trimmed);
+        setAppName("");
+        runScan({ websiteUrl: trimmed, appName: "", offerText: "" });
+      } else {
+        setActiveTab("name");
+        setAppName(trimmed);
+        setInputUrl("");
+        runScan({ appName: trimmed, websiteUrl: "", offerText: "" });
+      }
+    },
+    [runScan]
+  );
 
   useEffect(() => {
-    const handleQuickScan = (event: Event) => {
-      const customEvent = event as CustomEvent<{ query?: string }>;
-      const query = customEvent.detail?.query?.trim();
-      if (query) {
-        applyAndScanQuery(query);
-      }
-    };
-
-    window.addEventListener("vertex-quick-scan", handleQuickScan);
-
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const qParam = params.get("q")?.trim();
-      if (qParam && lastQuickScanRef.current !== qParam) {
-        lastQuickScanRef.current = qParam;
-        applyAndScanQuery(qParam);
-      }
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get("q")?.trim();
+    if (qParam && lastQuickScanRef.current !== qParam) {
+      lastQuickScanRef.current = qParam;
+      applyAndScanQuery(qParam);
     }
-
-    return () => window.removeEventListener("vertex-quick-scan", handleQuickScan);
   }, [applyAndScanQuery]);
 
   const handleOpenRedirect = (url: string, domain: string) => {
@@ -197,188 +242,179 @@ export function ScanSection() {
     setRedirectModalOpen(true);
   };
 
+  const permFactor = result?.riskFactorBreakdown?.find((f) =>
+    /permission/i.test(f.category)
+  );
+  const reviewFactor = result?.riskFactorBreakdown?.find((f) =>
+    /review|storefront/i.test(f.category)
+  );
+
+  const guidance = result ? getStrictBorrowingGuidance(result) : null;
+
   return (
-    <section id="scan" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Section Header */}
-      <div className="flex flex-col items-center text-center mb-10">
-        <Badge variant="brand" className="mb-3 px-3.5 py-1 font-mono text-xs">
-          <ShieldCheck className="h-3.5 w-3.5 mr-1" />
-          VERTEX Autonomous Risk Engine
-        </Badge>
-
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          AI-Powered Lender Risk &amp; Verification
-        </h2>
-
-        <p className="mt-4 text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed font-sans">
-          Cross-reference digital lending applications against official RBI NBFC registries, 2,930 certified DLAs, and multi-factor threat telemetry.
-        </p>
-      </div>
-
-      {/* Main Input Card */}
+    <section id="scan" className="relative py-8 sm:py-10 max-w-7xl mx-auto">
+      {/* Scanner Input Card */}
       <div className="max-w-4xl mx-auto">
-        <Card className="border-slate-200 dark:border-border/80 bg-white dark:bg-card/80 shadow-xl p-6 sm:p-8 rounded-2xl">
-          {/* Input Mode Selector Tabs */}
-          <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-border/60 pb-4">
+        <Card className="p-6 sm:p-8 rounded-2xl">
+          <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-purple-500/20 pb-4">
             <button
+              type="button"
               onClick={() => setActiveTab("name")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                 activeTab === "name"
-                  ? "bg-brand text-white shadow-md shadow-brand/20"
-                  : "bg-muted text-muted-foreground hover:text-foreground"
+                  ? "bb-purple-cta text-white"
+                  : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
               }`}
             >
               <Search className="h-3.5 w-3.5" />
-              <span>App / Company Name</span>
+              <span>App / Package / Lender</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("url")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                 activeTab === "url"
-                  ? "bg-brand text-white shadow-md shadow-brand/20"
-                  : "bg-muted text-muted-foreground hover:text-foreground"
+                  ? "bb-purple-cta text-white"
+                  : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
               }`}
             >
               <LinkIcon className="h-3.5 w-3.5" />
-              <span>Website / Store URL</span>
+              <span>Play Store / Website URL</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("offer")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                 activeTab === "offer"
-                  ? "bg-brand text-white shadow-md shadow-brand/20"
-                  : "bg-muted text-muted-foreground hover:text-foreground"
+                  ? "bb-purple-cta text-white"
+                  : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
-              <span>Loan Offer / KFS Details</span>
+              <span>Loan Offer / KFS Terms</span>
             </button>
           </div>
 
-          {/* Tab 1: App / Company Name */}
           {activeTab === "name" && (
-            <div className="space-y-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  placeholder="Enter loan app name or legal company name (e.g. KreditBee, CASHe, SpeedRupee)..."
-                  value={appName}
-                  onChange={(e) => setAppName(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && runScan()}
-                  className="pl-12 h-13 text-base rounded-2xl bg-background/50"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Tab 2: Website / Play Store URL */}
-          {activeTab === "url" && (
-            <div className="space-y-4">
-              <div className="relative">
-                <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  placeholder="Paste official website URL or Play Store link (e.g. https://play.google.com/store/apps/details?id=...)..."
-                  value={inputUrl}
-                  onChange={(e) => setInputUrl(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && runScan()}
-                  className="pl-12 h-13 text-base rounded-2xl bg-background/50 font-mono text-xs sm:text-sm"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Tab 3: Loan Offer / KFS Text */}
-          {activeTab === "offer" && (
-            <div className="space-y-4">
-              <Textarea
-                rows={4}
-                placeholder="Paste your loan offer summary, SMS sanction text, or Key Fact Statement (KFS) terms here (e.g. Principal: 20000, Tenure: 7 days, Processing Fee: 3000, Interest: 36%)..."
-                value={offerText}
-                onChange={(e) => setOfferText(e.target.value)}
-                className="rounded-2xl bg-background/50 text-sm font-sans"
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-purple-300 pointer-events-none" />
+              <Input
+                placeholder="Enter app name, package ID, or lender name (e.g. KreditBee, Navi)..."
+                value={appName}
+                onChange={(e) => setAppName(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && runScan()}
+                className="pl-12 h-12 text-sm sm:text-base"
               />
             </div>
           )}
 
-          {/* Action Trigger Button */}
+          {activeTab === "url" && (
+            <div className="relative">
+              <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-purple-300 pointer-events-none" />
+              <Input
+                placeholder="Paste Google Play Store URL or website URL..."
+                value={inputUrl}
+                onChange={(e) => setInputUrl(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && runScan()}
+                className="pl-12 h-12 text-xs sm:text-sm"
+              />
+            </div>
+          )}
+
+          {activeTab === "offer" && (
+            <Textarea
+              rows={4}
+              placeholder="Paste your loan offer message, sanction summary, or Key Fact Statement (KFS) terms..."
+              value={offerText}
+              onChange={(e) => setOfferText(e.target.value)}
+            />
+          )}
+
           <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <Button
-              variant="brand"
               size="lg"
               disabled={loading}
               onClick={() => runScan()}
-              className="w-full sm:w-auto px-8 h-12 rounded-xl font-semibold shadow-lg shadow-brand/20 gap-2"
+              className="w-full sm:w-auto px-8 rounded-xl gap-2"
             >
               {loading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Evaluating Telemetry...</span>
+                  <span>Scanning...</span>
                 </>
               ) : (
                 <>
                   <ShieldCheck className="h-5 w-5" />
-                  <span>Launch Deep Risk Audit</span>
+                  <span>Scan Now</span>
                 </>
               )}
             </Button>
 
-            {/* Quick Test Presets */}
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              <span className="font-mono text-[11px]">Presets:</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-purple-200/75">
+              <span>Examples:</span>
               <button
+                type="button"
                 onClick={() => {
+                  setActiveTab("name");
                   setAppName("KreditBee");
-                  runScan({ appName: "KreditBee" });
+                  runScan({ appName: "KreditBee", websiteUrl: "", offerText: "" });
                 }}
-                className="px-2.5 py-1 rounded-full border border-border/60 bg-muted/30 hover:border-brand/50 hover:text-brand transition-colors font-mono"
+                className="px-3 py-1 rounded-full bg-[#140d29] border border-purple-500/25 hover:border-purple-400/60 text-purple-100 transition-colors"
               >
-                KreditBee (Regulated)
+                KreditBee
               </button>
-
               <button
+                type="button"
                 onClick={() => {
+                  setActiveTab("name");
+                  setAppName("Navi");
+                  runScan({ appName: "Navi", websiteUrl: "", offerText: "" });
+                }}
+                className="px-3 py-1 rounded-full bg-[#140d29] border border-purple-500/25 hover:border-purple-400/60 text-purple-100 transition-colors"
+              >
+                Navi
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab("name");
                   setAppName("Speed Rupee Fast Cash 7-Days");
-                  runScan({ appName: "Speed Rupee Fast Cash 7-Days" });
+                  runScan({
+                    appName: "Speed Rupee Fast Cash 7-Days",
+                    websiteUrl: "",
+                    offerText: "",
+                  });
                 }}
-                className="px-2.5 py-1 rounded-full border border-border/60 bg-muted/30 hover:border-brand/50 hover:text-red-400 transition-colors font-mono"
+                className="px-3 py-1 rounded-full bg-[#140d29] border border-purple-500/25 hover:border-rose-400/60 text-rose-200 transition-colors"
               >
-                Predatory 7-Day Loan
-              </button>
-
-              <button
-                onClick={() => {
-                  setAppName("Alpha Student Credit Beta");
-                  runScan({ appName: "Alpha Student Credit Beta" });
-                }}
-                className="px-2.5 py-1 rounded-full border border-border/60 bg-muted/30 hover:border-brand/50 hover:text-foreground transition-colors font-mono"
-              >
-                Unverified Entity
+                Unverified 7-Day Offer
               </button>
             </div>
           </div>
 
-          {/* Loading Animation with Progressive Steps */}
           {loading && (
-            <div className="mt-6 p-4 rounded-2xl bg-muted/30 border border-border/50 text-center space-y-3 animate-in fade-in-0">
-              <div className="flex items-center justify-center gap-2 text-brand font-mono text-xs font-semibold">
-                <Loader2 className="h-4 w-4 animate-spin" />
+            <div className="mt-6 p-4 rounded-2xl bg-[#0c071b]/80 border border-purple-500/25 text-center space-y-2.5">
+              <div className="flex items-center justify-center gap-2 text-purple-200 text-xs font-semibold">
+                <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
                 <span>{progressStep}</span>
               </div>
-              <div className="w-full max-w-md mx-auto h-1.5 rounded-full bg-muted overflow-hidden">
-                <div className="h-full bg-brand rounded-full animate-pulse w-3/4" />
+              <div className="w-full max-w-md mx-auto h-1.5 rounded-full bg-purple-950 overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-purple-500 to-amber-400 rounded-full animate-pulse w-3/4" />
               </div>
             </div>
           )}
 
-          {/* Error Message with Retry */}
           {error && (
-            <div className="mt-6 p-4 rounded-2xl bg-destructive/10 border border-destructive/40 text-destructive text-sm flex items-start justify-between gap-3 animate-in fade-in-0">
+            <div
+              role="alert"
+              className="mt-6 p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-start justify-between gap-3"
+            >
               <div className="flex items-start gap-2.5">
-                <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
+                <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-rose-300" />
                 <div>
-                  <span className="font-semibold block">Scan Interrupted</span>
+                  <span className="font-semibold block">Scan Could Not Complete</span>
                   <span className="text-xs opacity-90">{error}</span>
                 </div>
               </div>
@@ -396,79 +432,49 @@ export function ScanSection() {
         </Card>
       </div>
 
-      {/* Visual Risk Dashboard Results */}
-      {result && (
-        <div className="mt-12 space-y-8 animate-in fade-in-0 duration-500">
-          {/* Top Row: Risk Score Gauge + Factor Comparison Bar Chart */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5">
-              <RiskGauge
-                score={result.riskScore}
-                classification={result.riskClassification}
-                riskBand={result.riskBand}
-                evidenceCoverage={result.evidenceCoverage}
-                scanTimestamp={result.scanTimestamp}
-              />
-            </div>
-
-            <div className="lg:col-span-7">
-              <FactorBarChart factors={result.riskFactorBreakdown} />
-            </div>
-          </div>
-
-          {/* Recommendation Banner */}
+      {/* Dedicated Structured Scan Results */}
+      {result && guidance && (
+        <div className="mt-10 space-y-8">
+          {/* C. Clear Borrowing Recommendation */}
           <div
-            className={`p-6 rounded-2xl border ${
-              result.riskBand === "GREY" || result.riskClassification === "INSUFFICIENT_EVIDENCE" || result.riskClassification === "INSUFFICIENT DATA"
-                ? "bg-slate-50 dark:bg-slate-500/10 border-slate-200 dark:border-slate-500/30 text-slate-700 dark:text-slate-300"
-                : result.riskBand === "GREEN" || result.riskScore <= 40
-                ? "bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300"
-                : result.riskBand === "AMBER" || result.riskScore <= 65
-                ? "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300"
-                : "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-red-800 dark:text-red-300"
+            className={`p-6 rounded-2xl border backdrop-blur-xl space-y-4 ${
+              guidance.tone === "danger"
+                ? "bg-rose-950/35 border-rose-500/45 text-rose-100"
+                : guidance.tone === "safe"
+                ? "bg-emerald-950/35 border-emerald-500/45 text-emerald-100"
+                : "bg-amber-950/35 border-amber-500/45 text-amber-100"
             }`}
           >
-            <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
-              <div className="space-y-2 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="outline" className="font-mono text-xs font-bold uppercase tracking-wider">
-                    Recommendation: {result.recommendation.replace(/_/g, " ")}
-                  </Badge>
-                  <Badge variant="outline" className="font-mono text-xs font-bold">
-                    Risk Score: {result.riskScore}/100
-                  </Badge>
-                  <Badge
-                    className={`font-mono text-xs font-bold ${
-                      result.riskBand === "GREEN"
-                        ? "bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40"
-                        : result.riskBand === "AMBER"
-                        ? "bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40"
-                        : result.riskBand === "RED"
-                        ? "bg-red-100 dark:bg-red-500/20 text-red-800 dark:text-red-300 border-red-300 dark:border-red-500/40"
-                        : "bg-slate-200 dark:bg-slate-500/20 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-500/40"
-                    }`}
-                  >
-                    Risk Band: {result.riskBand}
-                  </Badge>
-                  <span className="text-[11px] font-mono text-muted-foreground ml-auto">
-                    Evidence Coverage: {result.evidenceCoverage}%
-                  </span>
-                </div>
-                <p className="text-sm font-sans leading-relaxed text-foreground/90 font-medium pt-1">
-                  {result.recommendationDetails.summary}
-                </p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-[11px] font-bold uppercase tracking-widest opacity-85 block">
+                  C. Borrowing Recommendation
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                  {guidance.headline}
+                </h2>
               </div>
+              <Badge
+                variant={guidance.tone === "danger" ? "destructive" : guidance.tone === "safe" ? "brand" : "gold"}
+                className="text-xs px-3 py-1"
+              >
+                Risk Score: {result.riskScore}/100 ({result.riskClassification.replace(/_/g, " ")})
+              </Badge>
             </div>
 
+            <p className="text-sm leading-relaxed opacity-95">
+              {result.recommendationDetails.summary}
+            </p>
+
             {result.recommendationDetails.nextSteps.length > 0 && (
-              <div className="mt-4 pt-3 border-t border-border/30">
-                <span className="text-xs font-mono font-semibold uppercase text-muted-foreground block mb-2">
-                  Recommended Borrower Safeguard Steps:
+              <div className="pt-3 border-t border-white/10">
+                <span className="text-xs font-semibold uppercase tracking-wider opacity-80 block mb-2">
+                  Practical Next Steps:
                 </span>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                   {result.recommendationDetails.nextSteps.map((step, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-foreground/80">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-brand shrink-0 mt-0.5" />
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5 text-purple-300" />
                       <span>{step}</span>
                     </li>
                   ))}
@@ -477,26 +483,68 @@ export function ScanSection() {
             )}
           </div>
 
-          {/* Row 2: Comprehensive Lender Card */}
+          {/* A. App Information & E. Official Actions */}
           <LenderCard
             details={result.companyAndLenderDetails}
+            packageName={result.packageName}
             sources={result.evidenceSources}
             onOpenRedirectModal={handleOpenRedirect}
           />
 
-          {/* Row 3: Loan Offer & KFS Transparency Audit (if applicable) */}
-          {result.loanOfferAnalysis && (
-            <LoanOfferCard offer={result.loanOfferAnalysis} />
-          )}
+          {/* B. Risk Assessment + Permissions & Reviews Summary */}
+          <div className="space-y-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-purple-300 block px-1">
+              B. Risk Assessment
+            </span>
 
-          {/* Mandatory Safeguard Disclaimer */}
-          <div className="p-4 rounded-2xl border border-brand/20 bg-brand/5 text-xs text-muted-foreground leading-relaxed text-center">
-            <span className="font-semibold text-brand">Regulatory & Forensic Notice:</span> All VERTEX risk outputs represent evidence-backed risk indicators requiring independent corroboration. Scores do not constitute formal credit ratings, legal fraud adjudications, or statutory guarantees.
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-5">
+                <RiskGauge
+                  score={result.riskScore}
+                  classification={result.riskClassification}
+                  riskBand={result.riskBand}
+                  evidenceCoverage={result.evidenceCoverage}
+                  scanTimestamp={result.scanTimestamp}
+                />
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <FactorBarChart factors={result.riskFactorBreakdown} />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div className="bb-glass rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-white">
+                      <Lock className="h-4 w-4 text-purple-300" />
+                      <span>App Permissions Analysis</span>
+                    </div>
+                    <p className="text-purple-100/75 leading-relaxed">
+                      {permFactor?.reason || "App permissions data was not available for this query."}
+                    </p>
+                  </div>
+
+                  <div className="bb-glass rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-white">
+                      <MessageSquare className="h-4 w-4 text-purple-300" />
+                      <span>Review &amp; Feedback Analysis</span>
+                    </div>
+                    <p className="text-purple-100/75 leading-relaxed">
+                      {reviewFactor?.reason || "Public app-store reviews were not available for this query."}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* D. Loan Details */}
+          <LoanOfferCard offer={result.loanOfferAnalysis} />
+
+          <div className="p-4 rounded-2xl bb-glass text-xs text-purple-200/75 leading-relaxed text-center">
+            BorrowBeacon summarizes available public and regulatory signals—it does not guarantee safety, credit terms, or future lender behavior. Always read your official Key Fact Statement carefully before borrowing.
           </div>
         </div>
       )}
 
-      {/* Redirect Confirmation Dialog Modal */}
       <RedirectModal
         isOpen={redirectModalOpen}
         onClose={() => setRedirectModalOpen(false)}

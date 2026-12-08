@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { ChevronDown, ChevronUp, Info, AlertTriangle, CheckCircle2 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export interface RiskFactor {
   id: string;
@@ -19,112 +18,97 @@ interface FactorBarChartProps {
 }
 
 export function FactorBarChart({ factors }: FactorBarChartProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(factors[0]?.id ?? null);
 
   const toggleExpand = (id: string) => {
-    setExpandedId(prev => (prev === id ? null : id));
+    setExpandedId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <div className="p-6 rounded-2xl bg-card/80 border border-border/70 backdrop-blur-md shadow-xl">
-      <div className="flex items-center justify-between pb-4 border-b border-border/40">
+    <div className="p-6 rounded-2xl bb-glass">
+      <div className="flex items-center justify-between pb-4 border-b border-purple-500/20">
         <div>
-          <h3 className="font-heading text-lg font-bold text-foreground">
-            Weighted Risk Factor Comparison
-          </h3>
-          <p className="text-xs text-muted-foreground mt-0.5">
-            Transparent breakdown across the 6 statutory evaluation pillars.
+          <h3 className="text-lg font-bold text-white">Detected Warning Signs &amp; Checks</h3>
+          <p className="text-xs text-purple-200/70 mt-0.5">
+            Breakdown of registry checks, storefront signals, permissions, and borrower feedback.
           </p>
         </div>
-        <span className="text-xs font-mono text-muted-foreground hidden sm:inline">
-          Sum = 0–100 Max Risk
+        <span className="text-xs font-semibold text-purple-300 hidden sm:inline">
+          0–100 Scale
         </span>
       </div>
 
-      {/* Bar Graph Rows */}
-      <div className="mt-5 space-y-4">
+      <div className="mt-5 space-y-3">
         {factors.map((factor) => {
-          const percent = Math.min(100, Math.round((factor.score / factor.maxScore) * 100));
+          const percent = Math.min(
+            100,
+            Math.round((factor.score / Math.max(1, factor.maxScore)) * 100)
+          );
           const isExpanded = expandedId === factor.id;
 
-          let barColor = "#4ade80"; // Green
+          let barColor = "#34d399";
           if (factor.status === "RED" || percent > 60) {
-            barColor = "#ef4444"; // Red
+            barColor = "#fb7185";
           } else if (factor.status === "AMBER" || percent > 30) {
-            barColor = "#f59e0b"; // Amber
+            barColor = "#fbbf24";
           }
 
           return (
             <div
               key={factor.id}
-              className="rounded-xl border border-border/40 bg-background/40 hover:bg-background/60 transition-colors p-3.5"
+              className="rounded-xl border border-purple-500/20 bg-[#0b0718]/75 hover:border-purple-400/40 transition-colors p-3.5"
             >
-              <div
+              <button
+                type="button"
                 onClick={() => toggleExpand(factor.id)}
-                className="cursor-pointer select-none space-y-2"
+                className="w-full text-left select-none space-y-2"
               >
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <span
-                      className="h-2 w-2 rounded-full"
+                      className="h-2.5 w-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: barColor }}
                     />
-                    <span className="font-semibold text-foreground">
-                      {factor.category}
-                    </span>
+                    <span className="font-semibold text-white">{factor.category}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 font-mono">
-                    <span className="font-bold text-foreground">
-                      +{factor.score}
-                    </span>
-                    <span className="text-muted-foreground">/ {factor.maxScore} pts</span>
+                  <div className="flex items-center gap-2 text-purple-200/80">
+                    <span className="font-bold text-white">+{factor.score}</span>
+                    <span>/ {factor.maxScore}</span>
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4 text-muted-foreground" />
+                      <ChevronUp className="h-4 w-4 text-purple-300" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                      <ChevronDown className="h-4 w-4 text-purple-300" />
                     )}
                   </div>
                 </div>
 
-                {/* Horizontal Bar Graphic */}
-                <div className="h-2 w-full rounded-full bg-muted/40 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-purple-950/80 overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-700 ease-out"
                     style={{
-                      width: `${percent === 0 ? 3 : percent}%`,
+                      width: `${percent === 0 ? 4 : percent}%`,
                       backgroundColor: barColor,
                     }}
                   />
                 </div>
-              </div>
+              </button>
 
-              {/* Expandable Explanation of why points were added */}
               {isExpanded && (
-                <div className="mt-3 pt-3 border-t border-border/40 text-xs text-muted-foreground leading-relaxed animate-in fade-in-0 duration-200">
-                  <div className="flex items-start gap-2">
-                    {factor.score > 0 ? (
-                      <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                    ) : (
-                      <CheckCircle2 className="h-4 w-4 text-brand shrink-0 mt-0.5" />
-                    )}
-                    <div>
-                      <span className="font-semibold text-foreground block mb-0.5">
-                        {factor.score > 0 ? "Risk Points Added:" : "No Risk Detected:"}
-                      </span>
-                      <span>{factor.reason}</span>
-                    </div>
-                  </div>
+                <div className="mt-3 pt-3 border-t border-purple-500/20 text-xs flex items-start gap-2 text-purple-100/80">
+                  {factor.status === "GREEN" ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                  ) : factor.status === "AMBER" ? (
+                    <Info className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+                  ) : (
+                    <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+                  )}
+                  <p className="leading-relaxed">{factor.reason}</p>
                 </div>
               )}
             </div>
           );
         })}
-      </div>
-
-      <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-muted-foreground pt-3 border-t border-border/30">
-        <span>Click any factor bar to inspect forensic evidence</span>
-        <span>Green = 0 pts • Red = High Risk</span>
       </div>
     </div>
   );

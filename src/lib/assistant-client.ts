@@ -39,19 +39,27 @@ export interface AssistantMessage {
   timestamp: string;
 }
 
+export interface ChatSessionItem {
+  id: string;
+  title: string;
+  updatedAt: string;
+  messages: AssistantMessage[];
+}
+
 export const ASSISTANT_UI_COPY = {
-  badgeLabel: "LOAN SAFETY & CYBERCRIME SUPPORT ASSISTANT",
-  chipLabel: "RBI Registries • KFS • 1930 Help",
+  badgeLabel: "BB-AI • LOAN SAFETY & CYBERCRIME ASSISTANT",
+  chipLabel: "RBI Directories • KFS • 1930 Support",
   portalSubtitle: "Loan App & Offer Safety • Lender Verification • Harassment & Cybercrime Support",
-  headerTitlePrefix: "VERTEX",
-  headerTitleAccent: "Loan Safety Assistant",
-  headerDescription:
-    "Focused borrower guidance for loan app verification, suspicious fees or offers, abusive recovery agents, contact/photo privacy misuse, repayment stress, and official reporting steps in 7 Indian languages.",
-  loadingText: "Checking RBI registries, verified safety rules, and live AI guidance...",
+  headerTitlePrefix: "BB-AI",
+  headerTitleAccent: "Assistant",
+  welcomeHeading: "Hello! I'm your BorrowBeacon AI assistant.",
+  welcomeDescription:
+    "Ask me anything about loan safety, suspicious apps, digital lending, financial scams and borrowing decisions.",
+  loadingText: "Checking verified lender directories and safety guidance...",
   footerDisclaimer:
-    "VERTEX Assistant is strictly for loan safety and related cybercrime support—not general AI. Registry matches and scan signals do not guarantee that an app or loan offer is safe.",
+    "BB-AI helps exclusively with loan safety and financial cybercrime support—not general AI. Registry signals do not guarantee that a loan offer or app is safe.",
   inputPlaceholderSuffix:
-    '(e.g. "Is this loan app safe?", "Agent threatening contacts", "Asked for upfront fee")',
+    'Ask about a loan app, fee demand, recovery call, or reporting steps...',
 };
 
 export const ASSISTANT_STARTER_SUGGESTIONS: string[] = [
@@ -61,21 +69,25 @@ export const ASSISTANT_STARTER_SUGGESTIONS: string[] = [
   "They asked for an upfront fee before loan disbursal",
 ];
 
+function cleanBrandText(text: string): string {
+  return text.replace(/\bVERTEX\b/g, "BorrowBeacon");
+}
+
+export function normalizeSourceLabel(label: string): string {
+  if (label === "VERTEX Scope Policy") return "BorrowBeacon Scope Policy";
+  if (label === "VERTEX Database") return "BorrowBeacon Registry";
+  if (label === "VERTEX Knowledge Documents") return "RBI & Safety Guides";
+  if (label === "VERTEX AI Guidance") return "BB-AI Guidance";
+  return cleanBrandText(label);
+}
+
 export function createInitialAssistantMessages(): AssistantMessage[] {
   return [
     {
       id: "init-1",
       role: "assistant",
-      content: `### 🛡️ VERTEX Loan Safety & Cybercrime Support Assistant
-Ask questions strictly related to **loan safety, suspicious lenders or apps, and financial cybercrime recovery**—this assistant is not for general AI tasks like math, coding, or trivia.
-
-**How I can help:**
-- **App & Lender Verification:** Explain what VERTEX registries checked, identify the regulated lender behind an app when listed, and highlight unknowns—noting clearly that a registry match or clean scan is not a safety guarantee.
-- **Loan Offers, Fees & Repayment Trouble:** Spot upfront-fee traps, review Key Fact Statement (KFS) / APR basics, and walk through safe repayment or restructuring steps.
-- **Recovery Harassment & Privacy Misuse:** Urgent steps for abusive recovery calls, contact-list shaming, or morphed-photo threats, and how to separate a cyber-fraud report (**1930** / **cybercrime.gov.in**) from a lender grievance (**GRO**) or regulator complaint (**RBI Sachet** / **RBI Ombudsman**).
-
-Type or speak in any of our **7 supported Indian languages**.`,
-      sourcesUsed: ["VERTEX Scope Policy"],
+      content: `${ASSISTANT_UI_COPY.welcomeHeading}\n\n${ASSISTANT_UI_COPY.welcomeDescription}\n\n• **App & Lender Checks:** See what directories were checked, backing NBFC/bank details where listed, and clear unknowns without false guarantees.\n• **Fees, Offers & Repayment:** Spot advance-fee traps, inspect Key Fact Statement (KFS) costs, and plan safer repayment steps.\n• **Harassment & Cyber-Fraud Action:** Urgent guidance for late-night calls, contact shaming, photo blackmail, and 1930 / RBI reporting.`,
+      sourcesUsed: ["BorrowBeacon Scope Policy"],
       suggestions: ASSISTANT_STARTER_SUGGESTIONS,
       timestamp: "Just now",
     },
@@ -115,19 +127,25 @@ export async function sendAssistantChatMessage({
       data = null;
     }
 
-    if (!response.ok || !data || data.success === false || typeof data.reply !== "string" || !data.reply.trim()) {
+    if (
+      !response.ok ||
+      !data ||
+      data.success === false ||
+      typeof data.reply !== "string" ||
+      !data.reply.trim()
+    ) {
       const errorCode =
         typeof data?.error === "string"
           ? data.error
-          : `HTTP_${response.status || "NETWORK_ERROR"}`;
+          : `HTTP_${response.status || "UNAVAILABLE"}`;
       const serverMessage =
         typeof data?.message === "string" && data.message.trim()
-          ? data.message.trim()
-          : `The live AI service returned an error (HTTP ${response.status || "unavailable"}).`;
+          ? cleanBrandText(data.message.trim())
+          : `The live AI assistant could not answer right now (status ${response.status || "unavailable"}).`;
       const reason =
         typeof data?.reason === "string" && data.reason.trim()
-          ? data.reason.trim()
-          : `Service status ${response.status || "unreachable"}`;
+          ? cleanBrandText(data.reason.trim())
+          : `Provider returned status ${response.status || "unreachable"}`;
 
       return {
         id: "err-" + Date.now(),
@@ -138,7 +156,9 @@ export async function sendAssistantChatMessage({
         retryPrompt: query,
         content: serverMessage,
         sources: Array.isArray(data?.sources) ? (data.sources as SourceItem[]) : [],
-        sourcesUsed: Array.isArray(data?.sourcesUsed) ? (data.sourcesUsed as string[]) : [],
+        sourcesUsed: Array.isArray(data?.sourcesUsed)
+          ? (data.sourcesUsed as string[]).map(normalizeSourceLabel)
+          : [],
         toolExecution: (data?.toolExecution as ToolExecutionInfo | null) || null,
         suggestions: [],
         timestamp,
@@ -148,9 +168,18 @@ export async function sendAssistantChatMessage({
     return {
       id: "a-" + Date.now(),
       role: "assistant",
-      content: data.reply,
-      sources: Array.isArray(data.sources) ? (data.sources as SourceItem[]) : [],
-      sourcesUsed: Array.isArray(data.sourcesUsed) ? (data.sourcesUsed as string[]) : [],
+      content: cleanBrandText(data.reply),
+      sources: Array.isArray(data.sources)
+        ? (data.sources as SourceItem[]).map((s) => ({
+            ...s,
+            title: cleanBrandText(s.title),
+            type: s.type ? normalizeSourceLabel(s.type) : s.type,
+            snippet: s.snippet ? cleanBrandText(s.snippet) : s.snippet,
+          }))
+        : [],
+      sourcesUsed: Array.isArray(data.sourcesUsed)
+        ? (data.sourcesUsed as string[]).map(normalizeSourceLabel)
+        : [],
       intent: typeof data.intent === "string" ? data.intent : "GENERAL_LOAN_SAFETY",
       modelUsed: typeof data.modelUsed === "string" ? data.modelUsed : undefined,
       provider: typeof data.provider === "string" ? data.provider : undefined,
@@ -172,7 +201,7 @@ export async function sendAssistantChatMessage({
       errorCode: "NETWORK_UNREACHABLE",
       errorReason: errMsg,
       retryPrompt: query,
-      content: `Unable to reach the VERTEX chat API (${errMsg}). No AI-generated response could be produced.`,
+      content: `Unable to reach the BorrowBeacon chat service right now (${errMsg}). No generated answer could be returned.`,
       sources: [],
       sourcesUsed: [],
       suggestions: [],

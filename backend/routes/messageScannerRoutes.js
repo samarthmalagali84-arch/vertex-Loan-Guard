@@ -3,6 +3,7 @@ const router = express.Router();
 const db = require('../database/database');
 const crypto = require('crypto');
 const modelInference = require('../services/modelInferenceService');
+const { optionalAuth } = require('../middleware/auth');
 
 /**
  * Heuristics and patterns for predatory lending, blackmail, phishing, and fake recovery messages.
@@ -60,9 +61,10 @@ const PHONE_REGEX = /(\+91[\-\s]?)?[6789]\d{9}/g;
  * POST /api/messages/scan
  * Analyzes pasted WhatsApp/SMS message or uploaded text evidence.
  */
-router.post('/scan', async (req, res) => {
+router.post('/scan', optionalAuth, async (req, res) => {
     try {
         const { messageText, channel = 'WHATSAPP', userId = 'guest-user', screenshotName } = req.body || {};
+        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
 
         if (!messageText || typeof messageText !== 'string' || messageText.trim().length < 5) {
             return res.status(400).json({
@@ -185,7 +187,7 @@ router.post('/scan', async (req, res) => {
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             `).run(
                 scanId,
-                userId,
+                effectiveUserId,
                 channel,
                 text.substring(0, 3000),
                 screenshotName || null,

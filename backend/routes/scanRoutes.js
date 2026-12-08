@@ -2,12 +2,13 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
 const { assessLoanApplication } = require('../services/lenderVerificationEngine');
+const { optionalAuth } = require('../middleware/auth');
 
 /**
  * POST /api/scan & POST /api/scans
  * Analyzes a loan application, company, website, package, or offer.
  */
-router.post('/', async (req, res) => {
+router.post('/', optionalAuth, async (req, res) => {
     try {
         const {
             appName,
@@ -21,6 +22,7 @@ router.post('/', async (req, res) => {
             userId
         } = req.body || {};
 
+        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
         const effectiveUrl = websiteUrl || playStoreUrl || url;
         const effectiveOffer = rawLoanOfferText || (typeof offerDetails === 'string' ? offerDetails : JSON.stringify(offerDetails || ''));
 
@@ -38,7 +40,7 @@ router.post('/', async (req, res) => {
             playStoreUrl: effectiveUrl && effectiveUrl.includes('play.google.com') ? effectiveUrl : null,
             packageName,
             rawLoanOfferText: effectiveOffer,
-            userId
+            userId: effectiveUserId
         });
 
         // Provide both comprehensive flat schema AND backwards-compatible nested schema

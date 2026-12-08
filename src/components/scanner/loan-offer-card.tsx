@@ -2,23 +2,23 @@
 
 import React from "react";
 import { Badge } from "@/components/ui/badge";
-import { Calculator, AlertTriangle, AlertCircle, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Calculator, AlertTriangle, AlertCircle, CheckCircle2 } from "lucide-react";
 
 export interface LoanOfferAnalysis {
   extractedTerms?: {
-    principal?: string | number;
-    statedApr?: string;
-    interestRate?: string;
-    processingFee?: string;
-    gst?: string;
-    tenure?: string;
+    principal?: string | number | null;
+    statedApr?: string | null;
+    interestRate?: string | null;
+    processingFee?: string | null;
+    gst?: string | null;
+    tenure?: string | null;
     tenureDays?: number | null;
-    monthlyEmi?: string;
-    totalRepayment?: string;
-    effectiveLoanCost?: string;
-    coolingOffPeriod?: string;
-    latePaymentPenalty?: string;
-    foreclosureCharges?: string;
+    monthlyEmi?: string | null;
+    totalRepayment?: string | null;
+    effectiveLoanCost?: string | null;
+    coolingOffPeriod?: string | null;
+    latePaymentPenalty?: string | null;
+    foreclosureCharges?: string | null;
   };
   transparencyRating?: string;
   flags?: Array<{
@@ -31,129 +31,177 @@ export interface LoanOfferAnalysis {
 }
 
 interface LoanOfferCardProps {
-  offer: LoanOfferAnalysis;
+  offer?: LoanOfferAnalysis;
+}
+
+function displayValue(val?: string | number | null, fallback = "Not provided") {
+  if (val === null || val === undefined) return fallback;
+  const str = String(val).trim();
+  if (!str || str === "undefined" || str === "null") return fallback;
+  return str;
 }
 
 export function LoanOfferCard({ offer }: LoanOfferCardProps) {
-  const terms = offer.extractedTerms || {};
-  const flags = offer.flags || [];
+  const terms = offer?.extractedTerms || {};
+  const flags = offer?.flags || [];
+
+  const processingSummary = terms.processingFee
+    ? terms.gst
+      ? `${terms.processingFee} (${terms.gst})`
+      : String(terms.processingFee)
+    : "Not provided";
+
+  const otherCharges =
+    terms.latePaymentPenalty || terms.foreclosureCharges
+      ? [
+          terms.latePaymentPenalty ? `Late fee: ${terms.latePaymentPenalty}` : null,
+          terms.foreclosureCharges ? `Foreclosure: ${terms.foreclosureCharges}` : null,
+        ]
+          .filter(Boolean)
+          .join(" • ")
+      : "Not provided";
 
   return (
-    <div className="p-6 rounded-2xl bg-card/80 border border-border/70 backdrop-blur-md shadow-xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/40">
+    <div className="p-6 sm:p-7 rounded-2xl bb-glass space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-500/20">
         <div className="flex items-center gap-2">
-          <Calculator className="h-4 w-4 text-brand" />
-          <h3 className="font-heading text-lg font-bold text-foreground">
-            Loan Offer & KFS Transparency Audit
-          </h3>
+          <Calculator className="h-5 w-5 text-purple-300" />
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-purple-300 block">
+              D. Loan Details
+            </span>
+            <h3 className="text-lg font-bold text-white">
+              Loan Terms &amp; Transparency Summary
+            </h3>
+          </div>
         </div>
 
         <Badge
           variant={
-            offer.hasCriticalFlags
+            offer?.hasCriticalFlags
               ? "destructive"
               : flags.length > 0
               ? "secondary"
               : "brand"
           }
-          className="font-mono text-xs uppercase"
+          className="text-xs uppercase"
         >
-          {offer.hasCriticalFlags
-            ? "Predatory Terms Flagged"
+          {offer?.hasCriticalFlags
+            ? "Warning Terms Flagged"
             : flags.length > 0
-            ? "Terms Need Clarification"
-            : "Standard Terms Compliant"}
+            ? "Clarify Missing Terms"
+            : offer?.extractedTerms
+            ? "Terms Reviewed"
+            : "Terms Not Disclosed"}
         </Badge>
       </div>
 
-      {/* Financial Matrix */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Principal Amount</p>
-          <p className="font-bold text-sm text-foreground mt-0.5">
-            {typeof terms.principal === 'number' ? `₹${terms.principal.toLocaleString('en-IN')}` : (terms.principal || "Unspecified")}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+            Interest Rate / APR
+          </p>
+          <p className="font-bold text-sm text-purple-200 mt-1">
+            {displayValue(terms.statedApr || terms.interestRate)}
           </p>
         </div>
 
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Stated APR</p>
-          <p className="font-bold text-sm text-brand mt-0.5">
-            {terms.statedApr || "Unstated"}
+        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+            Processing Fees
+          </p>
+          <p className="font-bold text-sm text-white mt-1">{processingSummary}</p>
+        </div>
+
+        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+            Repayment Duration
+          </p>
+          <p className="font-bold text-sm text-white mt-1">
+            {displayValue(terms.tenure)}
           </p>
         </div>
 
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Processing Fee + GST</p>
-          <p className="font-bold text-sm text-foreground mt-0.5">
-            {terms.processingFee} ({terms.gst})
+        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+            Other Charges
           </p>
+          <p className="font-bold text-sm text-amber-200 mt-1">{otherCharges}</p>
         </div>
 
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Tenure</p>
-          <p className="font-bold text-sm text-foreground mt-0.5">
-            {terms.tenure || "Unstated"}
+        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+            Cooling-Off Period
           </p>
-        </div>
-
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Monthly EMI</p>
-          <p className="font-bold text-sm text-foreground mt-0.5">
-            {terms.monthlyEmi}
-          </p>
-        </div>
-
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Total Repayment</p>
-          <p className="font-bold text-sm text-foreground mt-0.5">
-            {terms.totalRepayment}
-          </p>
-        </div>
-
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Effective Cost</p>
-          <p className="font-bold text-sm text-amber-700 dark:text-amber-400 mt-0.5">
-            {terms.effectiveLoanCost}
-          </p>
-        </div>
-
-        <div className="p-3 rounded-xl bg-background/50 border border-border/40">
-          <p className="text-muted-foreground font-mono text-[10px] uppercase">Cooling-Off Period</p>
-          <p className="font-bold text-sm text-foreground mt-0.5">
-            {terms.coolingOffPeriod}
+          <p className="font-bold text-sm text-white mt-1">
+            {displayValue(terms.coolingOffPeriod)}
           </p>
         </div>
       </div>
 
-      {/* Warning Flags */}
-      {flags.length > 0 ? (
-        <div className="space-y-2 pt-2 border-t border-border/40">
-          <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
-            Identified Terms Discrepancies & Hidden Conditions:
-          </p>
-          <div className="space-y-2">
-            {flags.map((flag, idx) => (
-              <div
-                key={idx}
-                className={`p-3 rounded-xl text-xs flex items-start gap-2.5 border ${
-                  flag.severity === "CRITICAL"
-                    ? "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/30 text-red-800 dark:text-red-300"
-                    : "bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300"
-                }`}
-              >
-                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold block mb-0.5">{flag.title}</span>
-                  <span className="opacity-90 leading-relaxed">{flag.description}</span>
-                </div>
-              </div>
-            ))}
+      {(terms.principal || terms.monthlyEmi || terms.totalRepayment || terms.effectiveLoanCost) && (
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
+            <span className="text-purple-200/70 block">Principal</span>
+            <span className="font-semibold text-white">
+              {typeof terms.principal === "number"
+                ? `₹${terms.principal.toLocaleString("en-IN")}`
+                : displayValue(terms.principal)}
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
+            <span className="text-purple-200/70 block">Monthly EMI</span>
+            <span className="font-semibold text-white">
+              {displayValue(terms.monthlyEmi)}
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
+            <span className="text-purple-200/70 block">Total Repayment</span>
+            <span className="font-semibold text-white">
+              {displayValue(terms.totalRepayment)}
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
+            <span className="text-purple-200/70 block">Effective Loan Cost</span>
+            <span className="font-semibold text-amber-300">
+              {displayValue(terms.effectiveLoanCost)}
+            </span>
           </div>
         </div>
+      )}
+
+      {flags.length > 0 ? (
+        <div className="space-y-2.5 pt-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-purple-300">
+            Offer &amp; KFS Findings
+          </p>
+          {flags.map((flag, idx) => (
+            <div
+              key={idx}
+              className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
+                flag.severity === "CRITICAL" || flag.severity === "HIGH"
+                  ? "bg-rose-500/10 border-rose-500/35 text-rose-200"
+                  : "bg-amber-500/10 border-amber-500/35 text-amber-200"
+              }`}
+            >
+              {flag.severity === "CRITICAL" ? (
+                <AlertTriangle className="h-4 w-4 text-rose-300 shrink-0 mt-0.5" />
+              ) : (
+                <AlertCircle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+              )}
+              <div>
+                <p className="font-bold">{flag.title}</p>
+                <p className="opacity-90 mt-0.5 leading-relaxed">{flag.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       ) : (
-        <div className="p-3 rounded-xl bg-brand/5 border border-brand/20 text-xs text-brand/90 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>No hidden deductions or predatory tenure cycles detected in the parsed offer terms.</span>
+        <div className="p-3.5 rounded-xl bg-purple-950/35 border border-purple-500/20 text-xs text-purple-100/80 flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 text-purple-300 shrink-0" />
+          <span>
+            Always inspect the lender&apos;s written Key Fact Statement (KFS) for exact APR, processing fees, and cooling-off period before consenting.
+          </span>
         </div>
       )}
     </div>

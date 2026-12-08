@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../database/database');
 const crypto = require('crypto');
+const { optionalAuth } = require('../middleware/auth');
 
 /**
  * Category metadata mapping
@@ -22,7 +23,7 @@ const CATEGORIES = {
  * POST /api/reports/submit
  * Builds and saves a structured incident dossier.
  */
-router.post('/submit', async (req, res) => {
+router.post('/submit', optionalAuth, async (req, res) => {
     try {
         const {
             category = 'FAKE_APP',
@@ -36,6 +37,7 @@ router.post('/submit', async (req, res) => {
             userId = 'guest-user',
             contactEmail
         } = req.body || {};
+        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
 
         if (!targetName || !narrative || String(narrative).trim().length < 15) {
             return res.status(400).json({
@@ -51,7 +53,7 @@ router.post('/submit', async (req, res) => {
         // Build structured evidence dossier markdown text
         const dossierSummary = `
 ========================================================================
-VERTEX FRAUD & HARASSMENT EVIDENCE DOSSIER
+BORROWBEACON FRAUD & HARASSMENT EVIDENCE DOSSIER
 Reference ID: ${reportId}
 Generated On: ${createdAt}
 ========================================================================
@@ -70,7 +72,7 @@ Generated On: ${createdAt}
    "${String(narrative).trim()}"
 
 4. ATTACHED EVIDENCE ITEMS:
-   ${Array.isArray(evidenceFiles) && evidenceFiles.length > 0 ? evidenceFiles.join(', ') : 'Digital logs recorded by VERTEX Client'}
+   ${Array.isArray(evidenceFiles) && evidenceFiles.length > 0 ? evidenceFiles.join(', ') : 'Digital logs recorded by BorrowBeacon Client'}
 
 5. RECOMMENDED OFFICIAL FILING DESTINATION:
    - Primary Portal: ${catInfo.portalName} (${catInfo.defaultPortal})
@@ -79,7 +81,7 @@ Generated On: ${createdAt}
 
 6. LEGAL NOTICE & REGULATORY DISCLAIMER:
    This dossier is compiled to assist the complainant in submitting an accurate,
-   verifiable report to law enforcement and regulatory authorities. VERTEX is a digital
+   verifiable report to law enforcement and regulatory authorities. BorrowBeacon is a digital
    safety platform and does not officially file complaints on your behalf.
 ========================================================================
         `.trim();
@@ -93,7 +95,7 @@ Generated On: ${createdAt}
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'DOSSIER_PREPARED', ?)
         `).run(
             reportId,
-            userId,
+            effectiveUserId,
             String(targetName).trim().slice(0, 255),
             category,
             createdAt,
@@ -132,7 +134,7 @@ Generated On: ${createdAt}
                     note: 'For escalating unlawful harassment or breach of Fair Practices Code by registered banks and NBFCs.'
                 }
             ],
-            disclaimer: 'Report prepared successfully. Please copy this dossier and submit it directly to the designated official portal above. VERTEX does not file legal proceedings on your behalf.',
+            disclaimer: 'Report prepared successfully. Please copy this dossier and submit it directly to the designated official portal above. BorrowBeacon does not file legal proceedings on your behalf.',
             createdAt
         });
 

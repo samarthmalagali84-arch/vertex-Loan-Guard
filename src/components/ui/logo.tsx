@@ -7,50 +7,82 @@ interface LogoProps {
   className?: string;
   showText?: boolean;
   size?: number;
+  compact?: boolean;
 }
 
-export function Logo({ className, showText = true, size = 36 }: LogoProps) {
+export function Logo({ className, showText = true, size = 38, compact = false }: LogoProps) {
+  const gradId = React.useId();
+
   return (
-    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+    <div className={cn("inline-flex items-center gap-3 select-none bg-transparent", className)}>
+      {/* Transparent Gold BorrowBeacon Shield + Signal Emblem */}
       <div
-        className="relative flex items-center justify-center rounded-xl text-white shadow-sm shrink-0"
-        style={{
-          width: size,
-          height: size,
-          background: "linear-gradient(135deg, #3B44E0 0%, #5E66F7 55%, #7B5CF0 100%)",
-        }}
+        className="relative flex items-center justify-center shrink-0 bg-transparent"
+        style={{ width: size, height: size }}
         aria-hidden="true"
       >
         <svg
-          width={Math.round(size * 0.56)}
-          height={Math.round(size * 0.56)}
-          viewBox="0 0 24 24"
+          width={size}
+          height={size}
+          viewBox="0 0 48 48"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          className="drop-shadow-[0_0_12px_rgba(245,158,11,0.42)]"
         >
+          <defs>
+            <linearGradient id={`${gradId}-gold`} x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FEF08A" />
+              <stop offset="48%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#B45309" />
+            </linearGradient>
+            <linearGradient id={`${gradId}-shine`} x1="12" y1="8" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FFFBEB" />
+              <stop offset="100%" stopColor="#FBBF24" />
+            </linearGradient>
+          </defs>
+
+          {/* Outer Gold Shield Crest (transparent interior) */}
           <path
-            d="M12 2.5L4 6V11.8C4 16.95 7.41 21.74 12 23C16.59 21.74 20 16.95 20 11.8V6L12 2.5Z"
-            stroke="currentColor"
-            strokeWidth="2"
+            d="M24 3L7 10.2V23.2C7 34.1 14.3 42.9 24 45.5C33.7 42.9 41 34.1 41 23.2V10.2L24 3Z"
+            stroke={`url(#${gradId}-gold)`}
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+            fill="rgba(245, 158, 11, 0.06)"
+          />
+
+          {/* Inner Geometric Beacon Beam */}
+          <path
+            d="M24 11.5L32.5 19.5L24 37.5L15.5 19.5L24 11.5Z"
+            stroke={`url(#${gradId}-shine)`}
+            strokeWidth="1.9"
             strokeLinejoin="round"
           />
+
+          {/* Beacon Signal Core */}
+          <circle cx="24" cy="20" r="2.7" fill={`url(#${gradId}-gold)`} />
+
+          {/* Signal Waves */}
           <path
-            d="M9 10.5L12 15.5L15.5 9.5"
-            stroke="currentColor"
-            strokeWidth="2.2"
+            d="M17.2 14.6C19.1 12.7 21.5 11.7 24 11.7C26.5 11.7 28.9 12.7 30.8 14.6"
+            stroke="#FDE68A"
+            strokeWidth="1.4"
             strokeLinecap="round"
-            strokeLinejoin="round"
           />
         </svg>
       </div>
 
       {showText && (
-        <div className="flex flex-col leading-none">
-          <span className="text-[15px] font-extrabold tracking-tight text-slate-900 dark:text-white">
-            VERTEX
+        <div className="flex flex-col leading-none bg-transparent">
+          <span
+            className={cn(
+              "font-extrabold tracking-[0.06em] uppercase bb-gold-text",
+              compact ? "text-sm" : "text-[16px] sm:text-[17px]"
+            )}
+          >
+            BorrowBeacon
           </span>
-          <span className="text-[9px] font-semibold tracking-[0.16em] uppercase text-[#4953F5] dark:text-indigo-300 mt-0.5">
-            Deals With Scams
+          <span className="text-[9px] font-semibold tracking-[0.2em] uppercase text-amber-200/80 mt-0.5">
+            Check Before You Borrow
           </span>
         </div>
       )}

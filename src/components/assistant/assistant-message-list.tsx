@@ -23,7 +23,11 @@ import {
   ShieldCheck,
   RefreshCw,
 } from "lucide-react";
-import { AssistantMessage, ASSISTANT_UI_COPY, formatToolExecutionLabel } from "@/lib/assistant-client";
+import {
+  AssistantMessage,
+  ASSISTANT_UI_COPY,
+  formatToolExecutionLabel,
+} from "@/lib/assistant-client";
 
 interface AssistantMessageListProps {
   messages: AssistantMessage[];
@@ -63,15 +67,17 @@ export function AssistantMessageList({
       {messages.map((m) => (
         <div
           key={m.id}
-          className={`flex gap-3 max-w-3xl ${m.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
+          className={`flex gap-3 max-w-3xl ${
+            m.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"
+          }`}
         >
           <div
             className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 text-xs font-semibold ${
               m.role === "user"
-                ? "bg-foreground/10 text-foreground border border-border/60"
+                ? "bg-amber-400/20 text-amber-200 border border-amber-400/40"
                 : m.isError
-                ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-500/40"
-                : "bg-brand/15 text-brand border border-brand/30"
+                ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
+                : "bg-purple-600/25 text-purple-200 border border-purple-400/40"
             }`}
           >
             {m.role === "user" ? (
@@ -83,45 +89,49 @@ export function AssistantMessageList({
             )}
           </div>
 
-          <div className={`space-y-2 max-w-[85%] ${m.role === "user" ? "items-end" : "items-start"}`}>
-            {/* Sources Used badges */}
-            {m.role === "assistant" && !m.isError && m.sourcesUsed && m.sourcesUsed.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                <span className="text-[10px] uppercase font-mono text-muted-foreground tracking-wider mr-1">
-                  Sources Used:
-                </span>
-                {m.sourcesUsed.map((src, idx) => (
-                  <span
-                    key={idx}
-                    className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-medium border ${
-                      src === "VERTEX AI Guidance"
-                        ? "bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-500/40 text-blue-800 dark:text-blue-300"
-                        : src === "VERTEX Database"
-                        ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-300"
-                        : src === "VERTEX Scope Policy"
-                        ? "bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
-                        : "bg-purple-50 dark:bg-purple-950/40 border-purple-200 dark:border-purple-500/40 text-purple-800 dark:text-purple-300"
-                    }`}
-                  >
-                    {src === "VERTEX AI Guidance" && <Cpu className="h-3 w-3" />}
-                    {src === "VERTEX Database" && <Database className="h-3 w-3" />}
-                    {src === "VERTEX Knowledge Documents" && <FileText className="h-3 w-3" />}
-                    {src === "VERTEX Scope Policy" && <ShieldCheck className="h-3 w-3" />}
-                    <span>{src}</span>
+          <div
+            className={`space-y-2 max-w-[85%] ${
+              m.role === "user" ? "items-end" : "items-start"
+            }`}
+          >
+            {/* Source Chips */}
+            {m.role === "assistant" &&
+              !m.isError &&
+              m.sourcesUsed &&
+              m.sourcesUsed.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pb-0.5">
+                  <span className="text-[10px] uppercase tracking-wider text-purple-300/70 mr-1">
+                    Sources:
                   </span>
-                ))}
-              </div>
-            )}
+                  {m.sourcesUsed.map((src, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-flex items-center gap-1 text-[10px] px-2.5 py-0.5 rounded-full font-medium border bg-purple-950/60 border-purple-500/30 text-purple-200"
+                    >
+                      {src.includes("Guidance") || src.includes("BB-AI") ? (
+                        <Cpu className="h-3 w-3 text-purple-300" />
+                      ) : src.includes("Registry") ? (
+                        <Database className="h-3 w-3 text-emerald-300" />
+                      ) : src.includes("Guides") ? (
+                        <FileText className="h-3 w-3 text-amber-300" />
+                      ) : (
+                        <ShieldCheck className="h-3 w-3 text-purple-300" />
+                      )}
+                      <span>{src}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
 
-            {/* Registry / Tool Verification Badge */}
+            {/* Registry Signal Badge */}
             {m.toolExecution && (
               <div
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-medium border ${
                   m.toolExecution.hasNegativeAlert
-                    ? "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-500/40 text-rose-800 dark:text-rose-300"
+                    ? "bg-rose-500/15 border-rose-500/40 text-rose-200"
                     : m.toolExecution.isRegistered
-                    ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-500/40 text-emerald-800 dark:text-emerald-400"
-                    : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-500/40 text-amber-800 dark:text-amber-400"
+                    ? "bg-emerald-500/15 border-emerald-500/35 text-emerald-200"
+                    : "bg-amber-500/15 border-amber-500/35 text-amber-200"
                 }`}
               >
                 {m.toolExecution.isRegistered && !m.toolExecution.hasNegativeAlert ? (
@@ -133,29 +143,27 @@ export function AssistantMessageList({
               </div>
             )}
 
-            {/* Message Content Bubble vs Provider Unavailable Error Card */}
+            {/* Content vs Live Provider Error Card */}
             {m.isError ? (
               <div
                 role="alert"
                 data-testid="assistant-provider-error"
-                className="p-4 rounded-2xl border border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-100 shadow-sm space-y-2.5"
+                className="p-4 rounded-2xl border border-rose-500/45 bg-rose-950/40 text-rose-100 shadow-lg space-y-2.5 backdrop-blur-md"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-rose-300">
                     <AlertTriangle className="h-3.5 w-3.5" />
                     <span>Live AI Provider Unavailable</span>
                   </span>
                   {m.errorCode && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-900/60 border border-rose-500/35 text-rose-200">
                       {m.errorCode}
                     </span>
                   )}
                 </div>
                 <p className="text-sm leading-relaxed">{m.content}</p>
                 {m.errorReason && (
-                  <p className="text-xs text-rose-700/90 dark:text-rose-300/90">
-                    Reason: {m.errorReason}
-                  </p>
+                  <p className="text-xs text-rose-200/85">Reason: {m.errorReason}</p>
                 )}
                 {m.retryPrompt && (
                   <div className="pt-1">
@@ -163,7 +171,7 @@ export function AssistantMessageList({
                       type="button"
                       onClick={() => onSelectSuggestion(m.retryPrompt!)}
                       disabled={isLoading}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white dark:bg-rose-900/40 border border-rose-300 dark:border-rose-500/40 text-rose-800 dark:text-rose-100 hover:bg-rose-100 dark:hover:bg-rose-900/70 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-900/50 border border-rose-400/40 text-white hover:bg-rose-800/60 transition-colors"
                     >
                       <RefreshCw className="h-3 w-3" />
                       <span>Retry</span>
@@ -175,23 +183,23 @@ export function AssistantMessageList({
               <div
                 className={`p-4 rounded-2xl text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "bg-brand text-white font-medium shadow-md shadow-brand/10"
-                    : "bg-white dark:bg-background/80 border border-slate-200 dark:border-border/60 text-slate-800 dark:text-foreground/90 prose dark:prose-invert prose-sm max-w-none shadow-sm"
+                    ? "bb-purple-cta text-white font-medium"
+                    : "bb-glass border border-purple-500/25 text-purple-50/95"
                 }`}
               >
                 <p className="whitespace-pre-wrap">{m.content}</p>
               </div>
             )}
 
-            {/* Citations & Regulatory Source Cards */}
+            {/* Expandable Citations */}
             {m.sources && m.sources.length > 0 && (
-              <div className="rounded-xl border border-border/50 bg-background/50 p-3 space-y-2 text-xs">
+              <div className="rounded-xl border border-purple-500/25 bg-[#0c071b]/80 p-3 space-y-2 text-xs">
                 <button
                   type="button"
                   onClick={() => onToggleSources(m.id)}
-                  className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground transition-colors font-medium"
+                  className="flex items-center justify-between w-full text-purple-200 hover:text-white transition-colors font-medium"
                 >
-                  <span className="flex items-center gap-1.5 text-brand">
+                  <span className="flex items-center gap-1.5 text-purple-300">
                     <BookOpen className="h-3.5 w-3.5" />
                     <span>Referenced Sources ({m.sources.length})</span>
                   </span>
@@ -203,16 +211,19 @@ export function AssistantMessageList({
                 </button>
 
                 {expandedSourcesId === m.id && (
-                  <div className="space-y-2 pt-2 border-t border-border/40">
+                  <div className="space-y-2 pt-2 border-t border-purple-500/20">
                     {m.sources.map((src, sIdx) => (
-                      <div key={sIdx} className="bg-muted/40 p-2.5 rounded-lg border border-border/40">
-                        <div className="flex items-center justify-between font-semibold text-foreground gap-2">
+                      <div
+                        key={sIdx}
+                        className="bg-[#090514] p-2.5 rounded-lg border border-purple-500/20"
+                      >
+                        <div className="flex items-center justify-between font-semibold text-white gap-2">
                           {src.url && src.url.startsWith("http") ? (
                             <a
                               href={src.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-brand hover:underline inline-flex items-center gap-1"
+                              className="text-purple-300 hover:underline inline-flex items-center gap-1"
                             >
                               <span>{src.title}</span>
                               <ExternalLink className="h-3 w-3 shrink-0" />
@@ -221,18 +232,13 @@ export function AssistantMessageList({
                             <span>{src.title}</span>
                           )}
                           {src.type && (
-                            <span className="text-[10px] bg-muted px-1.5 py-0.5 rounded font-mono text-muted-foreground shrink-0">
+                            <span className="text-[10px] bg-purple-950/70 px-1.5 py-0.5 rounded text-purple-200 shrink-0">
                               {src.type}
                             </span>
                           )}
                         </div>
-                        {src.source && (
-                          <span className="text-[10px] text-muted-foreground block mb-1">
-                            Source: {src.source}
-                          </span>
-                        )}
                         {src.snippet && (
-                          <p className="text-[11px] text-muted-foreground italic border-l-2 border-brand/40 pl-2 mt-1">
+                          <p className="text-[11px] text-purple-200/75 italic border-l-2 border-purple-400/50 pl-2 mt-1">
                             &ldquo;{src.snippet}...&rdquo;
                           </p>
                         )}
@@ -243,19 +249,19 @@ export function AssistantMessageList({
               </div>
             )}
 
-            {/* Assistant Footer: Audio Player Controls & Copy & Timestamp */}
+            {/* Voice Playback & Copy Controls */}
             {m.role === "assistant" && !m.isError && (
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground px-1 pt-1">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-purple-200/70 px-1 pt-0.5">
                 <span>{m.timestamp}</span>
 
-                <div className="inline-flex items-center gap-1.5 bg-muted/40 border border-border/40 rounded-full px-2 py-0.5">
+                <div className="inline-flex items-center gap-1.5 bg-[#120b24] border border-purple-500/25 rounded-full px-2.5 py-0.5">
                   {currentSpeakingId === m.id ? (
                     <>
                       {isPaused ? (
                         <button
                           type="button"
                           onClick={onResume}
-                          className="text-brand hover:text-brand/80 p-0.5"
+                          className="text-purple-300 hover:text-white p-0.5"
                           title="Resume voice"
                         >
                           <Play className="h-3 w-3" />
@@ -264,7 +270,7 @@ export function AssistantMessageList({
                         <button
                           type="button"
                           onClick={onPause}
-                          className="text-brand hover:text-brand/80 p-0.5"
+                          className="text-purple-300 hover:text-white p-0.5"
                           title="Pause voice"
                         >
                           <Pause className="h-3 w-3" />
@@ -273,29 +279,31 @@ export function AssistantMessageList({
                       <button
                         type="button"
                         onClick={onStopSpeaking}
-                        className="text-muted-foreground hover:text-foreground p-0.5"
+                        className="text-purple-200/70 hover:text-white p-0.5"
                         title="Stop voice"
                       >
                         <Square className="h-3 w-3" />
                       </button>
-                      <span className="text-[10px] text-brand font-medium animate-pulse">Playing voice...</span>
+                      <span className="text-[10px] text-purple-300 font-medium animate-pulse">
+                        Speaking...
+                      </span>
                     </>
                   ) : (
                     <button
                       type="button"
                       onClick={() => onSpeak(m.content, m.id)}
-                      className="hover:text-brand inline-flex items-center gap-1 p-0.5"
-                      title="Listen to answer"
+                      className="hover:text-white inline-flex items-center gap-1 p-0.5"
+                      title="Listen to response"
                     >
-                      <Volume2 className="h-3 w-3" />
-                      <span>Speak</span>
+                      <Volume2 className="h-3 w-3 text-purple-300" />
+                      <span>Listen</span>
                     </button>
                   )}
 
                   <button
                     type="button"
                     onClick={() => onReplay(m.content, m.id)}
-                    className="hover:text-brand p-0.5"
+                    className="hover:text-white p-0.5"
                     title="Replay from start"
                   >
                     <RotateCcw className="h-2.5 w-2.5" />
@@ -305,12 +313,12 @@ export function AssistantMessageList({
                 <button
                   type="button"
                   onClick={() => onCopy(m.content, m.id)}
-                  className="hover:text-brand transition-colors inline-flex items-center gap-1"
+                  className="hover:text-white transition-colors inline-flex items-center gap-1"
                 >
                   {copiedId === m.id ? (
                     <>
-                      <Check className="h-3 w-3 text-brand" />
-                      <span className="text-brand">Copied</span>
+                      <Check className="h-3 w-3 text-emerald-400" />
+                      <span className="text-emerald-300">Copied</span>
                     </>
                   ) : (
                     <>
@@ -322,7 +330,7 @@ export function AssistantMessageList({
               </div>
             )}
 
-            {/* Suggestion Chips */}
+            {/* Follow-up Prompts */}
             {!m.isError && m.suggestions && m.suggestions.length > 0 && (
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {m.suggestions.map((s, idx) => (
@@ -331,7 +339,7 @@ export function AssistantMessageList({
                     key={idx}
                     onClick={() => onSelectSuggestion(s)}
                     disabled={isLoading}
-                    className="px-2.5 py-1 rounded-full text-xs bg-muted/60 hover:bg-brand/10 border border-border/60 hover:border-brand/40 text-muted-foreground hover:text-brand transition-all text-left"
+                    className="px-3 py-1 rounded-full text-xs bg-[#120b24] hover:bg-purple-600/25 border border-purple-500/25 hover:border-purple-400/55 text-purple-200/85 hover:text-white transition-all text-left"
                   >
                     {s} →
                   </button>
@@ -344,14 +352,16 @@ export function AssistantMessageList({
 
       {isLoading && (
         <div className="flex gap-3 max-w-md mr-auto">
-          <div className="h-8 w-8 rounded-full bg-brand/15 text-brand border border-brand/30 flex items-center justify-center shrink-0">
+          <div className="h-8 w-8 rounded-full bg-purple-600/25 text-purple-200 border border-purple-400/40 flex items-center justify-center shrink-0">
             <Bot className="h-4 w-4" />
           </div>
-          <div className="p-4 rounded-2xl bg-background/80 border border-border/60 flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:-0.3s]" />
-            <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:-0.15s]" />
-            <div className="h-2 w-2 rounded-full bg-brand animate-bounce" />
-            <span className="text-xs text-muted-foreground ml-2">{ASSISTANT_UI_COPY.loadingText}</span>
+          <div className="p-4 rounded-2xl bb-glass border border-purple-500/25 flex items-center gap-2">
+            <div className="h-2 w-2 rounded-full bg-purple-400 animate-bounce [animation-delay:-0.3s]" />
+            <div className="h-2 w-2 rounded-full bg-purple-400 animate-bounce [animation-delay:-0.15s]" />
+            <div className="h-2 w-2 rounded-full bg-purple-400 animate-bounce" />
+            <span className="text-xs text-purple-200/80 ml-2">
+              {ASSISTANT_UI_COPY.loadingText}
+            </span>
           </div>
         </div>
       )}

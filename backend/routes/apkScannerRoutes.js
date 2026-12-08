@@ -4,6 +4,7 @@ const db = require('../database/database');
 const crypto = require('crypto');
 const modelInference = require('../services/modelInferenceService');
 const { evaluateThreatIntelligence } = require('../services/threatIntelService');
+const { optionalAuth } = require('../middleware/auth');
 
 /**
  * Standard predatory permission catalog with severity weights
@@ -29,7 +30,7 @@ const PERMISSION_WEIGHTS = {
  * POST /api/apk/scan
  * Performs static permission, ML malware classification, and heuristic security analysis.
  */
-router.post('/scan', async (req, res) => {
+router.post('/scan', optionalAuth, async (req, res) => {
     try {
         const {
             appName,
@@ -39,6 +40,7 @@ router.post('/scan', async (req, res) => {
             fileName = 'application.apk',
             userId = 'guest-user'
         } = req.body || {};
+        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
 
         if (!appName && !packageName && (!permissions || permissions.length === 0)) {
             return res.status(400).json({
@@ -183,7 +185,7 @@ router.post('/scan', async (req, res) => {
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             `).run(
                 scanId,
-                userId,
+                effectiveUserId,
                 cleanAppName,
                 cleanPkg,
                 fileName,

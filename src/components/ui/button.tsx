@@ -4,31 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-lg text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030a] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+          "bb-purple-cta text-white",
         brand:
-          "bg-brand text-white font-semibold shadow-md shadow-brand/20 hover:brightness-110 hover:shadow-brand/40 border border-brand/50",
+          "bb-purple-cta text-white border border-purple-400/50",
+        gold:
+          "bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-slate-950 font-bold shadow-[0_0_24px_-4px_rgba(245,158,11,0.55)] hover:brightness-110",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+          "bg-rose-600/90 text-white border border-rose-400/40 shadow-sm hover:bg-rose-600",
         outline:
-          "border border-input bg-background/60 backdrop-blur-sm shadow-sm hover:bg-accent hover:text-accent-foreground",
+          "border border-purple-500/35 bg-[#120d24]/60 backdrop-blur-md text-white hover:border-purple-400/65 hover:bg-purple-950/50",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+          "bg-purple-950/60 text-purple-100 border border-purple-500/25 hover:bg-purple-900/60",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground",
+          "text-purple-100 hover:bg-purple-500/15 hover:text-white",
         link:
-          "text-primary underline-offset-4 hover:underline",
+          "text-purple-300 underline-offset-4 hover:underline",
         cyber:
-          "relative overflow-hidden border border-brand/40 bg-indigo-50/90 dark:bg-slate-900/80 text-[#3B44E0] dark:text-indigo-300 shadow-sm hover:border-brand hover:bg-indigo-100/80 dark:hover:bg-slate-800",
+          "border border-purple-400/45 bg-purple-950/55 text-purple-100 shadow-[0_0_20px_-6px_rgba(168,85,247,0.45)] hover:border-purple-300/70 hover:bg-purple-900/60",
       },
       size: {
         default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-12 rounded-xl px-8 text-base",
+        sm: "h-8 rounded-lg px-3 text-xs",
+        lg: "h-12 rounded-xl px-7 text-base",
         icon: "h-10 w-10",
       },
     },
