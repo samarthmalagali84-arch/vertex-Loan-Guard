@@ -6,97 +6,29 @@ import { Button } from "@/components/ui/button";
 import {
   Bot,
   Send,
-  User,
-  Copy,
-  Check,
-  Sparkles,
   RefreshCw,
   ShieldCheck,
   Mic,
-  MicOff,
   Volume2,
   VolumeX,
-  Play,
-  Pause,
   Square,
-  RotateCcw,
-  BookOpen,
-  CheckCircle2,
   AlertTriangle,
   Globe,
-  ChevronDown,
-  ChevronUp,
-  Search,
-  Database,
-  Cpu,
-  FileText,
-  ExternalLink,
   AlertCircle,
-  ArrowLeft
+  ArrowLeft,
 } from "lucide-react";
 import Link from "next/link";
-import { useVoiceSpeech, SUPPORTED_LANGUAGES, SupportedLanguage } from "@/hooks/useVoiceSpeech";
-
-interface SourceItem {
-  id?: string;
-  title: string;
-  source?: string;
-  type?: string;
-  url?: string;
-  score?: number | null;
-  author?: string;
-  snippet?: string;
-}
-
-interface Message {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  sources?: SourceItem[];
-  sourcesUsed?: string[];
-  intent?: string;
-  modelUsed?: string;
-  webResearch?: {
-    performed: boolean;
-    sourcesCount: number;
-    error?: string | null;
-  } | null;
-  toolExecution?: {
-    tool: string;
-    query: string;
-    isRegistered: boolean;
-  } | null;
-  suggestions?: string[];
-  timestamp: string;
-}
-
-const INITIAL_MESSAGES: Message[] = [
-  {
-    id: "init-1",
-    role: "assistant",
-    content: `### 🌐 VERTEX AI — Dedicated Intelligence Portal & Research Sentinel
-Welcome to the full-screen **VERTEX Autonomous Conversational AI Assistant**, powered by Google Gemini with live web research, canonical RBI financial registries, and cybersecurity threat intelligence.
-
-**Explore Any Domain:**
-- **General Knowledge & World Facts:** Ask questions about history, geography, university subjects, and science.
-- **Software Engineering:** Python, Java, C++, JavaScript, TypeScript, algorithms, and system design.
-- **Live Web Research:** Current events, latest cybersecurity developments, and real-time news synthesis.
-- **Financial Safety:** Verify loan apps against the 2,930 certified RBI DLA directory, investigate recovery harassment, and get emergency cybercrime protocols (1930 / Sachet).
-
-Choose your preferred language among **7 supported Indian languages** below or click the microphone for continuous voice interaction!`,
-    sourcesUsed: ["General AI"],
-    suggestions: [
-      "What is the capital of Japan?",
-      "Explain Python inheritance with an example",
-      "What are the latest cybersecurity developments?",
-      "Is KreditBee RBI registered?"
-    ],
-    timestamp: "Just now"
-  }
-];
+import { useVoiceSpeech, SUPPORTED_LANGUAGES } from "@/hooks/useVoiceSpeech";
+import {
+  AssistantMessage,
+  ASSISTANT_UI_COPY,
+  createInitialAssistantMessages,
+  sendAssistantChatMessage,
+} from "@/lib/assistant-client";
+import { AssistantMessageList } from "@/components/assistant/assistant-message-list";
 
 export default function AssistantPage() {
-  const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
+  const [messages, setMessages] = useState<AssistantMessage[]>(createInitialAssistantMessages);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -107,10 +39,10 @@ export default function AssistantPage() {
     selectedLang,
     setSelectedLang,
     isListening,
-    listeningState,
+    isTranscribing,
+    recordingTimeFormatted,
     interimTranscript,
     sttError,
-    isSpeaking,
     isPaused,
     currentSpeakingId,
     isMuted,
@@ -123,7 +55,7 @@ export default function AssistantPage() {
     resumeSpeaking,
     stopSpeaking,
     replaySpeaking,
-    toggleMute
+    toggleMute,
   } = useVoiceSpeech();
 
   const scrollToBottom = () => {
@@ -142,69 +74,37 @@ export default function AssistantPage() {
       stopListening();
     }
 
-    const userMsg: Message = {
+    const userMsg: AssistantMessage = {
       id: "u-" + Date.now(),
       role: "user",
       content: query,
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     };
+
+    const historyPayload = messages
+      .filter((m) => !m.isError)
+      .slice(-6)
+      .map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
 
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInputValue("");
     setIsLoading(true);
 
     try {
-      const historyPayload = messages.slice(-6).map(m => ({
-        role: m.role,
-        content: m.content
-      }));
-
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: query,
-          selectedLanguage: selectedLang,
-          history: historyPayload,
-          mode: "chat"
-        })
+      const replyMsg = await sendAssistantChatMessage({
+        query,
+        selectedLanguage: selectedLang,
+        history: historyPayload,
       });
 
-      if (!response.ok) {
-        throw new Error(`Service returned HTTP ${response.status}`);
+      setMessages((prev) => [...prev, replyMsg]);
+
+      if (!replyMsg.isError && !isMuted) {
+        speakText(replyMsg.content, replyMsg.id, replyMsg.language);
       }
-
-      const data = await response.json();
-      const assistantMsgId = "a-" + Date.now();
-      const assistantMsg: Message = {
-        id: assistantMsgId,
-        role: "assistant",
-        content: data.reply || "I have analyzed your query.",
-        sources: data.sources || [],
-        sourcesUsed: data.sourcesUsed || ["General AI"],
-        intent: data.intent || "GENERAL_AI",
-        modelUsed: data.modelUsed || "Google Gemini",
-        webResearch: data.webResearch || null,
-        toolExecution: data.toolExecution || null,
-        suggestions: data.suggestions || ["Ask a follow-up question", "Explain further", "Search online"],
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-
-      setMessages((prev) => [...prev, assistantMsg]);
-
-      if (!isMuted) {
-        speakText(assistantMsg.content, assistantMsgId, data.language);
-      }
-    } catch (err: any) {
-      const errorMsg: Message = {
-        id: "err-" + Date.now(),
-        role: "assistant",
-        content: `### ⚠️ Connection Notice\nCould not reach the AI intelligence endpoint (${err.message}).`,
-        sourcesUsed: ["VERTEX Fallback"],
-        suggestions: ["Check Connection", "Retry Question"],
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-      setMessages((prev) => [...prev, errorMsg]);
     } finally {
       setIsLoading(false);
     }
@@ -235,7 +135,7 @@ export default function AssistantPage() {
   const handleReset = () => {
     stopSpeaking();
     cancelListening();
-    setMessages(INITIAL_MESSAGES);
+    setMessages(createInitialAssistantMessages());
   };
 
   return (
@@ -254,31 +154,37 @@ export default function AssistantPage() {
           </div>
           <div className="flex items-center gap-2">
             <Badge variant="brand" className="px-3 py-1 text-xs">
-              <Sparkles className="h-3.5 w-3.5 mr-1" />
-              GENERAL-PURPOSE AI ASSISTANT & LIVE RESEARCH
+              <ShieldCheck className="h-3.5 w-3.5 mr-1" />
+              {ASSISTANT_UI_COPY.badgeLabel}
             </Badge>
           </div>
           <h1 className="font-heading text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground mt-2">
-            VERTEX <span className="text-brand">AI Intelligence Portal</span>
+            {ASSISTANT_UI_COPY.headerTitlePrefix}{" "}
+            <span className="text-brand">{ASSISTANT_UI_COPY.headerTitleAccent}</span>
           </h1>
+          <p className="text-muted-foreground text-sm mt-1 max-w-2xl">
+            {ASSISTANT_UI_COPY.headerDescription}
+          </p>
         </div>
 
         {/* Global Controls */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* 7 Language Selector Pills */}
           <div className="flex flex-wrap items-center bg-card/80 border border-border/60 rounded-2xl p-1 shadow-sm gap-1">
             {SUPPORTED_LANGUAGES.map((lang) => (
               <button
+                type="button"
                 key={lang.code}
                 onClick={() => setSelectedLang(lang.code)}
                 className={`px-2.5 py-1 rounded-xl text-xs font-medium transition-all ${
                   selectedLang === lang.code
-                    ? "bg-brand text-black font-semibold shadow-sm shadow-brand/20"
+                    ? "bg-brand text-white font-semibold shadow-sm shadow-brand/20"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
                 title={lang.nativeLabel}
               >
-                <span>{lang.flag} {lang.label}</span>
+                <span>
+                  {lang.flag} {lang.label}
+                </span>
               </button>
             ))}
           </div>
@@ -309,9 +215,9 @@ export default function AssistantPage() {
 
       {/* TTS Warning */}
       {ttsWarning && (
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center justify-between">
+        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-amber-500 dark:text-amber-400" />
             <span>{ttsWarning}</span>
           </div>
         </div>
@@ -319,12 +225,12 @@ export default function AssistantPage() {
 
       {/* STT Error */}
       {sttError && (
-        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-800 dark:text-rose-300 text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-500 dark:text-rose-400" />
             <span>{sttError}</span>
           </div>
-          <button onClick={() => cancelListening()} className="text-xs text-rose-400 font-bold hover:underline">
+          <button onClick={() => cancelListening()} className="text-xs text-rose-600 dark:text-rose-400 font-bold hover:underline">
             Dismiss
           </button>
         </div>
@@ -340,10 +246,12 @@ export default function AssistantPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-foreground">VERTEX General AI & Research Sentinel</span>
+                <span className="text-xs font-bold text-foreground">
+                  {ASSISTANT_UI_COPY.headerTitlePrefix} {ASSISTANT_UI_COPY.headerTitleAccent}
+                </span>
                 <span className="h-2 w-2 rounded-full bg-brand animate-pulse" />
               </div>
-              <span className="text-[10px] text-muted-foreground">General Knowledge • Code • Live Web • Regulatory RAG • DB Tools</span>
+              <span className="text-[10px] text-muted-foreground">{ASSISTANT_UI_COPY.portalSubtitle}</span>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -356,232 +264,22 @@ export default function AssistantPage() {
 
         {/* Message Stream */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
-          {messages.map((m) => (
-            <div
-              key={m.id}
-              className={`flex gap-3 max-w-3xl ${m.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"}`}
-            >
-              <div
-                className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 text-xs font-semibold ${
-                  m.role === "user"
-                    ? "bg-foreground/10 text-foreground border border-border/60"
-                    : "bg-brand/15 text-brand border border-brand/30"
-                }`}
-              >
-                {m.role === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
-              </div>
-
-              <div className={`space-y-2 max-w-[85%] ${m.role === "user" ? "items-end" : "items-start"}`}>
-                
-                {/* Dynamic Source Panel: Shows ONLY sources actually used for this answer */}
-                {m.role === "assistant" && m.sourcesUsed && m.sourcesUsed.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5 pb-1">
-                    <span className="text-[10px] uppercase font-mono text-muted-foreground tracking-wider mr-1">
-                      Sources Used:
-                    </span>
-                    {m.sourcesUsed.map((src, idx) => (
-                      <span
-                        key={idx}
-                        className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-medium border ${
-                          src === "General AI"
-                            ? "bg-blue-950/40 border-blue-500/40 text-blue-300"
-                            : src === "Live Web Research"
-                            ? "bg-cyan-950/40 border-cyan-500/40 text-cyan-300"
-                            : src === "VERTEX Database"
-                            ? "bg-emerald-950/40 border-emerald-500/40 text-emerald-300"
-                            : "bg-purple-950/40 border-purple-500/40 text-purple-300"
-                        }`}
-                      >
-                        {src === "General AI" && <Cpu className="h-3 w-3" />}
-                        {src === "Live Web Research" && <Search className="h-3 w-3" />}
-                        {src === "VERTEX Database" && <Database className="h-3 w-3" />}
-                        {src === "VERTEX Knowledge Documents" && <FileText className="h-3 w-3" />}
-                        <span>{src}</span>
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Tool Execution Badge */}
-                {m.toolExecution && (
-                  <div
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium border ${
-                      m.toolExecution.isRegistered
-                        ? "bg-emerald-950/40 border-emerald-500/40 text-emerald-400"
-                        : "bg-amber-950/40 border-amber-500/40 text-amber-400"
-                    }`}
-                  >
-                    {m.toolExecution.isRegistered ? (
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                    ) : (
-                      <AlertTriangle className="h-3.5 w-3.5" />
-                    )}
-                    <span>
-                      {m.toolExecution.isRegistered
-                        ? `Authoritative RBI Match: "${m.toolExecution.query}" Verified`
-                        : `Warning: "${m.toolExecution.query}" Not Found on RBI DLA Directory`}
-                    </span>
-                  </div>
-                )}
-
-                {/* Message Content Bubble */}
-                <div
-                  className={`p-4 rounded-2xl text-sm leading-relaxed ${
-                    m.role === "user"
-                      ? "bg-brand text-black font-medium shadow-md shadow-brand/10"
-                      : "bg-background/80 border border-border/60 text-foreground/90 backdrop-blur-md prose prose-invert prose-sm max-w-none shadow-sm"
-                  }`}
-                >
-                  <p className="whitespace-pre-wrap">{m.content}</p>
-                </div>
-
-                {/* Citations & Web Research Source Cards */}
-                {m.sources && m.sources.length > 0 && (
-                  <div className="rounded-xl border border-border/50 bg-background/50 p-3 space-y-2 text-xs">
-                    <button
-                      onClick={() => setExpandedSourcesId(expandedSourcesId === m.id ? null : m.id)}
-                      className="flex items-center justify-between w-full text-muted-foreground hover:text-foreground transition-colors font-medium"
-                    >
-                      <span className="flex items-center gap-1.5 text-brand">
-                        <BookOpen className="h-3.5 w-3.5" />
-                        <span>Referenced Sources & Research ({m.sources.length})</span>
-                      </span>
-                      {expandedSourcesId === m.id ? (
-                        <ChevronUp className="h-3.5 w-3.5" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5" />
-                      )}
-                    </button>
-
-                    {expandedSourcesId === m.id && (
-                      <div className="space-y-2 pt-2 border-t border-border/40">
-                        {m.sources.map((src, sIdx) => (
-                          <div key={sIdx} className="bg-muted/40 p-2.5 rounded-lg border border-border/40">
-                            <div className="flex items-center justify-between font-semibold text-foreground">
-                              {src.url && src.url.startsWith("http") ? (
-                                <a
-                                  href={src.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-brand hover:underline inline-flex items-center gap-1"
-                                >
-                                  <span>{src.title}</span>
-                                  <ExternalLink className="h-3 w-3" />
-                                </a>
-                              ) : (
-                                <span>{src.title}</span>
-                              )}
-                              {src.type && (
-                                <span className="text-[10px] bg-muted px-1.5 py-0.5 rounded font-mono text-muted-foreground">
-                                  {src.type}
-                                </span>
-                              )}
-                            </div>
-                            {src.source && (
-                              <span className="text-[10px] text-muted-foreground block mb-1">
-                                Source: {src.source}
-                              </span>
-                            )}
-                            {src.snippet && (
-                              <p className="text-[11px] text-muted-foreground italic border-l-2 border-brand/40 pl-2 mt-1">
-                                &ldquo;{src.snippet}...&rdquo;
-                              </p>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Assistant Footer */}
-                {m.role === "assistant" && (
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground px-1 pt-1">
-                    <span>{m.timestamp}</span>
-
-                    {/* Audio Controls */}
-                    <div className="inline-flex items-center gap-1.5 bg-muted/40 border border-border/40 rounded-full px-2 py-0.5">
-                      {currentSpeakingId === m.id ? (
-                        <>
-                          {isPaused ? (
-                            <button onClick={resumeSpeaking} className="text-brand hover:text-brand/80 p-0.5" title="Resume voice">
-                              <Play className="h-3 w-3" />
-                            </button>
-                          ) : (
-                            <button onClick={pauseSpeaking} className="text-brand hover:text-brand/80 p-0.5" title="Pause voice">
-                              <Pause className="h-3 w-3" />
-                            </button>
-                          )}
-                          <button onClick={stopSpeaking} className="text-muted-foreground hover:text-foreground p-0.5" title="Stop voice">
-                            <Square className="h-3 w-3" />
-                          </button>
-                          <span className="text-[10px] text-brand font-medium animate-pulse">Playing voice...</span>
-                        </>
-                      ) : (
-                        <button onClick={() => speakText(m.content, m.id)} className="hover:text-brand inline-flex items-center gap-1 p-0.5" title="Listen to answer">
-                          <Volume2 className="h-3 w-3" />
-                          <span>Speak</span>
-                        </button>
-                      )}
-
-                      <button onClick={() => replaySpeaking(m.content, m.id)} className="hover:text-brand p-0.5" title="Replay from start">
-                        <RotateCcw className="h-2.5 w-2.5" />
-                      </button>
-                    </div>
-
-                    <button
-                      onClick={() => copyToClipboard(m.content, m.id)}
-                      className="hover:text-brand transition-colors inline-flex items-center gap-1"
-                    >
-                      {copiedId === m.id ? (
-                        <>
-                          <Check className="h-3 w-3 text-brand" />
-                          <span className="text-brand">Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                )}
-
-                {/* Suggestions */}
-                {m.suggestions && m.suggestions.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {m.suggestions.map((s, idx) => (
-                      <button
-                        key={idx}
-                        onClick={() => handleSend(s)}
-                        disabled={isLoading}
-                        className="px-2.5 py-1 rounded-full text-xs bg-muted/60 hover:bg-brand/10 border border-border/60 hover:border-brand/40 text-muted-foreground hover:text-brand transition-all text-left"
-                      >
-                        {s} →
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-
-          {/* Typing Indicator */}
-          {isLoading && (
-            <div className="flex gap-3 max-w-md mr-auto">
-              <div className="h-8 w-8 rounded-full bg-brand/15 text-brand border border-brand/30 flex items-center justify-center shrink-0">
-                <Bot className="h-4 w-4" />
-              </div>
-              <div className="p-4 rounded-2xl bg-background/80 border border-border/60 flex items-center gap-2">
-                <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:-0.3s]" />
-                <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:-0.15s]" />
-                <div className="h-2 w-2 rounded-full bg-brand animate-bounce" />
-                <span className="text-xs text-muted-foreground ml-2">Consulting Gemini & Live Knowledge Engine...</span>
-              </div>
-            </div>
-          )}
-
+          <AssistantMessageList
+            messages={messages}
+            isLoading={isLoading}
+            copiedId={copiedId}
+            expandedSourcesId={expandedSourcesId}
+            currentSpeakingId={currentSpeakingId}
+            isPaused={isPaused}
+            onCopy={copyToClipboard}
+            onToggleSources={(id) => setExpandedSourcesId(expandedSourcesId === id ? null : id)}
+            onSpeak={(content, id) => speakText(content, id)}
+            onPause={pauseSpeaking}
+            onResume={resumeSpeaking}
+            onStopSpeaking={stopSpeaking}
+            onReplay={(content, id) => replaySpeaking(content, id)}
+            onSelectSuggestion={(text) => handleSend(text)}
+          />
           <div ref={messagesEndRef} />
         </div>
 
@@ -589,15 +287,30 @@ export default function AssistantPage() {
         {isListening && (
           <div className="px-6 py-2.5 bg-brand/10 border-t border-brand/30 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1">
-                <span className="h-4 w-1 bg-brand rounded-full animate-pulse" />
-                <span className="h-6 w-1 bg-brand rounded-full animate-pulse [animation-delay:0.1s]" />
-                <span className="h-3 w-1 bg-brand rounded-full animate-pulse [animation-delay:0.2s]" />
-                <span className="h-5 w-1 bg-brand rounded-full animate-pulse [animation-delay:0.15s]" />
-              </div>
-              <span className="text-xs font-semibold text-brand">
-                Listening continuously ({SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.nativeLabel})... Speak naturally.
-              </span>
+              {isTranscribing ? (
+                <div className="flex items-center gap-2 text-xs font-semibold text-brand">
+                  <div className="h-3 w-3 border-2 border-brand border-t-transparent rounded-full animate-spin" />
+                  <span>
+                    Transcribing ({SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.label})...
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-[11px] font-mono font-semibold text-rose-500 dark:text-rose-400">
+                    <span className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
+                    <span>REC {recordingTimeFormatted}</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <span className="h-4 w-1 bg-brand rounded-full animate-pulse" />
+                    <span className="h-6 w-1 bg-brand rounded-full animate-pulse [animation-delay:0.1s]" />
+                    <span className="h-3 w-1 bg-brand rounded-full animate-pulse [animation-delay:0.2s]" />
+                    <span className="h-5 w-1 bg-brand rounded-full animate-pulse [animation-delay:0.15s]" />
+                  </div>
+                  <span className="text-xs font-semibold text-brand">
+                    Listening continuously ({SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.nativeLabel})... Speak naturally.
+                  </span>
+                </>
+              )}
               {interimTranscript && (
                 <span className="text-xs text-foreground/90 italic max-w-md truncate">
                   &ldquo;{interimTranscript}&rdquo;
@@ -606,14 +319,17 @@ export default function AssistantPage() {
             </div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={stopListening}
-                className="text-xs text-brand hover:text-black hover:bg-brand font-semibold px-3 py-1 rounded bg-brand/20 border border-brand/40 transition-colors"
+                disabled={isTranscribing}
+                className="text-xs text-brand hover:text-white hover:bg-brand font-semibold px-3 py-1 rounded bg-brand/20 border border-brand/40 transition-colors disabled:opacity-50"
               >
                 Done Speaking
               </button>
               <button
+                type="button"
                 onClick={cancelListening}
-                className="text-xs text-rose-400 hover:text-rose-300 font-semibold px-2 py-1 rounded bg-rose-950/40 border border-rose-500/40"
+                className="text-xs text-rose-500 dark:text-rose-400 hover:underline font-semibold px-2 py-1 rounded bg-rose-500/10 border border-rose-500/30"
               >
                 Cancel
               </button>
@@ -637,10 +353,14 @@ export default function AssistantPage() {
               disabled={isLoading}
               className={`rounded-xl px-3 py-3 h-auto border transition-all ${
                 isListening
-                  ? "bg-rose-500/20 text-rose-400 border-rose-500/50 shadow-[0_0_15px_rgba(244,63,94,0.4)] animate-pulse"
+                  ? "bg-rose-500/20 text-rose-500 border-rose-500/50 shadow-[0_0_15px_rgba(244,63,94,0.4)] animate-pulse"
                   : "border-border/60 hover:border-brand/50 text-foreground hover:text-brand"
               }`}
-              title={isListening ? "Stop listening and send" : `Continuous voice input in ${SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.label}`}
+              title={
+                isListening
+                  ? "Stop listening and send"
+                  : `Continuous voice input in ${SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.label}`
+              }
             >
               {isListening ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
             </Button>
@@ -649,7 +369,7 @@ export default function AssistantPage() {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder={`Ask anything in ${SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.nativeLabel} (e.g. "What is Tokyo?", "Explain Python inheritance", "Is KreditBee safe?")`}
+              placeholder={`Ask about loan safety in ${SUPPORTED_LANGUAGES.find((l) => l.code === selectedLang)?.nativeLabel} ${ASSISTANT_UI_COPY.inputPlaceholderSuffix}`}
               disabled={isLoading}
               className="flex-1 bg-muted/30 border border-border/60 rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/40 transition-all"
             />
@@ -658,16 +378,14 @@ export default function AssistantPage() {
               type="submit"
               variant="brand"
               disabled={isLoading || !inputValue.trim()}
-              className="rounded-xl px-4 py-3 h-auto gap-2 font-semibold shadow-[0_0_15px_rgba(74,222,128,0.3)]"
+              className="rounded-xl px-4 py-3 h-auto gap-2 font-semibold shadow-[0_0_15px_rgba(73,83,245,0.25)]"
             >
               <Send className="h-4 w-4" />
               <span className="hidden sm:inline">Send</span>
             </Button>
           </form>
           <div className="mt-2 text-center">
-            <span className="text-[10px] text-muted-foreground">
-              VERTEX AI integrates general intelligence, live web research, and certified RBI regulatory registries.
-            </span>
+            <span className="text-[10px] text-muted-foreground">{ASSISTANT_UI_COPY.footerDisclaimer}</span>
           </div>
         </div>
       </div>

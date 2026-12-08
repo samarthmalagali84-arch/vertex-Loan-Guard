@@ -14,6 +14,10 @@ function runUiVerificationTests() {
     const themeProvider = fs.readFileSync(path.join(root, 'src/components/providers/theme-provider.tsx'), 'utf8');
     const page = fs.readFileSync(path.join(root, 'src/app/page.tsx'), 'utf8');
     const scanSection = fs.readFileSync(path.join(root, 'src/components/sections/scan-section.tsx'), 'utf8');
+    const assistantSection = fs.readFileSync(path.join(root, 'src/components/sections/assistant-section.tsx'), 'utf8');
+    const assistantPage = fs.readFileSync(path.join(root, 'src/app/assistant/page.tsx'), 'utf8');
+    const assistantClient = fs.readFileSync(path.join(root, 'src/lib/assistant-client.ts'), 'utf8');
+    const assistantMsgList = fs.readFileSync(path.join(root, 'src/components/assistant/assistant-message-list.tsx'), 'utf8');
 
     let passed = 0;
 
@@ -56,6 +60,20 @@ function runUiVerificationTests() {
     const projectsIdx = page.indexOf('<ProjectsSection />');
     const assistantIdx = page.indexOf('<AssistantSection />');
     assert.ok(heroIdx !== -1 && scanIdx > heroIdx && projectsIdx > scanIdx && assistantIdx > projectsIdx);
+    passed++;
+
+    // 7. Focused loan-safety assistant UI copy & explicit provider-failure UI across both chat pages
+    for (const [label, srcText] of [
+        ['assistant-section.tsx', assistantSection],
+        ['app/assistant/page.tsx', assistantPage]
+    ]) {
+        assert.ok(srcText.includes('ASSISTANT_UI_COPY'), `${label} must use focused loan-safety UI copy`);
+        assert.ok(srcText.includes('AssistantMessageList'), `${label} must render shared AssistantMessageList with provider error state`);
+        assert.ok(!/GENERAL-PURPOSE AI|Explain Python|capital of Japan|port 3050/i.test(srcText), `${label} must not advertise general AI or port 3050 fallback text`);
+    }
+    assert.ok(/not general AI/i.test(assistantClient), 'Assistant client copy must state VERTEX is strictly for loan safety, not general AI');
+    assert.ok(!/Explain Python|capital of Japan|port 3050/i.test(assistantClient), 'Assistant client copy must have zero off-topic prompts');
+    assert.ok(assistantMsgList.includes('assistant-provider-error') && assistantMsgList.includes('Live AI Provider Unavailable'), 'Shared message list must visibly render AI provider failures');
     passed++;
 
     console.log(`✅ All ${passed}/${passed} active UI design & scan wiring tests passed.`);

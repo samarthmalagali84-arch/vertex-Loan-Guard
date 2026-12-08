@@ -55,6 +55,12 @@ async function initializeBackend() {
     if (!seedState || seedState.partners < 6) {
         await seedPartners(db);
     }
+    try {
+        const ragService = require('./services/ragService');
+        await ragService.indexKnowledgeBase({ force: false });
+    } catch (ragSyncErr) {
+        console.warn('[STARTUP RAG SYNC] Skipped incremental KB indexing:', ragSyncErr.message);
+    }
     initialized = true;
 }
 

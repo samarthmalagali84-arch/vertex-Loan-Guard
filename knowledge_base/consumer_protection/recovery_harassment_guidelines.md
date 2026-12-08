@@ -15,7 +15,7 @@ Lenders and third-party recovery agencies are strictly prohibited from resorting
 ## 3. Contact List Harassment and Photo Morphing Offences
 Predatory loan apps routinely harvest contact lists illegally and weaponize them for blackmail:
 - Calling parents, friends, employers, or contacts from a harvested phone book to demand debt payment is illegal under the IT Act and Bharatiya Nyaya Sanhita (BNS).
-- Morphing personal photographs or threatening to circulate obscene images of the borrower to their contacts constitutes criminal extortion under Section 383/384 BNS / IPC, identity theft under Section 66C IT Act, and violation of privacy and dignity under Sections 66E and 67 IT Act.
+- Morphing personal photographs or threatening to circulate obscene images of the borrower to their contacts constitutes criminal extortion and privacy/obscene-content offences under Indian cyber and criminal law (including relevant provisions of the Information Technology Act, 2000 such as Sections 66C, 66E, and 67, alongside criminal intimidation and extortion provisions—confirm exact applicable statutory sections with cyber police or legal counsel).
 - Borrowers should never make payment under blackmail coercion; payment does not stop extortion and often leads to higher ransom demands.
 
 ## 4. Emergency Reporting Helplines and Legal Remedies
@@ -23,4 +23,4 @@ Victims of recovery harassment, blackmail, or morphed photograph extortion shoul
 - Call the National Cybercrime Reporting Helpline at **1930** immediately to report financial extortion and file an incident report.
 - Submit a formal complaint on the National Cybercrime Reporting Portal at **cybercrime.gov.in** under the "Cyber Blackmail / Extortion" category with screenshots and call recordings.
 - Report unauthorized lending apps to the Reserve Bank of India on the Sachet Portal (**sachet.rbi.org.in**).
-- File an FIR at the local cyber police station under Sections 383, 384, 503, 506 BNS and Sections 66D, 66E, 67 Information Technology Act, 2000.
+- File a formal complaint at the local cyber police station citing the preserved evidence (exact criminal and IT Act sections such as Sections 66D, 66E, and 67 of the Information Technology Act, 2000 are recorded by the investigating officer based on your complaint facts).

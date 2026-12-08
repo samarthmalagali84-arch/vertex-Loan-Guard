@@ -205,16 +205,29 @@ async function indexKnowledgeBase({ force = false } = {}) {
     };
 }
 
+const QUERY_STOPWORDS = new Set([
+    'what', 'which', 'where', 'when', 'why', 'who', 'whom', 'how', 'does', 'did',
+    'doing', 'done', 'are', 'was', 'were', 'been', 'being', 'have', 'has', 'had',
+    'can', 'could', 'will', 'would', 'shall', 'should', 'may', 'might', 'must',
+    'the', 'and', 'for', 'with', 'about', 'from', 'into', 'this', 'that', 'these',
+    'those', 'they', 'their', 'them', 'there', 'here', 'you', 'your', 'our', 'his',
+    'her', 'its', 'please', 'help', 'tell', 'say', 'give', 'need', 'want', 'know',
+    'any', 'some', 'such', 'than', 'then', 'only', 'very', 'just', 'like', 'also',
+    'check', 'verify', 'safe', 'good', 'bad', 'app', 'apps'
+]);
+
 /**
  * Extracts sanitized search terms from user query.
  */
 function extractQueryTerms(userQuery) {
     if (!userQuery || typeof userQuery !== 'string') return [];
-    return userQuery
+    const tokens = userQuery
         .replace(/[^\w\s]/g, ' ')
         .split(/\s+/)
         .map(w => w.trim().toLowerCase())
         .filter(w => w.length > 2);
+    const filtered = tokens.filter(w => !QUERY_STOPWORDS.has(w));
+    return filtered.length > 0 ? filtered : tokens;
 }
 
 /**
