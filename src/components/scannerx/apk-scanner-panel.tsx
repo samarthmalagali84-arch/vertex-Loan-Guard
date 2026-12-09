@@ -181,33 +181,33 @@ export function ApkScannerPanel() {
   const recs: string[] = Array.isArray(result?.recommendations) ? result.recommendations : [];
 
   return (
-    <div className="bb-glass rounded-2xl p-6 sm:p-8 space-y-6">
-      <div className="flex items-center gap-3 pb-4 border-b border-purple-500/20">
-        <div className="h-10 w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
-          <FileCode2 className="h-5 w-5" />
+    <div className="bb-glass rounded-2xl p-3.5 sm:p-8 space-y-4 sm:space-y-6">
+      <div className="flex items-center gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-purple-500/20">
+        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0">
+          <FileCode2 className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
-        <div>
-          <h2 className="text-lg sm:text-xl font-bold text-white">APK Scanner</h2>
-          <p className="text-xs text-purple-200/70">
+        <div className="min-w-0">
+          <h2 className="text-[16px] sm:text-xl font-bold text-white leading-snug">APK Scanner</h2>
+          <p className="text-[11.5px] sm:text-xs text-purple-200/70 leading-snug">
             Upload an APK file or specify an app &amp; permissions to inspect privacy risks before installing.
           </p>
         </div>
       </div>
 
-      <form onSubmit={handleScan} className="space-y-5">
+      <form onSubmit={handleScan} className="space-y-3.5 sm:space-y-5">
         {/* Upload APK dropzone */}
-        <label className="block cursor-pointer rounded-2xl border border-dashed border-purple-400/45 bg-[#0b0618]/75 hover:border-purple-300/75 p-6 text-center space-y-2 transition-colors">
+        <label className="block cursor-pointer rounded-xl sm:rounded-2xl border border-dashed border-purple-400/45 bg-[#0b0618]/75 hover:border-purple-300/75 p-3.5 sm:p-6 text-center space-y-1.5 sm:space-y-2 transition-colors">
           <input
             type="file"
             accept=".apk,application/vnd.android.package-archive"
             onChange={handleFileChange}
             className="hidden"
           />
-          <UploadCloud className="h-8 w-8 text-purple-300 mx-auto" />
-          <p className="text-sm font-semibold text-white">
+          <UploadCloud className="h-7 w-7 sm:h-8 sm:w-8 text-purple-300 mx-auto" />
+          <p className="text-[13px] sm:text-sm font-semibold text-white">
             {uploadedInfo ? `Selected: ${uploadedInfo.fileName}` : "Upload Android APK File (.apk)"}
           </p>
-          <p className="text-xs text-purple-200/70">
+          <p className="text-[11.5px] sm:text-xs text-purple-200/70">
             {uploadedInfo
               ? `Size: ${uploadedInfo.fileSizeKb.toLocaleString()} KB • SHA-256 verified locally • ${
                   uploadedInfo.detectedPermissions.length > 0
@@ -220,7 +220,7 @@ export function ApkScannerPanel() {
           </p>
         </label>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
               Application Name
@@ -249,7 +249,7 @@ export function ApkScannerPanel() {
           <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
             Requested Permissions to Evaluate
           </label>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
             {PERMISSION_OPTIONS.map((perm) => {
               const checked = selectedPermissions.includes(perm.id);
               return (
@@ -257,17 +257,17 @@ export function ApkScannerPanel() {
                   key={perm.id}
                   type="button"
                   onClick={() => togglePermission(perm.id)}
-                  className={`p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${
+                  className={`p-2.5 sm:p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${
                     checked
                       ? "bg-purple-600/20 border-purple-400/55 text-white"
                       : "bg-[#0a0616]/70 border-purple-500/20 text-purple-200/70 hover:border-purple-400/40"
                   }`}
                 >
-                  <div>
-                    <p className="text-xs font-semibold">{perm.name}</p>
-                    <p className="text-[10px] text-purple-200/60">{perm.id}</p>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold truncate sm:whitespace-normal">{perm.name}</p>
+                    <p className="text-[10px] text-purple-200/60 break-all">{perm.id}</p>
                   </div>
-                  <Badge variant={perm.risk === "CRITICAL" ? "destructive" : "secondary"} className="text-[10px]">
+                  <Badge variant={perm.risk === "CRITICAL" ? "destructive" : "secondary"} className="text-[10px] shrink-0">
                     {perm.risk}
                   </Badge>
                 </button>
@@ -276,13 +276,13 @@ export function ApkScannerPanel() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <p className="text-xs text-purple-200/70 flex items-center gap-1.5">
-            <Lock className="h-3.5 w-3.5 text-purple-300" />
+            <Lock className="h-3.5 w-3.5 text-purple-300 shrink-0" />
             <span>Static permission check only—APKs are never executed.</span>
           </p>
 
-          <Button type="submit" disabled={loading} size="lg" className="rounded-xl gap-2">
+          <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto min-h-[44px] rounded-xl gap-2">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />

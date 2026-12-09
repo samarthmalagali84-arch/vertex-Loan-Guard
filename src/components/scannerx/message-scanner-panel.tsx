@@ -81,21 +81,21 @@ export function MessageScannerPanel({
   const actions: string[] = Array.isArray(result?.recommendedActions) ? result.recommendedActions : [];
 
   return (
-    <div className="bb-glass rounded-2xl p-6 sm:p-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-500/20">
-        <div className="flex items-center gap-2.5">
-          <div className="h-10 w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
+    <div className="bb-glass rounded-2xl p-3.5 sm:p-8 space-y-4 sm:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-purple-500/20">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0">
             {channel === "WHATSAPP" ? (
-              <MessageSquareWarning className="h-5 w-5" />
+              <MessageSquareWarning className="h-4 w-4 sm:h-5 sm:w-5" />
             ) : (
-              <MessageSquare className="h-5 w-5" />
+              <MessageSquare className="h-4 w-4 sm:h-5 sm:w-5" />
             )}
           </div>
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-white">
+          <div className="min-w-0">
+            <h2 className="text-[16px] sm:text-xl font-bold text-white leading-snug">
               {channel === "WHATSAPP" ? "WhatsApp Message Scanner" : "SMS Scam Scanner"}
             </h2>
-            <p className="text-xs text-purple-200/70">
+            <p className="text-[11.5px] sm:text-xs text-purple-200/70 leading-snug">
               Detect phishing links, advance-fee demands, OTP harvesting, and contact extortion threats.
             </p>
           </div>
@@ -138,7 +138,7 @@ export function MessageScannerPanel({
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
             onClick={() =>
@@ -148,12 +148,12 @@ export function MessageScannerPanel({
                   : "CONGRATULATIONS! Instant loan Rs 50,000 without documents approved. Click bit.ly/fast-loan-kyc and share your OTP to unlock funds."
               )
             }
-            className="text-xs text-purple-300 hover:text-amber-300 underline transition-colors"
+            className="text-xs text-purple-300 hover:text-amber-300 underline transition-colors self-start sm:self-auto min-h-[36px] flex items-center"
           >
             Load Sample Message
           </button>
 
-          <Button type="submit" disabled={loading} size="lg" className="rounded-xl gap-2">
+          <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto min-h-[44px] rounded-xl gap-2">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -180,13 +180,13 @@ export function MessageScannerPanel({
       )}
 
       {result && (
-        <div className="pt-6 border-t border-purple-500/20 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#0a0616]/85 border border-purple-500/25">
+        <div className="pt-4 sm:pt-6 border-t border-purple-500/20 space-y-3.5 sm:space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0a0616]/85 border border-purple-500/25">
             <div className="space-y-1">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-300">
                 Scan Result
               </span>
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
+              <h3 className="text-[16px] sm:text-xl font-bold text-white flex items-center gap-2">
                 {result.riskScore >= 50 ? (
                   <ShieldAlert className="h-5 w-5 text-rose-400" />
                 ) : result.riskScore >= 25 ? (

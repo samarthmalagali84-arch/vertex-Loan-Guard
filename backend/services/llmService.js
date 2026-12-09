@@ -9,9 +9,21 @@
 
 const http = require('http');
 const https = require('https');
-require('dotenv').config();
+const path = require('path');
+try {
+    require('dotenv').config({ path: path.resolve(__dirname, '../../.env'), quiet: true });
+} catch {
+    require('dotenv').config();
+}
 
-const DEFAULT_ACTIVE_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+const DEFAULT_ACTIVE_MODELS = [
+    'gemini-3.5-flash-lite',
+    'gemini-3-flash-preview',
+    'gemini-3.1-flash-lite',
+    'gemini-flash-latest',
+    'gemini-flash-lite-latest',
+    'gemini-2.5-flash'
+];
 
 const LANGUAGE_CONFIG = {
     'en-IN': { name: 'English (India)', instruction: 'Respond in clear, plain, helpful English.' },
@@ -23,6 +35,8 @@ const LANGUAGE_CONFIG = {
     'ml-IN': { name: 'Malayalam (മലയാളം)', instruction: 'You MUST respond strictly in Malayalam (മലയാളം) using authentic Malayalam script. Do NOT revert to English except for proper entity names or official portal URLs.' }
 };
 
+const crypto = require('crypto');
+
 class AIProviderError extends Error {
     constructor(message, { code = 'AI_PROVIDER_UNAVAILABLE', statusCode = 503, publicReason = 'AI provider request failed.' } = {}) {
         super(message);
@@ -31,6 +45,177 @@ class AIProviderError extends Error {
         this.statusCode = statusCode;
         this.publicReason = publicReason;
     }
+}
+
+function getSanitizedApiKey() {
+    const raw = String(process.env.GEMINI_API_KEY || '').trim();
+    return raw.replace(/^['"]+|['"]+$/g, '').trim();
+}
+
+function getKeyFingerprint(apiKey) {
+    if (!apiKey) return null;
+    return crypto.createHash('sha256').update(apiKey).digest('hex').slice(0, 12);
+}
+
+function inspectApiKeyMeta(apiKey = getSanitizedApiKey()) {
+    const configured = Boolean(apiKey);
+    const isStandardKey = /^AIza[0-9A-Za-z_-]{20,}$/.test(apiKey);
+    const isScopedKey = /^AQ\.[0-9A-Za-z_.-]{20,}$/.test(apiKey);
+    const keyFormatValid = isStandardKey || isScopedKey;
+    const unsupportedTokenFormat = configured && !keyFormatValid;
+    return {
+        configured,
+        keyFormatValid,
+        unsupportedTokenFormat,
+        fingerprint: getKeyFingerprint(apiKey)
+    };
+}
+
+function sanitizeProviderText(text, apiKey = '') {
+    let cleaned = String(text || '');
+    if (apiKey) {
+        cleaned = cleaned.split(apiKey).join('[REDACTED_KEY]');
+    }
+    return cleaned.replace(/([?&]key=)[^&\s]+/gi, '$1[REDACTED_KEY]');
+}
+
+let providerAuthState = {
+    fingerprint: null,
+    authenticated: null,
+    authStatus: 'unverified',
+    statusMessage: 'Live provider authentication has not been checked yet.',
+    checkedAt: null,
+    availableModelsCount: null
+};
+
+function recordAuthState({ fingerprint, authenticated, authStatus, statusMessage, availableModelsCount = null }) {
+    providerAuthState = {
+        fingerprint,
+        authenticated,
+        authStatus,
+        statusMessage: sanitizeProviderText(statusMessage),
+        checkedAt: new Date().toISOString(),
+        availableModelsCount
+    };
+}
+
+function getProviderAuthSnapshot() {
+    const apiKey = getSanitizedApiKey();
+    const meta = inspectApiKeyMeta(apiKey);
+
+    if (!meta.configured) {
+        return {
+            configured: false,
+            authenticated: false,
+            authStatus: 'not_configured',
+            keyFormatValid: false,
+            statusMessage: 'GEMINI_API_KEY is not configured in environment variables.',
+            checkedAt: null,
+            availableModelsCount: null
+        };
+    }
+
+    // If runtime key changed since last probe, invalidate cached authentication state cleanly
+    if (providerAuthState.fingerprint && providerAuthState.fingerprint !== meta.fingerprint) {
+        return {
+            configured: true,
+            authenticated: null,
+            authStatus: 'unverified',
+            keyFormatValid: meta.keyFormatValid,
+            statusMessage: meta.unsupportedTokenFormat
+                ? 'A GEMINI_API_KEY value is present, though its format is unrecognized and live authentication has not yet succeeded.'
+                : 'GEMINI_API_KEY is present in environment variables, but live authentication has not been verified yet.',
+            checkedAt: null,
+            availableModelsCount: null
+        };
+    }
+
+    if (providerAuthState.fingerprint === meta.fingerprint && providerAuthState.checkedAt) {
+        return {
+            configured: true,
+            authenticated: providerAuthState.authenticated,
+            authStatus: providerAuthState.authStatus,
+            keyFormatValid: meta.keyFormatValid,
+            statusMessage: providerAuthState.statusMessage,
+            checkedAt: providerAuthState.checkedAt,
+            availableModelsCount: providerAuthState.availableModelsCount
+        };
+    }
+
+    return {
+        configured: true,
+        authenticated: null,
+        authStatus: 'unverified',
+        keyFormatValid: meta.keyFormatValid,
+        statusMessage: meta.unsupportedTokenFormat
+            ? 'GEMINI_API_KEY is present, though its format is unrecognized and live authentication has not yet succeeded.'
+            : 'GEMINI_API_KEY is present in environment variables, but live authentication has not been verified yet.',
+        checkedAt: null,
+        availableModelsCount: null
+    };
+}
+
+function buildStatusSpecificError(statusCode, rawBody = '', apiKey = '') {
+    const meta = inspectApiKeyMeta(apiKey);
+    const cleanedSnippet = sanitizeProviderText(rawBody, apiKey).slice(0, 260);
+    if (statusCode === 401) {
+        const formatNote = meta.unsupportedTokenFormat
+            ? 'The configured GEMINI_API_KEY does not match a recognized Google Gemini API key format and was rejected.'
+            : 'The configured GEMINI_API_KEY appears invalid, expired, revoked, or incompatible with this Generative Language API endpoint.';
+        recordAuthState({
+            fingerprint: meta.fingerprint,
+            authenticated: false,
+            authStatus: 'auth_error',
+            statusMessage: `HTTP 401 UNAUTHENTICATED: ${formatNote}`
+        });
+        return new AIProviderError(`Gemini rejected authentication (HTTP 401): ${cleanedSnippet}`, {
+            code: 'AI_PROVIDER_AUTH_ERROR',
+            statusCode: 503,
+            publicReason: `AI provider authentication failed (HTTP 401). Your GEMINI_API_KEY needs attention — ${formatNote} Replace it with a valid Google AI Studio API key in .env and restart the server.`
+        });
+    }
+
+    if (statusCode === 403) {
+        recordAuthState({
+            fingerprint: meta.fingerprint,
+            authenticated: false,
+            authStatus: 'forbidden',
+            statusMessage: 'HTTP 403 FORBIDDEN: API key lacks permission or Generative Language API access is restricted.'
+        });
+        return new AIProviderError(`Gemini access forbidden (HTTP 403): ${cleanedSnippet}`, {
+            code: 'AI_PROVIDER_FORBIDDEN',
+            statusCode: 503,
+            publicReason: 'AI provider access was restricted (HTTP 403). Your GEMINI_API_KEY permissions, enabled APIs (Generative Language API), IP/referrer restrictions, or project access rules are blocking this request.'
+        });
+    }
+
+    if (statusCode === 429) {
+        recordAuthState({
+            fingerprint: meta.fingerprint,
+            authenticated: true,
+            authStatus: 'rate_limited',
+            statusMessage: 'HTTP 429 RESOURCE_EXHAUSTED: Gemini rate limit or quota reached.'
+        });
+        return new AIProviderError('Gemini API returned HTTP 429 (rate limit / quota exhausted).', {
+            code: 'AI_PROVIDER_RATE_LIMITED',
+            statusCode: 503,
+            publicReason: 'Live AI provider rate limits or API quota are currently exhausted (HTTP 429). Please wait briefly and try again, or review your Gemini API quota.'
+        });
+    }
+
+    if (statusCode === 404) {
+        return new AIProviderError(`Gemini requested model was not found (HTTP 404): ${cleanedSnippet}`, {
+            code: 'AI_PROVIDER_MODEL_UNAVAILABLE',
+            statusCode: 503,
+            publicReason: 'None of the configured Gemini models are currently available for this API key (HTTP 404). Update GEMINI_MODEL in .env to a supported model such as gemini-3.5-flash-lite.'
+        });
+    }
+
+    return new AIProviderError(`Gemini API returned HTTP ${statusCode}.`, {
+        code: 'AI_PROVIDER_UNAVAILABLE',
+        statusCode: 503,
+        publicReason: `Live AI provider failed with HTTP ${statusCode}. Please retry shortly.`
+    });
 }
 
 function getActiveModels() {
@@ -64,12 +249,13 @@ function detectLanguage(text) {
  */
 function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
     return new Promise((resolve, reject) => {
-        const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+        const apiKey = getSanitizedApiKey();
+        const meta = inspectApiKeyMeta(apiKey);
         if (!apiKey) {
             return reject(new AIProviderError('GEMINI_API_KEY is not configured.', {
                 code: 'AI_PROVIDER_NOT_CONFIGURED',
                 statusCode: 503,
-                publicReason: 'Live AI service key is not configured.'
+                publicReason: 'Live AI service key is not configured. Set a valid Google AI Studio GEMINI_API_KEY in .env.'
             }));
         }
 
@@ -101,7 +287,6 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
         const payload = JSON.stringify(requestBody);
         const endpointBase = (process.env.GEMINI_API_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
         const targetUrl = new URL(`${endpointBase}/v1beta/models/${encodeURIComponent(model)}:generateContent`);
-        targetUrl.searchParams.set('key', apiKey);
         const transport = targetUrl.protocol === 'http:' ? http : https;
 
         let req;
@@ -110,7 +295,8 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Content-Length': Buffer.byteLength(payload)
+                'Content-Length': Buffer.byteLength(payload),
+                'x-goog-api-key': apiKey
             },
             timeout: 20000
         }, (res) => {
@@ -118,6 +304,12 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
             res.on('data', chunk => { data += chunk; });
             res.on('end', () => {
                 if (res.statusCode === 200) {
+                    recordAuthState({
+                        fingerprint: meta.fingerprint,
+                        authenticated: true,
+                        authStatus: 'authenticated',
+                        statusMessage: `Authenticated and received live completion from ${model}.`
+                    });
                     try {
                         const parsed = JSON.parse(data);
                         const candidate = parsed.candidates?.[0];
@@ -131,7 +323,7 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
                             publicReason: 'Live AI provider returned an empty response.'
                         }));
                     } catch (e) {
-                        return reject(new AIProviderError(`Failed to parse Gemini JSON response: ${e.message}`, {
+                        return reject(new AIProviderError(`Failed to parse Gemini JSON response: ${sanitizeProviderText(e.message, apiKey)}`, {
                             code: 'AI_PROVIDER_INVALID_RESPONSE',
                             statusCode: 503,
                             publicReason: 'Live AI provider returned malformed output.'
@@ -141,11 +333,7 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
 
                 // Do not waste retries on authentication/permission failures
                 if (res.statusCode === 401 || res.statusCode === 403) {
-                    return reject(new AIProviderError(`Gemini rejected authentication (HTTP ${res.statusCode}).`, {
-                        code: 'AI_PROVIDER_AUTH_ERROR',
-                        statusCode: 503,
-                        publicReason: `AI provider authentication failed (HTTP ${res.statusCode}).`
-                    }));
+                    return reject(buildStatusSpecificError(res.statusCode, data, apiKey));
                 }
 
                 const retryableCodes = new Set([404, 429, 500, 502, 503, 504]);
@@ -157,11 +345,7 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
                     return;
                 }
 
-                reject(new AIProviderError(`Gemini API returned HTTP ${res.statusCode}.`, {
-                    code: res.statusCode === 429 ? 'AI_PROVIDER_RATE_LIMITED' : 'AI_PROVIDER_UNAVAILABLE',
-                    statusCode: 503,
-                    publicReason: `Live AI provider failed with HTTP ${res.statusCode}.`
-                }));
+                reject(buildStatusSpecificError(res.statusCode, data, apiKey));
             });
         });
 
@@ -173,10 +357,16 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
                 }, 400);
                 return;
             }
+            recordAuthState({
+                fingerprint: meta.fingerprint,
+                authenticated: providerAuthState.fingerprint === meta.fingerprint ? providerAuthState.authenticated : null,
+                authStatus: 'timeout',
+                statusMessage: 'Temporary connectivity issue: upstream AI request timed out.'
+            });
             reject(new AIProviderError(`Gemini request timed out on ${model}.`, {
                 code: 'AI_PROVIDER_TIMEOUT',
                 statusCode: 503,
-                publicReason: 'Live AI provider request timed out.'
+                publicReason: 'Temporary connectivity problem reaching the live AI provider (request timed out). Please retry shortly.'
             }));
         });
 
@@ -187,22 +377,120 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
                 }, 400);
                 return;
             }
-            reject(new AIProviderError(`Gemini network error: ${err.message}`, {
-                code: 'AI_PROVIDER_UNAVAILABLE',
+            const cleanErr = sanitizeProviderText(err.message, apiKey);
+            recordAuthState({
+                fingerprint: meta.fingerprint,
+                authenticated: providerAuthState.fingerprint === meta.fingerprint ? providerAuthState.authenticated : null,
+                authStatus: 'network_error',
+                statusMessage: `Temporary connectivity issue: ${cleanErr}`
+            });
+            reject(new AIProviderError(`Gemini network error: ${cleanErr}`, {
+                code: 'AI_PROVIDER_NETWORK_ERROR',
                 statusCode: 503,
-                publicReason: 'Could not reach the live AI provider.'
+                publicReason: 'Temporary connectivity problem reaching the live AI provider. Please check network connectivity and retry shortly.'
             }));
         });
 
         req.write(payload);
         req.end();
         } catch (syncErr) {
-            reject(new AIProviderError(`Gemini request setup failed: ${syncErr.message}`, {
-                code: 'AI_PROVIDER_UNAVAILABLE',
+            reject(new AIProviderError(`Gemini request setup failed: ${sanitizeProviderText(syncErr.message, apiKey)}`, {
+                code: 'AI_PROVIDER_NETWORK_ERROR',
                 statusCode: 503,
-                publicReason: 'Could not initialize AI provider connection.'
+                publicReason: 'Temporary connectivity problem initializing the live AI provider connection.'
             }));
         }
+    });
+}
+
+/**
+ * Performs a lightweight, non-secret connectivity & authentication probe against Gemini's model list endpoint.
+ */
+function probeGeminiConnectivity({ force = false, timeoutMs = 6000 } = {}) {
+    const apiKey = getSanitizedApiKey();
+    const meta = inspectApiKeyMeta(apiKey);
+    if (!apiKey) {
+        return Promise.resolve({
+            configured: false,
+            authenticated: false,
+            authStatus: 'not_configured',
+            keyFormatValid: false,
+            statusMessage: 'GEMINI_API_KEY is not configured in environment variables.',
+            checkedAt: new Date().toISOString(),
+            availableModelsCount: null
+        });
+    }
+
+    if (!force && providerAuthState.fingerprint === meta.fingerprint && providerAuthState.checkedAt) {
+        const ageMs = Date.now() - Date.parse(providerAuthState.checkedAt);
+        if (Number.isFinite(ageMs) && ageMs < 60000) {
+            return Promise.resolve(getProviderAuthSnapshot());
+        }
+    }
+
+    return new Promise((resolve) => {
+        const endpointBase = (process.env.GEMINI_API_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
+        const targetUrl = new URL(`${endpointBase}/v1beta/models`);
+        const transport = targetUrl.protocol === 'http:' ? http : https;
+
+        const req = transport.request(targetUrl, {
+            method: 'GET',
+            headers: {
+                'x-goog-api-key': apiKey
+            },
+            timeout: timeoutMs
+        }, (res) => {
+            let data = '';
+            res.on('data', chunk => { data += chunk; });
+            res.on('end', () => {
+                if (res.statusCode === 200) {
+                    let count = null;
+                    try {
+                        const parsed = JSON.parse(data);
+                        if (Array.isArray(parsed.models)) count = parsed.models.length;
+                    } catch {}
+                    recordAuthState({
+                        fingerprint: meta.fingerprint,
+                        authenticated: true,
+                        authStatus: 'authenticated',
+                        statusMessage: count !== null
+                            ? `Gemini authentication succeeded (${count} models accessible).`
+                            : 'Gemini authentication succeeded.',
+                        availableModelsCount: count
+                    });
+                    return resolve(getProviderAuthSnapshot());
+                }
+
+                const mapped = buildStatusSpecificError(res.statusCode, data, apiKey);
+                return resolve({
+                    ...getProviderAuthSnapshot(),
+                    errorCode: mapped.code
+                });
+            });
+        });
+
+        req.on('timeout', () => {
+            req.destroy();
+            recordAuthState({
+                fingerprint: meta.fingerprint,
+                authenticated: null,
+                authStatus: 'timeout',
+                statusMessage: 'Temporary connectivity problem: Gemini probe timed out.'
+            });
+            resolve(getProviderAuthSnapshot());
+        });
+
+        req.on('error', (err) => {
+            recordAuthState({
+                fingerprint: meta.fingerprint,
+                authenticated: null,
+                authStatus: 'network_error',
+                statusMessage: `Temporary connectivity problem reaching Gemini: ${sanitizeProviderText(err.message, apiKey)}`
+            });
+            resolve(getProviderAuthSnapshot());
+        });
+
+        req.end();
     });
 }
 
@@ -314,5 +602,10 @@ module.exports = {
     AIProviderError,
     LANGUAGE_CONFIG,
     ACTIVE_MODELS: DEFAULT_ACTIVE_MODELS,
-    getActiveModels
+    getActiveModels,
+    getSanitizedApiKey,
+    inspectApiKeyMeta,
+    sanitizeProviderText,
+    getProviderAuthSnapshot,
+    probeGeminiConnectivity
 };

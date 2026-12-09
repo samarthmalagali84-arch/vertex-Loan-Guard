@@ -73,29 +73,29 @@ export function CallScannerPanel() {
   const tactics: any[] = Array.isArray(result?.detectedTactics) ? result.detectedTactics : [];
 
   return (
-    <div className="bb-glass rounded-2xl p-6 sm:p-8 space-y-6">
-      <div className="flex items-center gap-3 pb-4 border-b border-purple-500/20">
-        <div className="h-10 w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300">
-          <PhoneCall className="h-5 w-5" />
+    <div className="bb-glass rounded-2xl p-3.5 sm:p-8 space-y-4 sm:space-y-6">
+      <div className="flex items-center gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-purple-500/20">
+        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0">
+          <PhoneCall className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
-        <div>
-          <h2 className="text-lg sm:text-xl font-bold text-white">Fake Loan Call Scanner</h2>
-          <p className="text-xs text-purple-200/70">
+        <div className="min-w-0">
+          <h2 className="text-[16px] sm:text-xl font-bold text-white leading-snug">Fake Loan Call Scanner</h2>
+          <p className="text-[11.5px] sm:text-xs text-purple-200/70 leading-snug">
             Enter the caller&apos;s number and what they said to check for common extortion, impersonation, and recovery red flags.
           </p>
         </div>
       </div>
 
       {/* Explicit transparency note */}
-      <div className="p-3.5 rounded-xl bg-purple-950/40 border border-purple-500/25 text-xs text-purple-100/80 flex items-start gap-2.5">
+      <div className="p-3 sm:p-3.5 rounded-xl bg-purple-950/40 border border-purple-500/25 text-[11.5px] sm:text-xs text-purple-100/80 flex items-start gap-2 sm:gap-2.5 leading-snug sm:leading-relaxed">
         <Info className="h-4 w-4 text-purple-300 shrink-0 mt-0.5" />
         <span>
           BorrowBeacon does not listen to or record your phone calls automatically. Analysis is based strictly on the caller number and call details you choose to enter below.
         </span>
       </div>
 
-      <form onSubmit={handleCheck} className="space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form onSubmit={handleCheck} className="space-y-3 sm:space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
               Caller Phone Number / ID *
@@ -137,12 +137,12 @@ export function CallScannerPanel() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-xs text-purple-200/70">
             RBI Fair Practices restrict regulated recovery calls strictly to 08:00 AM – 07:00 PM.
           </p>
 
-          <Button type="submit" disabled={loading} size="lg" className="rounded-xl gap-2">
+          <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto min-h-[44px] rounded-xl gap-2">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -169,13 +169,13 @@ export function CallScannerPanel() {
       )}
 
       {result && (
-        <div className="pt-6 border-t border-purple-500/20 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#0a0616]/85 border border-purple-500/25">
+        <div className="pt-4 sm:pt-6 border-t border-purple-500/20 space-y-3.5 sm:space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0a0616]/85 border border-purple-500/25">
             <div>
               <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-300 block">
                 Caller Assessment ({result.phoneNumber})
               </span>
-              <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2 mt-0.5">
+              <h3 className="text-[16px] sm:text-xl font-bold text-white flex items-center gap-2 mt-0.5">
                 {result.riskLevel === "HIGH_RISK" ? (
                   <ShieldAlert className="h-5 w-5 text-rose-400" />
                 ) : result.riskLevel === "SUSPICIOUS" ? (

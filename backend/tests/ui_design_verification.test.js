@@ -11,6 +11,7 @@ function runUiVerificationTests() {
     const hero = fs.readFileSync(path.join(root, 'src/components/sections/hero-section.tsx'), 'utf8');
     const header = fs.readFileSync(path.join(root, 'src/components/shell/header.tsx'), 'utf8');
     const footer = fs.readFileSync(path.join(root, 'src/components/shell/footer.tsx'), 'utf8');
+    const siteFrame = fs.readFileSync(path.join(root, 'src/components/shell/site-frame.tsx'), 'utf8');
     const logo = fs.readFileSync(path.join(root, 'src/components/ui/logo.tsx'), 'utf8');
     const globals = fs.readFileSync(path.join(root, 'src/app/globals.css'), 'utf8');
     const themeProvider = fs.readFileSync(path.join(root, 'src/components/providers/theme-provider.tsx'), 'utf8');
@@ -32,7 +33,7 @@ function runUiVerificationTests() {
     // 1. Dark black & neon purple BorrowBeacon theme with Gold logo
     assert.ok(globals.includes('#05030a'), 'Globals CSS must enforce deep black background');
     assert.ok(themeProvider.includes('defaultTheme="dark"') && themeProvider.includes('forcedTheme="dark"'), 'ThemeProvider must default/enforce dark fintech theme');
-    assert.ok(logo.includes('BorrowBeacon') && logo.includes('Check Before You Borrow'), 'Gold Logo must feature BorrowBeacon & Check Before You Borrow');
+    assert.ok(logo.includes('BorrowBeacon') && logo.includes('Check Before You Borrow') && logo.includes('/images/borrowbeacon-logo.png'), 'Logo must render extracted transparent borrowbeacon-logo.png cleanly');
     assert.ok(!/\bVERTEX\b/.test(logo) && !/\bVERTEX\b/.test(header) && !/\bVERTEX\b/.test(footer), 'Shell branding must not show VERTEX');
     passed++;
 
@@ -44,7 +45,7 @@ function runUiVerificationTests() {
 
     // 3. Hero copy, 3D cubes backdrop, search-to-Scan routing, and long-scroll sections
     assert.ok(hero.includes('Check') && hero.includes('before you borrow.'), 'Hero must display exact Check before you borrow heading');
-    assert.ok(hero.includes('PurpleCubesHero'), 'Hero must mount purple floating 3D cubes backdrop');
+    assert.ok(siteFrame.includes('PurpleCubesHero') && !hero.includes('PurpleCubesHero'), 'Purple floating 3D cubes backdrop must be rendered once globally in SiteFrame');
     assert.ok(hero.includes('/scan?q='), 'Hero search bar must route to dedicated Scan Now results page');
     assert.ok(page.includes('Powerful') && page.includes('How It') && page.includes('RBI Safeguards') && page.includes('Borrow'), 'Home must include all approved long-scroll sections');
     passed++;

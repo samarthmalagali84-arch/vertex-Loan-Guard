@@ -25,11 +25,11 @@ export function FactorBarChart({ factors }: FactorBarChartProps) {
   };
 
   return (
-    <div className="p-6 rounded-2xl bb-glass">
-      <div className="flex items-center justify-between pb-4 border-b border-purple-500/20">
+    <div className="p-3.5 sm:p-6 rounded-2xl bb-glass">
+      <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-purple-500/20">
         <div>
-          <h3 className="text-lg font-bold text-white">Detected Warning Signs &amp; Checks</h3>
-          <p className="text-xs text-purple-200/70 mt-0.5">
+          <h3 className="text-[15px] sm:text-lg font-bold text-white">Detected Warning Signs &amp; Checks</h3>
+          <p className="text-[12px] sm:text-xs text-purple-200/70 mt-0.5">
             Breakdown of registry checks, storefront signals, permissions, and borrower feedback.
           </p>
         </div>
@@ -38,7 +38,7 @@ export function FactorBarChart({ factors }: FactorBarChartProps) {
         </span>
       </div>
 
-      <div className="mt-5 space-y-3">
+      <div className="mt-3.5 sm:mt-5 space-y-2.5 sm:space-y-3">
         {factors.map((factor) => {
           const percent = Math.min(
             100,

@@ -8,16 +8,16 @@ import { Wallet, ArrowRight } from "lucide-react";
 
 export default function PersonalLoansPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <div className="text-center space-y-3">
-        <Badge variant="brand" className="px-3.5 py-1 text-xs">
-          <Wallet className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-4 sm:space-y-8">
+      <div className="text-center space-y-2 sm:space-y-3">
+        <Badge variant="brand" className="px-2.5 sm:px-3.5 py-0.5 sm:py-1 text-[11px] sm:text-xs">
+          <Wallet className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
           BORROWBEACON PERSONAL LOANS
         </Badge>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+        <h1 className="text-[24px] sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           Personal Loan <span className="bb-purple-text">Eligibility &amp; Affordability</span>
         </h1>
-        <p className="text-sm sm:text-base text-purple-100/75 max-w-2xl mx-auto">
+        <p className="text-[13px] sm:text-base text-purple-100/75 max-w-2xl mx-auto leading-relaxed">
           Estimate EMI affordability and compare listed regulated NBFC and bank choices with transparent terms.
         </p>
         <div className="pt-1">

@@ -111,23 +111,23 @@ export default function ReportFraudPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="text-center space-y-3">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-5 sm:space-y-10">
+      <div className="text-center space-y-2 sm:space-y-3">
         <Badge variant="brand">
-          <FileWarning className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+          <FileWarning className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
           FRAUD &amp; HARASSMENT EVIDENCE DOSSIER
         </Badge>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
+        <h1 className="text-[24px] sm:text-5xl font-extrabold text-white leading-tight">
           Prepare a <span className="bb-purple-text">Report Dossier</span>
         </h1>
-        <p className="text-sm sm:text-base text-purple-100/75 max-w-2xl mx-auto">
+        <p className="text-[13px] sm:text-base text-purple-100/75 max-w-2xl mx-auto leading-relaxed">
           Organize app names, caller numbers, UPI references, and incident timelines before filing on official Cybercrime (1930) or RBI portals.
         </p>
       </div>
 
-      <Card className="p-6 sm:p-8 space-y-6">
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <Card className="p-3.5 sm:p-8 space-y-4 sm:space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-1">
               <label className="font-semibold text-purple-200">Incident Category</label>
               <select
@@ -153,9 +153,9 @@ export default function ReportFraudPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Caller / WhatsApp Number (Optional)</label>
+              <label className="font-semibold text-purple-200">Caller / WhatsApp Number</label>
               <Input
                 value={formData.targetPhone}
                 onChange={(e) => setFormData({ ...formData, targetPhone: e.target.value })}
@@ -163,7 +163,7 @@ export default function ReportFraudPage() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">App Store Link or Website (Optional)</label>
+              <label className="font-semibold text-purple-200">App Link / Website</label>
               <Input
                 value={formData.targetUrl}
                 onChange={(e) => setFormData({ ...formData, targetUrl: e.target.value })}
@@ -172,17 +172,17 @@ export default function ReportFraudPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">UTR / UPI Transaction Reference (Optional)</label>
+              <label className="font-semibold text-purple-200">UTR / UPI Reference</label>
               <Input
                 value={formData.transactionRef}
                 onChange={(e) => setFormData({ ...formData, transactionRef: e.target.value })}
-                placeholder="Transaction ID or UPI handle"
+                placeholder="TXN ID or UPI"
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Amount Lost / Demanded (₹)</label>
+              <label className="font-semibold text-purple-200">Amount (₹)</label>
               <Input
                 type="number"
                 min={0}
@@ -204,17 +204,17 @@ export default function ReportFraudPage() {
           </div>
 
           {error && (
-            <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 flex items-center gap-2">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p className="text-purple-200/75">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pt-1">
+            <p className="text-[11.5px] sm:text-xs text-purple-200/75">
               BorrowBeacon prepares this summary for you—always file directly on official government/regulator portals.
             </p>
-            <Button type="submit" disabled={loading} size="lg" className="rounded-xl gap-2">
+            <Button type="submit" disabled={loading} size="lg" className="w-full sm:w-auto rounded-xl gap-2">
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldAlert className="h-4 w-4" />}
               <span>{loading ? "Preparing Dossier..." : "Generate Evidence Dossier"}</span>
             </Button>
@@ -222,27 +222,27 @@ export default function ReportFraudPage() {
         </form>
 
         {result && (
-          <div className="pt-6 border-t border-purple-500/25 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 sm:pt-6 border-t border-purple-500/25 space-y-3 sm:space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
               <div>
                 <Badge variant="brand">{result.categoryLabel}</Badge>
                 <p className="text-xs text-purple-200/75 mt-1">
                   Reference ID: <strong className="text-white">{result.reportId}</strong>
                 </p>
               </div>
-              <div className="flex gap-2">
-                <Button type="button" variant="outline" size="sm" onClick={copyDossier} className="gap-1.5">
+              <div className="flex gap-2 w-full sm:w-auto">
+                <Button type="button" variant="outline" size="sm" onClick={copyDossier} className="flex-1 sm:flex-none gap-1.5">
                   {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
                   <span>{copied ? "Copied" : "Copy Dossier"}</span>
                 </Button>
-                <Button type="button" size="sm" onClick={downloadDossier} className="gap-1.5">
+                <Button type="button" size="sm" onClick={downloadDossier} className="flex-1 sm:flex-none gap-1.5">
                   <Download className="h-3.5 w-3.5" />
                   <span>Download .txt</span>
                 </Button>
               </div>
             </div>
 
-            <pre className="p-4 rounded-xl bg-[#0a0616]/90 border border-purple-500/25 text-xs text-purple-100 whitespace-pre-wrap overflow-x-auto">
+            <pre className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/90 border border-purple-500/25 text-[11.5px] sm:text-xs text-purple-100 whitespace-pre-wrap [overflow-wrap:anywhere] overflow-x-auto">
               {result.dossierSummary}
             </pre>
 

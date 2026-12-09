@@ -50,19 +50,19 @@ export default function MyApplicationsPage() {
   const totalCount = studentApps.length + personalApps.length;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-4 sm:space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div>
-          <Badge variant="brand" className="mb-2">MY LOAN ACTIVITY</Badge>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <Badge variant="brand" className="mb-1.5 sm:mb-2">MY LOAN ACTIVITY</Badge>
+          <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
             Saved Loan <span className="bb-purple-text">Enquiries</span>
           </h1>
         </div>
-        <div className="flex gap-2">
-          <Button asChild variant="outline" className="rounded-xl">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+          <Button asChild variant="outline" className="flex-1 sm:flex-none rounded-xl">
             <Link href="/account">Back to My Account</Link>
           </Button>
-          <Button asChild className="rounded-xl">
+          <Button asChild className="flex-1 sm:flex-none rounded-xl">
             <Link href="/borrow-loans" className="gap-1.5">
               <span>Explore Loans</span>
               <ArrowRight className="h-4 w-4" />
@@ -72,24 +72,24 @@ export default function MyApplicationsPage() {
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
-          <AlertCircle className="h-4 w-4" />
+        <div className="p-3.5 sm:p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2">
+          <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {totalCount === 0 ? (
-        <Card className="p-10 text-center space-y-3">
-          <p className="text-base font-semibold text-white">No loan activity yet.</p>
+        <Card className="p-6 sm:p-10 text-center space-y-2.5 sm:space-y-3">
+          <p className="text-sm sm:text-base font-semibold text-white">No loan activity yet.</p>
           <p className="text-xs text-purple-200/75">
             Run an indicative Student or Personal Loan check to see saved enquiries here.
           </p>
         </Card>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="p-6 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <GraduationCap className="h-5 w-5 text-purple-300" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+          <Card className="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
+            <h2 className="text-[16px] sm:text-lg font-bold text-white flex items-center gap-2">
+              <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
               <span>Student Loan Enquiries ({studentApps.length})</span>
             </h2>
             {studentApps.length === 0 ? (
@@ -98,14 +98,14 @@ export default function MyApplicationsPage() {
               studentApps.map((app) => (
                 <div
                   key={app.applicationId}
-                  className="p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between text-xs"
+                  className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-2 text-xs"
                 >
-                  <div>
-                    <p className="font-bold text-white">{app.courseName}</p>
-                    <p className="text-purple-200/75">{app.college}</p>
+                  <div className="min-w-0">
+                    <p className="font-bold text-white truncate">{app.courseName}</p>
+                    <p className="text-purple-200/75 truncate">{app.college}</p>
                     <p className="text-purple-300/70">{app.applicationId}</p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <p className="font-bold text-white">
                       ₹{Number(app.requestedAmount || 0).toLocaleString("en-IN")}
                     </p>
@@ -118,9 +118,9 @@ export default function MyApplicationsPage() {
             )}
           </Card>
 
-          <Card className="p-6 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Wallet className="h-5 w-5 text-purple-300" />
+          <Card className="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
+            <h2 className="text-[16px] sm:text-lg font-bold text-white flex items-center gap-2">
+              <Wallet className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
               <span>Personal Loan Enquiries ({personalApps.length})</span>
             </h2>
             {personalApps.length === 0 ? (
@@ -129,18 +129,18 @@ export default function MyApplicationsPage() {
               personalApps.map((app) => (
                 <div
                   key={app.applicationId}
-                  className="p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between text-xs"
+                  className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-2 text-xs"
                 >
-                  <div>
-                    <p className="font-bold text-white">
+                  <div className="min-w-0">
+                    <p className="font-bold text-white truncate">
                       {app.purpose?.replace(/_/g, " ") || "Personal Loan"}
                     </p>
-                    <p className="text-purple-200/75">
+                    <p className="text-purple-200/75 truncate">
                       {app.actualLender || app.partnerName} • {app.tenureMonths} months
                     </p>
                     <p className="text-purple-300/70">{app.applicationId}</p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-right shrink-0">
                     <p className="font-bold text-white">
                       ₹{Number(app.requestedAmount || 0).toLocaleString("en-IN")}
                     </p>

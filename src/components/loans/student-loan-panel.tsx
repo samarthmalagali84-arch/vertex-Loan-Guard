@@ -78,24 +78,24 @@ export function StudentLoanPanel() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8">
       {/* Intake Form */}
-      <div className="lg:col-span-5 space-y-5">
-        <Card className="p-6">
-          <CardHeader className="p-0 pb-4 border-b border-purple-500/20">
-            <CardTitle className="text-lg font-bold flex items-center gap-2 text-white">
-              <GraduationCap className="h-5 w-5 text-purple-300" />
+      <div className="lg:col-span-5 space-y-3.5 sm:space-y-5 min-w-0">
+        <Card className="p-3.5 sm:p-6">
+          <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-purple-500/20">
+            <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-white">
+              <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
               <span>Student Loan Eligibility Check</span>
             </CardTitle>
-            <p className="text-xs text-purple-200/75 mt-1">
+            <p className="text-[11.5px] sm:text-xs text-purple-200/75 mt-1 leading-snug sm:leading-relaxed">
               Explore verified education loan options based on indicative criteria. Your details are kept private and never shared externally without consent.
             </p>
           </CardHeader>
 
-          <CardContent className="p-0 pt-5">
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="sm:col-span-2 space-y-1">
+          <CardContent className="p-0 pt-3.5 sm:pt-5">
+            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-xs">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="col-span-2 space-y-1">
                   <label className="font-semibold text-purple-200">Full Name *</label>
                   <Input
                     required
@@ -106,7 +106,7 @@ export function StudentLoanPanel() {
                     placeholder="e.g. Rahul Sharma"
                   />
                 </div>
-                <div className="space-y-1">
+                <div className="col-span-1 space-y-1">
                   <label className="font-semibold text-purple-200">Age</label>
                   <Input
                     type="number"
@@ -130,7 +130,7 @@ export function StudentLoanPanel() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
                   <label className="font-semibold text-purple-200">Course *</label>
                   <Input
@@ -164,7 +164,7 @@ export function StudentLoanPanel() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
                   <label className="font-semibold text-purple-200">Study Purpose</label>
                   <select
@@ -347,9 +347,9 @@ export function StudentLoanPanel() {
             )}
           </div>
         ) : (
-          <div className="h-full min-h-[380px] bb-glass rounded-2xl p-8 flex flex-col items-center justify-center text-center space-y-3 border-dashed">
-            <GraduationCap className="h-12 w-12 text-purple-300/70" />
-            <h3 className="text-lg font-bold text-white">Student Eligibility Preview</h3>
+          <div className="h-full min-h-[190px] sm:min-h-[380px] bb-glass rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center space-y-2.5 sm:space-y-3 border-dashed">
+            <GraduationCap className="h-9 w-9 sm:h-12 sm:w-12 text-purple-300/70" />
+            <h3 className="text-[15px] sm:text-lg font-bold text-white">Student Eligibility Preview</h3>
             <p className="text-xs text-purple-200/75 max-w-md leading-relaxed">
               Fill out the student loan form to review indicative suitability and official regulated education loan portals.
             </p>

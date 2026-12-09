@@ -14,25 +14,25 @@ export default function BlogIndexPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      <div className="text-center space-y-3">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-5 sm:space-y-10">
+      <div className="text-center space-y-2 sm:space-y-3">
         <Badge variant="brand">
-          <BookOpen className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+          <BookOpen className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
           BORROWBEACON SAFETY GUIDES
         </Badge>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white">
+        <h1 className="text-[24px] sm:text-5xl font-extrabold text-white leading-tight">
           Digital Lending <span className="bb-purple-text">Briefings</span>
         </h1>
-        <p className="text-sm sm:text-base text-purple-100/75 max-w-xl mx-auto">
+        <p className="text-[13px] sm:text-base text-purple-100/75 max-w-xl mx-auto leading-relaxed">
           Guides on digital lending rules, predatory loan-app warning signs, and safe borrowing habits.
         </p>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-3 sm:space-y-5">
         {posts.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="block group">
-            <Card className="bb-glass-hover p-6 sm:p-8 space-y-3">
-              <div className="flex flex-wrap items-center gap-3 text-xs text-purple-200/75">
+            <Card className="bb-glass-hover p-4 sm:p-8 space-y-2.5 sm:space-y-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11.5px] sm:text-xs text-purple-200/75">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5 text-purple-300" />
                   {post.publishedAt}
@@ -44,15 +44,15 @@ export default function BlogIndexPage() {
                 </span>
               </div>
 
-              <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-purple-300 transition-colors">
+              <CardTitle className="text-[16px] sm:text-2xl text-white group-hover:text-purple-300 transition-colors leading-snug">
                 {post.title}
               </CardTitle>
 
-              <CardDescription className="text-sm sm:text-base text-purple-100/75">
+              <CardDescription className="text-[13px] sm:text-base text-purple-100/75 leading-relaxed">
                 {post.summary}
               </CardDescription>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-purple-500/20">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pt-2.5 sm:pt-3 border-t border-purple-500/20">
                 <div className="flex flex-wrap gap-1.5">
                   {(post.tags || []).map((tag) => (
                     <span

@@ -253,25 +253,25 @@ export default function AccountPage() {
 
   if (!user) {
     return (
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
-        <div className="bb-glass rounded-3xl p-8 sm:p-10 text-center space-y-5 border border-purple-400/35">
-          <div className="h-14 w-14 rounded-2xl bg-purple-600/20 border border-purple-400/40 flex items-center justify-center text-amber-300 mx-auto">
-            <User className="h-7 w-7" />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-14 space-y-4 sm:space-y-8">
+        <div className="bb-glass rounded-2xl sm:rounded-3xl p-4 sm:p-10 text-center space-y-3 sm:space-y-5 border border-purple-400/35">
+          <div className="h-10 w-10 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-purple-600/20 border border-purple-400/40 flex items-center justify-center text-amber-300 mx-auto">
+            <User className="h-5 w-5 sm:h-7 sm:w-7" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
             Sign in to <span className="bb-purple-text">My Account</span>
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-lg mx-auto leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-purple-100/75 max-w-lg mx-auto leading-relaxed">
             Access your private profile, saved loan enquiries, scan history, and referral tools. Unauthenticated sessions never show another user&apos;s records.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Button asChild size="lg" className="rounded-xl">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+            <Button asChild size="lg" className="w-full sm:w-auto min-h-[44px] rounded-xl">
               <Link href="/login" className="gap-2">
                 <LogIn className="h-4 w-4" />
                 <span>Log In</span>
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-xl">
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto min-h-[44px] rounded-xl">
               <Link href="/signup" className="gap-2">
                 <UserPlus className="h-4 w-4" />
                 <span>Create Account</span>
@@ -332,17 +332,17 @@ export default function AccountPage() {
   const initials = `${(user.firstName || "B")[0]}${(user.lastName || "B")[0]}`.toUpperCase();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-5 sm:space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <Badge variant="brand" className="mb-2">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
+        <div className="min-w-0">
+          <Badge variant="brand" className="mb-1.5 sm:mb-2 text-[11px] sm:text-xs">
             AUTHENTICATED BORROWBEACON ACCOUNT
           </Badge>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
             My <span className="bb-purple-text">Account</span>
           </h1>
-          <p className="text-sm text-purple-100/75 mt-1">
+          <p className="text-[12.5px] sm:text-sm text-purple-100/75 mt-1">
             Manage your profile, saved loan activity, scan history, and referral links.
           </p>
         </div>
@@ -352,7 +352,7 @@ export default function AccountPage() {
           variant="destructive"
           onClick={handleLogout}
           disabled={loggingOut}
-          className="rounded-xl gap-2"
+          className="w-full md:w-auto min-h-[44px] md:min-h-0 rounded-xl gap-2"
         >
           <LogOut className="h-4 w-4" />
           <span>{loggingOut ? "Logging out..." : "Logout"}</span>
@@ -384,29 +384,29 @@ export default function AccountPage() {
       )}
 
       {/* PROFILE SECTION */}
-      <Card className="p-6 sm:p-7 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-purple-500/20">
-          <div className="flex items-center gap-4">
-            <div className="h-16 w-16 rounded-2xl bg-gradient-to-br from-purple-600/45 to-amber-500/35 border border-amber-300/45 flex items-center justify-center text-xl font-extrabold text-white shadow-[0_0_24px_-6px_rgba(245,158,11,0.45)]">
+      <Card className="p-3.5 sm:p-7 space-y-4 sm:space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 pb-3.5 sm:pb-5 border-b border-purple-500/20">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+            <div className="h-11 w-11 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-600/45 to-amber-500/35 border border-amber-300/45 flex items-center justify-center text-sm sm:text-xl font-extrabold text-white shadow-[0_0_24px_-6px_rgba(245,158,11,0.45)] shrink-0">
               {initials}
             </div>
-            <div>
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-purple-300">
+            <div className="min-w-0 flex-1">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-purple-300 block">
                 Profile Information
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-white">{user.fullName}</h2>
-              <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200/80 mt-1">
-                <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-purple-300" />
-                  <span>{user.email}</span>
+              <h2 className="text-[17px] sm:text-2xl font-bold text-white break-words">{user.fullName}</h2>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-4 text-xs text-purple-200/80 mt-1.5">
+                <span className="inline-flex items-center gap-1.5 min-w-0">
+                  <Mail className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+                  <span className="break-all">{user.email}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-purple-300" />
+                  <Phone className="h-3.5 w-3.5 text-purple-300 shrink-0" />
                   <span>{user.mobileNumber || "Mobile not added"}</span>
                 </span>
                 {user.occupation && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Briefcase className="h-3.5 w-3.5 text-purple-300" />
+                    <Briefcase className="h-3.5 w-3.5 text-purple-300 shrink-0" />
                     <span>{user.occupation}</span>
                   </span>
                 )}
@@ -414,7 +414,7 @@ export default function AccountPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
             <Button
               type="button"
               variant="outline"
@@ -423,7 +423,7 @@ export default function AccountPage() {
                 setEditingProfile((p) => !p);
                 setChangingPassword(false);
               }}
-              className="rounded-xl gap-1.5"
+              className="rounded-xl gap-1.5 min-h-[40px] sm:min-h-0 text-xs"
             >
               <Edit3 className="h-3.5 w-3.5" />
               <span>Edit Profile</span>
@@ -437,7 +437,7 @@ export default function AccountPage() {
                 setChangingPassword((p) => !p);
                 setEditingProfile(false);
               }}
-              className="rounded-xl gap-1.5"
+              className="rounded-xl gap-1.5 min-h-[40px] sm:min-h-0 text-xs"
             >
               <KeyRound className="h-3.5 w-3.5" />
               <span>Change Password</span>
@@ -553,9 +553,9 @@ export default function AccountPage() {
       </Card>
 
       {/* MY LOAN ACTIVITY */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+      <div className="space-y-3 sm:space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <h2 className="text-[19px] sm:text-2xl font-extrabold text-white">
             My Loan Activity
           </h2>
           {summary?.stats?.totalActivities > 0 && (
@@ -573,15 +573,15 @@ export default function AccountPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-6">
           {/* Loan Enquiries & Applications */}
-          <Card className="p-6">
-            <CardHeader className="p-0 pb-3 border-b border-purple-500/20 flex-row items-center justify-between">
-              <CardTitle className="text-base font-bold flex items-center gap-2 text-white">
-                <Wallet className="h-4 w-4 text-purple-300" />
+          <Card className="p-3.5 sm:p-6">
+            <CardHeader className="p-0 pb-3 border-b border-purple-500/20 flex-row items-center justify-between gap-2">
+              <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2 text-white">
+                <Wallet className="h-4 w-4 text-purple-300 shrink-0" />
                 <span>Loan Enquiries &amp; Saved Applications</span>
               </CardTitle>
-              <Link href="/borrow-loans" className="text-xs text-purple-300 hover:underline">
+              <Link href="/borrow-loans" className="text-xs text-purple-300 hover:underline shrink-0">
                 Explore Loans →
               </Link>
             </CardHeader>
@@ -592,22 +592,22 @@ export default function AccountPage() {
                   {combinedLoanEnquiries.map((app) => (
                     <div
                       key={app.id}
-                      className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-3 text-xs"
+                      className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
                     >
-                      <div>
-                        <span className="font-bold text-white block">
+                      <div className="min-w-0">
+                        <span className="font-bold text-white block break-words">
                           {app.type}: {app.title}
                         </span>
-                        <span className="text-purple-200/75 block mt-0.5">{app.subtitle}</span>
-                        <span className="text-[11px] text-purple-300/70">
+                        <span className="text-purple-200/75 block mt-0.5 break-words">{app.subtitle}</span>
+                        <span className="text-[11px] text-purple-300/70 break-all">
                           Ref: {app.id} • {new Date(app.date).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="text-right shrink-0">
+                      <div className="flex sm:block items-center justify-between sm:text-right shrink-0 gap-2 pt-1 sm:pt-0 border-t border-purple-500/10 sm:border-0">
                         <span className="font-bold text-white block">
                           ₹{Number(app.amount || 0).toLocaleString("en-IN")}
                         </span>
-                        <Badge variant="brand" className="text-[10px] mt-1">
+                        <Badge variant="brand" className="text-[10px] sm:mt-1">
                           {app.status}
                         </Badge>
                       </div>
@@ -615,7 +615,7 @@ export default function AccountPage() {
                   ))}
                 </div>
               ) : (
-                <div className="py-10 text-center text-sm text-purple-200/75">
+                <div className="py-6 sm:py-10 text-center text-[13px] sm:text-sm text-purple-200/75">
                   No loan activity yet.
                 </div>
               )}
@@ -623,13 +623,13 @@ export default function AccountPage() {
           </Card>
 
           {/* Previous App Scans & ScannerX+ History */}
-          <Card className="p-6">
-            <CardHeader className="p-0 pb-3 border-b border-purple-500/20 flex-row items-center justify-between">
-              <CardTitle className="text-base font-bold flex items-center gap-2 text-white">
-                <History className="h-4 w-4 text-purple-300" />
+          <Card className="p-3.5 sm:p-6">
+            <CardHeader className="p-0 pb-3 border-b border-purple-500/20 flex-row items-center justify-between gap-2">
+              <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2 text-white">
+                <History className="h-4 w-4 text-purple-300 shrink-0" />
                 <span>Previous App Scans &amp; Security Checks</span>
               </CardTitle>
-              <Link href="/scan" className="text-xs text-purple-300 hover:underline">
+              <Link href="/scan" className="text-xs text-purple-300 hover:underline shrink-0">
                 Scan App →
               </Link>
             </CardHeader>

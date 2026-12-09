@@ -28,9 +28,9 @@ const buttonVariants = cva(
           "border border-purple-400/45 bg-purple-950/55 text-purple-100 shadow-[0_0_20px_-6px_rgba(168,85,247,0.45)] hover:border-purple-300/70 hover:bg-purple-900/60",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-lg px-3 text-xs",
-        lg: "h-12 rounded-xl px-7 text-base",
+        default: "h-11 sm:h-10 px-4 py-2 text-[13px] sm:text-sm",
+        sm: "h-9 sm:h-8 rounded-lg px-3 text-xs",
+        lg: "h-11 sm:h-12 rounded-xl px-5 sm:px-7 text-sm sm:text-base",
         icon: "h-10 w-10",
       },
     },

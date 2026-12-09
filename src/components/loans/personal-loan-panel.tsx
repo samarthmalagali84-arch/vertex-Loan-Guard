@@ -74,24 +74,24 @@ export function PersonalLoanPanel() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8">
       {/* Intake Form */}
-      <div className="lg:col-span-5 space-y-5">
-        <Card className="p-6">
-          <CardHeader className="p-0 pb-4 border-b border-purple-500/20">
-            <CardTitle className="text-lg font-bold flex items-center gap-2 text-white">
-              <Wallet className="h-5 w-5 text-purple-300" />
+      <div className="lg:col-span-5 space-y-3.5 sm:space-y-5 min-w-0">
+        <Card className="p-3.5 sm:p-6">
+          <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-purple-500/20">
+            <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-white">
+              <Wallet className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
               <span>Personal Loan Affordability &amp; Check</span>
             </CardTitle>
-            <p className="text-xs text-purple-200/75 mt-1">
+            <p className="text-[11.5px] sm:text-xs text-purple-200/75 mt-1 leading-snug sm:leading-relaxed">
               Review indicative EMI affordability and regulated lenders. Your personal details stay private and are never sent without consent.
             </p>
           </CardHeader>
 
-          <CardContent className="p-0 pt-5">
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="sm:col-span-2 space-y-1">
+          <CardContent className="p-0 pt-3.5 sm:pt-5">
+            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-xs">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="col-span-2 space-y-1">
                   <label className="font-semibold text-purple-200">Full Name *</label>
                   <Input
                     required
@@ -102,7 +102,7 @@ export function PersonalLoanPanel() {
                     placeholder="e.g. Priya Nair"
                   />
                 </div>
-                <div className="space-y-1">
+                <div className="col-span-1 space-y-1">
                   <label className="font-semibold text-purple-200">Age</label>
                   <Input
                     type="number"
@@ -114,7 +114,7 @@ export function PersonalLoanPanel() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
                   <label className="font-semibold text-purple-200">Employment Status</label>
                   <select
@@ -144,7 +144,7 @@ export function PersonalLoanPanel() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
                   <label className="font-semibold text-purple-200">Loan Requirement</label>
                   <select
@@ -174,7 +174,7 @@ export function PersonalLoanPanel() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
                   <label className="font-semibold text-purple-200">Preferred Tenure</label>
                   <select
@@ -370,9 +370,9 @@ export function PersonalLoanPanel() {
             )}
           </div>
         ) : (
-          <div className="h-full min-h-[380px] bb-glass rounded-2xl p-8 flex flex-col items-center justify-center text-center space-y-3 border-dashed">
-            <Calculator className="h-12 w-12 text-purple-300/70" />
-            <h3 className="text-lg font-bold text-white">Personal Loan Affordability Preview</h3>
+          <div className="h-full min-h-[190px] sm:min-h-[380px] bb-glass rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center space-y-2.5 sm:space-y-3 border-dashed">
+            <Calculator className="h-9 w-9 sm:h-12 sm:w-12 text-purple-300/70" />
+            <h3 className="text-[15px] sm:text-lg font-bold text-white">Personal Loan Affordability Preview</h3>
             <p className="text-xs text-purple-200/75 max-w-md leading-relaxed">
               Submit the form to review indicative EMI ratios and listed regulated lenders before deciding whether to apply.
             </p>

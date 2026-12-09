@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     description: siteConfig.description.short,
   },
   icons: {
-    icon: "/icon.svg",
+    icon: "/images/borrowbeacon-logo.png",
   },
 };
 

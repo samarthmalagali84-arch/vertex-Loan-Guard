@@ -8,16 +8,16 @@ import { FileCode2, Radar, ArrowRight } from "lucide-react";
 
 export default function ApkScannerPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-      <div className="text-center space-y-3">
-        <Badge variant="brand" className="px-3.5 py-1 text-xs">
-          <FileCode2 className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-4 sm:space-y-8">
+      <div className="text-center space-y-2 sm:space-y-3">
+        <Badge variant="brand" className="px-2.5 sm:px-3.5 py-0.5 sm:py-1 text-[11px] sm:text-xs">
+          <FileCode2 className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
           SCANNERX+ APK INSPECTION
         </Badge>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+        <h1 className="text-[24px] sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
           APK <span className="bb-purple-text">Security Scanner</span>
         </h1>
-        <p className="text-sm sm:text-base text-purple-100/75 max-w-2xl mx-auto">
+        <p className="text-[13px] sm:text-base text-purple-100/75 max-w-2xl mx-auto leading-relaxed">
           Upload an Android APK file or check declared permissions before installing any third-party lending app.
         </p>
         <div className="pt-1">

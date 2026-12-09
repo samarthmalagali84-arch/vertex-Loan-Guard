@@ -102,30 +102,30 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 space-y-8">
-      <div className="text-center space-y-2">
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-12 space-y-4 sm:space-y-8">
+      <div className="text-center space-y-1.5 sm:space-y-2">
         <Badge variant="brand">
-          <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+          <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
           CREATE BORROWBEACON ACCOUNT
         </Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+        <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
           Register for <span className="bb-purple-text">BorrowBeacon</span>
         </h1>
-        <p className="text-sm text-purple-100/75">
+        <p className="text-[12.5px] sm:text-sm text-purple-100/75">
           Save your loan app safety scans, loan enquiries, and fraud dossiers privately.
         </p>
       </div>
 
-      <Card className="p-6 sm:p-7">
-        <CardHeader className="p-0 pb-4 border-b border-purple-500/20">
-          <CardTitle className="text-lg font-bold flex items-center gap-2 text-white">
-            <UserPlus className="h-5 w-5 text-purple-300" />
+      <Card className="p-4 sm:p-7">
+        <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-purple-500/20">
+          <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-white">
+            <UserPlus className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
             <span>Account Details</span>
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="p-0 pt-5">
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <CardContent className="p-0 pt-3.5 sm:pt-5">
+          <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-xs">
             {error && (
               <div
                 role="alert"
@@ -143,22 +143,22 @@ export default function SignupPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
               <div className="space-y-1">
                 <label className="font-semibold text-purple-200">First Name *</label>
                 <Input name="firstName" required value={formData.firstName} onChange={handleChange} placeholder="Rahul" />
               </div>
-              <div className="space-y-1">
+              <div className="col-span-2 sm:col-span-1 order-3 sm:order-2 space-y-1">
                 <label className="font-semibold text-purple-200">Middle Name</label>
                 <Input name="middleName" value={formData.middleName} onChange={handleChange} placeholder="Optional" />
               </div>
-              <div className="space-y-1">
+              <div className="order-2 sm:order-3 space-y-1">
                 <label className="font-semibold text-purple-200">Last Name *</label>
                 <Input name="lastName" required value={formData.lastName} onChange={handleChange} placeholder="Sharma" />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               <div className="space-y-1">
                 <label className="font-semibold text-purple-200">Email Address *</label>
                 <Input type="email" name="email" required value={formData.email} onChange={handleChange} placeholder="name@example.com" />
@@ -169,18 +169,18 @@ export default function SignupPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="space-y-1">
+            <div className="grid grid-cols-3 sm:grid-cols-2 gap-2.5 sm:gap-3">
+              <div className="col-span-1 space-y-1">
                 <label className="font-semibold text-purple-200">Age</label>
                 <Input type="number" name="age" min={13} max={120} value={formData.age} onChange={handleChange} placeholder="25" />
               </div>
-              <div className="space-y-1">
+              <div className="col-span-2 sm:col-span-1 space-y-1">
                 <label className="font-semibold text-purple-200">Occupation</label>
                 <Input name="occupation" value={formData.occupation} onChange={handleChange} placeholder="Student / Salaried / Business" />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
               <div className="space-y-1">
                 <label className="font-semibold text-purple-200">Password (min 8 chars) *</label>
                 <Input type="password" name="password" required value={formData.password} onChange={handleChange} />

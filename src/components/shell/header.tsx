@@ -104,10 +104,10 @@ export function Header() {
           : "border-purple-500/20"
       )}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-3">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 h-14 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Transparent Gold BorrowBeacon Logo */}
-        <Link href="/" className="shrink-0 focus:outline-none">
-          <Logo showText size={38} />
+        <Link href="/" className="shrink-0 focus:outline-none min-w-0">
+          <Logo showText size={38} responsiveHeader />
         </Link>
 
         {/* Center Navigation */}
@@ -182,17 +182,18 @@ export function Header() {
         </nav>
 
         {/* Right: My Account + Mobile Menu Toggle */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link
             href="/account"
+            aria-label={authUser?.firstName ? `${authUser.firstName} Account` : "My Account"}
             className={cn(
-              "inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all duration-200 border",
+              "inline-flex items-center gap-2 px-2 sm:px-3.5 py-1.5 sm:py-2 min-h-[40px] sm:min-h-[38px] rounded-full text-xs font-semibold transition-all duration-200 border",
               pathname.startsWith("/account") || pathname.startsWith("/login") || pathname.startsWith("/signup")
                 ? "bb-purple-cta text-white border-purple-300/60"
                 : "bg-[#140d28]/80 border-purple-500/35 text-purple-100 hover:border-purple-400/65 hover:text-white shadow-[0_0_18px_-8px_rgba(168,85,247,0.5)]"
             )}
           >
-            <span className="h-6 w-6 rounded-full bg-purple-500/25 border border-purple-400/40 flex items-center justify-center text-amber-300">
+            <span className="h-6 w-6 rounded-full bg-purple-500/25 border border-purple-400/40 flex items-center justify-center text-amber-300 shrink-0">
               <User className="h-3.5 w-3.5" />
             </span>
             <span className="hidden sm:inline">
@@ -203,7 +204,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-purple-500/35 bg-[#120b24]/80 text-purple-100 hover:text-white hover:border-purple-400/60 transition-colors"
+            className="lg:hidden inline-flex items-center justify-center p-2 sm:p-2.5 min-w-[40px] min-h-[40px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl border border-purple-500/35 bg-[#120b24]/80 text-purple-100 hover:text-white hover:border-purple-400/60 transition-colors"
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -212,61 +213,69 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Smooth Scrollable Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-purple-500/25 bg-[#090514]/95 backdrop-blur-2xl px-4 py-4 space-y-4">
-          <div className="grid grid-cols-2 gap-2">
-            {CENTER_LINKS.map((item) => {
-              const active = isPathMatch(item.matchPaths);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "px-3.5 py-3 rounded-xl text-xs font-semibold transition-all border text-center",
-                    active
-                      ? "bb-purple-cta text-white border-purple-300/60"
-                      : "bg-[#140d29]/70 border-purple-500/20 text-purple-100/85 hover:text-white hover:border-purple-400/45"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <Link
-              href="/account"
-              className={cn(
-                "px-3.5 py-3 rounded-xl text-xs font-semibold transition-all border text-center",
-                pathname.startsWith("/account")
-                  ? "bb-purple-cta text-white border-purple-300/60"
-                  : "bg-[#140d29]/70 border-purple-500/20 text-amber-200 hover:border-amber-400/45"
-              )}
-            >
-              My Account
-            </Link>
-          </div>
-
-          <div className="pt-2 border-t border-purple-500/20 space-y-1.5">
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-purple-300/70 px-1">
-              More Tools &amp; Resources
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              {MORE_LINKS.map((item) => {
-                const Icon = item.icon;
+        <>
+          <div
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-x-0 top-14 bottom-0 bg-black/75 backdrop-blur-sm z-40 lg:hidden"
+            aria-hidden="true"
+          />
+          <div className="fixed inset-x-0 top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto z-50 lg:hidden border-t border-purple-500/30 bg-[#090514] px-4 py-3.5 space-y-3 shadow-[0_24px_50px_-10px_rgba(0,0,0,0.98)]">
+            <div className="grid grid-cols-2 gap-2">
+              {CENTER_LINKS.map((item) => {
+                const active = isPathMatch(item.matchPaths);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-[#110a22]/60 border border-purple-500/15 text-xs text-purple-100/85 hover:text-white hover:border-purple-400/40"
+                    className={cn(
+                      "px-2.5 py-2.5 min-h-[42px] flex items-center justify-center rounded-xl text-[13px] font-semibold transition-all border text-center",
+                      active
+                        ? "bb-purple-cta text-white border-purple-300/60"
+                        : "bg-[#140d29]/80 border-purple-500/25 text-purple-100/90 hover:text-white hover:border-purple-400/45"
+                    )}
                   >
-                    <Icon className="h-3.5 w-3.5 text-purple-300 shrink-0" />
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 );
               })}
+              <Link
+                href="/account"
+                className={cn(
+                  "px-2.5 py-2.5 min-h-[42px] flex items-center justify-center gap-1.5 rounded-xl text-[13px] font-semibold transition-all border text-center",
+                  pathname.startsWith("/account")
+                    ? "bb-purple-cta text-white border-purple-300/60"
+                    : "bg-[#140d29]/80 border-amber-400/30 text-amber-200 hover:border-amber-400/60"
+                )}
+              >
+                <User className="h-3.5 w-3.5 shrink-0" />
+                <span>{authUser?.firstName ? `${authUser.firstName} (Account)` : "My Account"}</span>
+              </Link>
+            </div>
+
+            <div className="pt-2.5 border-t border-purple-500/20 space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-purple-300/75 px-0.5">
+                More Tools &amp; Resources
+              </p>
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-1.5">
+                {MORE_LINKS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-xl bg-[#110a22]/70 border border-purple-500/20 text-[13px] font-medium text-purple-100/90 hover:text-white hover:border-purple-400/45"
+                    >
+                      <Icon className="h-4 w-4 text-purple-300 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

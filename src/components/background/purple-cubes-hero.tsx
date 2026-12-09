@@ -39,6 +39,7 @@ export function PurpleCubesHero() {
 
         const width = container.clientWidth || window.innerWidth;
         const height = container.clientHeight || 680;
+        const isMobile = width < 768;
         const renderer = new THREE.WebGLRenderer({
           canvas,
           alpha: true,
@@ -49,8 +50,8 @@ export function PurpleCubesHero() {
         renderer.setSize(width, height, false);
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 100);
-        camera.position.set(0, 0, 14);
+        const camera = new THREE.PerspectiveCamera(isMobile ? 54 : 48, width / height, 0.1, 100);
+        camera.position.set(0, 0, isMobile ? 16 : 14);
 
         const ambient = new THREE.AmbientLight(0x8b5cf6, 1.4);
         scene.add(ambient);
@@ -80,43 +81,56 @@ export function PurpleCubesHero() {
           baseY: number;
           phase: number;
           speed: number;
+          specX: number;
         }> = [];
 
         const boxBodyMat = new THREE.MeshStandardMaterial({
           color: 0x160a2e,
           emissive: 0x3b0764,
-          emissiveIntensity: 0.75,
+          emissiveIntensity: isMobile ? 0.55 : 0.75,
           roughness: 0.28,
           metalness: 0.65,
           transparent: true,
-          opacity: 0.72,
+          opacity: isMobile ? 0.42 : 0.72,
         });
 
         const edgeMat = new THREE.LineBasicMaterial({
           color: 0xc084fc,
           transparent: true,
-          opacity: 0.78,
+          opacity: isMobile ? 0.45 : 0.78,
         });
 
         specs.forEach((spec, idx) => {
+          const scaleFactor = isMobile ? 0.58 : 1;
+          const xFactor = isMobile ? 0.42 : 1;
           const group = new THREE.Group();
-          const geom = new THREE.BoxGeometry(spec.s, spec.s, spec.s);
+          const geom = new THREE.BoxGeometry(spec.s * scaleFactor, spec.s * scaleFactor, spec.s * scaleFactor);
           const mesh = new THREE.Mesh(geom, boxBodyMat);
           const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geom), edgeMat);
           group.add(mesh);
           group.add(edges);
-          group.position.set(spec.x, spec.y, spec.z);
+          group.position.set(spec.x * xFactor, spec.y, spec.z);
           group.rotation.set(idx * 0.5, idx * 0.8, idx * 0.3);
           scene.add(group);
-          cubes.push({ group, baseY: spec.y, phase: idx * 0.9, speed: spec.speed });
+          cubes.push({ group, baseY: spec.y, phase: idx * 0.9, speed: spec.speed, specX: spec.x });
         });
 
         const onResize = () => {
           if (!container || disposed) return;
           const w = container.clientWidth || window.innerWidth;
           const h = container.clientHeight || 680;
+          const mob = w < 768;
+          camera.fov = mob ? 54 : 48;
+          camera.position.z = mob ? 16 : 14;
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
+          boxBodyMat.opacity = mob ? 0.42 : 0.72;
+          edgeMat.opacity = mob ? 0.45 : 0.78;
+          cubes.forEach((c) => {
+            c.group.position.x = c.specX * (mob ? 0.42 : 1);
+            const s = mob ? 0.58 : 1;
+            c.group.scale.set(s, s, s);
+          });
           renderer.setSize(w, h, false);
         };
         window.addEventListener("resize", onResize);
@@ -172,14 +186,16 @@ export function PurpleCubesHero() {
           const t = now * 0.001;
 
           cubes.forEach((c) => {
+            const mob = w < 768;
             const cx = c.x * w;
-            const cy = c.y * h + Math.sin(t + c.floatPhase) * 10;
-            const s = c.size;
+            const cy = c.y * h + Math.sin(t + c.floatPhase) * (mob ? 6 : 10);
+            const s = mob ? c.size * 0.54 : c.size;
+            const a = mob ? c.alpha * 0.62 : c.alpha;
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(Math.sin(t * 0.4 + c.floatPhase) * 0.25);
-            ctx.fillStyle = `rgba(38, 16, 74, ${c.alpha * 0.65})`;
-            ctx.strokeStyle = `rgba(192, 132, 252, ${c.alpha})`;
+            ctx.fillStyle = `rgba(38, 16, 74, ${a * 0.65})`;
+            ctx.strokeStyle = `rgba(192, 132, 252, ${a})`;
             ctx.lineWidth = 1.5;
             ctx.beginPath();
             ctx.rect(-s / 2, -s / 2, s, s);
@@ -210,14 +226,15 @@ export function PurpleCubesHero() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#05030a]"
+      data-testid="global-purple-bg"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#05030a]"
     >
-      {/* Ambient Neon Purple Radial Auras */}
+      {/* Stationary Neon Purple Radial Auras */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 35%, rgba(147, 51, 234, 0.34) 0%, rgba(88, 28, 135, 0.18) 38%, rgba(5, 3, 10, 0.96) 76%)",
+            "radial-gradient(ellipse 80% 55% at 50% 25%, rgba(147, 51, 234, 0.30) 0%, rgba(88, 28, 135, 0.16) 42%, rgba(5, 3, 10, 0.96) 80%), radial-gradient(ellipse 55% 45% at 85% 75%, rgba(126, 34, 206, 0.14) 0%, transparent 70%), radial-gradient(ellipse 55% 45% at 15% 75%, rgba(109, 40, 217, 0.12) 0%, transparent 70%)",
         }}
       />
       <div
@@ -229,12 +246,6 @@ export function PurpleCubesHero() {
         }}
       />
       <div ref={containerRef} className="absolute inset-0 w-full h-full opacity-90" />
-      <div
-        className="absolute inset-x-0 bottom-0 h-32"
-        style={{
-          background: "linear-gradient(to top, #05030a 0%, transparent 100%)",
-        }}
-      />
     </div>
   );
 }

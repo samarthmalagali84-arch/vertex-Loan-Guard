@@ -121,11 +121,11 @@ export function LenderCard({
   };
 
   return (
-    <div className="p-6 sm:p-7 rounded-2xl bb-glass space-y-6">
+    <div className="p-3.5 sm:p-7 rounded-2xl bb-glass space-y-4 sm:space-y-6">
       {/* Header: App Icon + Name + Verification Status */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-purple-500/20">
-        <div className="flex items-center gap-4">
-          <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-[#0a0616] border border-purple-400/35 flex items-center justify-center p-1.5 shrink-0 shadow-[0_0_20px_-6px_rgba(168,85,247,0.5)]">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pb-3.5 sm:pb-5 border-b border-purple-500/20">
+        <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <div className="relative w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl overflow-hidden bg-[#0a0616] border border-purple-400/35 flex items-center justify-center p-1 sm:p-1.5 shrink-0 shadow-[0_0_20px_-6px_rgba(168,85,247,0.5)]">
             {details.appLogo && !logoFailed && !details.appLogo.startsWith("data:image/svg+xml") ? (
               <img
                 src={details.appLogo}
@@ -138,11 +138,11 @@ export function LenderCard({
             )}
           </div>
 
-          <div className="space-y-1">
+          <div className="space-y-0.5 sm:space-y-1 min-w-0">
             <span className="text-[11px] font-semibold uppercase tracking-widest text-purple-300">
               A. App &amp; Lender Information
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+            <h3 className="text-[17px] leading-snug sm:text-2xl font-extrabold text-white break-words">
               {details.officialAppTitle || details.brandName}
             </h3>
             <p className="text-xs text-purple-100/75">
@@ -222,12 +222,12 @@ export function LenderCard({
       )}
 
       {/* Structured App & Lender Details Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-        <div className="p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 space-y-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4 text-xs">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 space-y-1">
           <p className="text-purple-300/75 uppercase tracking-wider text-[10px] font-semibold">
             Backing Regulated Lender
           </p>
-          <p className="font-bold text-white text-sm">
+          <p className="font-bold text-white text-[13px] sm:text-sm">
             {details.legalLenderName &&
             !details.legalLenderName.toLowerCase().includes("could not be")
               ? details.legalLenderName
@@ -238,11 +238,11 @@ export function LenderCard({
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 space-y-1">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 space-y-1">
           <p className="text-purple-300/75 uppercase tracking-wider text-[10px] font-semibold">
             Package ID
           </p>
-          <p className="font-semibold text-white text-sm break-all">
+          <p className="font-semibold text-white text-[13px] sm:text-sm break-all">
             {packageName || "Not provided"}
           </p>
           <span className="text-[11px] text-purple-200/70">
@@ -250,7 +250,7 @@ export function LenderCard({
           </span>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 space-y-1">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 space-y-1">
           <p className="text-purple-300/75 uppercase tracking-wider text-[10px] font-semibold">
             Developer &amp; Grievance Contact
           </p>
@@ -277,19 +277,45 @@ export function LenderCard({
 
       {/* Verification Evidence Breakdown Table */}
       {details.evidenceFields && details.evidenceFields.length > 0 && (
-        <div className="p-4 rounded-xl bg-[#0a0616]/75 border border-purple-500/20 space-y-3">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/75 border border-purple-500/20 space-y-2.5 sm:space-y-3">
           <div className="flex items-center justify-between text-xs">
             <span className="font-semibold text-white flex items-center gap-1.5">
               <FileCheck className="h-4 w-4 text-purple-300" />
               <span>Available Evidence Checklist</span>
             </span>
-            <span className="text-purple-200/75">
+            <span className="text-purple-200/75 text-[11px] sm:text-xs">
               {details.evidenceFields.filter((f) => f.status === "Confirmed").length}/
               {details.evidenceFields.length} Confirmed
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="sm:hidden divide-y divide-purple-500/15">
+            {details.evidenceFields.map((item, idx) => (
+              <div key={idx} className="py-2 first:pt-0.5 last:pb-0 space-y-1">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-[12px] font-medium text-white leading-snug">{item.field}</span>
+                  <span
+                    className={`shrink-0 inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
+                      item.status === "Confirmed"
+                        ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
+                        : item.status === "Conflicting"
+                        ? "bg-rose-500/15 text-rose-300 border-rose-500/35"
+                        : item.status === "Unknown"
+                        ? "bg-amber-500/15 text-amber-300 border-amber-500/35"
+                        : "bg-purple-950/60 text-purple-200/75 border-purple-500/25"
+                    }`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+                <p className="text-[11.5px] text-purple-100/80 break-words leading-snug">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-purple-500/20 text-[10px] text-purple-300/75 uppercase">
@@ -334,9 +360,9 @@ export function LenderCard({
           <p className="text-[11px] font-semibold uppercase tracking-wider text-purple-300/80">
             Disclosed Co-Lending Partners ({details.lendingPartners.length})
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {details.lendingPartners.map((partner, idx) => (
-              <Badge key={idx} variant="secondary" className="text-xs font-normal">
+              <Badge key={idx} variant="secondary" className="text-[11px] sm:text-xs font-normal text-left whitespace-normal py-1">
                 {partner}
               </Badge>
             ))}
@@ -345,18 +371,18 @@ export function LenderCard({
       )}
 
       {/* E. Official Actions */}
-      <div className="pt-4 border-t border-purple-500/20 space-y-3">
+      <div className="pt-3.5 sm:pt-4 border-t border-purple-500/20 space-y-2.5 sm:space-y-3">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-purple-300">
           E. Official Actions
         </p>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 sm:gap-3">
           {playUrl ? (
             <Button
               type="button"
               size="sm"
               onClick={() => openSafely(playUrl, "play.google.com")}
-              className="gap-2 rounded-xl"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 gap-2 rounded-xl"
             >
               <Smartphone className="h-4 w-4" />
               <span>Visit Official App</span>
@@ -368,7 +394,7 @@ export function LenderCard({
               variant="outline"
               size="sm"
               disabled
-              className="gap-2 rounded-xl opacity-55"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 gap-2 rounded-xl opacity-55"
             >
               <Smartphone className="h-4 w-4" />
               <span>Official App Link Unavailable</span>
@@ -381,7 +407,7 @@ export function LenderCard({
               variant="cyber"
               size="sm"
               onClick={() => openSafely(officialUrl, officialUrl)}
-              className="gap-2 rounded-xl"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 gap-2 rounded-xl"
             >
               <Globe className="h-4 w-4" />
               <span>Visit Official Website</span>
@@ -393,14 +419,14 @@ export function LenderCard({
               variant="outline"
               size="sm"
               disabled
-              className="gap-2 rounded-xl opacity-55"
+              className="w-full sm:w-auto min-h-[42px] sm:min-h-0 gap-2 rounded-xl opacity-55"
             >
               <Globe className="h-4 w-4" />
               <span>Official Website Unverified</span>
             </Button>
           )}
 
-          <Button asChild variant="outline" size="sm" className="rounded-xl">
+          <Button asChild variant="outline" size="sm" className="w-full sm:w-auto min-h-[42px] sm:min-h-0 rounded-xl">
             <Link
               href={`/lenders?q=${encodeURIComponent(details.legalLenderName && !details.legalLenderName.toLowerCase().includes("could not be") ? details.legalLenderName : details.brandName)}`}
             >
@@ -408,7 +434,7 @@ export function LenderCard({
             </Link>
           </Button>
 
-          <Button asChild variant="destructive" size="sm" className="rounded-xl gap-1.5">
+          <Button asChild variant="destructive" size="sm" className="w-full sm:w-auto min-h-[42px] sm:min-h-0 rounded-xl gap-1.5">
             <Link
               href={`/report?target=${encodeURIComponent(details.brandName)}&category=FAKE_APP`}
             >

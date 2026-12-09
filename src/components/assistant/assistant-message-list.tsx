@@ -28,6 +28,7 @@ import {
   ASSISTANT_UI_COPY,
   formatToolExecutionLabel,
 } from "@/lib/assistant-client";
+import { MarkdownMessage } from "@/components/assistant/markdown-message";
 
 interface AssistantMessageListProps {
   messages: AssistantMessage[];
@@ -67,12 +68,12 @@ export function AssistantMessageList({
       {messages.map((m) => (
         <div
           key={m.id}
-          className={`flex gap-3 max-w-3xl ${
+          className={`flex gap-2 sm:gap-3 max-w-3xl ${
             m.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"
           }`}
         >
           <div
-            className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 text-xs font-semibold ${
+            className={`h-6 w-6 sm:h-8 sm:w-8 rounded-full flex items-center justify-center shrink-0 text-xs font-semibold ${
               m.role === "user"
                 ? "bg-amber-400/20 text-amber-200 border border-amber-400/40"
                 : m.isError
@@ -81,16 +82,16 @@ export function AssistantMessageList({
             }`}
           >
             {m.role === "user" ? (
-              <User className="h-4 w-4" />
+              <User className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             ) : m.isError ? (
-              <AlertTriangle className="h-4 w-4" />
+              <AlertTriangle className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             ) : (
-              <Bot className="h-4 w-4" />
+              <Bot className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             )}
           </div>
 
           <div
-            className={`space-y-2 max-w-[85%] ${
+            className={`space-y-1.5 sm:space-y-2 max-w-[calc(100%-2rem)] sm:max-w-[85%] min-w-0 ${
               m.role === "user" ? "items-end" : "items-start"
             }`}
           >
@@ -181,13 +182,19 @@ export function AssistantMessageList({
               </div>
             ) : (
               <div
-                className={`p-4 rounded-2xl text-sm leading-relaxed ${
+                className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl text-[13px] sm:text-sm leading-relaxed min-w-0 overflow-hidden ${
                   m.role === "user"
-                    ? "bb-purple-cta text-white font-medium"
+                    ? "bb-purple-cta text-white font-medium break-words"
                     : "bb-glass border border-purple-500/25 text-purple-50/95"
                 }`}
               >
-                <p className="whitespace-pre-wrap">{m.content}</p>
+                {m.role === "assistant" ? (
+                  <MarkdownMessage content={m.content} />
+                ) : (
+                  <div className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+                    {m.content}
+                  </div>
+                )}
               </div>
             )}
 
@@ -332,14 +339,14 @@ export function AssistantMessageList({
 
             {/* Follow-up Prompts */}
             {!m.isError && m.suggestions && m.suggestions.length > 0 && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
+              <div className="flex flex-wrap gap-1.5 pt-0.5 sm:pt-1">
                 {m.suggestions.map((s, idx) => (
                   <button
                     type="button"
                     key={idx}
                     onClick={() => onSelectSuggestion(s)}
                     disabled={isLoading}
-                    className="px-3 py-1 rounded-full text-xs bg-[#120b24] hover:bg-purple-600/25 border border-purple-500/25 hover:border-purple-400/55 text-purple-200/85 hover:text-white transition-all text-left"
+                    className="px-2.5 sm:px-3 py-1 rounded-full text-[11.5px] sm:text-xs bg-[#120b24] hover:bg-purple-600/25 border border-purple-500/25 hover:border-purple-400/55 text-purple-200/85 hover:text-white transition-all text-left"
                   >
                     {s} →
                   </button>

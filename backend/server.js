@@ -108,13 +108,23 @@ app.get('/api/debug/version', (req, res) => {
 
 // API Routes
 app.get('/api/health', async (req, res) => {
+    const llmService = require('./services/llmService');
+    const shouldVerify = String(req.query.verify || '').trim() === '1' || String(req.query.probe || '').trim() === '1';
+    const aiState = shouldVerify
+        ? await llmService.probeGeminiConnectivity({ force: true })
+        : llmService.getProviderAuthSnapshot();
+
     try {
         await initPromise;
         if (initError) {
             return res.status(503).json({
                 status: 'degraded',
                 aiProvider: 'gemini',
-                aiConfigured: !!process.env.GEMINI_API_KEY,
+                aiConfigured: aiState.configured,
+                aiAuthenticated: aiState.authenticated,
+                aiAuthStatus: aiState.authStatus,
+                aiKeyFormatValid: aiState.keyFormatValid,
+                aiStatusMessage: aiState.statusMessage,
                 database: 'error',
                 error: initError.message
             });
@@ -123,7 +133,11 @@ app.get('/api/health', async (req, res) => {
         return res.json({
             status: 'ok',
             aiProvider: 'gemini',
-            aiConfigured: !!process.env.GEMINI_API_KEY,
+            aiConfigured: aiState.configured,
+            aiAuthenticated: aiState.authenticated,
+            aiAuthStatus: aiState.authStatus,
+            aiKeyFormatValid: aiState.keyFormatValid,
+            aiStatusMessage: aiState.statusMessage,
             database: health.ok ? 'connected' : 'error',
             dialect: health.dialect,
             mode: health.mode
@@ -132,17 +146,31 @@ app.get('/api/health', async (req, res) => {
         return res.status(503).json({
             status: 'error',
             aiProvider: 'gemini',
-            aiConfigured: !!process.env.GEMINI_API_KEY,
+            aiConfigured: aiState.configured,
+            aiAuthenticated: aiState.authenticated,
+            aiAuthStatus: aiState.authStatus,
+            aiKeyFormatValid: aiState.keyFormatValid,
+            aiStatusMessage: aiState.statusMessage,
             database: 'disconnected',
             error: err.message
         });
     }
 });
 
-app.get('/api/diagnostics', (req, res) => {
+app.get('/api/diagnostics', async (req, res) => {
+    const llmService = require('./services/llmService');
+    const shouldVerify = String(req.query.verify || '').trim() === '1' || String(req.query.probe || '').trim() === '1';
+    const aiState = shouldVerify
+        ? await llmService.probeGeminiConnectivity({ force: true })
+        : llmService.getProviderAuthSnapshot();
     res.json({
         providerDetected: 'gemini',
-        apiKeyDetected: !!process.env.GEMINI_API_KEY,
+        apiKeyDetected: aiState.configured,
+        aiConfigured: aiState.configured,
+        aiAuthenticated: aiState.authenticated,
+        aiAuthStatus: aiState.authStatus,
+        aiKeyFormatValid: aiState.keyFormatValid,
+        aiStatusMessage: aiState.statusMessage,
         googleSearchGroundingConfigured: true,
         researchServiceInitialized: true
     });

@@ -74,30 +74,30 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 sm:px-6 py-16 space-y-8">
-      <div className="text-center space-y-2">
+    <div className="max-w-md mx-auto px-4 sm:px-6 py-6 sm:py-16 space-y-4 sm:space-y-8">
+      <div className="text-center space-y-1.5 sm:space-y-2">
         <Badge variant="brand">
-          <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+          <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
           BORROWBEACON ACCOUNT LOGIN
         </Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+        <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
           Welcome Back to <span className="bb-purple-text">BorrowBeacon</span>
         </h1>
-        <p className="text-sm text-purple-100/75">
+        <p className="text-[12.5px] sm:text-sm text-purple-100/75">
           Sign in to view your scan history, loan enquiries, and account settings.
         </p>
       </div>
 
-      <Card className="p-6 sm:p-7">
-        <CardHeader className="p-0 pb-4 border-b border-purple-500/20">
-          <CardTitle className="text-lg font-bold flex items-center gap-2 text-white">
-            <LogIn className="h-5 w-5 text-purple-300" />
+      <Card className="p-4 sm:p-7">
+        <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-purple-500/20">
+          <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-white">
+            <LogIn className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
             <span>Sign In</span>
           </CardTitle>
         </CardHeader>
 
-        <CardContent className="p-0 pt-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
+        <CardContent className="p-0 pt-3.5 sm:pt-5">
+          <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
             {error && (
               <div
                 role="alert"

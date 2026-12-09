@@ -132,13 +132,20 @@ router.get('/status', async (req, res) => {
     } catch {}
 
     const activeModels = llmService.getActiveModels();
-    const aiConfigured = Boolean((process.env.GEMINI_API_KEY || '').trim());
+    const shouldVerify = String(req.query.verify || '').trim() === '1' || String(req.query.probe || '').trim() === '1';
+    const aiState = shouldVerify
+        ? await llmService.probeGeminiConnectivity({ force: true })
+        : llmService.getProviderAuthSnapshot();
 
     res.json({
-        status: aiConfigured ? 'configured' : 'provider_not_configured',
+        status: aiState.configured ? aiState.authStatus : 'provider_not_configured',
         aiEngine: {
             provider: 'Google Gemini',
-            configured: aiConfigured,
+            configured: aiState.configured,
+            authenticated: aiState.authenticated,
+            authStatus: aiState.authStatus,
+            keyFormatValid: aiState.keyFormatValid,
+            statusNote: aiState.statusMessage,
             activeModel: activeModels[0],
             failoverModels: activeModels.slice(1),
             scope: 'Loan Safety & Related Cybercrime Support Only',
@@ -302,14 +309,25 @@ async function handleChat(req, res) {
         const errorCode = llmErr?.code || 'AI_PROVIDER_UNAVAILABLE';
         const statusCode = Number(llmErr?.statusCode) >= 400 ? Number(llmErr.statusCode) : 503;
         const publicReason = llmErr?.publicReason || 'Live AI provider is unavailable.';
-        console.error(`[CHAT PROVIDER ERROR] (${errorCode}): ${llmErr?.message || 'Unknown error'}`);
+        console.error(`[CHAT PROVIDER ERROR] (${errorCode}): ${llmService.sanitizeProviderText(llmErr?.message || 'Unknown error')}`);
+
+        let friendlyMessage = 'Live AI guidance could not be generated right now because the AI provider is unavailable or rejected the request. Please retry shortly.';
+        if (errorCode === 'AI_PROVIDER_AUTH_ERROR' || errorCode === 'AI_PROVIDER_NOT_CONFIGURED') {
+            friendlyMessage = 'Live AI provider authentication needs attention. The configured Gemini API key could not be authenticated.';
+        } else if (errorCode === 'AI_PROVIDER_FORBIDDEN') {
+            friendlyMessage = 'Live AI provider denied access due to API permissions or key restrictions.';
+        } else if (errorCode === 'AI_PROVIDER_RATE_LIMITED') {
+            friendlyMessage = 'Live AI provider rate limits or quota are temporarily exhausted. Please wait briefly and retry.';
+        } else if (errorCode === 'AI_PROVIDER_NETWORK_ERROR' || errorCode === 'AI_PROVIDER_TIMEOUT') {
+            friendlyMessage = 'Temporary connectivity problem reaching the live AI provider. Please retry shortly.';
+        }
 
         return res.status(statusCode).json({
             success: false,
             error: errorCode,
             providerStatus: 'unavailable',
             provider: 'google-gemini',
-            message: 'Live AI guidance could not be generated right now because the AI provider is unavailable or rejected the request. Please retry shortly.',
+            message: friendlyMessage,
             reason: publicReason,
             intent: classifiedIntent,
             language: detectedLang,

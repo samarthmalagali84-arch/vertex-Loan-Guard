@@ -62,15 +62,15 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
       : "Not provided";
 
   return (
-    <div className="p-6 sm:p-7 rounded-2xl bb-glass space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-500/20">
+    <div className="p-3.5 sm:p-7 rounded-2xl bb-glass space-y-3.5 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-purple-500/20">
         <div className="flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-purple-300" />
+          <Calculator className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-purple-300 block">
+            <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-widest text-purple-300 block">
               D. Loan Details
             </span>
-            <h3 className="text-lg font-bold text-white">
+            <h3 className="text-[15px] sm:text-lg font-bold text-white">
               Loan Terms &amp; Transparency Summary
             </h3>
           </div>
@@ -96,44 +96,44 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
         </Badge>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3 text-xs">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
           <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
             Interest Rate / APR
           </p>
-          <p className="font-bold text-sm text-purple-200 mt-1">
+          <p className="font-bold text-[13px] sm:text-sm text-purple-200 mt-1">
             {displayValue(terms.statedApr || terms.interestRate)}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
           <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
             Processing Fees
           </p>
-          <p className="font-bold text-sm text-white mt-1">{processingSummary}</p>
+          <p className="font-bold text-[13px] sm:text-sm text-white mt-1">{processingSummary}</p>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
           <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
             Repayment Duration
           </p>
-          <p className="font-bold text-sm text-white mt-1">
+          <p className="font-bold text-[13px] sm:text-sm text-white mt-1">
             {displayValue(terms.tenure)}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
           <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
             Other Charges
           </p>
-          <p className="font-bold text-sm text-amber-200 mt-1">{otherCharges}</p>
+          <p className="font-bold text-[13px] sm:text-sm text-amber-200 mt-1">{otherCharges}</p>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
+        <div className="col-span-2 lg:col-span-1 p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
           <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
             Cooling-Off Period
           </p>
-          <p className="font-bold text-sm text-white mt-1">
+          <p className="font-bold text-[13px] sm:text-sm text-white mt-1">
             {displayValue(terms.coolingOffPeriod)}
           </p>
         </div>

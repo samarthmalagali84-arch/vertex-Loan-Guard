@@ -79,50 +79,52 @@ const RBI_HIGHLIGHTS = [
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col w-full bg-[#05030a] text-white">
+    <div className="flex flex-col w-full bg-transparent text-white">
       {/* 1. Hero Section */}
       <HeroSection />
 
       {/* 2. Powerful Features */}
       <section
         id="features"
-        className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+        className="relative py-6 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
       >
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-purple-300">
+        <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-3 mb-4 sm:mb-12">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-purple-300">
             Complete Protection Suite
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h2 className="text-[20px] leading-tight sm:text-4xl font-extrabold tracking-tight text-white">
             Powerful <span className="bb-purple-text">Features</span>
           </h2>
-          <p className="text-sm sm:text-base text-purple-100/75">
+          <p className="text-[13px] sm:text-base text-purple-100/75 leading-relaxed">
             Practical verification tools designed to catch loan traps before you share KYC documents or send money.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {POWERFUL_FEATURES.map((feat) => {
             const Icon = feat.icon;
             return (
               <div
                 key={feat.title}
-                className="bb-glass bb-glass-hover rounded-2xl p-6 flex flex-col justify-between space-y-5"
+                className="bb-glass bb-glass-hover rounded-xl sm:rounded-2xl p-3.5 sm:p-6 flex flex-col justify-between space-y-2.5 sm:space-y-5"
               >
-                <div className="space-y-4">
-                  <div className="h-12 w-12 rounded-2xl bg-purple-600/20 border border-purple-400/40 flex items-center justify-center text-purple-300 shadow-[0_0_22px_-4px_rgba(168,85,247,0.75)]">
-                    <Icon className="h-6 w-6" />
+                <div className="space-y-2 sm:space-y-4">
+                  <div className="flex items-center gap-2.5 sm:block sm:space-y-4">
+                    <div className="h-9 w-9 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl bg-purple-600/20 border border-purple-400/40 flex items-center justify-center text-purple-300 shadow-[0_0_22px_-4px_rgba(168,85,247,0.75)] shrink-0">
+                      <Icon className="h-4 w-4 sm:h-6 sm:w-6" />
+                    </div>
+                    <h3 className="text-[15px] sm:text-lg font-bold text-white leading-snug">
+                      {feat.title}
+                    </h3>
                   </div>
-                  <h3 className="text-lg font-bold text-white leading-snug">
-                    {feat.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-purple-100/75 leading-relaxed">
+                  <p className="text-[12.5px] sm:text-sm text-purple-100/75 leading-relaxed">
                     {feat.description}
                   </p>
                 </div>
 
                 <Link
                   href={feat.href}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 hover:text-amber-300 transition-colors pt-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 hover:text-amber-300 transition-colors pt-0.5 sm:pt-2 min-h-[32px] sm:min-h-[36px]"
                 >
                   <span>{feat.cta}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -136,31 +138,31 @@ export default function HomePage() {
       {/* 3. How It Works */}
       <section
         id="how-it-works"
-        className="relative py-18 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+        className="relative py-6 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
       >
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-purple-300">
+        <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-3 mb-4 sm:mb-12">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-purple-300">
             Transparent Process
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h2 className="text-[20px] leading-tight sm:text-4xl font-extrabold tracking-tight text-white">
             How It <span className="bb-purple-text">Works</span>
           </h2>
-          <p className="text-sm sm:text-base text-purple-100/75">
+          <p className="text-[13px] sm:text-base text-purple-100/75 leading-relaxed">
             Fast, structured checks that show evidence clearly instead of guessing safety.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-6">
           {HOW_IT_WORKS.map((item) => (
             <div
               key={item.step}
-              className="bb-glass rounded-2xl p-7 space-y-4 relative overflow-hidden"
+              className="bb-glass rounded-xl sm:rounded-2xl p-3.5 sm:p-7 space-y-2 sm:space-y-4 relative overflow-hidden"
             >
-              <div className="inline-flex items-center justify-center h-10 px-3.5 rounded-xl bg-purple-600/20 border border-purple-400/35 text-xs font-bold tracking-widest text-amber-300">
+              <div className="inline-flex items-center justify-center h-7 sm:h-10 px-2.5 sm:px-3.5 rounded-lg sm:rounded-xl bg-purple-600/20 border border-purple-400/35 text-[11px] sm:text-xs font-bold tracking-widest text-amber-300">
                 STEP {item.step}
               </div>
-              <h3 className="text-xl font-bold text-white">{item.title}</h3>
-              <p className="text-sm text-purple-100/75 leading-relaxed">
+              <h3 className="text-[15px] sm:text-xl font-bold text-white leading-snug">{item.title}</h3>
+              <p className="text-[13px] sm:text-sm text-purple-100/75 leading-relaxed">
                 {item.description}
               </p>
             </div>
@@ -171,28 +173,28 @@ export default function HomePage() {
       {/* 4. RBI Information Highlight */}
       <section
         id="rbi-info"
-        className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+        className="relative py-6 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
       >
-        <div className="bb-glass rounded-3xl p-7 sm:p-10 border border-purple-400/35 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/35 bg-purple-600/15 px-3.5 py-1 text-xs font-semibold text-purple-200">
-              <Scale className="h-3.5 w-3.5 text-amber-300" />
+        <div className="bb-glass rounded-2xl sm:rounded-3xl p-4 sm:p-10 border border-purple-400/35 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3 sm:space-y-5">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-purple-400/35 bg-purple-600/15 px-2.5 sm:px-3.5 py-1 text-[11px] sm:text-xs font-semibold text-purple-200">
+              <Scale className="h-3.5 w-3.5 text-amber-300 shrink-0" />
               <span>RBI Digital Lending &amp; Borrower Rights</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            <h2 className="text-[20px] leading-tight sm:text-4xl font-extrabold tracking-tight text-white">
               Know Your <span className="bb-purple-text">RBI Safeguards</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-purple-100/75 leading-relaxed">
+            <p className="text-[13px] sm:text-base text-purple-100/75 leading-relaxed">
               Before accepting any digital loan or responding to recovery threats, review the rules that regulated banks and NBFCs must follow—and where to escalate unauthorized apps.
             </p>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2 sm:space-y-3">
               {RBI_HIGHLIGHTS.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-xs sm:text-sm text-purple-100/85"
+                  className="flex items-start gap-2 text-[12.5px] sm:text-sm text-purple-100/85 leading-snug sm:leading-normal"
                 >
                   <CheckCircle2 className="h-4 w-4 text-purple-300 shrink-0 mt-0.5" />
                   <span>{point}</span>
@@ -200,14 +202,14 @@ export default function HomePage() {
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button asChild size="lg" className="rounded-xl">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2">
+              <Button asChild size="lg" className="w-full sm:w-auto rounded-xl">
                 <Link href="/rbi-info" className="gap-2">
                   <span>Explore RBI Info Page</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-xl">
+              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto rounded-xl">
                 <a
                   href="https://sachet.rbi.org.in"
                   target="_blank"
@@ -221,23 +223,23 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-4">
-            <div className="rounded-2xl bg-[#0a0616]/85 border border-purple-500/30 p-5 space-y-3">
-              <div className="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider">
-                <AlertTriangle className="h-4 w-4" />
+          <div className="lg:col-span-5 space-y-2.5 sm:space-y-4">
+            <div className="rounded-xl sm:rounded-2xl bg-[#0a0616]/85 border border-purple-500/30 p-3.5 sm:p-5 space-y-1.5 sm:space-y-3">
+              <div className="flex items-center gap-2 text-amber-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
                 <span>Important Independence Note</span>
               </div>
-              <p className="text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+              <p className="text-[12.5px] sm:text-sm text-purple-100/80 leading-relaxed">
                 BorrowBeacon is an independent digital safety platform. It is not affiliated with, approved by, or endorsed by the Reserve Bank of India (RBI).
               </p>
             </div>
 
-            <div className="rounded-2xl bg-[#0a0616]/85 border border-purple-500/30 p-5 space-y-3">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-purple-300" />
+            <div className="rounded-xl sm:rounded-2xl bg-[#0a0616]/85 border border-purple-500/30 p-3.5 sm:p-5 space-y-1.5 sm:space-y-3">
+              <h3 className="text-[13.5px] sm:text-sm font-bold text-white flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-purple-300 shrink-0" />
                 <span>Emergency Cyber-Fraud Channels</span>
               </h3>
-              <p className="text-xs text-purple-100/75 leading-relaxed">
+              <p className="text-[12px] sm:text-xs text-purple-100/75 leading-relaxed">
                 If you face extortion, fake arrest threats, contact-list harassment, or paid an advance fee, call <strong className="text-white">1930</strong> and file at <strong className="text-purple-200">cybercrime.gov.in</strong>.
               </p>
             </div>
@@ -248,26 +250,26 @@ export default function HomePage() {
       {/* 5. Borrow Smart CTA */}
       <section
         id="borrow-smart"
-        className="relative py-16 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full"
+        className="relative py-6 pb-10 sm:py-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full"
       >
-        <div className="bb-glass rounded-3xl p-8 sm:p-12 text-center space-y-6 border border-purple-400/40 shadow-[0_0_50px_-14px_rgba(168,85,247,0.55)]">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-300">
+        <div className="bb-glass rounded-2xl sm:rounded-3xl p-4 sm:p-12 text-center space-y-3.5 sm:space-y-6 border border-purple-400/40 shadow-[0_0_50px_-14px_rgba(168,85,247,0.55)]">
+          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-amber-300">
             BorrowBeacon — Check Before You Borrow
           </p>
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+          <h2 className="text-[22px] leading-tight sm:text-5xl font-extrabold tracking-tight text-white">
             Borrow <span className="bb-purple-text">Smart &amp; Safely</span>
           </h2>
-          <p className="text-sm sm:text-base text-purple-100/75 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[13px] sm:text-base text-purple-100/75 max-w-2xl mx-auto leading-relaxed">
             Verify any loan offer first, scan suspicious messages or APKs before installing, or check indicative student and personal borrowing options transparently.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Button asChild size="lg" className="rounded-xl px-8">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
+            <Button asChild size="lg" className="w-full sm:w-auto rounded-xl px-8">
               <Link href="/scan" className="gap-2">
                 <span>Scan a Loan App Now</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-xl px-8">
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto rounded-xl px-8">
               <Link href="/borrow-loans">Explore Borrow Loans</Link>
             </Button>
           </div>

@@ -54,9 +54,9 @@ export function RiskGauge({
     : "Just now";
 
   return (
-    <div className="flex flex-col items-center p-6 rounded-2xl bb-glass text-center">
+    <div className="flex flex-col items-center p-4 sm:p-6 rounded-2xl bb-glass text-center">
       {/* Header */}
-      <div className="w-full flex items-center justify-between text-xs text-purple-200/75 pb-4 border-b border-purple-500/20">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs text-purple-200/75 pb-3 sm:pb-4 border-b border-purple-500/20">
         <span className="flex items-center gap-1.5 font-semibold text-white">
           <Activity className="h-3.5 w-3.5 text-purple-300" />
           <span>Risk Meter</span>
@@ -65,8 +65,8 @@ export function RiskGauge({
       </div>
 
       {/* Circular Gauge */}
-      <div className="relative my-6 flex items-center justify-center">
-        <svg width="180" height="180" className="rotate-[-90deg]">
+      <div className="relative my-3 sm:my-6 flex items-center justify-center">
+        <svg viewBox="0 0 180 180" className="w-32 h-32 sm:w-[180px] sm:h-[180px] rotate-[-90deg]">
           <circle
             cx="90"
             cy="90"
@@ -93,16 +93,16 @@ export function RiskGauge({
         </svg>
 
         <div className="absolute inset-0 flex flex-col items-center justify-center select-none">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-purple-200/70">
+          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-purple-200/70">
             Risk Score
           </span>
           <span
-            className="text-4xl font-extrabold tracking-tight"
+            className="text-3xl sm:text-4xl font-extrabold tracking-tight"
             style={{ color: scoreColor }}
           >
             {Math.round(score)}
           </span>
-          <span className="text-xs text-purple-200/60 mt-0.5">out of 100</span>
+          <span className="text-[11px] sm:text-xs text-purple-200/60 mt-0.5">out of 100</span>
         </div>
       </div>
 

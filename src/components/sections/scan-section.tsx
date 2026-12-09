@@ -252,73 +252,73 @@ export function ScanSection() {
   const guidance = result ? getStrictBorrowingGuidance(result) : null;
 
   return (
-    <section id="scan" className="relative py-8 sm:py-10 max-w-7xl mx-auto">
+    <section id="scan" className="relative py-2 sm:py-10 max-w-7xl mx-auto">
       {/* Scanner Input Card */}
       <div className="max-w-4xl mx-auto">
-        <Card className="p-6 sm:p-8 rounded-2xl">
-          <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-purple-500/20 pb-4">
+        <Card className="p-3.5 sm:p-8 rounded-2xl">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2 mb-3.5 sm:mb-6 border-b border-purple-500/20 pb-3 sm:pb-4">
             <button
               type="button"
               onClick={() => setActiveTab("name")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-semibold leading-tight text-center transition-all ${
                 activeTab === "name"
                   ? "bb-purple-cta text-white"
                   : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
               }`}
             >
-              <Search className="h-3.5 w-3.5" />
-              <span>App / Package / Lender</span>
+              <Search className="h-3.5 w-3.5 shrink-0" />
+              <span>App / Lender</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("url")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-semibold leading-tight text-center transition-all ${
                 activeTab === "url"
                   ? "bb-purple-cta text-white"
                   : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
               }`}
             >
-              <LinkIcon className="h-3.5 w-3.5" />
-              <span>Play Store / Website URL</span>
+              <LinkIcon className="h-3.5 w-3.5 shrink-0" />
+              <span>Store / URL</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("offer")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-semibold leading-tight text-center transition-all ${
                 activeTab === "offer"
                   ? "bb-purple-cta text-white"
                   : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
               }`}
             >
-              <FileText className="h-3.5 w-3.5" />
-              <span>Loan Offer / KFS Terms</span>
+              <FileText className="h-3.5 w-3.5 shrink-0" />
+              <span>Offer / KFS</span>
             </button>
           </div>
 
           {activeTab === "name" && (
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-purple-300 pointer-events-none" />
+              <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-purple-300 pointer-events-none" />
               <Input
-                placeholder="Enter app name, package ID, or lender name (e.g. KreditBee, Navi)..."
+                placeholder="App name, package ID, or lender..."
                 value={appName}
                 onChange={(e) => setAppName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && runScan()}
-                className="pl-12 h-12 text-sm sm:text-base"
+                className="pl-10 sm:pl-12 h-11 sm:h-12 text-sm sm:text-base"
               />
             </div>
           )}
 
           {activeTab === "url" && (
             <div className="relative">
-              <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-purple-300 pointer-events-none" />
+              <LinkIcon className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-purple-300 pointer-events-none" />
               <Input
                 placeholder="Paste Google Play Store URL or website URL..."
                 value={inputUrl}
                 onChange={(e) => setInputUrl(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && runScan()}
-                className="pl-12 h-12 text-xs sm:text-sm"
+                className="pl-10 sm:pl-12 h-11 sm:h-12 text-xs sm:text-sm"
               />
             </div>
           )}
@@ -332,7 +332,7 @@ export function ScanSection() {
             />
           )}
 
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-3.5 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
             <Button
               size="lg"
               disabled={loading}
@@ -434,10 +434,10 @@ export function ScanSection() {
 
       {/* Dedicated Structured Scan Results */}
       {result && guidance && (
-        <div className="mt-10 space-y-8">
+        <div className="mt-5 sm:mt-10 space-y-4 sm:space-y-8">
           {/* C. Clear Borrowing Recommendation */}
           <div
-            className={`p-6 rounded-2xl border backdrop-blur-xl space-y-4 ${
+            className={`p-3.5 sm:p-6 rounded-2xl border backdrop-blur-xl space-y-3 sm:space-y-4 ${
               guidance.tone === "danger"
                 ? "bg-rose-950/35 border-rose-500/45 text-rose-100"
                 : guidance.tone === "safe"
@@ -445,24 +445,24 @@ export function ScanSection() {
                 : "bg-amber-950/35 border-amber-500/45 text-amber-100"
             }`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div className="space-y-1">
                 <span className="text-[11px] font-bold uppercase tracking-widest opacity-85 block">
                   C. Borrowing Recommendation
                 </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+                <h2 className="text-[17px] leading-snug sm:text-2xl font-extrabold text-white">
                   {guidance.headline}
                 </h2>
               </div>
               <Badge
                 variant={guidance.tone === "danger" ? "destructive" : guidance.tone === "safe" ? "brand" : "gold"}
-                className="text-xs px-3 py-1"
+                className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1"
               >
                 Risk Score: {result.riskScore}/100 ({result.riskClassification.replace(/_/g, " ")})
               </Badge>
             </div>
 
-            <p className="text-sm leading-relaxed opacity-95">
+            <p className="text-[13px] sm:text-sm leading-relaxed opacity-95">
               {result.recommendationDetails.summary}
             </p>
 
@@ -497,7 +497,7 @@ export function ScanSection() {
               B. Risk Assessment
             </span>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
               <div className="lg:col-span-5">
                 <RiskGauge
                   score={result.riskScore}
@@ -508,11 +508,11 @@ export function ScanSection() {
                 />
               </div>
 
-              <div className="lg:col-span-7 space-y-5">
+              <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
                 <FactorBarChart factors={result.riskFactorBreakdown} />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="bb-glass rounded-2xl p-4 space-y-1.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
+                  <div className="bb-glass rounded-xl sm:rounded-2xl p-3.5 sm:p-4 space-y-1.5">
                     <div className="flex items-center gap-2 font-bold text-white">
                       <Lock className="h-4 w-4 text-purple-300" />
                       <span>App Permissions Analysis</span>
