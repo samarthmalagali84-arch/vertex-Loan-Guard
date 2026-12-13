@@ -1,0 +1,29 @@
+{
+  "model_id": "borrowbeacon_harassment_threat_v2",
+  "version": "2.0.0",
+  "trained_at": "2026-12-13T12:13:24.198401+00:00",
+  "algorithm": "Calibrated_LinearSVC",
+  "datasets_used": [
+    "indian_cyber_scam.csv (deduplicated)",
+    "lending_reviews_labeled.csv",
+    "unified_labeled_threat_corpus.csv",
+    "authentic_indian_sms_corpus.csv (benign calibration)",
+    "audited_synthetic_sms_corpus.csv"
+  ],
+  "train_samples": 2682,
+  "test_samples": 671,
+  "metrics": {
+    "precision": 1.0,
+    "recall": 0.9891,
+    "f1": 0.9945,
+    "roc_auc": 0.9999,
+    "fpr": 0.0,
+    "brier_score": 0.003578,
+    "confusion_matrix": {
+      "tn": 488,
+      "fp": 0,
+      "fn": 2,
+      "tp": 181
+    }
+  }
+}

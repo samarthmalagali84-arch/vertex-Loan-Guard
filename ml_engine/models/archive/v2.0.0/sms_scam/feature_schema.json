@@ -1,0 +1,10 @@
+{
+  "model_id": "borrowbeacon_sms_scam_v2",
+  "input_type": "text",
+  "feature_type": "word_char_tfidf_union",
+  "expected_field": "message_text",
+  "output_classes": {
+    "0": "LEGITIMATE_HAM",
+    "1": "SPAM_OR_SMISHING_ATTEMPT"
+  }
+}

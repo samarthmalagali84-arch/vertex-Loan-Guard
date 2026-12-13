@@ -73,24 +73,54 @@ RULE_PATTERNS = [
     ("advance_fee_scam", re.compile(r"\b(processing\s+(verification\s+)?(fee|charges?)|file\s+(processing\s+)?charges?|security\s+deposit|deposit.*charges?|pay\s+(first|before|advance)|insurance\s+fee|documentation\s+fee|advance\s+fee).*(disburse|release|unlock|sanction|funds)\b|\b(deposit|transfer|pay)\s+(rs\.?\s*\d+|\d+).*(fee|charges?).*(disburse|release|unlock|funds)\b", re.IGNORECASE)),
     ("phishing_credential_theft", re.compile(r"\b(cvv|atm pin|netbanking password|share.*otp|link.*biometric)\b", re.IGNORECASE)),
     ("impersonation", re.compile(r"\b(sbi yono|bajaj finserv|hdfc bank|rbi mandate).*(update|verify|confirm|pay directly)\b", re.IGNORECASE)),
-    ("fake_loan_approval", re.compile(r"\b(download.*apk|install application.*otp|instant cash.*no income proof)\b", re.IGNORECASE))
+    ("fake_loan_approval", re.compile(r"\b(download.*apk|install application.*otp|instant cash.*no income proof|pre-approved.*loan.*no\s+cibil|unclaimed\s+loan\s+limit|sanctioned.*0%\s+interest)\b", re.IGNORECASE)),
+    ("unsolicited_loan_marketing", re.compile(r"\b(?:instant\s+(?:personal\s+)?loan|emergency\s+loan|pre-?approved\s+loan|loan\s+limit\s+ready)\b.*(?:wa\.me/|bit\.ly/|tinyurl|whatsapp|without\s+(?:cibil|documents|paperwork|guarantor))", re.IGNORECASE))
 ]
 
 
 def load_dataset():
-    """Loads the unified threat corpus or falls back to seed corpus if missing."""
+    """Loads unified threat, audited Indian SMS, authentic Indian SMS, and seed corpora."""
+    frames = []
     unified_csv = DATA_DIR / "unified_labeled_threat_corpus.csv"
     seed_csv = DATA_DIR / "indian_loan_fraud_messages.csv"
-    
+    audited_csv = DATA_DIR / "audited_synthetic_sms_corpus.csv"
+    auth_csv = DATA_DIR / "authentic_indian_sms_corpus.csv"
+
     if unified_csv.exists():
-        df = pd.read_csv(unified_csv)
-    elif seed_csv.exists():
-        df = pd.read_csv(seed_csv)
-    else:
+        frames.append(pd.read_csv(unified_csv)[["text", "category"]])
+    if seed_csv.exists():
+        frames.append(pd.read_csv(seed_csv)[["text", "category"]])
+    if audited_csv.exists():
+        adf = pd.read_csv(audited_csv)
+        scam_map = {
+            "loan_offer": "fake_loan_approval",
+            "fake_bank_otp": "phishing_credential_theft",
+            "fake_kyc": "phishing_credential_theft",
+            "courier_customs": "impersonation",
+            "electricity_bill": "impersonation",
+            "lottery": "advance_fee_scam",
+            "job_offer": "advance_fee_scam",
+            "none": "legitimate_or_inconclusive",
+        }
+        adf["category"] = adf.apply(
+            lambda r: scam_map.get(str(r.get("scam_type", "")).lower(), str(r.get("category") or "legitimate_or_inconclusive")),
+            axis=1,
+        )
+        frames.append(adf[["text", "category"]])
+    if auth_csv.exists():
+        hudf = pd.read_csv(auth_csv)
+        hudf = hudf[hudf["category"].isin(["phishing_credential_theft", "unsolicited_loan_marketing", "legitimate_or_inconclusive"])]
+        frames.append(hudf[["text", "category"]])
+
+    if not frames:
         raise FileNotFoundError(f"Missing threat datasets in {DATA_DIR}. Run acquire_threat_datasets.py first.")
-    
-    df.dropna(subset=['text', 'category'], inplace=True)
-    df.drop_duplicates(subset=['text'], inplace=True)
+
+    df = pd.concat(frames, ignore_index=True)
+    df.dropna(subset=["text", "category"], inplace=True)
+    df = df[df["category"].isin(CATEGORIES)].copy()
+    df["_norm"] = df["text"].astype(str).str.lower().str.split().str.join(" ")
+    df.drop_duplicates(subset=["_norm"], inplace=True)
+    df.drop(columns=["_norm"], inplace=True)
     return df
 
 

@@ -1,0 +1,10 @@
+{
+  "model_id": "borrowbeacon_harassment_threat_v3",
+  "input_type": "text",
+  "feature_type": "word_1_3_char_3_5_tfidf_union_slang_normalized",
+  "expected_field": "text",
+  "output_classes": {
+    "0": "NON_EXTORTIONATE_OR_STANDARD_COMMUNICATION",
+    "1": "HARASSMENT_OR_COERCIVE_EXTORTION"
+  }
+}

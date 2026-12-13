@@ -1,7 +1,7 @@
 {
-  "model_id": "vertex_url_phishing_v1",
+  "model_id": "borrowbeacon_url_phishing_v2",
   "input_type": "url_string",
-  "feature_type": "lexical_vector",
+  "feature_type": "lexical_vector_15",
   "expected_field": "url",
   "features": [
     "url_length",
@@ -17,7 +17,8 @@
     "has_ip_address",
     "is_https",
     "has_risk_tld",
-    "suspicious_keyword_count"
+    "suspicious_keyword_count",
+    "is_trusted_domain"
   ],
   "output_classes": {
     "0": "LEGITIMATE_VERIFIED_URL",

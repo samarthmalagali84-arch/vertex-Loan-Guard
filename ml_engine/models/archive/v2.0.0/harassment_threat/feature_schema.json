@@ -1,0 +1,10 @@
+{
+  "model_id": "borrowbeacon_harassment_threat_v2",
+  "input_type": "text",
+  "expected_field": "text",
+  "features": "Word (1-2) + Char (3-5) TF-IDF Union",
+  "output_classes": {
+    "0": "NON_EXTORTIONATE_OR_STANDARD_COMMUNICATION",
+    "1": "HARASSMENT_OR_COERCIVE_EXTORTION"
+  }
+}

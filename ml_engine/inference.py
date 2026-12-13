@@ -38,6 +38,22 @@ def normalize_sms(text):
     t = re.sub(r'\+?\d[\d -]{8,}\d', ' phone_num_token ', t)
     t = re.sub(r'₹|\brs\.?|\binr\b', ' currency_token ', t)
     t = re.sub(r'\botp\b|\bpin\b|\bcode\b', ' otp_token ', t)
+    # Normalize informal English & Hinglish SMS abbreviations consistently with ScannerX+ v3 training
+    slang_map = [
+        (r'\bu\b', 'you'),
+        (r'\bur\b', 'your'),
+        (r'\br\b', 'are'),
+        (r"\bwon'?t\b|\bwont\b", 'will not'),
+        (r"\bdon'?t\b|\bdont\b", 'do not'),
+        (r"\bdidn'?t\b|\bdidnt\b", 'did not'),
+        (r'\bfrnds?\b', 'friends'),
+        (r'\bpics?\b', 'photos'),
+        (r'\bmsg\b', 'message'),
+        (r'\bpl[sz]\b', 'please'),
+        (r'\b(\d+)k\b', r'\1 thousand'),
+    ]
+    for pat, repl in slang_map:
+        t = re.sub(pat, repl, t)
     return t
 
 TRUSTED_DOMAINS = {
@@ -50,10 +66,22 @@ TRUSTED_DOMAINS = {
     "iitb.ac.in", "iitd.ac.in", "iitm.ac.in"
 }
 
+try:
+    _td_path = os.path.join(BASE_DIR, "models", "url_phishing", "trusted_domains.json")
+    if os.path.exists(_td_path):
+        with open(_td_path, "r", encoding="utf-8") as _f:
+            _loaded_td = json.load(_f)
+        if isinstance(_loaded_td, list):
+            TRUSTED_DOMAINS.update(str(d).lower().strip() for d in _loaded_td if d)
+except Exception:
+    pass
+
 def is_trusted_domain(hostname):
     h = str(hostname).lower().strip()
     if h.startswith("www."):
         h = h[4:]
+    if not h or h.startswith(("sites.google.", "docs.google.", "drive.google.", "forms.gle")):
+        return 0
     for td in TRUSTED_DOMAINS:
         if h == td or h.endswith("." + td):
             return 1
@@ -107,10 +135,17 @@ def predict_sms(text):
     prob = model.predict_proba(X)[0][1] # Probability of spam/smishing
     score = int(round(prob * 100))
     
+    meta_ver = "vertex_sms_scam_v3.0.0"
+    if os.path.exists(sms_meta_path):
+        try:
+            with open(sms_meta_path, "r", encoding="utf-8") as mf:
+                meta_ver = json.load(mf).get("model_id", meta_ver)
+        except Exception:
+            pass
     category = "SAFE" if score < 30 else ("SUSPICIOUS" if score < 70 else "HIGH_RISK_SCAM")
     return {
         "task": "sms_scam_detection",
-        "model_version": "vertex_sms_scam_v1.0.0",
+        "model_version": meta_ver,
         "algorithm": "Calibrated_LinearSVC",
         "risk_score": score,
         "risk_category": category,
@@ -183,11 +218,18 @@ def predict_harassment(text):
     X = vec.transform([clean])
     prob = model.predict_proba(X)[0][1]
     score = int(round(prob * 100))
+    meta_ver = "vertex_harassment_threat_v3.0.0"
+    if os.path.exists(h_meta_path):
+        try:
+            with open(h_meta_path, "r", encoding="utf-8") as mf:
+                meta_ver = json.load(mf).get("model_id", meta_ver)
+        except Exception:
+            pass
     category = "LOW" if score < 30 else ("SUSPICIOUS_COLLECTION" if score < 65 else "COERCIVE_HARASSMENT")
     
     return {
         "task": "recovery_harassment_nlp",
-        "model_version": "vertex_harassment_threat_v1.0.0",
+        "model_version": meta_ver,
         "algorithm": "Calibrated_LinearSVC",
         "risk_score": score,
         "risk_category": category,
@@ -197,9 +239,33 @@ def predict_harassment(text):
         "limitations": "Trained on Indian recovery incident telemetry; relies on language tokens."
     }
 
+def predict_reviews(reviews_input):
+    try:
+        import sys
+        if BASE_DIR not in sys.path:
+            sys.path.insert(0, BASE_DIR)
+        from training.train_model_b import ReviewIntelligenceAnalyzer
+        analyzer = ReviewIntelligenceAnalyzer()
+        if isinstance(reviews_input, str):
+            try:
+                parsed = json.loads(reviews_input)
+            except Exception:
+                parsed = [reviews_input]
+        else:
+            parsed = reviews_input
+        if not isinstance(parsed, list):
+            parsed = [parsed]
+        items = [r if isinstance(r, dict) else {"text": str(r)} for r in parsed]
+        res = analyzer.analyze_batch(items)
+        res["task"] = "review_intelligence_nlp"
+        res["model_version"] = "borrowbeacon_reviews_nlp_v2.0.0"
+        return res
+    except Exception as exc:
+        return {"error": "MODEL_UNAVAILABLE", "message": f"Review intelligence inference failed: {exc}"}
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--task", choices=["sms", "url", "apk", "harassment"], required=True)
+    parser.add_argument("--task", choices=["sms", "url", "apk", "harassment", "reviews"], required=True)
     parser.add_argument("--input", required=True)
     args = parser.parse_args()
     
@@ -216,6 +282,8 @@ def main():
         res = predict_apk(perms)
     elif args.task == "harassment":
         res = predict_harassment(args.input)
+    elif args.task == "reviews":
+        res = predict_reviews(args.input)
         
     print(json.dumps(res, indent=2))
 

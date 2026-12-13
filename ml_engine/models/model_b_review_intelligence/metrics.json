@@ -1,6 +1,6 @@
 {
   "model_id": "scamscope_reviews_nlp_v2",
-  "evaluation_timestamp": "2026-10-16T02:52:43.718297+00:00",
+  "evaluation_timestamp": "2026-12-13T12:07:51.855631+00:00",
   "test_samples": 855,
   "architectures_compared": {
     "rule_based_baseline_alone": {
@@ -9,40 +9,40 @@
       "weighted_f1": 0.7482
     },
     "calibrated_ml_alone": {
-      "accuracy": 0.7965,
-      "macro_f1": 0.368,
-      "weighted_f1": 0.754
+      "accuracy": 0.7415,
+      "macro_f1": 0.407,
+      "weighted_f1": 0.7525
     },
     "balanced_logistic_regression_alone": {
-      "accuracy": 0.7708,
-      "macro_f1": 0.3835,
-      "weighted_f1": 0.7748
+      "accuracy": 0.7298,
+      "macro_f1": 0.4008,
+      "weighted_f1": 0.7445
     },
     "conservative_hybrid_rules_plus_lr": {
-      "accuracy": 0.793,
-      "macro_f1": 0.8029,
-      "weighted_f1": 0.8021,
-      "weighted_precision": 0.8231,
-      "weighted_recall": 0.793
+      "accuracy": 0.752,
+      "macro_f1": 0.6764,
+      "weighted_f1": 0.7711,
+      "weighted_precision": 0.8089,
+      "weighted_recall": 0.752
     }
   },
   "selected_architecture": "Conservative Hybrid (Domain Grievance Rules First + Balanced Logistic Regression)",
-  "accuracy": 0.793,
-  "macro_f1": 0.8029,
-  "weighted_f1": 0.8021,
-  "weighted_precision": 0.8231,
-  "weighted_recall": 0.793,
+  "accuracy": 0.752,
+  "macro_f1": 0.6764,
+  "weighted_f1": 0.7711,
+  "weighted_precision": 0.8089,
+  "weighted_recall": 0.752,
   "per_class_metrics": {
     "customer_support": {
-      "precision": 0.7143,
-      "recall": 0.8667,
-      "f1_score": 0.7831,
+      "precision": 0.7564,
+      "recall": 0.7867,
+      "f1_score": 0.7712,
       "support": 75
     },
     "disbursement_failure": {
-      "precision": 1.0,
+      "precision": 0.0833,
       "recall": 1.0,
-      "f1_score": 1.0,
+      "f1_score": 0.1538,
       "support": 1
     },
     "misleading_terms": {
@@ -52,33 +52,33 @@
       "support": 4
     },
     "neutral_uninformative": {
-      "precision": 0.9074,
-      "recall": 0.8052,
-      "f1_score": 0.8532,
+      "precision": 0.8954,
+      "recall": 0.7585,
+      "f1_score": 0.8213,
       "support": 621
     },
     "positive_experience": {
-      "precision": 0.5123,
+      "precision": 0.4716,
       "recall": 0.6484,
-      "f1_score": 0.5724,
+      "f1_score": 0.5461,
       "support": 128
     },
     "repayment_dispute": {
-      "precision": 1.0,
+      "precision": 0.8889,
       "recall": 1.0,
-      "f1_score": 1.0,
+      "f1_score": 0.9412,
       "support": 8
     },
     "threats_harassment": {
-      "precision": 0.4375,
+      "precision": 0.6364,
       "recall": 1.0,
-      "f1_score": 0.6087,
+      "f1_score": 0.7778,
       "support": 7
     },
     "unexpected_charges": {
-      "precision": 0.4545,
+      "precision": 0.2564,
       "recall": 0.9091,
-      "f1_score": 0.6061,
+      "f1_score": 0.4,
       "support": 11
     }
   },
@@ -94,11 +94,11 @@
   ],
   "confusion_matrix": [
     [
-      65,
+      59,
       0,
       0,
-      7,
-      1,
+      11,
+      3,
       0,
       1,
       1
@@ -124,14 +124,14 @@
       0
     ],
     [
-      24,
+      17,
+      11,
       0,
-      0,
-      500,
-      78,
-      0,
-      8,
-      11
+      471,
+      90,
+      1,
+      3,
+      28
     ],
     [
       2,

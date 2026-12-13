@@ -2,7 +2,7 @@
   "model_id": "scamscope_android_sec_v1",
   "model_name": "ScamScope Android Security Classifier",
   "version": "1.0.0",
-  "created_at": "2026-11-22T15:08:59.747847+00:00",
+  "created_at": "2026-12-13T12:07:44.761390+00:00",
   "algorithm": "LogisticRegression",
   "calibrated": true,
   "calibration_method": "sigmoid_platt_scaling",
@@ -41,9 +41,9 @@
     "primary_training_benchmark": {
       "dataset": "Drebin-215 / CICMalDroid Processed Permissions",
       "provenance_type": "authentic_academic_security_benchmark",
-      "train_samples": 1906,
-      "val_samples": 408,
-      "test_samples": 409
+      "train_samples": 5851,
+      "val_samples": 1255,
+      "test_samples": 1254
     },
     "external_benchmarks": [
       {
@@ -57,18 +57,18 @@
         "train_val_test_separated": true,
         "evaluation_metrics": {
           "test_samples": 47,
-          "precision": 0.9167,
-          "recall": 0.44,
-          "f1_score": 0.5946,
-          "roc_auc": 0.7591,
+          "precision": 0.9474,
+          "recall": 0.72,
+          "f1_score": 0.8182,
+          "roc_auc": 0.9836,
           "confusion_matrix": {
             "true_negatives": 21,
             "false_positives": 1,
-            "false_negatives": 14,
-            "true_positives": 11
+            "false_negatives": 7,
+            "true_positives": 18
           },
           "false_positive_rate": 0.0455,
-          "false_negative_rate": 0.56
+          "false_negative_rate": 0.28
         }
       },
       {

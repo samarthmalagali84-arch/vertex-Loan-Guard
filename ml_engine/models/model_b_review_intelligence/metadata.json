@@ -2,7 +2,7 @@
   "model_id": "scamscope_reviews_nlp_v2",
   "model_name": "ScamScope Review Intelligence Hybrid NLP Classifier",
   "version": "2.0.0",
-  "created_at": "2026-10-16T02:52:43.719759+00:00",
+  "created_at": "2026-12-13T12:07:51.857127+00:00",
   "architecture": "Conservative Hybrid (Domain Grievance Rules + Balanced Logistic Regression)",
   "vectorizer": "TF-IDF (1-2 ngrams, sublinear_tf)",
   "classifier": "LogisticRegression(class_weight='balanced', C=2.0)",

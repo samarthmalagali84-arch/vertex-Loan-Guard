@@ -1,38 +1,30 @@
 {
-  "model_id": "vertex_url_phishing_v1",
-  "model_name": "HistGradientBoostingClassifier",
-  "architecture": "Lexical URL Vectorizer + Random Forest / Gradient Boosting",
-  "dataset": "PhishTank Developer Feed + Authoritative Benign Domains",
-  "dataset_sha256": "a5d1c651a01951211ce2807f86b7f2a3bcdfbc83c844a2b74be038f68dc01354",
-  "features": [
-    "url_length",
-    "host_length",
-    "host_entropy",
-    "dash_count",
-    "at_count",
-    "question_count",
-    "equal_count",
-    "slash_count",
-    "dot_count",
-    "digit_ratio",
-    "has_ip_address",
-    "is_https",
-    "has_risk_tld",
-    "suspicious_keyword_count"
+  "model_id": "borrowbeacon_url_phishing_v2",
+  "version": "2.0.0",
+  "trained_at": "2026-12-13T12:13:14.157926+00:00",
+  "algorithm": "HistGradientBoostingClassifier",
+  "split_strategy": "GroupShuffleSplit_by_Registered_Domain",
+  "datasets_used": [
+    "phishtank_online_valid.csv",
+    "killerloanapps_storefront_signals.csv",
+    "rbi_dla_registry.json (973+ official domains)",
+    "rbi_regulated_lenders.json & rbi_known_dlas.json"
   ],
-  "created_at": "2026-11-23T14:33:18.486754",
-  "version": "1.0.0",
+  "trusted_domains_count": 432,
+  "train_samples": 5962,
+  "test_samples": 1316,
   "metrics": {
-    "precision": 0.9956,
-    "recall": 0.9944,
-    "f1_score": 0.995,
-    "roc_auc": 0.9999,
-    "false_positive_rate": 0.0044,
+    "precision": 0.9356,
+    "recall": 0.9646,
+    "f1": 0.9498,
+    "roc_auc": 0.973,
+    "fpr": 0.1453,
+    "brier_score": 0.051579,
     "confusion_matrix": {
-      "tn": 1593,
-      "fp": 7,
-      "fn": 9,
-      "tp": 1591
+      "tn": 353,
+      "fp": 60,
+      "fn": 32,
+      "tp": 871
     }
   }
 }
