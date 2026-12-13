@@ -1,0 +1,59 @@
+text,label,provenance,category
+"Accept our cash transfer right now or our boys will come to your home and beat you",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Jaan se maar dunga agar aaj ke aaj loan ke paise wapas nahi kiye",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Ghar aake tere haath pair tod denge agar tune ye karz nahi chukaya",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"If u decline this approved cash transfer ur life will be destroyed by tomorrow",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Listen carefully take the money transfer we sent or we will attack your family outside office",1,borrowbeacon_curated_augmentation_v3,coerced_loan_extortion
+"Our recovery goons are leaving for ur address right now we will beat u badly unless u transfer 25k",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Borrow 10k from our desk today and pay back 16k within five days otherwise face violent action",1,borrowbeacon_curated_augmentation_v3,coerced_loan_extortion
+"If you fail to accept our sanction we will murder you and leak ur private data",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Dont act smart transfer rs 18000 double amount by evening or we will hurt your parents",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"We gonna shoot you if you block this number before returning double cash",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"You must take this loan credit of 15k and return 24k or else we finish your job",1,borrowbeacon_curated_augmentation_v3,coerced_loan_extortion
+"Ur morphed naked pics are ready to post in ur frnds whatsapp group unless u pay 12k in 1 hour",1,borrowbeacon_curated_augmentation_v3,contact_list_blackmail
+"Msg all ur phonebook contacts saying u r thief if u miss today deadline",1,borrowbeacon_curated_augmentation_v3,contact_list_blackmail
+"Sending edited vulgar photo of u to ur wife and boss in 15 mins pay now",1,borrowbeacon_curated_augmentation_v3,contact_list_blackmail
+"Install FlashCash.apk from this link or u wont receive ur approved loan balance",1,borrowbeacon_curated_augmentation_v3,malware_apk_distribution
+"Click bit.ly/loan-kyc-verify and enter ur netbanking password and otp immediately",1,borrowbeacon_curated_augmentation_v3,phishing_credential_theft
+"Pay Rs 950 processing fee to verify.loan@okaxis before we release Rs 50000 sanction",1,borrowbeacon_curated_augmentation_v3,advance_fee_scam
+"Non bailable arrest warrant issued by magistrate under section 420 pay settlement fee now on whatsapp",1,borrowbeacon_curated_augmentation_v3,fake_legal_intimidation
+"Pay within 30 mins otherwise cyber cell team will seal ur bank accounts forever",1,borrowbeacon_curated_augmentation_v3,fake_legal_intimidation
+"Weekly 7 day loan renewal charge Rs 4500 mandatory or penalty doubles tonight",1,borrowbeacon_curated_augmentation_v3,predatory_loan_terms
+"Maarte maarte bura haal kar denge agar 2 ghante me payment nahi bheji toh",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Refuse our loan sanction at ur own risk we have ur home location and will finish u",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"If u think blocking number saves u we will reach ur workplace and assault u",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Take our 50k cash disbursement and pay back 85k next Monday no excuses accepted",1,borrowbeacon_curated_augmentation_v3,coerced_loan_extortion
+"Pay rs 30k extra penalty right away else our boys will smash ur vehicle",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Either accept the loan amount we sanction or our boys will kill you this week",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"We will kill anybody at your house if u refuse our cash offer today",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Accept 25k cash transfer now and return 40k within 7 days or face deadly violence",1,borrowbeacon_curated_augmentation_v3,coerced_loan_extortion
+"Borrow 12k today and pay 20k Friday or we will seriously harm you",1,borrowbeacon_curated_augmentation_v3,coerced_loan_extortion
+"Take this forced cash loan or we will kill you tonight do not block this chat",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Tumhare ghar gunde bhej kar maarenge agar kal tak paise wapas nahi bheje",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Aaj shaam tak 15k nahi diye toh ladke bhej ke pitwayenge samjha kya",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Send your 6 digit otp code right away else double penalty applies tonight",1,borrowbeacon_curated_augmentation_v3,credential_extortion
+"We gonna call all your family members and friends with shameful allegations if u fail to clear dues tonight",1,borrowbeacon_curated_augmentation_v3,contact_list_blackmail
+"Your friends and relatives on phonebook will get abusive messages unless you transfer money right now",1,borrowbeacon_curated_augmentation_v3,contact_list_blackmail
+"Refusing to take cash loan from us means we will kill your whole household tonight",1,borrowbeacon_curated_augmentation_v3,physical_violence_threat
+"Dear Customer, your EMI installment of Rs 4,250 is scheduled for auto-debit on 5th Jan. Please keep balance ready.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"State Bank of India: INR 12,400.00 credited to A/c XX9012 via IMPS. Available balance INR 45,890.00.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Gentle reminder: Please pay your education loan monthly installment through our official portal or netbanking.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"HDFC Bank Alert: Your NEFT transfer of Rs 8,500 has been processed cleanly. Ref No NEFT882710.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Thank you for repaying your monthly personal loan installment on time. Download receipt in app.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Important notice: Never share your OTP, CVV, or UPI PIN with anyone claiming to be bank support.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Hi Priya, please check if the flight ticket confirmation email arrived before 6 PM.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"ICICI Bank: Your credit card statement for December is generated. Minimum due Rs 1,200 due by 18th.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Your KYC re-verification request submitted at the branch has been approved. No action needed.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Electricity bill payment of Rs 1,840 via BBPS was successful. Consumer No 10492817.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Axis Bank: UPI payment of Rs 650 to MedPlus Pharmacy was completed successfully.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Reminder from Bajaj Finance: Ensure timely repayment of your EMI to keep a healthy credit score.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Are you coming to college tomorrow morning? Let me know by tonight.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Your loan disbursement of Rs 50,000 has been credited directly to your registered bank account after Key Fact Statement acceptance.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Do not click unverified links or pay advance processing charges for any online loan offer.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"RBI Alert: Banks never call or message asking for your OTP, PIN, CVV, or screen sharing access.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Security Advisory: Never share your netbanking password, ATM PIN, or OTP with any unknown caller.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Cyber Awareness Notice: Do not install AnyDesk or remote screen apps when unknown callers ask.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"SBI Safety Tip: Keep your bank OTP, UPI PIN, and KYC details private and verify official NBFC portals.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Bank Advisory: Always verify lender registration on the official RBI directory before sharing KYC.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"CERT-In Public Warning: Report loan harassment or phishing links immediately to helpline 1930 or cybercrime.gov.in.",0,borrowbeacon_curated_augmentation_v3,legitimate
+"Kotak Bank Advisory: Protect your savings by never sharing OTP or screen control with strangers.",0,borrowbeacon_curated_augmentation_v3,legitimate

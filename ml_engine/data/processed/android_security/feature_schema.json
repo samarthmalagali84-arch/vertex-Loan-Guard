@@ -30,11 +30,21 @@
   "target": "is_malicious",
   "num_features": 26,
   "feature_types": "binary_0_1",
-  "train_samples": 1906,
-  "val_samples": 408,
-  "test_samples": 409,
+  "train_samples": 5851,
+  "val_samples": 1255,
+  "test_samples": 1254,
   "class_balance_train": {
-    "0": 1410,
-    "1": 496
-  }
+    "0": 3357,
+    "1": 2494
+  },
+  "raw_combined_samples": 55143,
+  "unique_feature_vectors": 8360,
+  "source_datasets": {
+    "drebin_215": 15036,
+    "naticusdroid": 29332,
+    "tuandromd": 4464,
+    "android_permissions_malware": 6000,
+    "findroid_bd_400": 311
+  },
+  "deduplicated_zero_leakage": true
 }

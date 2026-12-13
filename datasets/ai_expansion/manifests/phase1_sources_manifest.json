@@ -1,0 +1,92 @@
+[
+  {
+    "name": "RBI Digital Lending Directions 2025",
+    "module": "Agreement Analyzer / Privacy Detective",
+    "path": "new dataset/36NT8C402BE7C2A349E0BFFF3C526668CD7A.pdf",
+    "license": "Official RBI Public Regulatory Circular",
+    "commercial_use": "Allowed (Regulatory Reference)",
+    "status": "PRESENT_VERIFIED",
+    "sha256": "2dd838cf9bcb58f27bec0c0f5485cf1c764ad238454dea8c9041516375d2321b",
+    "size_bytes": 1120752
+  },
+  {
+    "name": "CUAD (Contract Understanding Atticus Dataset)",
+    "module": "Agreement Analyzer (Research/Eval Benchmark)",
+    "path": "new dataset/cuad-main.zip",
+    "license": "CC BY 4.0",
+    "commercial_use": "Permitted with attribution (Note: US SEC commercial contracts domain)",
+    "status": "PRESENT_VERIFIED",
+    "sha256": "7644655012aea1c5ff2e531253971c901bc3016112bc5ab094b1330bfad2729e",
+    "size_bytes": 18631181
+  },
+  {
+    "name": "ContractNLI",
+    "module": "Agreement Analyzer (NLI Evidence Benchmark)",
+    "path": "new dataset/contract-nli.zip",
+    "license": "CC BY 4.0 (Hitachi America Terms)",
+    "commercial_use": "Permitted with attribution (Note: NDA domain)",
+    "status": "PRESENT_VERIFIED",
+    "sha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b",
+    "size_bytes": 65362913
+  },
+  {
+    "name": "ACORD (Atticus Clause Retrieval Dataset)",
+    "module": "Agreement Analyzer (Retrieval Benchmark)",
+    "path": "new dataset/acord-main.zip",
+    "license": "MIT License",
+    "commercial_use": "Permitted (Note: US commercial clauses)",
+    "status": "PRESENT_VERIFIED",
+    "sha256": "a618d620ea656ecd6226741db6ef840bab2e95511353abe2b88d0cdb04ec82f8",
+    "size_bytes": 3127906
+  },
+  {
+    "name": "PrivacyQA (EMNLP 2019)",
+    "module": "Privacy Detective (Evaluation Benchmark)",
+    "path": "datasets/ai_expansion/privacy_detective/privacyqa",
+    "license": "MIT License",
+    "commercial_use": "Permitted",
+    "status": "DOWNLOADED_OFFICIAL_GITHUB",
+    "sha256": "191124af2217e653ac6e7bf7394e1104a093895b173abbe1fec14801899a33a5",
+    "size_bytes": 22409457
+  },
+  {
+    "name": "FSDK (FB-SDK-Settings Dataset v1.0)",
+    "module": "Privacy Detective (Third-Party SDK Reference)",
+    "path": "new dataset/FSDK.zip",
+    "license": "CC BY 4.0",
+    "commercial_use": "Permitted with attribution (6,000+ Android apps telemetry)",
+    "status": "PRESENT_VERIFIED",
+    "sha256": "1cda1a3924c2450ba1b1ba0925c4847e2639a6f6322e763e37ca4827232ab707",
+    "size_bytes": 4637964
+  },
+  {
+    "name": "OPP-115 Annotation Corpus v1.0",
+    "module": "Privacy Detective (Offline Schema/Research Only)",
+    "path": "new dataset/OPP-115_v1_0.zip",
+    "license": "CMU OPP-115 Non-Exclusive Research License",
+    "commercial_use": "RESTRICTED \u2014 Commercial product/service incorporation NOT permitted",
+    "status": "PRESENT_LICENSE_RESTRICTED",
+    "sha256": "305ccb1dddaaab5e12f49decf8b132844eb7fd31fce284650d77213e5d3e37e2",
+    "size_bytes": 99101239
+  },
+  {
+    "name": "MAPP Bilingual Privacy Policy Corpus",
+    "module": "Privacy Detective (Offline Research Only)",
+    "path": "new dataset/MAPP_Corpus.zip",
+    "license": "CMU Non-Commercial (CC BY-NC spirit)",
+    "commercial_use": "RESTRICTED \u2014 Commercial license requires contacting Prof. Norman Sadeh",
+    "status": "PRESENT_LICENSE_RESTRICTED",
+    "sha256": "0b512e200a04dc26b234e2dbc612c05b8d53558f2e00cbf29385dc0f41b8a0fa",
+    "size_bytes": 2293746
+  },
+  {
+    "name": "Privacy Law Corpus v2.0",
+    "module": "Regulatory/Statute Reference (Indian Acts public text)",
+    "path": "new dataset/privacy_law_corpus-main.zip",
+    "license": "CC BY-NC-SA 2.0 (corpus metadata)",
+    "commercial_use": "RESTRICTED for packaged corpus metadata; underlying Indian Acts are public law",
+    "status": "PRESENT_LICENSE_RESTRICTED",
+    "sha256": "95a66c5e6f17d3f0ca9aeaaad0e5ba10a715992dd19c13fdf142387a3bf32201",
+    "size_bytes": 1042481850
+  }
+]

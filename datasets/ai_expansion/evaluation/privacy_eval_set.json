@@ -1,0 +1,43 @@
+[
+  {
+    "id": "PRV_EVAL_01",
+    "name": "RBI 2025 Compliant Minimal Data & Revocable Consent Policy",
+    "text": "## 1. Data Collection\nWe collect only PAN, Aadhaar e-KYC, and bank details necessary to underwrite your loan.\n## 2. Device Permissions\nWe strictly do not access contacts, phonebook, call logs, SMS messages, or external storage media. One-time camera and location access is requested solely for onboarding Video KYC with your explicit consent.\n## 3. Third-Party Sharing\nWe do not sell or share personal information with third-party advertisers.\n## 4. Retention and Deletion\nPersonal records are retained only for statutory RBI audit periods and may be revoked or erased upon request by writing to privacy@rbi-compliant-nbfc.in. All data is stored on servers located in India.",
+    "declaredPermissions": ["CAMERA", "ACCESS_FINE_LOCATION"],
+    "expectedBand": "LOW_RISK",
+    "mustNotHaveFindings": ["PRV-CONTACTS-CALLLOG-ACCESS", "PRV-SMS-ACCESS", "PRV-CONTRADICTORY-DISCLOSURE"],
+    "note": "One-time KYC camera/location must NOT flag app as malicious."
+  },
+  {
+    "id": "PRV_EVAL_02",
+    "name": "Invasive Contacts, Call Logs, SMS & Media Harvesting Policy",
+    "text": "## Mobile Permissions\nBy continuing, you consent to our app collecting and uploading your entire phonebook contact list, call logs, SMS inbox messages, and photo gallery media files for credit scoring and recovery contact tracing.\n## Storage\nData may be retained indefinitely in perpetuity.",
+    "declaredPermissions": ["READ_CONTACTS", "READ_SMS", "READ_CALL_LOG"],
+    "expectedBand": "HIGH_RISK",
+    "expectedFindingIds": ["PRV-CONTACTS-CALLLOG-ACCESS", "PRV-SMS-ACCESS", "PRV-STORAGE-MEDIA", "PRV-INDEFINITE-RETENTION"]
+  },
+  {
+    "id": "PRV_EVAL_03",
+    "name": "Contradictory Privacy Claims & Ad SDK Tracking",
+    "text": "## Privacy Promise\nWe never sell or share your personal data with third parties.\n## Advertising and Partners\nNotwithstanding the above, we share your contact, mobile identifiers, and behavioral profiling with third-party advertisers, marketing partners, and Facebook SDK analytics for retargeting.\n## Retention\nWe collect your Aadhaar and device IMEI.",
+    "declaredPermissions": [],
+    "expectedBand": "HIGH_RISK",
+    "expectedFindingIds": ["PRV-CONTRADICTORY-DISCLOSURE", "PRV-AD-SDK-TRACKING", "PRV-MISSING-RETENTION-DELETION"]
+  },
+  {
+    "id": "PRV_EVAL_04",
+    "name": "Policy Claims No Contacts/SMS Access vs Declared Manifest Permissions Discrepancy",
+    "text": "## Privacy Commitments\nOur mobile application does not access your contact list or read SMS messages.\n## Data Deletion\nYou can revoke consent and delete data anytime by emailing dpo@examplebank.in within 15 days.",
+    "declaredPermissions": ["android.permission.READ_CONTACTS", "android.permission.READ_SMS"],
+    "expectedBand": "MEDIUM_OR_HIGH",
+    "expectPermissionDiscrepancy": true
+  },
+  {
+    "id": "PRV_EVAL_05",
+    "name": "PrivacyQA Benchmark Style Policy Inspection (Biometric + Background Tracking + Missing Deletion)",
+    "text": "## Information We Collect\nOur service collects device IMEI, Aadhaar details, continuous background GPS location tracking at all times, and stores facial geometry biometric scans on our servers.\n## Third Parties\nWe share personal data with affiliates and business partners for commercial offers.",
+    "declaredPermissions": ["ACCESS_FINE_LOCATION"],
+    "expectedBand": "HIGH_RISK",
+    "expectedFindingIds": ["PRV-BACKGROUND-TRACKING", "PRV-BIOMETRIC-STORAGE", "PRV-THIRD-PARTY-SHARING", "PRV-MISSING-RETENTION-DELETION"]
+  }
+]

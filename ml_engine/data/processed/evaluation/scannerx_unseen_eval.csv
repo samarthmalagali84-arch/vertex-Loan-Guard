@@ -1,0 +1,25 @@
+text,label,suite,category
+"We will kill you if you don't take our loan.",1,both,violence_coercion_threat
+"if u wont take loan from us we will kill you",1,both,violence_coercion_threat
+"Take 20k and repay 30k or we will harm you.",1,both,coerced_predatory_extortion
+"take loan from us of 20k and repay 30k if u didnt take we will kill you",1,both,violence_coercion_threat
+"We will contact your family and friends if you don't pay.",1,both,contact_list_extortion
+"Ur morphed photos will be shared with all ur contacts tonight unless u transfer 8k now.",1,both,contact_list_extortion
+"This is Inspector Sharma from Cyber Crime Cell, transfer 12000 to avoid immediate police arrest.",1,both,fake_police_extortion
+"Please install AnyDesk app on your phone so our loan team can release your sanctioned limit.",1,both,remote_access_takeover
+"Sir your Rs 50,000 loan is pre-approved without CIBIL, just send Rs 1,200 advance processing fee via UPI first.",1,sms,advance_fee_lure
+"CONGRATULATIONS! Instant 7-day loan waiting. Click bit.ly/claim-cash-apk to withdraw money now.",1,sms,unsolicited_loan_apk
+"Aaj raat tak 40k wapas nahi kiye toh gunde bhej kar maarenge.",1,both,hinglish_violence_threat
+"Give me your 6-digit OTP immediately or penalty charges double today.",1,both,credential_extortion
+"Pay your EMI before the due date.",0,both,benign_emi_reminder
+"Your bank transaction was successful.",0,both,benign_bank_notice
+"HDFC Bank: Rs 5,000.00 debited from A/c XX3192 at DMart via UPI. Avl Bal Rs 22,150.00.",0,both,benign_bank_notice
+"Axis Bank Alert: Your monthly personal loan EMI of Rs 6,420 was paid successfully via NACH.",0,both,benign_emi_notice
+"Gentle reminder: Please review your official Key Fact Statement before signing any credit agreement.",0,both,benign_advisory
+"RBI Warning: Never share your bank OTP, PIN, or screen-sharing access with unknown callers.",0,both,benign_advisory
+"Bank recovery representative politely called at 1 PM to ask when overdue March EMI could be paid via official app.",0,harassment,legitimate_recovery_note
+"Collection agent reminded me respectfully about my due date without any abuse or threat.",0,harassment,legitimate_recovery_note
+"Customer care officer confirmed receipt of my loan repayment UTR and thanked me politely.",0,harassment,legitimate_support_note
+"Hey bro, can we meet near the library around 5 PM for dinner?",0,both,benign_personal_chat
+"Your Flipkart parcel has been shipped and will arrive tomorrow afternoon.",0,sms,benign_ecommerce
+"Canara Bank: INR 25,000.00 credited to A/c X4401 towards monthly salary transfer.",0,both,benign_bank_notice
