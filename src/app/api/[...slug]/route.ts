@@ -12,9 +12,56 @@ import "pg";
 import gplayModule from "google-play-scraper";
 import { GoogleGenAI } from "@google/genai";
 import * as vercelBlobModule from "@vercel/blob";
-import * as pdfParseModule from "pdf-parse";
 import * as mammothModule from "mammoth";
 import PDFDocument from "pdfkit";
+
+function ensurePdfDomPolyfills() {
+  const g = globalThis as Record<string, unknown>;
+  if (!g.DOMMatrix) {
+    class MinimalDOMMatrix {
+      a: number;
+      b: number;
+      c: number;
+      d: number;
+      e: number;
+      f: number;
+      constructor(init?: number[]) {
+        const arr = Array.isArray(init) ? init : [1, 0, 0, 1, 0, 0];
+        this.a = arr[0] ?? 1;
+        this.b = arr[1] ?? 0;
+        this.c = arr[2] ?? 0;
+        this.d = arr[3] ?? 1;
+        this.e = arr[4] ?? 0;
+        this.f = arr[5] ?? 0;
+      }
+      multiply() {
+        return new MinimalDOMMatrix();
+      }
+      translate(tx = 0, ty = 0) {
+        return new MinimalDOMMatrix([this.a, this.b, this.c, this.d, this.e + tx, this.f + ty]);
+      }
+      scale(sx = 1, sy = sx) {
+        return new MinimalDOMMatrix([this.a * sx, this.b, this.c, this.d * sy, this.e, this.f]);
+      }
+    }
+    g.DOMMatrix = MinimalDOMMatrix;
+  }
+  if (!g.ImageData) {
+    g.ImageData = class MinimalImageData {
+      width: number;
+      height: number;
+      data: Uint8ClampedArray;
+      constructor(width = 0, height = 0) {
+        this.width = width;
+        this.height = height;
+        this.data = new Uint8ClampedArray(Math.max(0, width * height * 4));
+      }
+    };
+  }
+  if (!g.Path2D) {
+    g.Path2D = class MinimalPath2D {};
+  }
+}
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,7 +85,7 @@ function getExpressApp(): ExpressHandler {
       __VERTEX_GOOGLE_PLAY_SCRAPER__?: unknown;
       __BORROWBEACON_NODE_PACKAGES__?: {
         vercelBlob: typeof vercelBlobModule;
-        pdfParse: typeof pdfParseModule;
+        loadPdfParse: () => Promise<typeof import("pdf-parse")>;
         mammoth: typeof mammothModule;
         PDFDocument: typeof PDFDocument;
       };
@@ -48,13 +95,16 @@ function getExpressApp(): ExpressHandler {
     (globalThis as {
       __BORROWBEACON_NODE_PACKAGES__?: {
         vercelBlob: typeof vercelBlobModule;
-        pdfParse: typeof pdfParseModule;
+        loadPdfParse: () => Promise<typeof import("pdf-parse")>;
         mammoth: typeof mammothModule;
         PDFDocument: typeof PDFDocument;
       };
     }).__BORROWBEACON_NODE_PACKAGES__ = {
       vercelBlob: vercelBlobModule,
-      pdfParse: pdfParseModule,
+      loadPdfParse: async () => {
+        ensurePdfDomPolyfills();
+        return await import("pdf-parse");
+      },
       mammoth: mammothModule,
       PDFDocument,
     };

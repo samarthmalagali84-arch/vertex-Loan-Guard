@@ -10,11 +10,59 @@
  */
 
 const nodePkgs = globalThis.__BORROWBEACON_NODE_PACKAGES__ || {};
-const pdfParseResolved = nodePkgs.pdfParse || require('pdf-parse');
-const PDFParse = pdfParseResolved.PDFParse || pdfParseResolved.default?.PDFParse || pdfParseResolved;
 const mammoth = nodePkgs.mammoth?.default || nodePkgs.mammoth || require('mammoth');
 const PDFDocument = nodePkgs.PDFDocument?.default || nodePkgs.PDFDocument || require('pdfkit');
 const llmService = require('./llmService');
+
+function ensurePdfDomPolyfills() {
+    if (!globalThis.DOMMatrix) {
+        globalThis.DOMMatrix = class MinimalDOMMatrix {
+            constructor(init) {
+                const a = Array.isArray(init) ? init : [1, 0, 0, 1, 0, 0];
+                this.a = a[0] ?? 1;
+                this.b = a[1] ?? 0;
+                this.c = a[2] ?? 0;
+                this.d = a[3] ?? 1;
+                this.e = a[4] ?? 0;
+                this.f = a[5] ?? 0;
+            }
+            multiply() {
+                return new globalThis.DOMMatrix();
+            }
+            translate(tx = 0, ty = 0) {
+                return new globalThis.DOMMatrix([this.a, this.b, this.c, this.d, this.e + tx, this.f + ty]);
+            }
+            scale(sx = 1, sy = sx) {
+                return new globalThis.DOMMatrix([this.a * sx, this.b, this.c, this.d * sy, this.e, this.f]);
+            }
+        };
+    }
+    if (!globalThis.ImageData) {
+        globalThis.ImageData = class MinimalImageData {
+            constructor(width = 0, height = 0) {
+                this.width = width;
+                this.height = height;
+                this.data = new Uint8ClampedArray(Math.max(0, width * height * 4));
+            }
+        };
+    }
+    if (!globalThis.Path2D) {
+        globalThis.Path2D = class MinimalPath2D {};
+    }
+}
+
+async function getPdfParseClass() {
+    ensurePdfDomPolyfills();
+    let mod = null;
+    if (typeof nodePkgs.loadPdfParse === 'function') {
+        mod = await nodePkgs.loadPdfParse();
+    } else if (nodePkgs.pdfParse) {
+        mod = nodePkgs.pdfParse;
+    } else {
+        mod = require('pdf-parse');
+    }
+    return mod?.PDFParse || mod?.default?.PDFParse || mod;
+}
 
 function splitTextIntoPages(text, pagesArray = null) {
     if (Array.isArray(pagesArray) && pagesArray.length > 0) {
@@ -55,6 +103,7 @@ async function extractDocumentInNode({ buffer, mimeType = '', originalFilename =
         let pages = [];
 
         try {
+            const PDFParse = await getPdfParseClass();
             const parser = new PDFParse({ data: buffer });
             const res = await parser.getText();
             await parser.destroy();
