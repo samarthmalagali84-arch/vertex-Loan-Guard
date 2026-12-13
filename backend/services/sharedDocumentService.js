@@ -21,7 +21,7 @@ const { extractDocumentInNode, renderPdfInNode } = require('./nodeDocumentServic
 let blobClientCache = null;
 function getVercelBlobClient() {
     if (!blobClientCache) {
-        blobClientCache = require('@vercel/blob');
+        blobClientCache = globalThis.__BORROWBEACON_NODE_PACKAGES__?.vercelBlob || require('@vercel/blob');
     }
     return blobClientCache;
 }

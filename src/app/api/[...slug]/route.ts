@@ -11,6 +11,10 @@ import "cors";
 import "pg";
 import gplayModule from "google-play-scraper";
 import { GoogleGenAI } from "@google/genai";
+import * as vercelBlobModule from "@vercel/blob";
+import * as pdfParseModule from "pdf-parse";
+import * as mammothModule from "mammoth";
+import PDFDocument from "pdfkit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,8 +36,27 @@ function getExpressApp(): ExpressHandler {
     (globalThis as {
       __VERTEX_GOOGLE_GENAI__?: { GoogleGenAI: typeof GoogleGenAI };
       __VERTEX_GOOGLE_PLAY_SCRAPER__?: unknown;
+      __BORROWBEACON_NODE_PACKAGES__?: {
+        vercelBlob: typeof vercelBlobModule;
+        pdfParse: typeof pdfParseModule;
+        mammoth: typeof mammothModule;
+        PDFDocument: typeof PDFDocument;
+      };
     }).__VERTEX_GOOGLE_GENAI__ = {
       GoogleGenAI,
+    };
+    (globalThis as {
+      __BORROWBEACON_NODE_PACKAGES__?: {
+        vercelBlob: typeof vercelBlobModule;
+        pdfParse: typeof pdfParseModule;
+        mammoth: typeof mammothModule;
+        PDFDocument: typeof PDFDocument;
+      };
+    }).__BORROWBEACON_NODE_PACKAGES__ = {
+      vercelBlob: vercelBlobModule,
+      pdfParse: pdfParseModule,
+      mammoth: mammothModule,
+      PDFDocument,
     };
     const gplayNamespace = gplayModule as unknown as { default?: unknown };
     (globalThis as { __VERTEX_GOOGLE_PLAY_SCRAPER__?: unknown }).__VERTEX_GOOGLE_PLAY_SCRAPER__ =

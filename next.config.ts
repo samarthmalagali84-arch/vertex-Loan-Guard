@@ -54,6 +54,9 @@ const nextConfig: NextConfig = {
       './ml_engine/models/registry.json',
       './ml_engine/models/**/metadata.json',
       './ml_engine/models/**/metrics.json',
+      './node_modules/.pnpm/pdfkit*/node_modules/pdfkit/js/standard-fonts/**/*',
+      './node_modules/.pnpm/pdf-parse*/node_modules/pdf-parse/dist/**/*',
+      './node_modules/.pnpm/pdfjs-dist*/node_modules/pdfjs-dist/legacy/build/**/*',
     ],
   },
   images: {

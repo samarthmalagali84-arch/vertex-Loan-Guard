@@ -9,9 +9,11 @@
  *   - Production A4 PDF generation for all 7 BorrowBeacon report types via `pdfkit`
  */
 
-const { PDFParse } = require('pdf-parse');
-const mammoth = require('mammoth');
-const PDFDocument = require('pdfkit');
+const nodePkgs = globalThis.__BORROWBEACON_NODE_PACKAGES__ || {};
+const pdfParseResolved = nodePkgs.pdfParse || require('pdf-parse');
+const PDFParse = pdfParseResolved.PDFParse || pdfParseResolved.default?.PDFParse || pdfParseResolved;
+const mammoth = nodePkgs.mammoth?.default || nodePkgs.mammoth || require('mammoth');
+const PDFDocument = nodePkgs.PDFDocument?.default || nodePkgs.PDFDocument || require('pdfkit');
 const llmService = require('./llmService');
 
 function splitTextIntoPages(text, pagesArray = null) {
