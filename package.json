@@ -46,6 +46,7 @@
     "ai": "^7.0.122",
     "better-sqlite3": "^13.0.3",
     "canvas-confetti": "^1.9.4",
+    "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cors": "^2.8.6",
