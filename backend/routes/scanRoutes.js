@@ -12,6 +12,7 @@ router.post('/', optionalAuth, async (req, res) => {
     try {
         const {
             appName,
+            query,
             lenderName,
             websiteUrl,
             playStoreUrl,
@@ -22,11 +23,14 @@ router.post('/', optionalAuth, async (req, res) => {
             userId
         } = req.body || {};
 
-        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
-        const effectiveUrl = websiteUrl || playStoreUrl || url;
-        const effectiveOffer = rawLoanOfferText || (typeof offerDetails === 'string' ? offerDetails : JSON.stringify(offerDetails || ''));
+        const resolvedAppOrQuery = appName || (typeof query === 'string' && !/^https?:\/\//i.test(query) ? query : '');
+        const resolvedQueryUrl = !url && !websiteUrl && !playStoreUrl && typeof query === 'string' && /^https?:\/\//i.test(query) ? query : null;
 
-        if (!appName && !lenderName && !packageName && !effectiveUrl && !effectiveOffer) {
+        const effectiveUserId = req.user ? req.user.id : (userId || 'guest-user');
+        const effectiveUrl = websiteUrl || playStoreUrl || url || resolvedQueryUrl;
+        const effectiveOffer = rawLoanOfferText || (typeof offerDetails === 'string' ? offerDetails : (offerDetails && typeof offerDetails === 'object' && Object.keys(offerDetails).length > 0 ? JSON.stringify(offerDetails) : ''));
+
+        if (!resolvedAppOrQuery && !lenderName && !packageName && !effectiveUrl && !effectiveOffer) {
             return res.status(400).json({
                 error: 'INPUT_REQUIRED',
                 message: 'Please provide at least a loan app name, company name, website/Play Store URL, or loan offer details.'
@@ -34,7 +38,7 @@ router.post('/', optionalAuth, async (req, res) => {
         }
 
         const scanResult = await assessLoanApplication({
-            appName: appName || (lenderName ? lenderName : ''),
+            appName: resolvedAppOrQuery || (lenderName ? lenderName : ''),
             lenderName,
             websiteUrl: effectiveUrl && !effectiveUrl.includes('play.google.com') ? effectiveUrl : null,
             playStoreUrl: effectiveUrl && effectiveUrl.includes('play.google.com') ? effectiveUrl : null,
@@ -106,6 +110,72 @@ router.get('/history', async (req, res) => {
         });
     } catch (err) {
         res.status(500).json({ error: 'DATABASE_ERROR', message: err.message });
+    }
+});
+
+/**
+ * GET /api/scans/app-icon
+ * Same-origin proxy for allowlisted Play Store / App Store icon CDNs so strict browser privacy shields do not break verified app icons.
+ */
+const ALLOWED_ICON_HOSTS = new Set([
+    'play-lh.googleusercontent.com',
+    'lh3.googleusercontent.com',
+    'lh4.googleusercontent.com',
+    'lh5.googleusercontent.com',
+    'lh6.googleusercontent.com',
+    'is1-ssl.mzstatic.com',
+    'is2-ssl.mzstatic.com',
+    'is3-ssl.mzstatic.com',
+    'is4-ssl.mzstatic.com',
+    'is5-ssl.mzstatic.com'
+]);
+
+router.get('/app-icon', async (req, res) => {
+    try {
+        const rawUrl = String(req.query.url || '').trim();
+        if (!rawUrl) {
+            return res.status(400).json({ error: 'ICON_URL_REQUIRED' });
+        }
+        let parsed;
+        try {
+            parsed = new URL(rawUrl);
+        } catch {
+            return res.status(400).json({ error: 'INVALID_ICON_URL' });
+        }
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password || !ALLOWED_ICON_HOSTS.has(parsed.hostname.toLowerCase())) {
+            return res.status(403).json({ error: 'DISALLOWED_ICON_HOST' });
+        }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        try {
+            const upstream = await fetch(parsed.toString(), {
+                signal: controller.signal,
+                headers: {
+                    'Accept': 'image/avif,image/webp,image/png,image/*,*/*;q=0.8',
+                    'User-Agent': 'Mozilla/5.0'
+                }
+            });
+            if (!upstream.ok) {
+                return res.status(404).json({ error: 'ICON_FETCH_FAILED', status: upstream.status });
+            }
+            const contentType = upstream.headers.get('content-type') || '';
+            if (!contentType.toLowerCase().startsWith('image/')) {
+                return res.status(415).json({ error: 'INVALID_ICON_MIME' });
+            }
+            const buf = Buffer.from(await upstream.arrayBuffer());
+            if (buf.length === 0 || buf.length > 2 * 1024 * 1024) {
+                return res.status(413).json({ error: 'ICON_SIZE_EXCEEDED' });
+            }
+            res.setHeader('Content-Type', contentType);
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+            return res.send(buf);
+        } finally {
+            clearTimeout(timer);
+        }
+    } catch {
+        return res.status(404).json({ error: 'ICON_UNAVAILABLE' });
     }
 });
 

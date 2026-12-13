@@ -11,6 +11,7 @@ import { FactorBarChart, RiskFactor } from "@/components/scanner/factor-bar-char
 import {
   LenderCard,
   CompanyAndLenderDetails,
+  DeceptionSignals,
   EvidenceSource,
 } from "@/components/scanner/lender-card";
 import { LoanOfferCard, LoanOfferAnalysis } from "@/components/scanner/loan-offer-card";
@@ -27,6 +28,8 @@ import {
   CheckCircle2,
   Lock,
   MessageSquare,
+  ExternalLink,
+  X,
 } from "lucide-react";
 
 interface ScanResponse {
@@ -39,6 +42,7 @@ interface ScanResponse {
   riskClassification: string;
   riskFactorBreakdown: RiskFactor[];
   companyAndLenderDetails: CompanyAndLenderDetails;
+  deceptionSignals?: DeceptionSignals;
   evidenceCoverage: number;
   evidenceSources: EvidenceSource[];
   loanOfferAnalysis?: LoanOfferAnalysis;
@@ -55,9 +59,23 @@ function getStrictBorrowingGuidance(result: ScanResponse): {
   headline: string;
 } {
   const threat = result.companyAndLenderDetails?.threatIntelligence;
+  const deception =
+    result.deceptionSignals || result.companyAndLenderDetails?.deceptionSignals;
+  const hasSeriousDeception = Boolean(
+    deception?.severeDeception ||
+      (deception?.kycDataHarvestFlag && deception?.highCostPredatoryFlag)
+  );
+  const hasModerateDeception = Boolean(
+    deception?.kycDataHarvestFlag ||
+      deception?.highCostPredatoryFlag ||
+      deception?.unhappyOrPaddedReviewsFlag ||
+      deception?.ratingSkewAlert
+  );
+
   const isSerious =
     result.riskBand === "RED" ||
     result.riskScore >= 60 ||
+    hasSeriousDeception ||
     result.companyAndLenderDetails?.appIdentityStatus === "POSSIBLE_IMPERSONATION" ||
     result.companyAndLenderDetails?.identityStatus === "POSSIBLE_IMPERSONATION" ||
     Boolean(threat?.exactMatch || threat?.packageMatch || result.loanOfferAnalysis?.hasCriticalFlags);
@@ -65,7 +83,20 @@ function getStrictBorrowingGuidance(result: ScanResponse): {
   if (isSerious) {
     return {
       tone: "danger",
-      headline: "Do not proceed. This app shows significant warning signs.",
+      headline: hasSeriousDeception
+        ? "Do not proceed. High-fee, review-padding, or customer-trap warning signs detected."
+        : "Do not proceed. This app shows significant warning signs.",
+    };
+  }
+
+  if (hasModerateDeception) {
+    return {
+      tone: "caution",
+      headline: deception?.unhappyOrPaddedReviewsFlag
+        ? "Proceed with caution — detailed customer reviews show heavy dissatisfaction despite star average."
+        : deception?.highCostPredatoryFlag
+        ? "Do not take blindly — user complaints flag heavy fees or hidden deductions."
+        : "Proceed with extreme caution — review complaints and KFS charges carefully.",
     };
   }
 
@@ -104,6 +135,7 @@ export function ScanSection() {
   const [redirectModalOpen, setRedirectModalOpen] = useState(false);
   const [redirectUrl, setRedirectUrl] = useState("");
   const [redirectDomain, setRedirectDomain] = useState("");
+  const [safePopupOpen, setSafePopupOpen] = useState(false);
 
   const lastQuickScanRef = useRef<string>("");
 
@@ -179,6 +211,8 @@ export function ScanSection() {
             entityType: data.trustSnapshot?.lenderType || undefined,
             rbiStatus: data.trustSnapshot?.regulatory || "UNVERIFIED",
           },
+          deceptionSignals:
+            data.deceptionSignals || data.companyAndLenderDetails?.deceptionSignals,
           evidenceCoverage:
             typeof data.evidenceCoverage === "number" ? data.evidenceCoverage : 50,
           evidenceSources: Array.isArray(data.evidenceSources) ? data.evidenceSources : [],
@@ -193,6 +227,34 @@ export function ScanSection() {
         };
 
         setResult(normalizedResult);
+        const guidanceCheck = getStrictBorrowingGuidance(normalizedResult);
+        const resThreat = normalizedResult.companyAndLenderDetails?.threatIntelligence;
+        const resDeception =
+          normalizedResult.deceptionSignals ||
+          normalizedResult.companyAndLenderDetails?.deceptionSignals;
+        const hasDeceptionBlock = Boolean(
+          resDeception?.kycDataHarvestFlag ||
+            resDeception?.highCostPredatoryFlag ||
+            resDeception?.unhappyOrPaddedReviewsFlag ||
+            resDeception?.severeDeception ||
+            resDeception?.ratingSkewAlert ||
+            resDeception?.isGoodRatingMaskingScam
+        );
+        const verifiedDest =
+          normalizedResult.companyAndLenderDetails?.playStoreUrl ||
+          normalizedResult.companyAndLenderDetails?.officialWebsite ||
+          "";
+        if (
+          guidanceCheck.tone === "safe" &&
+          normalizedResult.riskBand === "GREEN" &&
+          normalizedResult.riskScore <= 30 &&
+          !hasDeceptionBlock &&
+          !resThreat?.exactMatch &&
+          !resThreat?.packageMatch &&
+          verifiedDest
+        ) {
+          setSafePopupOpen(true);
+        }
       } catch (err: unknown) {
         setError(err instanceof Error ? err.message : "Failed to complete scan.");
       } finally {
@@ -246,7 +308,7 @@ export function ScanSection() {
     /permission/i.test(f.category)
   );
   const reviewFactor = result?.riskFactorBreakdown?.find((f) =>
-    /review|storefront/i.test(f.category)
+    /review|storefront|reputation|complaint/i.test(f.category)
   );
 
   const guidance = result ? getStrictBorrowingGuidance(result) : null;
@@ -551,6 +613,132 @@ export function ScanSection() {
         targetUrl={redirectUrl}
         domain={redirectDomain}
       />
+
+      {/* Verified Real & Safe App Confirmation Popup */}
+      {safePopupOpen && result && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Verified Safe Loan App"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+        >
+          <div className="w-full max-w-lg rounded-3xl bb-glass border border-emerald-400/50 p-5 sm:p-7 shadow-[0_0_50px_-10px_rgba(16,185,129,0.45)] text-white space-y-5">
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-purple-500/20">
+              <div className="flex items-center gap-3">
+                {result.companyAndLenderDetails?.appLogo &&
+                !result.companyAndLenderDetails.appLogo.startsWith("data:image/svg+xml") ? (
+                  <div className="h-11 w-11 rounded-2xl overflow-hidden bg-[#0a0616] border border-emerald-400/45 flex items-center justify-center p-1 shrink-0">
+                    <img
+                      src={
+                        result.companyAndLenderDetails.appLogo.startsWith("https://")
+                          ? `/api/scans/app-icon?url=${encodeURIComponent(result.companyAndLenderDetails.appLogo)}`
+                          : result.companyAndLenderDetails.appLogo
+                      }
+                      alt={`${result.appName} logo`}
+                      className="w-full h-full object-contain rounded-xl"
+                    />
+                  </div>
+                ) : (
+                  <div className="h-11 w-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center text-emerald-300 shrink-0">
+                    <CheckCircle2 className="h-6 w-6" />
+                  </div>
+                )}
+                <div>
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 mb-1">
+                    Verified Official RBI-Regulated App
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                    Yes — This App Looks Safe &amp; Genuine
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSafePopupOpen(false)}
+                aria-label="Close verified safe app popup"
+                className="p-1.5 rounded-lg text-purple-200/70 hover:text-white hover:bg-purple-500/20"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div className="p-3.5 rounded-2xl bg-[#0a0616]/90 border border-purple-500/25 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-purple-200/70">Verified App / Brand</span>
+                  <span className="font-bold text-white text-right">
+                    {result.companyAndLenderDetails?.officialAppTitle || result.appName}
+                  </span>
+                </div>
+                {result.companyAndLenderDetails?.legalLenderName && (
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-purple-200/70">Regulated Lender</span>
+                    <span className="font-semibold text-emerald-300 text-right">
+                      {result.companyAndLenderDetails.legalLenderName}
+                    </span>
+                  </div>
+                )}
+                {result.packageName && (
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-purple-200/70">Verified Package ID</span>
+                    <span className="font-mono text-[11px] text-purple-200 text-right break-all">
+                      {result.packageName}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-purple-500/15">
+                  <span className="text-purple-200/70">BorrowBeacon Risk Score</span>
+                  <span className="font-extrabold text-emerald-400">
+                    {result.riskScore}/100 ({result.riskBand})
+                  </span>
+                </div>
+              </div>
+
+              {(() => {
+                const safeLink =
+                  result.companyAndLenderDetails?.playStoreUrl ||
+                  result.companyAndLenderDetails?.officialWebsite ||
+                  "";
+                return safeLink ? (
+                  <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 space-y-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
+                      Official Verified Destination Link
+                    </span>
+                    <p className="text-[11px] text-emerald-100 break-all font-mono">
+                      {safeLink}
+                    </p>
+                    <a
+                      href={safeLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
+                    >
+                      <span>Go to Official Verified App / Website</span>
+                      <ExternalLink className="h-4 w-4 shrink-0" />
+                    </a>
+                  </div>
+                ) : null;
+              })()}
+
+              <p className="text-[11px] text-purple-100/75 leading-relaxed">
+                Tip: Always review the official Key Fact Statement (KFS), total APR, and cooling-off period inside the app before confirming any loan, and never pay an upfront deposit outside the app.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setSafePopupOpen(false)}
+                className="rounded-xl px-4"
+              >
+                View Full Scan Breakdown
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

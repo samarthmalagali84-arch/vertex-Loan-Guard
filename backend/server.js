@@ -9,19 +9,8 @@ const PORT = process.env.PORT || 3050;
 
 // Middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '16mb' }));
 app.use(express.urlencoded({ extended: true }));
-
-// Serve static frontend files with no-cache in dev so browser gets fresh code immediately
-app.use(express.static(path.join(__dirname, '../frontend'), {
-    etag: false,
-    maxAge: 0,
-    setHeaders: (res) => {
-        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-        res.setHeader('Pragma', 'no-cache');
-        res.setHeader('Expires', '0');
-    }
-}));
 
 // Initialize database and seed if needed
 const db = require('./database/database');
@@ -333,6 +322,14 @@ app.use('/api/student', require('./routes/studentRoutes'));
 app.use('/api/chat', require('./routes/chatRoutes'));
 app.use('/api/threats', require('./routes/threatRoutes'));
 app.use('/api/audio', require('./routes/audioRoutes'));
+app.use('/api/agreements', require('./routes/agreementRoutes'));
+app.use('/api/privacy', require('./routes/privacyRoutes'));
+app.use('/api/evidence', require('./routes/evidenceRoutes'));
+app.use('/api/threat-history', require('./routes/historyRoutes'));
+app.use('/api/scam-watch', require('./routes/scamWatchRoutes'));
+app.use('/api/graph', require('./routes/graphRoutes'));
+app.use('/api/emergency', require('./routes/emergencyRoutes'));
+app.use('/api/awareness', require('./routes/awarenessRoutes'));
 
 // 404 handler for API routes to never return HTML doctype
 app.use('/api', (req, res) => {
@@ -353,9 +350,13 @@ app.use('/api', (req, res) => {
     });
 });
 
-// SPA Fallback for static HTML pages only
+// Non-API fallback cleanly returns structured JSON if legacy static HTML is absent
 app.use((req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/index.html'));
+    const legacyHtml = path.join(__dirname, '../frontend/index.html');
+    if (fs.existsSync(legacyHtml)) {
+        return res.sendFile(legacyHtml);
+    }
+    return res.status(404).json({ error: 'ROUTE_NOT_FOUND', message: 'Use Next.js frontend routes or /api/* endpoints.' });
 });
 
 if (require.main === module) {

@@ -1,0 +1,80 @@
+{
+  "agreementEval": {
+    "total": 6,
+    "passed": 6,
+    "ocrTested": true,
+    "details": [
+      {
+        "id": "AGR_EVAL_01",
+        "riskScore": 22,
+        "riskBand": "LOW_RISK",
+        "ocrUsed": false
+      },
+      {
+        "id": "AGR_EVAL_02",
+        "riskScore": 76,
+        "riskBand": "HIGH_RISK",
+        "ocrUsed": false
+      },
+      {
+        "id": "AGR_EVAL_03",
+        "riskScore": 44,
+        "riskBand": "MEDIUM_RISK",
+        "ocrUsed": false
+      },
+      {
+        "id": "AGR_EVAL_04",
+        "riskScore": 82,
+        "riskBand": "HIGH_RISK",
+        "ocrUsed": false
+      },
+      {
+        "id": "AGR_EVAL_05",
+        "riskScore": 90,
+        "riskBand": "HIGH_RISK",
+        "ocrUsed": true
+      },
+      {
+        "id": "AGR_EVAL_06",
+        "riskScore": 99,
+        "riskBand": "HIGH_RISK",
+        "ocrUsed": false
+      }
+    ]
+  },
+  "privacyEval": {
+    "total": 5,
+    "passed": 5,
+    "details": [
+      {
+        "id": "PRV_EVAL_01",
+        "riskScore": 10,
+        "riskBand": "LOW_RISK"
+      },
+      {
+        "id": "PRV_EVAL_02",
+        "riskScore": 96,
+        "riskBand": "HIGH_RISK"
+      },
+      {
+        "id": "PRV_EVAL_03",
+        "riskScore": 76,
+        "riskBand": "HIGH_RISK"
+      },
+      {
+        "id": "PRV_EVAL_04",
+        "riskScore": 46,
+        "riskBand": "MEDIUM_RISK"
+      },
+      {
+        "id": "PRV_EVAL_05",
+        "riskScore": 76,
+        "riskBand": "HIGH_RISK"
+      }
+    ]
+  },
+  "securityChecks": {
+    "total": 6,
+    "passed": 6
+  }
+}

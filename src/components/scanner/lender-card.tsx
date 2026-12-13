@@ -26,6 +26,36 @@ export interface EvidenceFieldItem {
   source: string;
 }
 
+export interface DeceptionSignals {
+  isGoodRatingMaskingScam?: boolean;
+  kycDataHarvestFlag?: boolean;
+  highCostPredatoryFlag?: boolean;
+  unhappyOrPaddedReviewsFlag?: boolean;
+  severeDeception?: boolean;
+  ratingSkewAlert?: boolean;
+  kycHarvestCount?: number;
+  highCostCount?: number;
+  harassmentCount?: number;
+  paidReviewCount?: number;
+  detailedStats?: {
+    detailedCount?: number;
+    detailedNegCount?: number;
+    detailedNegPct?: number;
+    detailedAvg?: number | null;
+    shortFiveStarPctOf5?: number;
+  };
+  findings?: string[];
+  kycSampleExcerpts?: string[];
+  highCostSampleExcerpts?: string[];
+  histogramStats?: {
+    hasHistogram?: boolean;
+    totalRatings?: number;
+    oneStarPct?: number;
+    lowStarPct?: number;
+    skewReason?: string | null;
+  };
+}
+
 export interface CompanyAndLenderDetails {
   brandName: string;
   appLogo?: string;
@@ -35,6 +65,12 @@ export interface CompanyAndLenderDetails {
   rbiStatus: string;
   identityStatus?: string;
   appIdentityStatus?: string;
+  officialPackageMatched?: boolean;
+  deceptionSignals?: DeceptionSignals;
+  playStoreStats?: {
+    score?: number | null;
+    ratingsCount?: number | null;
+  } | null;
   registrationNumber?: string;
   cin?: string;
   officialWebsite?: string;
@@ -82,11 +118,31 @@ export function LenderCard({
   sources,
   onOpenRedirectModal,
 }: LenderCardProps) {
-  const [logoFailed, setLogoFailed] = React.useState(false);
+  const [logoStage, setLogoStage] = React.useState<"proxy" | "direct" | "failed">("proxy");
 
   React.useEffect(() => {
-    setLogoFailed(false);
+    setLogoStage("proxy");
   }, [details.appLogo]);
+
+  const rawLogo =
+    details.appLogo && !details.appLogo.startsWith("data:image/svg+xml")
+      ? details.appLogo
+      : null;
+  const resolvedLogoSrc = React.useMemo(() => {
+    if (!rawLogo || logoStage === "failed") return null;
+    if (logoStage === "proxy" && rawLogo.startsWith("https://")) {
+      return `/api/scans/app-icon?url=${encodeURIComponent(rawLogo)}`;
+    }
+    return rawLogo;
+  }, [rawLogo, logoStage]);
+
+  const handleLogoError = () => {
+    if (logoStage === "proxy" && rawLogo?.startsWith("https://")) {
+      setLogoStage("direct");
+    } else {
+      setLogoStage("failed");
+    }
+  };
 
   const isRegulatedLender = Boolean(
     details.entityType === "NBFC" ||
@@ -106,7 +162,20 @@ export function LenderCard({
     details.identityStatus === "CONFLICTING_EVIDENCE";
   const isAppVerified =
     details.appIdentityStatus === "VERIFIED_APP_IDENTITY" ||
-    details.identityStatus === "VERIFIED_APP_IDENTITY";
+    details.identityStatus === "VERIFIED_APP_IDENTITY" ||
+    Boolean(details.officialPackageMatched);
+  const isLenderOnlyVerified =
+    !isAppVerified &&
+    (details.appIdentityStatus === "VERIFIED_LENDER_ONLY" ||
+      details.identityStatus === "VERIFIED_LENDER_ONLY");
+  const deception = details.deceptionSignals;
+  const hasDeceptionAlert = Boolean(
+    deception &&
+      (deception.kycDataHarvestFlag ||
+        deception.highCostPredatoryFlag ||
+        deception.unhappyOrPaddedReviewsFlag ||
+        deception.ratingSkewAlert)
+  );
 
   const officialUrl = details.officialWebsite || null;
   const playUrl = details.playStoreUrl || null;
@@ -126,12 +195,13 @@ export function LenderCard({
       <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pb-3.5 sm:pb-5 border-b border-purple-500/20">
         <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
           <div className="relative w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl overflow-hidden bg-[#0a0616] border border-purple-400/35 flex items-center justify-center p-1 sm:p-1.5 shrink-0 shadow-[0_0_20px_-6px_rgba(168,85,247,0.5)]">
-            {details.appLogo && !logoFailed && !details.appLogo.startsWith("data:image/svg+xml") ? (
+            {resolvedLogoSrc ? (
               <img
-                src={details.appLogo}
+                src={resolvedLogoSrc}
                 alt={`${details.brandName} app icon`}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-contain rounded-xl"
-                onError={() => setLogoFailed(true)}
+                onError={handleLogoError}
               />
             ) : (
               <Building2 className="h-7 w-7 text-purple-300" />
@@ -171,6 +241,11 @@ export function LenderCard({
               <ShieldAlert className="h-3.5 w-3.5 mr-1" />
               Conflicting Details
             </Badge>
+          ) : isLenderOnlyVerified ? (
+            <Badge variant="gold" className="px-3 py-1 text-[11px]">
+              <ShieldCheck className="h-3.5 w-3.5 mr-1 text-amber-300" />
+              Lender Matched (Verify App Link)
+            </Badge>
           ) : (
             <Badge variant="outline" className="px-3 py-1 text-[11px]">
               <AlertCircle className="h-3.5 w-3.5 mr-1 text-amber-300" />
@@ -199,6 +274,48 @@ export function LenderCard({
           <p className="leading-relaxed">
             The name resembles a listed lender, but the package ID or developer profile does not match official records. Do not install unofficial APK links or share permissions.
           </p>
+        </div>
+      )}
+
+      {hasDeceptionAlert && deception && (
+        <div
+          className={`p-4 rounded-xl border space-y-2 text-xs ${
+            deception.severeDeception
+              ? "bg-rose-500/15 border-rose-500/45 text-rose-100"
+              : "bg-amber-500/15 border-amber-500/45 text-amber-100"
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-bold uppercase tracking-wider flex items-center gap-2 text-rose-200">
+              <ShieldAlert className="h-4 w-4 shrink-0" />
+              {deception.kycDataHarvestFlag && deception.highCostPredatoryFlag
+                ? "Good-Rating Scam Warning: KYC Data Trap & High Fees"
+                : deception.unhappyOrPaddedReviewsFlag && (deception.highCostPredatoryFlag || deception.kycDataHarvestFlag)
+                ? "Fake-Review Padding & Customer Warning Detected"
+                : deception.unhappyOrPaddedReviewsFlag
+                ? "Customer Dissatisfaction / Review Padding Warning"
+                : deception.kycDataHarvestFlag
+                ? "KYC Data-Harvesting Trap Detected"
+                : deception.highCostPredatoryFlag
+                ? "High-Cost / Hidden Fee Deduction Warning"
+                : "Rating Skew Alert: Check 1-Star Reviews"}
+            </span>
+            {details.playStoreStats?.score ? (
+              <Badge variant="outline" className="text-[10px]">
+                Store Avg: {Number(details.playStoreStats.score).toFixed(1)}★
+                {deception.histogramStats?.oneStarPct
+                  ? ` (${deception.histogramStats.oneStarPct}% 1★)`
+                  : ""}
+              </Badge>
+            ) : null}
+          </div>
+          {deception.findings && deception.findings.length > 0 && (
+            <ul className="space-y-1 opacity-95">
+              {deception.findings.map((finding, idx) => (
+                <li key={idx}>• {finding}</li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 

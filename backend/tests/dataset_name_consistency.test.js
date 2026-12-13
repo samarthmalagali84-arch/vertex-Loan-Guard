@@ -43,10 +43,10 @@ assert(readme.includes('ScamScope'));
 assert(readme.includes('not fraud verdict'));
 
 for (const file of [
-    'frontend/index.html',
-    'frontend/scan.html',
-    'frontend/trust.html',
-    'frontend/compare.html'
+    'src/app/page.tsx',
+    'src/app/scan/page.tsx',
+    'src/app/rbi-info/page.tsx',
+    'src/app/scannerx/page.tsx'
 ]) {
     const contents = fs.readFileSync(path.join(root, file), 'utf8');
     assert(!/LoanGuard/i.test(contents), `${file} still contains the old brand`);

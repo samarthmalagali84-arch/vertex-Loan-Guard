@@ -260,10 +260,16 @@ class MLInferenceClient {
             return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : {};
         };
 
+        const isServerless = String(process.env.VERCEL || '') === '1';
+        const hasRemotePython = Boolean(process.env.PYTHON_ML_SERVICE_URL);
         return {
             engine_version: "2.1.0",
             source: "local_artifact_cache",
             _transport: "LOCAL_CLI_FALLBACK",
+            pythonMlAvailable: hasRemotePython || !isServerless,
+            inferenceMode: hasRemotePython
+                ? "REMOTE_PYTHON_FASTAPI"
+                : (isServerless ? "RULE_ENGINE_FALLBACK_ONLY (PYTHON_ML_SERVICE_URL not configured)" : "LOCAL_PYTHON_OR_CLI"),
             models: {
                 model_a_android_security: {
                     metadata: readJson('models/model_a_android_security/metadata.json'),

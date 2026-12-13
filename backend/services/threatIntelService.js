@@ -47,6 +47,62 @@ try {
     console.warn('[THREAT_INTEL] Could not load RBI Sachet alerts:', err.message);
 }
 
+// Lazy-loaded MH-100K Android Malware IOC Index (15,902 VT>=5 hashes + 13,478 packages)
+const mh100kPath = path.resolve(__dirname, '../../ml_engine/data/processed/android_security/mh_100k_ioc_index.json');
+let mh100kIndexCache = undefined;
+
+function getMh100kIndex() {
+    if (mh100kIndexCache !== undefined) return mh100kIndexCache;
+    try {
+        if (fs.existsSync(mh100kPath)) {
+            mh100kIndexCache = JSON.parse(fs.readFileSync(mh100kPath, 'utf8'));
+        } else {
+            mh100kIndexCache = null;
+        }
+    } catch (err) {
+        console.warn('[THREAT_INTEL] Could not load MH-100K IOC index:', err.message);
+        mh100kIndexCache = null;
+    }
+    return mh100kIndexCache;
+}
+
+function queryMh100kIntelligence({ sha256, packageName } = {}) {
+    const cleanSha = sha256 ? String(sha256).trim().toLowerCase() : null;
+    const cleanPkg = packageName ? String(packageName).trim().toLowerCase() : null;
+    const idx = getMh100kIndex();
+    const res = {
+        exactMatch: false,
+        hashMatch: false,
+        packageMatch: false,
+        source: 'MH-100K Android Malware Benchmark (VirusTotal Multi-Engine)',
+        vtDetection: null,
+        evidence: [],
+    };
+    if (!idx) return res;
+
+    if (cleanSha && idx.sha256 && idx.sha256[cleanSha]) {
+        const hit = idx.sha256[cleanSha];
+        res.exactMatch = true;
+        res.hashMatch = true;
+        res.packageMatch = Boolean(cleanPkg && hit.p && hit.p === cleanPkg);
+        res.vtDetection = hit.vt || 5;
+        res.evidence.push(
+            `APK SHA-256 matches flagged Android malware in MH-100K benchmark (${res.vtDetection} VirusTotal detections, package: ${hit.p || 'unknown'}).`
+        );
+        return res;
+    }
+
+    if (cleanPkg && idx.packages && idx.packages[cleanPkg]) {
+        const hit = idx.packages[cleanPkg];
+        res.packageMatch = true;
+        res.vtDetection = hit.vt || 5;
+        res.evidence.push(
+            `Package identifier '${cleanPkg}' matches a VirusTotal-flagged sample in MH-100K (${res.vtDetection} engine detections).`
+        );
+    }
+    return res;
+}
+
 /**
  * Queries Findroid Database using SHA-256 and package ID
  * 
@@ -260,14 +316,15 @@ function querySachetAlerts({ packageName, appName } = {}) {
 function evaluateThreatIntelligence({ sha256, packageName, appName } = {}) {
     const findroid = queryFindroidIntelligence({ sha256, packageName, appName });
     const sachet = querySachetAlerts({ packageName, appName });
+    const mh100k = queryMh100kIntelligence({ sha256, packageName });
 
-    const hasExactThreat = findroid.exactMatch || sachet.exactMatch;
-    const hasPackageThreat = findroid.packageMatch || sachet.packageMatch;
+    const hasExactThreat = findroid.exactMatch || sachet.exactMatch || mh100k.exactMatch;
+    const hasPackageThreat = findroid.packageMatch || sachet.packageMatch || mh100k.packageMatch;
 
     let overallThreatStatus = 'CLEAN_NO_THREAT_INTEL_MATCH';
     if (sachet.exactMatch) {
         overallThreatStatus = 'CONFIRMED_UNAUTHORIZED_REGULATORY_ALERT';
-    } else if (findroid.hashMatch) {
+    } else if (findroid.hashMatch || mh100k.hashMatch) {
         overallThreatStatus = 'CONFIRMED_PREDATORY_MALWARE_HASH';
     } else if (hasPackageThreat) {
         overallThreatStatus = 'KNOWN_PREDATORY_PACKAGE_MATCH';
@@ -275,7 +332,7 @@ function evaluateThreatIntelligence({ sha256, packageName, appName } = {}) {
         overallThreatStatus = 'LEAD_REQUIRING_VERIFICATION';
     }
 
-    const aggregatedEvidence = [...findroid.evidence, ...sachet.evidence];
+    const aggregatedEvidence = [...findroid.evidence, ...sachet.evidence, ...mh100k.evidence];
     const aggregatedLimitations = [...findroid.limitations, ...sachet.limitations];
 
     return {
@@ -283,18 +340,20 @@ function evaluateThreatIntelligence({ sha256, packageName, appName } = {}) {
         hasConfirmedThreat: hasExactThreat,
         exactMatch: hasExactThreat,
         packageMatch: hasPackageThreat,
-        hashMatch: findroid.hashMatch,
+        hashMatch: findroid.hashMatch || mh100k.hashMatch,
         findroid,
         sachet,
+        mh100k,
         evidence: aggregatedEvidence,
         limitations: aggregatedLimitations,
         lastUpdatedDate: '2026-10-13',
-        source: 'VERTEX Multi-Source Threat Intelligence (Findroid BD-400 + RBI Sachet Register)'
+        source: 'BorrowBeacon Multi-Source Threat Intelligence (Findroid BD-400 + MH-100K + RBI Sachet)'
     };
 }
 
 module.exports = {
     queryFindroidIntelligence,
     querySachetAlerts,
+    queryMh100kIntelligence,
     evaluateThreatIntelligence
 };

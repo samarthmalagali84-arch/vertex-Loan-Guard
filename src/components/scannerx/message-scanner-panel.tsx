@@ -183,8 +183,8 @@ export function MessageScannerPanel({
         <div className="pt-4 sm:pt-6 border-t border-purple-500/20 space-y-3.5 sm:space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0a0616]/85 border border-purple-500/25">
             <div className="space-y-1">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-300">
-                Scan Result
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-purple-300 block">
+                Scan Result {result.threatCategory ? `• ${String(result.threatCategory).replace(/_/g, " ")}` : ""}
               </span>
               <h3 className="text-[16px] sm:text-xl font-bold text-white flex items-center gap-2">
                 {result.riskScore >= 50 ? (
@@ -198,7 +198,7 @@ export function MessageScannerPanel({
               </h3>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div className="text-right">
                 <span className="text-[11px] text-purple-200/70 block">Risk Score</span>
                 <span
@@ -213,6 +213,13 @@ export function MessageScannerPanel({
                   {result.riskScore}/100
                 </span>
               </div>
+              {result.severity && (
+                <Badge
+                  variant={result.severity === "CRITICAL" || result.severity === "HIGH" ? "destructive" : result.severity === "MEDIUM" ? "gold" : "brand"}
+                >
+                  {result.severity}
+                </Badge>
+              )}
               <Badge
                 variant={result.riskScore >= 50 ? "destructive" : result.riskScore >= 25 ? "gold" : "brand"}
               >
@@ -234,9 +241,16 @@ export function MessageScannerPanel({
               </p>
               <ul className="space-y-1.5 text-xs text-rose-100">
                 {threats.map((t, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <AlertTriangle className="h-3.5 w-3.5 text-rose-300 shrink-0 mt-0.5" />
-                    <span>{t.description || t.label || String(t)}</span>
+                  <li key={idx} className="flex items-start justify-between gap-2">
+                    <span className="flex items-start gap-2">
+                      <AlertTriangle className="h-3.5 w-3.5 text-rose-300 shrink-0 mt-0.5" />
+                      <span>{t.description || t.label || String(t)}</span>
+                    </span>
+                    {t.severity && (
+                      <Badge variant={t.severity === "CRITICAL" || t.severity === "HIGH" ? "destructive" : "gold"} className="text-[10px] shrink-0">
+                        {t.severity}
+                      </Badge>
+                    )}
                   </li>
                 ))}
               </ul>

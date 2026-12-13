@@ -30,7 +30,7 @@ datasets_to_check = [
     {
         "id": "drebin_215",
         "name": "Drebin-215 Android Malware Features",
-        "path": "datasets/android_malware/drebin/drebin_215_genuine_android_malware.csv",
+        "path": "ml_engine/data/raw/drebin_215_genuine_android_malware.csv",
         "type": "csv",
         "source": "TU Braunschweig / TU Berlin (Arp et al., NDSS 2014)",
         "license": "Academic Research Only",

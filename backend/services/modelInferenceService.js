@@ -124,6 +124,27 @@ class ModelInferenceService {
     async evaluateHarassment(notes) {
         return await runPythonInference('harassment', notes);
     }
+
+    /**
+     * Evaluates array of borrower reviews against Review Intelligence Model B
+     */
+    async evaluateReviews(reviews) {
+        if (!Array.isArray(reviews) || reviews.length === 0) {
+            return { success: false, evaluated: false, status: 'NO_REVIEWS_AVAILABLE' };
+        }
+        const compact = reviews
+            .slice(0, 25)
+            .map((r) =>
+                typeof r === 'string'
+                    ? { text: r.slice(0, 500) }
+                    : { text: String(r.text || r.content || '').slice(0, 500), score: r.score || null }
+            )
+            .filter((r) => r.text.length > 2);
+        if (compact.length === 0) {
+            return { success: false, evaluated: false, status: 'NO_REVIEWS_AVAILABLE' };
+        }
+        return await runPythonInference('reviews', compact);
+    }
 }
 
 module.exports = new ModelInferenceService();

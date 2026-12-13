@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "dataset": "PrivacyQA_EMNLP (policy_test_data.csv, MIT License)",
+  "method": "BM25(k1=1.5,b=0.75)+LightStemming+GeneralPrivacySynonyms",
+  "baselineSlice120": {
+    "recallAt5": 0.5667,
+    "mrr": 0.3734
+  },
+  "evaluatedQueries": 120,
+  "recallAt5": 0.575,
+  "mrr": 0.4148,
+  "fullValidQueriesBenchmark": {
+    "queries": 366,
+    "recallAt5": 0.6366,
+    "mrr": 0.4632
+  }
+}

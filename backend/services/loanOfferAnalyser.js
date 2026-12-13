@@ -19,11 +19,11 @@ function parseTextKfs(rawText) {
     const extracted = {};
 
     // 1. Principal Amount
-    const principalMatch = text.match(/(?:borrow(?:ed)?(?:\s+amount)?|principal|loan amount|sanction(?:ed)? amount)\s*(?:is|of)?\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d+)?)/i);
+    const principalMatch = text.match(/(?:borrow(?:ed)?(?:\s+amount)?|principal(?:\s+amount)?|loan(?:\s+amount)?|sanction(?:ed)?(?:\s+amount|\s+limit)?)\s*(?:is|of)?\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d+)?)/i);
     if (principalMatch) extracted.principal = cleanNumber(principalMatch[1]);
 
-    // 2. APR (Annual Percentage Rate)
-    const aprMatch = text.match(/(?:apr|annual percentage rate)\s*[:=-]?\s*([\d.]+)\s*%/i);
+    // 2. APR (Annual Percentage Rate) - supports descriptive clauses like "Maximum APR, which includes interest rate plus fees: 199.1%"
+    const aprMatch = text.match(/(?:maximum\s+|max\.?\s+|effective\s+)?(?:apr|annual percentage rate)(?:\s*,\s*which\s+includes[^:\n-]+|\s*\([^)]+\))?\s*(?:range\s*[-–:]?\s*(?:up\s*to)?|is|of)?\s*[:=-]?\s*([\d.]+)\s*%/i);
     if (aprMatch) extracted.apr = cleanNumber(aprMatch[1]);
 
     // 3. Flat / Nominal Interest Rate
@@ -38,10 +38,20 @@ function parseTextKfs(rawText) {
     const gstMatch = text.match(/(?:gst|taxes?)\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d+)?)/i);
     if (gstMatch) extracted.gst = cleanNumber(gstMatch[1]);
 
-    // 6. Tenure
+    // 6. Tenure (detect full tenure range incl. mixed units like "61 days to 12 months")
+    const mixedRangeMatch = text.match(/(?:tenure|duration|term|terms|repayment period)\s*(?:from|of|:)?\s*\d+\s*days?\s*(?:to|-|–)\s*(\d+)\s*(?:months?|mths?|yrs?|years?)/i);
+    const tenureDayRangeMatch = text.match(/(?:tenure|duration|term|terms|repayment period)\s*(?:from|of|:)?\s*(\d+)\s*(?:to|-|–)\s*(\d+)\s*days?/i);
     const tenureDaysMatch = text.match(/(?:tenure|duration|term|repayment period|repay in|within|in)\s*[:=-]?\s*(\d+)\s*days?/i);
-    const tenureMonthsMatch = text.match(/(?:tenure|duration|term|repayment period|repay in|within|in)\s*[:=-]?\s*(\d+)\s*(?:months?|mths?)/i);
-    if (tenureDaysMatch) {
+    const tenureMonthsMatch = text.match(/(?:tenure|duration|term|repayment period|repay in|within|in)\s*[:=-]?\s*(?:\d+\s*(?:to|-|–)\s*)?(\d+)\s*(?:months?|mths?)/i);
+    if (mixedRangeMatch) {
+        const val = parseInt(mixedRangeMatch[1], 10);
+        const isYears = /yrs?|years?/i.test(mixedRangeMatch[0]);
+        extracted.tenureMonths = isYears ? val * 12 : val;
+        extracted.tenureDays = extracted.tenureMonths * 30;
+    } else if (tenureDayRangeMatch) {
+        extracted.tenureDays = parseInt(tenureDayRangeMatch[2], 10);
+        extracted.tenureMonths = Math.max(1, Math.round(extracted.tenureDays / 30));
+    } else if (tenureDaysMatch) {
         extracted.tenureDays = parseInt(tenureDaysMatch[1], 10);
         extracted.tenureMonths = Math.max(1, Math.round(extracted.tenureDays / 30));
     } else if (tenureMonthsMatch) {
@@ -53,8 +63,8 @@ function parseTextKfs(rawText) {
     const emiMatch = text.match(/(?:emi|monthly installment|installment amount)\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d+)?)/i);
     if (emiMatch) extracted.emi = cleanNumber(emiMatch[1]);
 
-    // 8. Total Repayment
-    const totalMatch = text.match(/(?:repay(?:ment)?|total repayment|total amount payable|total payable)\s*(?:is|of)?\s*[:=-]?\s*(?:rs\.?|inr|₹)?\s*([\d,]+(?:\.\d+)?)/i);
+    // 8. Total Repayment (require explicit currency or money threshold to avoid matching "terms/schedule")
+    const totalMatch = text.match(/(?:total\s+repayment|total\s+amount\s+payable|total\s+payable|repay)\s*(?:is|of)?\s*[:=-]?\s*(?:rs\.?|inr|₹)\s*([\d,]+(?:\.\d+)?)/i);
     if (totalMatch) extracted.totalRepayment = cleanNumber(totalMatch[1]);
 
     // 9. Late Payment / Overdue Penalty
@@ -131,7 +141,7 @@ function analyzeLoanOffer(input) {
             calculatedTotal = (calculatedEmi * months) + fee + gst;
         }
 
-        if (!calculatedApr && calculatedTotal) {
+        if (!calculatedApr && calculatedTotal && calculatedTotal > principal) {
             const totalCost = calculatedTotal - principal;
             const years = months / 12;
             calculatedApr = Math.round(((totalCost / principal) / years) * 100 * 10) / 10;
@@ -169,8 +179,10 @@ function analyzeLoanOffer(input) {
         }
     }
 
-    // Check Cooling-Off Period
-    if (!fields.coolingOffPeriod) {
+    // Check Cooling-Off Period ONLY when concrete offer/KFS terms exist (avoid penalizing pure name scans)
+    const offerRawStr = typeof input === 'string' ? input : (input?.rawOfferText || '');
+    const hasConcreteOfferNumbers = Boolean(principal || fee > 0 || months > 0 || effectiveApr);
+    if (hasConcreteOfferNumbers && !fields.coolingOffPeriod) {
         flags.push({
             severity: 'MODERATE',
             code: 'MISSING_COOLING_OFF',
@@ -178,6 +190,7 @@ function analyzeLoanOffer(input) {
             description: 'RBI mandates a cooling-off period (minimum 3 days) during which the borrower can exit the loan without penalties by repaying principal and proportionate APR.'
         });
     }
+    void offerRawStr;
 
     // Check for deduction from disbursal (classic rogue loan app sign)
     const rawContent = (typeof input === 'string' ? input : (input.rawOfferText || ''));

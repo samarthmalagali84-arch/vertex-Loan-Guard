@@ -7,6 +7,7 @@ const modelInference = require('./modelInferenceService');
 const { matchIdentity } = require('./appIdentityMatcher');
 const { evaluateThreatIntelligence } = require('./threatIntelService');
 const { extractApkIcon, extractApkCertificate } = require('./apkCertificateExtractor');
+const { analyzeStoreDeception } = require('./reviewDeceptionAnalyzer');
 
 // Neutral placeholder SVG icon for unverified or missing icons
 const NEUTRAL_PLACEHOLDER_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='80' height='80' fill='none' stroke='%2384cc16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E";
@@ -274,6 +275,7 @@ async function assessLoanApplication(params) {
     let playData = null;
     let declaredPermissions = [];
     let playReviews = [];
+    let newestReviews = [];
     let isLiveStoreAvailable = false;
 
     // Detect package ID if URL passed
@@ -327,15 +329,18 @@ async function assessLoanApplication(params) {
 
     // Hardening: Require exact package identity. Never assign package identity or fetch live app metadata based solely on a fuzzy search result!
     if (packageName) {
-        // 24-Hour TTL Cache Check
+        // 24-Hour TTL Cache Check (require v4 schema with separated newestReviews + helpfulness corpus)
         try {
             const cached = await db.get("SELECT result_json, expires_at FROM external_evidence_cache WHERE provider = 'playstore' AND target = ? ORDER BY created_at DESC LIMIT 1", packageName);
             if (cached && new Date(cached.expires_at) > new Date()) {
                 const parsed = JSON.parse(cached.result_json);
-                playData = parsed.playData;
-                declaredPermissions = parsed.declaredPermissions || [];
-                playReviews = parsed.playReviews || [];
-                isLiveStoreAvailable = true;
+                if (parsed.cacheSchemaVersion === 4 && parsed.playData && parsed.playData.icon) {
+                    playData = parsed.playData;
+                    declaredPermissions = parsed.declaredPermissions || [];
+                    playReviews = parsed.playReviews || [];
+                    newestReviews = parsed.newestReviews || [];
+                    isLiveStoreAvailable = true;
+                }
             }
         } catch { }
 
@@ -349,23 +354,43 @@ async function assessLoanApplication(params) {
 
             if (isLiveStoreAvailable) {
                 try {
-                    const perms = await withTimeout(gplay.permissions({ appId: packageName, country: 'in', lang: 'en' }), 3000);
+                    const perms = await withTimeout(gplay.permissions({ appId: packageName, country: 'in', lang: 'en' }), 3500);
                     if (Array.isArray(perms)) {
                         declaredPermissions = perms.map(p => p.permission || p.type || '').filter(Boolean);
                     }
                 } catch { }
 
                 try {
-                    const rev = await withTimeout(gplay.reviews({ appId: packageName, num: 20, country: 'in', lang: 'en' }), 3000);
-                    playReviews = rev.data || rev || [];
+                    const sortNewest = (gplay.sort && gplay.sort.NEWEST) ? gplay.sort.NEWEST : 2;
+                    const sortHelpful = (gplay.sort && gplay.sort.HELPFULNESS) ? gplay.sort.HELPFULNESS : 1;
+                    const [helpfulRes, newestRes] = await Promise.allSettled([
+                        withTimeout(gplay.reviews({ appId: packageName, num: 25, sort: sortHelpful, country: 'in', lang: 'en' }), 4500),
+                        withTimeout(gplay.reviews({ appId: packageName, num: 120, sort: sortNewest, country: 'in', lang: 'en' }), 4500)
+                    ]);
+                    const combined = [];
+                    const seenTexts = new Set();
+                    const newestArr = (newestRes.status === 'fulfilled' && ((newestRes.value && newestRes.value.data) || newestRes.value)) || [];
+                    newestReviews = Array.isArray(newestArr) ? newestArr : [];
+                    for (const resItem of [helpfulRes, newestRes]) {
+                        if (resItem.status !== 'fulfilled') continue;
+                        const arr = (resItem.value && resItem.value.data) || resItem.value || [];
+                        for (const r of Array.isArray(arr) ? arr : []) {
+                            const key = r.id || String(r.text || '').trim().slice(0, 80);
+                            if (key && !seenTexts.has(key)) {
+                                seenTexts.add(key);
+                                combined.push(r);
+                            }
+                        }
+                    }
+                    playReviews = combined;
                 } catch { }
 
-                // Save to 24-hour cache
+                // Save to 24-hour cache (v4 schema)
                 try {
                     const cacheId = `play_${packageName}_${Date.now()}`;
                     const nowCacheIso = new Date().toISOString();
                     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-                    const payload = JSON.stringify({ playData, declaredPermissions, playReviews });
+                    const payload = JSON.stringify({ cacheSchemaVersion: 4, playData, declaredPermissions, playReviews, newestReviews });
                     await db.run(`
                         INSERT INTO external_evidence_cache 
                         (id, provider, target, target_type, result_json, status, checked_at, expires_at, created_at, updated_at) 
@@ -382,37 +407,109 @@ async function assessLoanApplication(params) {
         }
     }
 
-    // Step 3: Analyze Loan Offer / KFS if provided
-    const loanOfferAnalysis = analyzeLoanOffer(rawLoanOfferText || (playData ? playData.description : ''));
+    // Corroborate official DLA app identity when resolved official package matches Play Store listing with zero conflict
+    const isOfficialPackageCorroborated = Boolean(
+        regCheck.isVerified &&
+        packageName &&
+        regCheck.officialPackage &&
+        packageName.toLowerCase() === String(regCheck.officialPackage).toLowerCase() &&
+        regCheck.verificationStatus !== 'POSSIBLE_IMPERSONATION' &&
+        regCheck.verificationStatus !== 'CONFLICTING_EVIDENCE' &&
+        playData &&
+        String(playData.appId || packageName).toLowerCase() === packageName.toLowerCase()
+    );
+    const resolvedAppIdentityStatus = isOfficialPackageCorroborated
+        ? 'VERIFIED_APP_IDENTITY'
+        : regCheck.appIdentityStatus;
 
-    // Step 3b: Invoke ML Models for Permissions and URL
-    let mlApkResult = null;
-    if (declaredPermissions && declaredPermissions.length > 0) {
-        try {
-            mlApkResult = await modelInference.evaluateApkPermissions(declaredPermissions);
-        } catch (e) { }
-    }
+    // Step 3: Analyze Loan Offer / KFS (preserve extracted terms while avoiding empty serialized strings overriding store descriptions)
+    const rawOfferTrimmed = rawLoanOfferText ? String(rawLoanOfferText).trim() : '';
+    const rawOfferStr = (rawOfferTrimmed === '""' || rawOfferTrimmed === "''" || rawOfferTrimmed === 'null' || rawOfferTrimmed === '{}') ? '' : rawOfferTrimmed;
+    const rawOfferAnalysis = rawOfferStr ? analyzeLoanOffer(rawOfferStr) : null;
+    const playDescAnalysis = (!rawOfferStr && playData && playData.description)
+        ? analyzeLoanOffer(playData.description)
+        : null;
 
+    // Step 3b: Invoke ML Models for Permissions, URL, and Play Store Reviews in parallel for fast response times
     const targetUrl = websiteUrl || playStoreUrl || (playData ? playData.url : '');
-    let mlUrlResult = null;
-    if (targetUrl) {
-        try {
-            mlUrlResult = await modelInference.evaluateUrl(targetUrl);
-        } catch (e) { }
-    }
+    const [mlApkRes, mlUrlRes, mlRevRes] = await Promise.allSettled([
+        (declaredPermissions && declaredPermissions.length > 0) ? modelInference.evaluateApkPermissions(declaredPermissions) : Promise.resolve(null),
+        targetUrl ? modelInference.evaluateUrl(targetUrl) : Promise.resolve(null),
+        (playReviews && playReviews.length > 0) ? modelInference.evaluateReviews(playReviews) : Promise.resolve(null)
+    ]);
+    const mlApkResult = mlApkRes.status === 'fulfilled' ? mlApkRes.value : null;
+    const mlUrlResult = mlUrlRes.status === 'fulfilled' ? mlUrlRes.value : null;
+    const mlReviewsResult = mlRevRes.status === 'fulfilled' ? mlRevRes.value : null;
 
-    // Step 3c: Threat Intelligence Evaluation (Findroid DB + RBI Sachet)
+    // Step 3b-2: Good-Rating Scam, KYC Data-Harvest Trap & High-Cost Predatory Fee Deception Analysis
+    const deceptionSignals = analyzeStoreDeception({
+        playData,
+        playReviews,
+        newestReviews,
+        playDescAnalysis,
+        rawOfferAnalysis,
+        mlReviewsResult,
+        isVerifiedLender: regCheck.isVerified
+    });
+
+    const loanOfferAnalysis = rawOfferAnalysis
+        || (playDescAnalysis && (playDescAnalysis.hasCriticalFlags || deceptionSignals.costDisclosures?.descExtremeCost)
+            ? playDescAnalysis
+            : {
+                hasCriticalFlags: false,
+                riskScore: deceptionSignals.highCostPredatoryFlag ? 20 : 0,
+                transparencyRating: deceptionSignals.highCostPredatoryFlag ? 'CAUTION_EXPENSIVE_OFFER' : 'TRANSPARENT_STANDARD_TERMS',
+                flags: deceptionSignals.highCostPredatoryFlag ? [{
+                    severity: deceptionSignals.severeDeception ? 'CRITICAL' : 'HIGH',
+                    code: 'REPORTED_HIGH_COST_OR_DEDUCTIONS',
+                    title: 'User Reports Flag Heavy Charges / Hidden Deductions',
+                    description: 'Sampled borrower feedback reports exorbitant interest charges, hidden upfront deductions, or low in-hand disbursement.'
+                }] : [],
+                extractedTerms: playDescAnalysis?.extractedTerms || {},
+                extractedFields: playDescAnalysis?.extractedFields || {},
+                disclaimer: playDescAnalysis?.disclaimer || 'No standalone loan offer or Key Fact Statement (KFS) submitted.'
+            });
+
+    // Step 3c: Threat Intelligence Evaluation (Findroid DB + MH-100K + RBI Sachet) & KillerLoanApps Storefront Signals
     const threatIntel = evaluateThreatIntelligence({
         sha256: params.sha256,
         packageName: packageName,
         appName: targetQuery
     });
+    const killerLoanApps = require('./killerLoanAppsLoader');
+    const klaMatch = killerLoanApps.lookup(packageName, targetQuery);
 
     // Step 4: Calculate 6-Factor Dynamic Risk Score (0–100)
     const factorBreakdown = [];
     let totalScore = 0;
     let evidenceCount = 0;
     const totalPossibleFactors = 6;
+
+    const lowerQ = String(targetQuery || '').toLowerCase();
+    const isExplicitImpersonation = regCheck.verificationStatus === 'POSSIBLE_IMPERSONATION';
+    const hasThreatIoc = Boolean(
+        (threatIntel.sachet && threatIntel.sachet.exactMatch) ||
+        (threatIntel.findroid && (threatIntel.findroid.exactMatch || threatIntel.findroid.packageMatch)) ||
+        (threatIntel.mh100k && (threatIntel.mh100k.exactMatch || threatIntel.mh100k.packageMatch))
+    );
+    const isKnownScamName = /\b(speed\s*rupee|speed|fast\s*cash|quick\s*rupee|instant\s*7|7\s*days?|7days|flash\s*rupee|wonder\s*(?:loan|cash)|rich\s*cash|cash\s*bean|cashbean|dhani\s*fast|dhanifast|lucky\s*cash|luckycash|gold\s*cash|goldcash|urgent\s*cash|easy\s*rupee)\b|(?:rupee|paisa|cash)\s*99\b/i.test(lowerQ);
+    const klaComposite = klaMatch && klaMatch.matched ? Number(klaMatch.storefront_risk_score || 0) : 0;
+    const isHighKlaRisk = Boolean(klaMatch && klaMatch.matched && !regCheck.isVerified && (klaComposite >= 55 || klaMatch.gone_from_store));
+    const isSideloadApk = Boolean(targetUrl && /\.(apk)(\?|$)|apkpure|apkmirror|apk-download|mediafire|drive\.google/i.test(targetUrl));
+    const mlMinHarass = (regCheck.isVerified && playReviews.length >= 25) ? Math.max(4, Math.ceil(playReviews.length * 0.04)) : 2;
+    const mlMinAdvFee = (regCheck.isVerified && playReviews.length >= 25) ? Math.max(3, Math.ceil(playReviews.length * 0.03)) : 1;
+    const mlHarassFlagged = Boolean(
+        mlReviewsResult && mlReviewsResult.success && mlReviewsResult.evaluated &&
+        (['HIGH_RISK', 'CRITICAL'].includes(String(mlReviewsResult.aggregate_risk_level || '').toUpperCase()) ||
+            Number(mlReviewsResult.harassment_count || 0) >= mlMinHarass ||
+            Number(mlReviewsResult.advance_fee_count || 0) >= mlMinAdvFee)
+    );
+    const isPredatoryOrFake = Boolean(
+        isExplicitImpersonation ||
+        hasThreatIoc ||
+        (!regCheck.isVerified && (isKnownScamName || isHighKlaRisk || isSideloadApk || mlHarassFlagged)) ||
+        deceptionSignals.severeDeception
+    );
 
     // --- Factor 1: Regulatory and lender verification (Weight: 25) ---
     let factor1Score = 0;
@@ -423,9 +520,9 @@ async function assessLoanApplication(params) {
         factor1Reason = `CRITICAL SACHET ALERT: Package '${packageName}' is explicitly flagged on the RBI Sachet public caution notice register as an unauthorized digital lending syndicate.`;
         factor1Status = "RED";
         evidenceCount++;
-    } else if (regCheck.verificationStatus === 'POSSIBLE_IMPERSONATION') {
+    } else if (isExplicitImpersonation) {
         factor1Score = 25;
-        factor1Reason = "CRITICAL IMPERSONATION ALERT: Application name claims affiliation with a registered entity, but the package ID is unauthorized and does not match the official regulatory DLA filing.";
+        factor1Reason = "CRITICAL IMPERSONATION ALERT: Application name resembles a registered RBI lender/app, but package or clone naming does not match the official regulatory DLA filing.";
         factor1Status = "RED";
         evidenceCount++;
     } else if (regCheck.verificationStatus === 'CONFLICTING_EVIDENCE') {
@@ -433,30 +530,31 @@ async function assessLoanApplication(params) {
         factor1Reason = "CONFLICTING EVIDENCE: Package matches an official DLA, but claimed developer contradicts regulatory disclosures.";
         factor1Status = "RED";
         evidenceCount++;
+    } else if (isOfficialPackageCorroborated) {
+        factor1Score = 0;
+        factor1Reason = `Verified RBI regulated entity: ${regCheck.legalLenderName} (${regCheck.entityType}) with official Google Play package '${packageName}' corroborated.`;
+        factor1Status = "GREEN";
+        evidenceCount++;
     } else if (regCheck.verificationStatus === 'VERIFIED_LENDER_ONLY') {
-        factor1Score = 5;
-        factor1Reason = `Verified association with RBI regulated entity: ${regCheck.legalLenderName} (${regCheck.entityType}), but this specific application is not listed in the official DLA directory.`;
-        factor1Status = "AMBER";
+        factor1Score = playData ? 2 : 5;
+        factor1Reason = `Verified association with RBI regulated entity: ${regCheck.legalLenderName} (${regCheck.entityType})${playData ? '; Play Store listing corroborated against official package.' : ', but store package identity was not directly provided.'}`;
+        factor1Status = playData ? "GREEN" : "AMBER";
         evidenceCount++;
     } else if (regCheck.isVerified) {
         factor1Score = 0;
         factor1Reason = `Verified association with RBI regulated entity: ${regCheck.legalLenderName} (${regCheck.entityType}). Listed in official regulatory directory.`;
         factor1Status = "GREEN";
         evidenceCount++;
+    } else if (isPredatoryOrFake) {
+        factor1Score = 25;
+        factor1Reason = "Zero record found in RBI Regulated Entities Directory or public Digital Lending App (DLA) registries, alongside high-risk threat/7-day scam indicators.";
+        factor1Status = "RED";
+        evidenceCount++;
     } else {
-        const lowerQ = targetQuery.toLowerCase();
-        const isKnownScamName = lowerQ.includes("speed") || lowerQ.includes("rupee") || lowerQ.includes("fast cash") || lowerQ.includes("instant 7");
-        if (isKnownScamName) {
-            factor1Score = 25;
-            factor1Reason = "Zero record found in RBI Regulated Entities Directory or public Digital Lending App (DLA) registries. Unregistered lending activity is illegal under RBI Master Directions.";
-            factor1Status = "RED";
-            evidenceCount++;
-        } else {
-            factor1Score = 10;
-            factor1Reason = "Verification Pending — Official confirmation required. No direct match in current RBI DLA seed registry. Regulated entity partner must be verified via Key Fact Statement.";
-            factor1Status = "AMBER";
-            evidenceCount += 0.5;
-        }
+        factor1Score = 18;
+        factor1Reason = "Unverified Lender — Not matched in the local RBI Regulated Entities or Digital Lending App (DLA) directory. Do not borrow without verifying the legal NBFC partner in a signed Key Fact Statement.";
+        factor1Status = "AMBER";
+        evidenceCount += 0.5;
     }
     totalScore += factor1Score;
     factorBreakdown.push({
@@ -476,14 +574,14 @@ async function assessLoanApplication(params) {
     const devEmail = playData ? playData.developerEmail : null;
     const devWebsite = playData ? playData.developerWebsite : websiteUrl;
 
-    if (threatIntel.findroid && threatIntel.findroid.exactMatch) {
+    if ((threatIntel.findroid && threatIntel.findroid.exactMatch) || (threatIntel.mh100k && threatIntel.mh100k.hashMatch)) {
         factor2Score = 20;
-        factor2Reason = `CRITICAL THREAT IOC: Exact APK hash matched confirmed predatory syndicate in Findroid database (Family: ${threatIntel.findroid.malwareFamily}).`;
+        factor2Reason = `CRITICAL THREAT IOC: Cryptographic APK signature matched confirmed malware/predatory syndicate (${threatIntel.findroid?.malwareFamily || threatIntel.mh100k?.source}).`;
         factor2Status = "RED";
         evidenceCount++;
-    } else if (regCheck.verificationStatus === 'POSSIBLE_IMPERSONATION') {
+    } else if (isExplicitImpersonation) {
         factor2Score = 20;
-        factor2Reason = `App Identity Spoofing: Application package '${packageName || 'unverified'}' does not match official registered package '${regCheck.officialPackage || 'unknown'}'.`;
+        factor2Reason = `App Identity Spoofing: Application '${targetQuery}' or package '${packageName || 'unverified'}' does not match official registered package '${regCheck.officialPackage || 'unknown'}'.`;
         factor2Status = "RED";
         evidenceCount++;
     } else if (regCheck.verificationStatus === 'CONFLICTING_EVIDENCE') {
@@ -492,25 +590,30 @@ async function assessLoanApplication(params) {
         factor2Status = "RED";
         evidenceCount++;
     } else if (regCheck.isVerified) {
-        factor2Score = 0;
+        factor2Score = playData ? 0 : 2;
         factor2Reason = `Entity identity confirmed via RBI directory as ${regCheck.legalLenderName} (Operating Platform / LSP: ${regCheck.ownerLsp || 'Authorized Operator'}).`;
         factor2Status = "GREEN";
+        evidenceCount++;
+    } else if (isPredatoryOrFake) {
+        factor2Score = 18;
+        factor2Reason = "Unauthenticated Operator: Unlisted app matching known predatory/scam naming or sideloading patterns without verifiable NBFC corporate registration.";
+        factor2Status = "RED";
         evidenceCount++;
     } else if (playData) {
         evidenceCount++;
         const hasFreeEmail = devEmail && /@(gmail|yahoo|hotmail|outlook|proton|zoho)\.com/i.test(devEmail);
         if (hasFreeEmail) {
-            factor2Score = 10;
+            factor2Score = 12;
             factor2Reason = `Developer uses generic public webmail (${devEmail}) instead of an authenticated corporate domain.`;
             factor2Status = "AMBER";
         } else {
-            factor2Score = 0;
-            factor2Reason = `Developer identity declared as ${playData.developer} with verified domain ${devWebsite || 'registered on app store'}.`;
-            factor2Status = "GREEN";
+            factor2Score = 6;
+            factor2Reason = `Store developer declared as ${playData.developer}, but corporate tie-up to an RBI-regulated lender remains unverified.`;
+            factor2Status = "AMBER";
         }
     } else {
-        factor2Score = 5;
-        factor2Reason = "Identity telemetry pending confirmation: corporate legal entity, CIN, or official developer portal not yet corroborated.";
+        factor2Score = 12;
+        factor2Reason = "Identity unverified: corporate legal entity, CIN, and official Play Store package ID could not be corroborated.";
         factor2Status = "AMBER";
     }
     totalScore += factor2Score;
@@ -528,9 +631,9 @@ async function assessLoanApplication(params) {
     let factor3Score = 0;
     let factor3Reason = "";
     let factor3Status = "GREEN";
-    if (loanOfferAnalysis && loanOfferAnalysis.flags.length > 0) {
+    if (loanOfferAnalysis && loanOfferAnalysis.flags && loanOfferAnalysis.flags.length > 0) {
         evidenceCount++;
-        if (loanOfferAnalysis.hasCriticalFlags) {
+        if (loanOfferAnalysis.hasCriticalFlags || deceptionSignals.highCostPredatoryFlag) {
             factor3Score = 20;
             factor3Reason = loanOfferAnalysis.flags.map(f => f.title).join("; ");
             factor3Status = "RED";
@@ -539,15 +642,24 @@ async function assessLoanApplication(params) {
             factor3Reason = loanOfferAnalysis.flags.map(f => f.title).join("; ");
             factor3Status = "AMBER";
         }
+    } else if (deceptionSignals.highCostPredatoryFlag) {
+        evidenceCount++;
+        factor3Score = deceptionSignals.severeDeception ? 20 : 14;
+        factor3Reason = `High-Cost / Upfront Deduction Risk: ${deceptionSignals.highCostCount} user reviews report excessive interest or hidden fee cuts.`;
+        factor3Status = deceptionSignals.severeDeception ? "RED" : "AMBER";
     } else if (regCheck.isVerified) {
         factor3Score = 0;
         factor3Reason = "Regulated lender operates under statutory RBI APR caps and standardized Key Fact Statement (KFS) mandates.";
         factor3Status = "GREEN";
         evidenceCount += 0.5;
+    } else if (isPredatoryOrFake) {
+        factor3Score = 12;
+        factor3Reason = "Opaque Terms Risk: Unregulated/cloned loan entity without verified KFS, cooling-off window, or lawful RBI APR cap disclosures.";
+        factor3Status = "RED";
     } else {
-        factor3Score = 0;
-        factor3Reason = "No loan agreement or Key Fact Statement (KFS) uploaded. Terms transparency evaluation skipped (neutral baseline).";
-        factor3Status = "GREEN";
+        factor3Score = 8;
+        factor3Reason = "No verified Key Fact Statement (KFS) or transparent RBI-regulated terms confirmed for this unlisted entity.";
+        factor3Status = "AMBER";
     }
     totalScore += factor3Score;
     factorBreakdown.push({
@@ -564,38 +676,62 @@ async function assessLoanApplication(params) {
     let factor4Score = 0;
     let factor4Reason = "";
     let factor4Status = "GREEN";
-    const intrusivePerms = declaredPermissions.filter(p =>
-        /contact|sms|camera|storage|call_log|read_phone_state/i.test(p)
+    const exfilPerms = declaredPermissions.filter(p =>
+        /contact|sms|call_log|call log|accessibility|system_alert|record audio|record_audio|external storage|usb storage|media/i.test(p)
+    );
+    const kycPerms = declaredPermissions.filter(p =>
+        !/contact|sms|call_log|call log|accessibility|system_alert|record audio|record_audio|external storage|usb storage|media/i.test(p) &&
+        /camera|location|pictures|phone status|read_phone_state/i.test(p)
     );
 
     if (declaredPermissions.length > 0) {
         evidenceCount++;
-        if (mlApkResult && mlApkResult.success && mlApkResult.is_malware) {
+        if (isPredatoryOrFake || isExplicitImpersonation) {
             factor4Score = 15;
-            factor4Reason = `AI Android Malware Classifier (${mlApkResult.algorithm}): Flagged abusive predatory permission vector (${(mlApkResult.calibrated_confidence * 100).toFixed(1)}% confidence). ${intrusivePerms.length > 0 ? 'Requests access to ' + intrusivePerms.join(', ') + '.' : ''}`;
+            factor4Reason = `High-Risk Permissions (${exfilPerms.length || declaredPermissions.length} sensitive declarations) on an unverified/cloned app: never grant contacts, SMS, or storage access.`;
             factor4Status = "RED";
-        } else if (intrusivePerms.length >= 2) {
+        } else if (regCheck.isVerified) {
+            if (exfilPerms.length >= 2) {
+                factor4Score = 5;
+                factor4Reason = `Confirmed RBI DLA listing still declares legacy permissions (${exfilPerms.slice(0, 3).join(', ')}). Under RBI rules you should deny optional Contacts/SMS permissions in Android Settings.`;
+                factor4Status = "AMBER";
+            } else if (exfilPerms.length === 1 || kycPerms.length >= 1) {
+                factor4Score = 2;
+                factor4Reason = "Standard eKYC permissions profile on verified RBI DLA (verify one-time KYC prompt in settings).";
+                factor4Status = "GREEN";
+            } else {
+                factor4Score = 0;
+                factor4Reason = "Clean permission profile without contact, SMS, or media harvesting.";
+                factor4Status = "GREEN";
+            }
+        } else if ((mlApkResult && mlApkResult.success && mlApkResult.is_malware) || exfilPerms.length >= 2) {
             factor4Score = 15;
-            factor4Reason = `Intrusive permission harvesting: requests access to ${intrusivePerms.join(', ')}. RBI rules strictly forbid lending apps from accessing contact books or storage galleries.`;
+            factor4Reason = `Intrusive permission harvesting (${exfilPerms.slice(0, 4).join(', ')}). Unverified lending apps declaring Contacts/SMS/Storage pose severe extortion risk.`;
             factor4Status = "RED";
-        } else if (intrusivePerms.length === 1) {
-            factor4Score = 6;
-            factor4Reason = `Requires elevated permission (${intrusivePerms[0]}). Ensure explicit KYC consent is provided.`;
-            factor4Status = "AMBER";
         } else {
-            factor4Score = 0;
-            factor4Reason = "Clean permission profile. No contact book, SMS, or media gallery harvesting declared.";
-            factor4Status = "GREEN";
+            factor4Score = 6;
+            factor4Reason = "Standard device permissions requested, though lender privacy compliance lacks RBI DLA verification.";
+            factor4Status = "AMBER";
         }
     } else if (regCheck.isVerified) {
-        factor4Score = 0;
-        factor4Reason = "Privacy policy and data governance covered under RBI Digital Lending compliance framework.";
+        factor4Score = 2;
+        factor4Reason = "Privacy policy and data governance covered under RBI Digital Lending compliance framework (live device manifest not uploaded).";
         factor4Status = "GREEN";
         evidenceCount += 0.5;
+    } else if (isPredatoryOrFake) {
+        factor4Score = 12;
+        factor4Reason = "High Privacy Risk: Unlisted/cloned apps frequently request hidden APK phonebook, call-log, and gallery permissions outside Play Protect.";
+        factor4Status = "RED";
     } else {
-        factor4Score = 0;
-        factor4Reason = "Permissions telemetry not accessible from public listing. No permission penalties applied without evidence.";
-        factor4Status = "GREEN";
+        factor4Score = 7;
+        factor4Reason = "Permissions telemetry unavailable for this unlisted app. Check Android Settings carefully and avoid granting Contacts or Photos access.";
+        factor4Status = "AMBER";
+    }
+    if (deceptionSignals.kycDataHarvestFlag) {
+        evidenceCount++;
+        factor4Score = Math.max(factor4Score, deceptionSignals.severeDeception ? 15 : 11);
+        factor4Reason = `KYC / Data-Harvesting Alert: ${deceptionSignals.kycHarvestCount} borrower reviews report uploading Aadhaar, PAN, or bank details followed by "not verified" rejection without loan disbursement.`;
+        factor4Status = "RED";
     }
     totalScore += factor4Score;
     factorBreakdown.push({
@@ -619,32 +755,54 @@ async function assessLoanApplication(params) {
 
     const reportCount = scamReports ? scamReports.c : 0;
 
-    if (reportCount > 0) {
+    if (reportCount > 0 || mlHarassFlagged || isHighKlaRisk || deceptionSignals.kycDataHarvestFlag || deceptionSignals.highCostPredatoryFlag || deceptionSignals.unhappyOrPaddedReviewsFlag || deceptionSignals.ratingSkewAlert) {
         evidenceCount++;
         factor5Score = 10;
-        factor5Reason = `${reportCount} community dispute/harassment complaints on record regarding aggressive collection practices.`;
+        const reasonsArr = [];
+        if (reportCount > 0) reasonsArr.push(`${reportCount} community harassment/dispute reports`);
+        if (deceptionSignals.ratingSkewAlert) reasonsArr.push(`${deceptionSignals.histogramStats.skewReason}`);
+        if (deceptionSignals.unhappyOrPaddedReviewsFlag && deceptionSignals.findings?.length) {
+            const padFinding = deceptionSignals.findings.find(f => f.includes('Review Padding') || f.includes('Customer Dissatisfaction'));
+            if (padFinding) reasonsArr.push(padFinding.replace(/\.$/, ''));
+        }
+        if (deceptionSignals.kycDataHarvestFlag) reasonsArr.push(`KYC/uncredited disbursement complaints (${deceptionSignals.kycHarvestCount})`);
+        if (deceptionSignals.highCostPredatoryFlag) reasonsArr.push(`High interest/hidden deduction complaints (${deceptionSignals.highCostCount})`);
+        if (mlHarassFlagged) reasonsArr.push(`AI Review NLP flagged predatory complaints/harassment`);
+        if (isHighKlaRisk) reasonsArr.push(`Storefront risk dataset composite ${klaComposite}/100${klaMatch.gone_from_store ? ' (removed from store)' : ''}`);
+        factor5Reason = reasonsArr.join('; ') + '.';
         factor5Status = "RED";
     } else if (playReviews.length > 0) {
         evidenceCount++;
-        const fraudWords = playReviews.filter(r => /scam|fraud|harass|threat|blackmail|police/i.test(r.text || ''));
-        if (fraudWords.length >= 2) {
-            factor5Score = 9;
-            factor5Reason = `${fraudWords.length} customer reviews cite predatory threats, contact-shaming, or unauthorized deductions.`;
-            factor5Status = "RED";
-        } else {
-            factor5Score = 0;
-            factor5Reason = "Positive or standard consumer feedback across analyzed storefront reviews.";
+        const fraudWords = playReviews.filter(r => /scam|fraud|harass|threat|blackmail|police|extort/i.test(r.text || ''));
+        const minFraudWords = (regCheck.isVerified && playReviews.length >= 25) ? Math.max(4, Math.ceil(playReviews.length * 0.04)) : 2;
+        if (fraudWords.length >= minFraudWords) {
+            factor5Score = regCheck.isVerified ? 5 : 9;
+            factor5Reason = `${fraudWords.length} recent reviews cite collection pressure or unexpected fee complaints.`;
+            factor5Status = regCheck.isVerified ? "AMBER" : "RED";
+        } else if (regCheck.isVerified && playData && Number(playData.score) >= 4.2) {
+            factor5Score = 1;
+            factor5Reason = `Positive Play Store rating (${Number(playData.score).toFixed(1)}★) and active official grievance officer documented.`;
             factor5Status = "GREEN";
+        } else {
+            factor5Score = regCheck.isVerified ? 2 : 5;
+            factor5Reason = regCheck.isVerified
+                ? "Standard consumer feedback across sampled reviews with registered GRO support."
+                : "Mixed or uncorroborated consumer feedback on an unverified lender.";
+            factor5Status = regCheck.isVerified ? "GREEN" : "AMBER";
         }
+    } else if (isPredatoryOrFake) {
+        factor5Score = 8;
+        factor5Reason = "Lacks credible verified grievance channels and triggers clone/7-day scam threat indicators.";
+        factor5Status = "RED";
     } else if (regCheck.isVerified) {
-        factor5Score = 0;
+        factor5Score = 1;
         factor5Reason = "Official grievance officer contacts documented and active on regulatory file.";
         factor5Status = "GREEN";
         evidenceCount += 0.5;
     } else {
-        factor5Score = 0;
-        factor5Reason = "No public consumer review samples analyzed (neutral baseline).";
-        factor5Status = "GREEN";
+        factor5Score = 5;
+        factor5Reason = "No verified grievance officer or corroborated positive borrower track record found.";
+        factor5Status = "AMBER";
     }
     totalScore += factor5Score;
     factorBreakdown.push({
@@ -662,36 +820,43 @@ async function assessLoanApplication(params) {
     let factor6Reason = "";
     let factor6Status = "GREEN";
 
-    if (targetUrl) {
+    if (isExplicitImpersonation || isSideloadApk) {
         evidenceCount++;
-        if (mlUrlResult && mlUrlResult.success && mlUrlResult.risk_score >= 60) {
+        factor6Score = 10;
+        factor6Reason = isExplicitImpersonation
+            ? "Lookalike distribution risk: unverified clone/APK variant outside verified official Play Store identity."
+            : "Unverified third-party APK sideloading link detected. Sideloaded financial APKs bypass Google Play Protect safeguards.";
+        factor6Status = "RED";
+    } else if (targetUrl) {
+        evidenceCount++;
+        if (mlUrlResult && mlUrlResult.success && mlUrlResult.risk_score >= 60 && !regCheck.isVerified) {
             factor6Score = 10;
-            factor6Reason = `AI Phishing Model (${mlUrlResult.algorithm}): Suspicious lexical URL characteristics detected (${mlUrlResult.risk_score}/100 risk score, ${(mlUrlResult.calibrated_confidence * 100).toFixed(1)}% confidence).`;
+            factor6Reason = `AI Phishing Model (${mlUrlResult.algorithm}): Suspicious lexical URL characteristics detected (${mlUrlResult.risk_score}/100 risk score).`;
             factor6Status = "RED";
         } else if (!targetUrl.startsWith('https://')) {
             factor6Score = 8;
             factor6Reason = "Insecure transmission: website does not use standard HTTPS encryption.";
             factor6Status = "AMBER";
-        } else if (/apkpure|apkmirror|apk-download|mediafire|drive\.google/i.test(targetUrl)) {
-            factor6Score = 10;
-            factor6Reason = "Unverified third-party APK sideloading source. Sideloaded financial APKs bypass Google Play Protect safeguards.";
-            factor6Status = "RED";
         } else {
-            factor6Score = 0;
-            factor6Reason = mlUrlResult && mlUrlResult.success && mlUrlResult.risk_score < 30
-                ? `Secure verified endpoint validated by Phishing URL model (${mlUrlResult.algorithm}). Standard TLS encryption observed.`
-                : "Secure HTTPS endpoint verified. Distributed through standard channels.";
-            factor6Status = "GREEN";
+            factor6Score = regCheck.isVerified ? 0 : 4;
+            factor6Reason = regCheck.isVerified
+                ? "Verified HTTPS / official Play Store distribution endpoint."
+                : "Standard HTTPS transport, though domain lacks RBI Digital Lending App verification.";
+            factor6Status = regCheck.isVerified ? "GREEN" : "AMBER";
         }
     } else if (regCheck.isVerified) {
-        factor6Score = 0;
+        factor6Score = 1;
         factor6Reason = `Official web portal confirmed as ${regCheck.officialWebsite || 'https://rbi.org.in'}.`;
         factor6Status = "GREEN";
         evidenceCount += 0.5;
+    } else if (isPredatoryOrFake) {
+        factor6Score = 8;
+        factor6Reason = "Distribution source unverified while exhibiting fake-loan/APK characteristics.";
+        factor6Status = "RED";
     } else {
-        factor6Score = 0;
-        factor6Reason = "No web domain or APK repository link provided for technical security inspection (neutral baseline).";
-        factor6Status = "GREEN";
+        factor6Score = 5;
+        factor6Reason = "No verified official app store listing or TLS domain confirmed yet.";
+        factor6Status = "AMBER";
     }
     totalScore += factor6Score;
     factorBreakdown.push({
@@ -704,67 +869,86 @@ async function assessLoanApplication(params) {
         reason: factor6Reason
     });
 
+    // Apply calibrated risk uplift when inflated headline stars mask KYC-harvesting or high-cost scam complaints
+    if (deceptionSignals.deceptionScoreBoost > 0) {
+        totalScore += deceptionSignals.deceptionScoreBoost;
+    }
+
     // Evidence coverage percentage
     const evidenceCoverage = Math.min(100, Math.round((evidenceCount / totalPossibleFactors) * 100));
 
     // Clamp score to 0–100
     const clampedScore = Math.max(0, Math.min(100, Math.round(totalScore)));
 
-    // Risk Classification & Band
+    // Risk Classification & Band (Strictly aligned with verified/unverified/scam evidence)
     let riskClassification = "HIGH_RISK";
     let riskBand = "AMBER";
     let recommendation = "CAUTION";
     let recommendationSummary = "";
     let nextSteps = [];
 
-    if (evidenceCoverage < 30 && !regCheck.isVerified && clampedScore <= 30 && !loanOfferAnalysis?.hasCriticalFlags) {
-        riskClassification = "INSUFFICIENT_EVIDENCE";
-        riskBand = "GREY";
-        recommendation = "INSUFFICIENT_EVIDENCE";
-        recommendationSummary = "Not enough reliable evidence or regulatory documentation is currently available to produce a definitive assessment.";
+    if (
+        isPredatoryOrFake ||
+        clampedScore >= 65 ||
+        loanOfferAnalysis?.hasCriticalFlags ||
+        hasThreatIoc ||
+        deceptionSignals.severeDeception
+    ) {
+        riskClassification = clampedScore >= 72 ? "CRITICAL_RISK" : "HIGH_RISK";
+        riskBand = "RED";
+        recommendation = "CRITICAL_RISK";
+        recommendationSummary = (deceptionSignals.kycDataHarvestFlag || deceptionSignals.highCostPredatoryFlag || deceptionSignals.unhappyOrPaddedReviewsFlag)
+            ? `Do not proceed blindly: Despite high overall store ratings, real user feedback and disclosures flag ${[
+                deceptionSignals.costDisclosures?.descExtremeCost && deceptionSignals.costDisclosures?.descAprMatch ? `extreme APR (${deceptionSignals.costDisclosures.descAprMatch}% p.a.)` : null,
+                deceptionSignals.kycDataHarvestFlag ? 'KYC data collection / uncredited disbursement complaints' : null,
+                deceptionSignals.highCostPredatoryFlag && !deceptionSignals.costDisclosures?.descExtremeCost ? 'exorbitant interest / heavy hidden fee deductions' : null,
+                deceptionSignals.unhappyOrPaddedReviewsFlag ? 'high rate of unhappy detailed customer reviews masked by brief 5★ ratings' : null
+            ].filter(Boolean).join(', ')}.`
+            : "Critical warning indicators detected across clone impersonation, predatory terms, unverified distribution, or regulatory caution records. Do NOT proceed with borrowing or grant device permissions.";
         nextSteps = [
-            "Check if the lender provides a registered NBFC name in their loan agreement.",
-            "Request a formal Key Fact Statement (KFS) before sharing KYC or Aadhaar.",
-            "Verify the lender on the official RBI NBFC portal: https://www.rbi.org.in/"
+            "Immediate halt: Do not submit Aadhaar/PAN or pay any upfront fee to this entity.",
+            "Do NOT install third-party APK files or grant Contacts/Gallery permissions.",
+            "Report suspicious lending apps or blackmail to National Cybercrime Helpline 1930 (cybercrime.gov.in) or RBI Sachet (sachet.rbi.org.in)."
         ];
-    } else if (clampedScore <= 20) {
+    } else if (
+        regCheck.isVerified &&
+        clampedScore <= 30 &&
+        regCheck.verificationStatus !== 'CONFLICTING_EVIDENCE' &&
+        !deceptionSignals.kycDataHarvestFlag &&
+        !deceptionSignals.highCostPredatoryFlag &&
+        !deceptionSignals.unhappyOrPaddedReviewsFlag &&
+        !deceptionSignals.isGoodRatingMaskingScam
+    ) {
         riskClassification = "LOW_RISK";
         riskBand = "GREEN";
         recommendation = "LOW_RISK";
-        recommendationSummary = "No major warning indicators identified in available evidence. The application ties to a recognized regulated entity with standard consumer terms.";
+        recommendationSummary = "Matched to a verified RBI-regulated entity / listed Digital Lending App with no severe red flags found in available evidence. Review the Key Fact Statement (KFS) and total APR carefully before borrowing.";
         nextSteps = [
-            "Review the actual sanction letter and Key Fact Statement for specific interest rates.",
-            "Ensure loan disbursal arrives directly from the registered entity bank account.",
-            "Verify repayment schedule does not include surprise rollover fees."
+            "Open only the verified official Play Store app or lender website link below.",
+            "Review your personal Key Fact Statement (KFS), processing fee, and cooling-off window before accepting.",
+            "Verify that loan disbursement arrives directly from the registered NBFC/bank account and deny unneeded Contacts/Storage permissions."
         ];
-    } else if (clampedScore <= 45) {
-        riskClassification = "MODERATE_RISK";
-        riskBand = "GREEN";
-        recommendation = "MODERATE_RISK";
-        recommendationSummary = "Minor telemetry gaps observed, but entity associates with legitimate financial infrastructure.";
-        nextSteps = [
-            "Verify the exact NBFC co-lending partner named in the digital application.",
-            "Confirm grievance redressal contact information operates as declared."
-        ];
-    } else if (clampedScore <= 70) {
-        riskClassification = "HIGH_RISK";
+    } else if (evidenceCoverage < 25 && !regCheck.isVerified && !isKnownScamName) {
+        riskClassification = "INSUFFICIENT_EVIDENCE";
         riskBand = "AMBER";
-        recommendation = "HIGH_RISK";
-        recommendationSummary = "Some information is missing, ambiguous, or requires explicit borrower verification. Do not proceed until terms are corroborated.";
+        recommendation = "INSUFFICIENT_EVIDENCE";
+        recommendationSummary = "Unable to verify this entity in RBI Digital Lending directories. Available evidence is incomplete—exercise extreme caution and confirm the regulated NBFC/bank partner before sharing personal documents.";
         nextSteps = [
-            "Do NOT grant phonebook contact or storage gallery permissions to this app.",
-            "Demand an official Key Fact Statement (KFS) stating full Annual Percentage Rate (APR).",
-            "Cross-verify the lender on the RBI Digital Lending App directory."
+            "Verify the legal NBFC/bank partner name and RBI registration certificate before uploading KYC.",
+            "Request a written Key Fact Statement (KFS) showing full APR and 3+ day cooling-off period.",
+            "Check https://sachet.rbi.org.in and https://www.rbi.org.in/ before proceeding."
         ];
     } else {
-        riskClassification = "CRITICAL_RISK";
-        riskBand = "RED";
-        recommendation = "CRITICAL_RISK";
-        recommendationSummary = "Critical predatory indicators matched. Multiple high-severity risk signals detected across unregulated status, short-term debt traps, or intrusive harvesting.";
+        riskClassification = "MODERATE_RISK";
+        riskBand = "AMBER";
+        recommendation = "CAUTION";
+        recommendationSummary = deceptionSignals.unhappyOrPaddedReviewsFlag
+            ? "Although this entity appears in RBI regulatory records, recent detailed customer reviews report substantial dissatisfaction, delayed/uncredited loans, or inflated star ratings. Read all fee terms carefully and avoid rushing into borrowing."
+            : "Verification gaps or caution indicators observed. Confirm official lender disclosures, grievance officer contacts, and Key Fact Statement terms before taking any loan.";
         nextSteps = [
-            "Immediate halt: Do not enter into financial transactions with this entity.",
-            "Revoke all device permissions and uninstall the application.",
-            "Report aggressive harassment to the National Cybercrime Reporting Portal (1930)."
+            "Do NOT grant phonebook contact or gallery storage permissions to unverified apps.",
+            "Verify the exact NBFC lending partner named in your Key Fact Statement (KFS).",
+            "Never transfer an upfront processing fee or security deposit to unlock loan funds."
         ];
     }
 
@@ -797,13 +981,13 @@ async function assessLoanApplication(params) {
         {
             field: "RBI Digital Lending App (DLA) Listing",
             value: regCheck.officialAppTitle || regCheck.brandName || "Not documented in DLA registry",
-            status: regCheck.appIdentityStatus === 'VERIFIED_APP_IDENTITY' ? "Confirmed" : (regCheck.appIdentityStatus === 'VERIFIED_LENDER_ONLY' ? "Not found" : "Unknown"),
+            status: resolvedAppIdentityStatus === 'VERIFIED_APP_IDENTITY' ? "Confirmed" : (resolvedAppIdentityStatus === 'VERIFIED_LENDER_ONLY' ? "Unknown" : "Not found"),
             source: "RBI DLA Master Registry"
         },
         {
             field: "App Identity Verification",
-            value: regCheck.appIdentityStatus,
-            status: regCheck.appIdentityStatus === 'VERIFIED_APP_IDENTITY' ? "Confirmed" : (regCheck.appIdentityStatus === 'POSSIBLE_IMPERSONATION' ? "Conflicting" : (regCheck.appIdentityStatus === 'VERIFIED_LENDER_ONLY' ? "Confirmed" : "Unknown")),
+            value: resolvedAppIdentityStatus,
+            status: resolvedAppIdentityStatus === 'VERIFIED_APP_IDENTITY' ? "Confirmed" : (resolvedAppIdentityStatus === 'POSSIBLE_IMPERSONATION' ? "Conflicting" : (resolvedAppIdentityStatus === 'VERIFIED_LENDER_ONLY' ? "Confirmed" : "Unknown")),
             source: "Secure Package Identity Engine"
         },
         {
@@ -864,8 +1048,15 @@ async function assessLoanApplication(params) {
         legalLenderName: regCheck.legalLenderName || 'Lender identity could not be independently verified.',
         entityType: regCheck.entityType || 'Unverified',
         rbiStatus: regCheck.verificationStatus,
-        identityStatus: regCheck.appIdentityStatus,
-        appIdentityStatus: regCheck.appIdentityStatus,
+        identityStatus: resolvedAppIdentityStatus,
+        appIdentityStatus: resolvedAppIdentityStatus,
+        officialPackageMatched: isOfficialPackageCorroborated,
+        deceptionSignals,
+        playStoreStats: playData ? {
+            score: playData.score || null,
+            histogram: playData.histogram || null,
+            ratingsCount: playData.ratings || null
+        } : null,
         registrationNumber: regCheck.registrationNumber || 'Unavailable',
         cin: regCheck.cin || 'Not on file',
         officialWebsite: regCheck.officialWebsite || devWebsite || null,
@@ -927,8 +1118,10 @@ async function assessLoanApplication(params) {
         riskBand,
         riskClassification,
         riskFactorBreakdown: factorBreakdown,
-        verificationStatus: regCheck.verificationStatus,
-        appIdentityStatus: regCheck.appIdentityStatus || 'IDENTITY_UNVERIFIED',
+        verificationStatus: isOfficialPackageCorroborated && regCheck.verificationStatus === 'VERIFIED_LENDER_ONLY' ? 'VERIFIED_APP_IDENTITY' : regCheck.verificationStatus,
+        appIdentityStatus: resolvedAppIdentityStatus || 'IDENTITY_UNVERIFIED',
+        officialPackageMatched: isOfficialPackageCorroborated,
+        deceptionSignals,
         lenderRegulatoryStatus: regCheck.lenderRegulatoryStatus || 'UNVERIFIED_OR_UNLISTED_LENDER',
         certificateStatus: regCheck.certificateStatus || 'UNKNOWN_NOT_PROVIDED',
         certificateFingerprint: regCheck.certificateFingerprint || null,

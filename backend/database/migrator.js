@@ -1,9 +1,13 @@
 const migration001 = require('./migrations/001_initial_schema');
 const migration002 = require('./migrations/002_sync_legacy_and_columns');
+const migration003 = require('./migrations/003_ai_expansion_phase1');
+const migration004 = require('./migrations/004_ai_expansion_complete');
 
 const MIGRATIONS = [
     migration001,
-    migration002
+    migration002,
+    migration003,
+    migration004
 ];
 
 async function runMigrations(db) {

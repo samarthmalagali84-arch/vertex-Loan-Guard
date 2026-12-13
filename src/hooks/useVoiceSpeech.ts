@@ -62,6 +62,8 @@ export function useVoiceSpeech() {
   const audioChunksRef = useRef<Blob[]>([]);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const timerIntervalRef = useRef<any>(null);
+  const speechRecRef = useRef<any>(null);
+  const browserTranscriptRef = useRef<string>("");
   const onFinalCallbackRef = useRef<((text: string) => void) | null>(null);
   const onLiveCallbackRef = useRef<((text: string) => void) | null>(null);
   
@@ -108,11 +110,17 @@ export function useVoiceSpeech() {
     return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   })();
 
-  // Helper to cleanup media streams and timers
+  // Helper to cleanup media streams, recognition, and timers
   const cleanupRecording = useCallback(() => {
     if (timerIntervalRef.current) {
       clearInterval(timerIntervalRef.current);
       timerIntervalRef.current = null;
+    }
+    if (speechRecRef.current) {
+      try {
+        speechRecRef.current.stop();
+      } catch {}
+      speechRecRef.current = null;
     }
     if (mediaStreamRef.current) {
       mediaStreamRef.current.getTracks().forEach((track) => track.stop());
@@ -163,8 +171,36 @@ export function useVoiceSpeech() {
       setInterimTranscript("");
       setRecordingSeconds(0);
       audioChunksRef.current = [];
+      browserTranscriptRef.current = "";
       onFinalCallbackRef.current = onFinalTranscript;
       onLiveCallbackRef.current = onLiveTranscript || null;
+
+      // Start native browser SpeechRecognition alongside MediaRecorder as live caption + fallback
+      try {
+        const SpeechRecognition =
+          (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          const rec = new SpeechRecognition();
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = selectedLang || "en-IN";
+          rec.onresult = (event: any) => {
+            let combined = "";
+            for (let i = 0; i < event.results.length; i++) {
+              combined += event.results[i][0].transcript + " ";
+            }
+            const cleanLive = combined.trim();
+            browserTranscriptRef.current = cleanLive;
+            setInterimTranscript(cleanLive);
+            if (onLiveCallbackRef.current) {
+              onLiveCallbackRef.current(cleanLive);
+            }
+          };
+          rec.onerror = () => {};
+          rec.start();
+          speechRecRef.current = rec;
+        }
+      } catch {}
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         setSttError("Microphone access is not supported by your browser environment.");
@@ -250,6 +286,12 @@ export function useVoiceSpeech() {
       return;
     }
 
+    if (speechRecRef.current) {
+      try {
+        speechRecRef.current.stop();
+      } catch {}
+    }
+
     setListeningState("transcribing");
     if (timerIntervalRef.current) {
       clearInterval(timerIntervalRef.current);
@@ -260,8 +302,15 @@ export function useVoiceSpeech() {
 
     recorder.onstop = async () => {
       try {
+        const fallbackBrowserText = browserTranscriptRef.current.trim();
         const audioChunks = audioChunksRef.current;
         if (!audioChunks || audioChunks.length === 0) {
+          if (fallbackBrowserText && onFinalCallbackRef.current) {
+            setInterimTranscript("");
+            setSttError(null);
+            onFinalCallbackRef.current(fallbackBrowserText);
+            return;
+          }
           setSttError("No audio was recorded.");
           setListeningState("idle");
           cleanupRecording();
@@ -273,42 +322,66 @@ export function useVoiceSpeech() {
         audioChunksRef.current = [];
 
         if (audioBlob.size < 200) {
+          if (fallbackBrowserText && onFinalCallbackRef.current) {
+            setInterimTranscript("");
+            setSttError(null);
+            onFinalCallbackRef.current(fallbackBrowserText);
+            return;
+          }
           setSttError("Audio recording was too brief or empty. Please speak clearly and press Done.");
           setListeningState("idle");
           cleanupRecording();
           return;
         }
 
-        // Call backend Groq Whisper transcribe endpoint
-        const arrayBuffer = await audioBlob.arrayBuffer();
-        const response = await fetch(`/api/audio/transcribe?language=${currentLangPrefix}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": mimeType
-          },
-          body: arrayBuffer
-        });
+        // Call backend Groq Whisper transcribe endpoint (with Web Speech fallback if offline/unconfigured)
+        let transcribedText = "";
+        let transcribeErr: string | null = null;
+        try {
+          const arrayBuffer = await audioBlob.arrayBuffer();
+          const response = await fetch(`/api/audio/transcribe?language=${currentLangPrefix}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": mimeType
+            },
+            body: arrayBuffer
+          });
 
-        if (!response.ok) {
-          const errData = await response.json().catch(() => ({}));
-          throw new Error(errData.message || `Server returned HTTP ${response.status}`);
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(errData.message || `Server returned HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          transcribedText = (data.text || "").trim();
+        } catch (whisperErr: any) {
+          transcribeErr = whisperErr?.message || "Transcription unavailable";
         }
 
-        const data = await response.json();
-        const transcribedText = (data.text || "").trim();
-
-        if (transcribedText) {
+        const resolvedText = transcribedText || fallbackBrowserText;
+        if (resolvedText) {
           setInterimTranscript("");
           setSttError(null);
           if (onFinalCallbackRef.current) {
-            onFinalCallbackRef.current(transcribedText);
+            onFinalCallbackRef.current(resolvedText);
           }
         } else {
-          setSttError("Whisper did not detect any speech in the audio. Please try again.");
+          setSttError(
+            transcribeErr
+              ? `Voice transcription failed: ${transcribeErr}`
+              : "No speech detected in the recording. Please speak clearly and try again."
+          );
         }
       } catch (err: any) {
         console.error("[Transcription Error]", err);
-        setSttError(`Voice transcription failed: ${err.message || "Network error"}`);
+        const fallbackBrowserText = browserTranscriptRef.current.trim();
+        if (fallbackBrowserText && onFinalCallbackRef.current) {
+          setInterimTranscript("");
+          setSttError(null);
+          onFinalCallbackRef.current(fallbackBrowserText);
+        } else {
+          setSttError(`Voice transcription failed: ${err.message || "Network error"}`);
+        }
       } finally {
         setListeningState("idle");
         cleanupRecording();
@@ -384,9 +457,12 @@ export function useVoiceSpeech() {
    * Text-To-Speech with Backend Neural MP3 Audio + Browser Fallback
    */
   const speakText = useCallback(
-    (text: string, messageId: string, forcedLang?: SupportedLanguage) => {
+    (text: string, messageId: string, forcedLang?: SupportedLanguage, forceSpeak = false) => {
       if (typeof window === "undefined") return;
-      if (isMuted) return;
+      if (isMuted && !forceSpeak) return;
+      if (forceSpeak && isMuted) {
+        setIsMuted(false);
+      }
 
       // Stop any currently playing audio
       if (audioElementRef.current) {
@@ -419,35 +495,13 @@ export function useVoiceSpeech() {
 
       lastSpokenTextRef.current = cleanText;
 
-      // Primary: Stream Neural MP3 Audio from Backend (/api/audio/speak)
-      const audioUrl = `/api/audio/speak?text=${encodeURIComponent(cleanText)}&language=${langPrefix}`;
-      const audio = new Audio(audioUrl);
-      audioElementRef.current = audio;
-
-      audio.onplay = () => {
-        setIsSpeaking(true);
-        setIsPaused(false);
-        setCurrentSpeakingId(messageId);
-      };
-
-      audio.onended = () => {
-        setIsSpeaking(false);
-        setIsPaused(false);
-        setCurrentSpeakingId(null);
-        audioElementRef.current = null;
-      };
-
-      audio.onerror = () => {
-        console.warn("[Neural TTS Playback Failed, falling back to Browser SpeechSynthesis]");
-        audioElementRef.current = null;
-
-        // Fallback to browser SpeechSynthesis
+      const fallbackToBrowserTts = () => {
         if ("speechSynthesis" in window) {
           const matchedVoice = findMatchingBrowserVoice(targetLang);
 
           if (!matchedVoice && targetLang !== "en-IN") {
             setTtsWarning(
-              `Notice: Audio streaming failed and browser has no native voice installed for ${langOption?.nativeLabel || targetLang}.`
+              `Notice: Audio streaming unavailable and browser has no native voice installed for ${langOption?.nativeLabel || targetLang}.`
             );
             setIsSpeaking(false);
             setIsPaused(false);
@@ -485,9 +539,34 @@ export function useVoiceSpeech() {
         }
       };
 
+      // Primary: Stream Neural MP3 Audio from Backend (/api/audio/speak)
+      const audioUrl = `/api/audio/speak?text=${encodeURIComponent(cleanText)}&language=${langPrefix}`;
+      const audio = new Audio(audioUrl);
+      audioElementRef.current = audio;
+
+      audio.onplay = () => {
+        setIsSpeaking(true);
+        setIsPaused(false);
+        setCurrentSpeakingId(messageId);
+      };
+
+      audio.onended = () => {
+        setIsSpeaking(false);
+        setIsPaused(false);
+        setCurrentSpeakingId(null);
+        audioElementRef.current = null;
+      };
+
+      audio.onerror = () => {
+        console.warn("[Neural TTS Playback Failed, falling back to Browser SpeechSynthesis]");
+        audioElementRef.current = null;
+        fallbackToBrowserTts();
+      };
+
       audio.play().catch((err) => {
-        console.warn("[Audio autoplay prevented or failed]", err);
-        // User interaction might be needed or stream failed
+        console.warn("[Audio play rejected or failed, falling back to Browser SpeechSynthesis]", err);
+        audioElementRef.current = null;
+        fallbackToBrowserTts();
       });
     },
     [isMuted, availableVoices]
@@ -546,6 +625,10 @@ export function useVoiceSpeech() {
     });
   }, [stopSpeaking]);
 
+  const setUnmuted = useCallback(() => {
+    setIsMuted(false);
+  }, []);
+
   return {
     selectedLang,
     setSelectedLang,
@@ -573,6 +656,7 @@ export function useVoiceSpeech() {
     resumeSpeaking,
     stopSpeaking,
     replaySpeaking,
-    toggleMute
+    toggleMute,
+    setUnmuted
   };
 }

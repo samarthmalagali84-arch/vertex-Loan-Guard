@@ -9,6 +9,10 @@ const externalBackendOrigin =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
+  experimental: {
+    proxyTimeout: 120000,
+  },
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
   serverExternalPackages: [
     'dotenv',
@@ -27,6 +31,11 @@ const nextConfig: NextConfig = {
     'groq-sdk',
     '@google/genai',
     'google-play-scraper',
+    '@vercel/blob',
+    'pdf-parse',
+    'pdfjs-dist',
+    'mammoth',
+    'pdfkit',
   ],
   outputFileTracingIncludes: {
     '/api/\\[...slug\\]': [
@@ -39,6 +48,12 @@ const nextConfig: NextConfig = {
       './ml_engine/data/authoritative/**/*',
       './ml_engine/data/manifests/**/*',
       './ml_engine/data/processed/app_risk_signals/killerloanapps_storefront_signals.csv',
+      './ml_engine/data/processed/android_security/mh_100k_ioc_index.json',
+      './ml_engine/data/processed/caller_spam/caller_threat_intelligence.csv',
+      './datasets/phishing_urls/phishtank/phishtank_online_valid.csv',
+      './ml_engine/models/registry.json',
+      './ml_engine/models/**/metadata.json',
+      './ml_engine/models/**/metrics.json',
     ],
   },
   images: {

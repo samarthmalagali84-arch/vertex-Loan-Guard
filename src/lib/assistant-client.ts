@@ -98,10 +98,12 @@ export async function sendAssistantChatMessage({
   query,
   selectedLanguage,
   history,
+  friendlyTalk = false,
 }: {
   query: string;
   selectedLanguage: SupportedLanguage;
   history: Array<{ role: "user" | "assistant"; content: string }>;
+  friendlyTalk?: boolean;
 }): Promise<AssistantMessage> {
   const timestamp = new Date().toLocaleTimeString([], {
     hour: "2-digit",
@@ -116,7 +118,8 @@ export async function sendAssistantChatMessage({
         message: query,
         selectedLanguage,
         history,
-        mode: "chat",
+        mode: friendlyTalk ? "friendly_talk" : "chat",
+        friendlyTalk: Boolean(friendlyTalk),
       }),
     });
 

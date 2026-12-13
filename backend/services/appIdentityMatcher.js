@@ -64,6 +64,7 @@ async function queryDlaDirectoryByDomain(apexDomain) {
             WHERE LOWER(store_url) LIKE ?
                OR LOWER(lender_website) LIKE ?
                OR LOWER(grievance_email) LIKE ?
+            ORDER BY CASE WHEN package_name IS NOT NULL AND package_name != '' THEN 0 ELSE 1 END, id ASC
         `, `%${apexDomain}%`, `%${apexDomain}%`, `%@${apexDomain}%`);
     } catch (e) {
         return [];
@@ -92,15 +93,29 @@ async function queryDlaDirectoryByAppName(appName) {
             return await db.all(`
                 SELECT * FROM rbi_dla_directory 
                 WHERE LOWER(app_name) = ?
+                ORDER BY CASE WHEN package_name IS NOT NULL AND package_name != '' THEN 0 ELSE 1 END, id ASC
                 LIMIT 10
             `, clean);
         }
 
-        return await db.all(`
+        const exactRows = await db.all(`
             SELECT * FROM rbi_dla_directory 
             WHERE LOWER(app_name) = ? OR LOWER(app_name) = ?
+            ORDER BY CASE WHEN package_name IS NOT NULL AND package_name != '' THEN 0 ELSE 1 END, id ASC
             LIMIT 10
         `, clean, brand);
+        if (exactRows && exactRows.length > 0) return exactRows;
+        if (clean.length >= 4 && !GENERIC_FINANCIAL_WORDS.has(clean)) {
+            return await db.all(`
+                SELECT * FROM rbi_dla_directory
+                WHERE LOWER(app_name) LIKE ? || ':%'
+                   OR LOWER(app_name) LIKE ? || ' -%'
+                   OR LOWER(app_name) LIKE ? || ' %'
+                ORDER BY CASE WHEN package_name IS NOT NULL AND package_name != '' THEN 0 ELSE 1 END, id ASC
+                LIMIT 10
+            `, clean, clean, clean);
+        }
+        return [];
     } catch (e) {
         return [];
     }
@@ -173,6 +188,9 @@ async function matchIdentity(scannedApp = {}) {
 
     const seedPackageMatch = hasPackage ? officialSeedApps.find(s => s.package === rawPackage) : null;
     const seedDomainMatch = apexDomain ? officialSeedApps.find(s => s.website && extractApexDomain(s.website) === apexDomain) : null;
+    const rawNameLower = (rawName || '').toLowerCase();
+    const hasCloneModifiers = /(\bpro\b|\bapk\b|\bmod\b|\bhack\b|\bclone\b|\bfake\b|\b7\s*days?\b|\b7days\b|\bfast\s*cash\b|\binstant\s*cash\b|\bquick\s*cash\b|\bpremium\b|\bvip\b|\bgold\b|\blite\b)/i.test(rawNameLower);
+
     const seedNameMatch = cleanScannedName ? officialSeedApps.find(s => {
         const seedBrandClean = cleanToken(s.brand);
         if (!seedBrandClean || seedBrandClean.length < 3) return false;
@@ -180,7 +198,7 @@ async function matchIdentity(scannedApp = {}) {
             return cleanScannedName === seedBrandClean;
         }
         if (cleanScannedName === seedBrandClean) return true;
-        if (seedBrandClean.length >= 5 && (cleanScannedName.startsWith(seedBrandClean) || seedBrandClean.startsWith(cleanScannedName))) {
+        if (seedBrandClean.length >= 5 && (cleanScannedName.startsWith(seedBrandClean) || rawNameLower.startsWith(s.brand.toLowerCase()) || seedBrandClean.startsWith(cleanScannedName))) {
             return true;
         }
         return false;
@@ -338,7 +356,7 @@ async function matchIdentity(scannedApp = {}) {
         evaluation.lenderRegulatoryStatus = lenderRow.type === 'BANK' ? 'VERIFIED_SCHEDULED_BANK' : 'VERIFIED_REGULATED_NBFC';
 
         if (seedNameMatch || dbNameRows.length > 0) {
-            const matched = seedNameMatch || dbNameRows[0];
+            const matched = seedNameMatch || dbNameRows.find(r => r.package_name && r.package_name.trim()) || dbNameRows[0];
             evaluation.nameResemblanceMatch = true;
             evaluation.officialPackage = seedNameMatch ? seedNameMatch.package : matched.package_name;
             evaluation.officialAppName = seedNameMatch ? seedNameMatch.name : (matched.app_name || null);
@@ -357,7 +375,20 @@ async function matchIdentity(scannedApp = {}) {
 
     // SCENARIO 4: BRAND NAME MATCHED BUT NO PACKAGE WAS SUPPLIED
     if ((seedNameMatch || dbNameRows.length > 0) && !hasPackage) {
-        const matched = seedNameMatch || dbNameRows[0];
+        const matched = seedNameMatch || dbNameRows.find(r => r.package_name && r.package_name.trim()) || dbNameRows[0];
+        const matchedOfficialName = seedNameMatch ? seedNameMatch.name : (matched.app_name || '');
+        const matchedOfficialClean = cleanToken(matchedOfficialName);
+        if (hasCloneModifiers && matchedOfficialClean !== cleanScannedName) {
+            evaluation.appIdentityStatus = 'POSSIBLE_IMPERSONATION';
+            evaluation.confidence = 'HIGH';
+            evaluation.nameResemblanceMatch = true;
+            evaluation.officialPackage = seedNameMatch ? seedNameMatch.package : matched.package_name;
+            evaluation.officialAppName = matchedOfficialName || null;
+            evaluation.verifiedLenderName = seedNameMatch ? seedNameMatch.primaryLender : matched.lender_name;
+            evaluation.mismatches.push(`Suspicious brand impersonation detected: '${rawName}' combines verified brand '${seedNameMatch ? seedNameMatch.brand : matched.app_name}' with unverified clone/APK/7-day qualifiers.`);
+            evaluation.reasons.push(`POSSIBLE IMPERSONATION: '${rawName}' mimics official app '${matchedOfficialName}' without its verified Play Store package ID.`);
+            return evaluation;
+        }
         evaluation.appIdentityStatus = 'VERIFIED_LENDER_ONLY';
         evaluation.confidence = 'LOW';
         evaluation.nameResemblanceMatch = true;

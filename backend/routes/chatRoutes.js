@@ -187,7 +187,8 @@ router.get('/workspaces', async (req, res) => {
  * Loan Safety & Related Cybercrime Support Endpoint
  */
 async function handleChat(req, res) {
-    const { message, query, language, selectedLanguage, history = [], scanContext = null } = req.body || {};
+    const { message, query, language, selectedLanguage, history = [], scanContext = null, friendlyTalk = false } = req.body || {};
+    const isFriendlyTalk = Boolean(friendlyTalk || req.body?.mode === 'friendly_talk');
     const userPrompt = String(message || query || '').trim();
 
     if (!userPrompt) {
@@ -280,7 +281,8 @@ async function handleChat(req, res) {
             regulatoryRag: regulatoryRagResult,
             databaseTool: toolResult,
             scanContext,
-            intent: classifiedIntent
+            intent: classifiedIntent,
+            friendlyTalk: isFriendlyTalk
         });
 
         sourcesUsed.push('VERTEX AI Guidance');
@@ -288,6 +290,7 @@ async function handleChat(req, res) {
         return res.json({
             success: true,
             reply: aiResponse.reply,
+            friendlyTalk: isFriendlyTalk,
             sources: detailedSources,
             sourcesUsed: Array.from(new Set(sourcesUsed)),
             intent: classifiedIntent,

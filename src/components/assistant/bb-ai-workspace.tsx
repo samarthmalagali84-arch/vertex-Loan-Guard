@@ -17,8 +17,13 @@ import {
   Trash2,
   PanelLeftOpen,
   PanelLeftClose,
+  AudioLines,
+  Play,
+  Pause,
+  RotateCcw,
+  RefreshCw,
 } from "lucide-react";
-import { useVoiceSpeech, SUPPORTED_LANGUAGES } from "@/hooks/useVoiceSpeech";
+import { useVoiceSpeech, SUPPORTED_LANGUAGES, SupportedLanguage } from "@/hooks/useVoiceSpeech";
 import {
   AssistantMessage,
   ChatSessionItem,
@@ -47,8 +52,26 @@ export function BbAiWorkspace() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedSourcesId, setExpandedSourcesId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [friendlyTalkMode, setFriendlyTalkMode] = useState(false);
+  const [voiceSessionHistory, setVoiceSessionHistory] = useState<
+    Array<{ role: "user" | "assistant"; content: string }>
+  >([]);
+  const [voiceTurn, setVoiceTurn] = useState<{
+    lastQuery?: string;
+    lastReplyId?: string;
+    lastReplyText?: string;
+    lastLanguage?: SupportedLanguage;
+    errorText?: string;
+    errorCode?: string;
+    retryPrompt?: string;
+  } | null>(null);
+  const friendlyTalkRef = useRef(false);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const prevMessageCountRef = useRef<number>(1);
+
+  useEffect(() => {
+    friendlyTalkRef.current = friendlyTalkMode;
+  }, [friendlyTalkMode]);
 
   const closeMobileSidebar = () => {
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -64,6 +87,7 @@ export function BbAiWorkspace() {
     recordingTimeFormatted,
     interimTranscript,
     sttError,
+    isSpeaking,
     isPaused,
     currentSpeakingId,
     isMuted,
@@ -77,6 +101,7 @@ export function BbAiWorkspace() {
     stopSpeaking,
     replaySpeaking,
     toggleMute,
+    setUnmuted,
   } = useVoiceSpeech();
 
   // Hydrate persisted chat history cleanly on client
@@ -97,6 +122,16 @@ export function BbAiWorkspace() {
     const fresh = createNewSession();
     setSessions([fresh]);
     setActiveSessionId(fresh.id);
+  }, []);
+
+  // Support deep-linked context handoff from Emergency Assistant / Threat History (?prompt=...)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const prefill = params.get("prompt");
+    if (prefill && prefill.trim()) {
+      setInputValue(prefill.trim().slice(0, 1800));
+    }
   }, []);
 
   useEffect(() => {
@@ -145,12 +180,54 @@ export function BbAiWorkspace() {
     );
   };
 
-  const handleSend = async (textToSend?: string) => {
+  const handleSend = async (textToSend?: string, overrideFriendlyTalk?: boolean) => {
     const query = (textToSend || inputValue).trim();
     if (!query || isLoading || !activeSession) return;
 
+    const useFriendlyVoiceOnly = Boolean(overrideFriendlyTalk ?? friendlyTalkRef.current);
+
     if (isListening) {
       stopListening();
+    }
+
+    if (useFriendlyVoiceOnly) {
+      setUnmuted();
+      setInputValue("");
+      setVoiceTurn({ lastQuery: query });
+      setIsLoading(true);
+      try {
+        const replyMsg = await sendAssistantChatMessage({
+          query,
+          selectedLanguage: selectedLang,
+          history: voiceSessionHistory.slice(-6),
+          friendlyTalk: true,
+        });
+
+        if (replyMsg.isError) {
+          setVoiceTurn({
+            lastQuery: query,
+            errorText: replyMsg.content,
+            errorCode: replyMsg.errorCode,
+            retryPrompt: replyMsg.retryPrompt || query,
+          });
+        } else {
+          setVoiceSessionHistory((prev) => [
+            ...prev.slice(-6),
+            { role: "user", content: query },
+            { role: "assistant", content: replyMsg.content },
+          ]);
+          setVoiceTurn({
+            lastQuery: query,
+            lastReplyId: replyMsg.id,
+            lastReplyText: replyMsg.content,
+            lastLanguage: replyMsg.language,
+          });
+          speakText(replyMsg.content, replyMsg.id, replyMsg.language, true);
+        }
+      } finally {
+        setIsLoading(false);
+      }
+      return;
     }
 
     const userMsg: AssistantMessage = {
@@ -182,6 +259,7 @@ export function BbAiWorkspace() {
         query,
         selectedLanguage: selectedLang,
         history: historyPayload,
+        friendlyTalk: false,
       });
 
       updateActiveMessages((prev) => [...prev, replyMsg]);
@@ -198,16 +276,32 @@ export function BbAiWorkspace() {
     if (isListening) {
       stopListening();
     } else {
+      if (friendlyTalkRef.current) {
+        setUnmuted();
+      }
       startListening(
         (finalTranscript) => {
           setInputValue(finalTranscript);
-          handleSend(finalTranscript);
+          handleSend(finalTranscript, friendlyTalkRef.current);
         },
         (liveTranscript) => {
           setInputValue(liveTranscript);
         }
       );
     }
+  };
+
+  const toggleFriendlyTalkMode = () => {
+    stopSpeaking();
+    cancelListening();
+    setFriendlyTalkMode((prev) => {
+      const next = !prev;
+      if (next) {
+        setUnmuted();
+        setVoiceTurn(null);
+      }
+      return next;
+    });
   };
 
   const handleNewChat = () => {
@@ -394,7 +488,24 @@ export function BbAiWorkspace() {
                 </select>
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
+              <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+                <Button
+                  type="button"
+                  variant={friendlyTalkMode ? "brand" : "outline"}
+                  size="sm"
+                  onClick={toggleFriendlyTalkMode}
+                  aria-pressed={friendlyTalkMode}
+                  data-testid="friendly-talk-toggle"
+                  className={`rounded-full h-8 sm:h-9 px-2.5 sm:px-3.5 text-[11px] sm:text-xs gap-1.5 ${
+                    friendlyTalkMode
+                      ? "border border-amber-400/60 shadow-[0_0_20px_-4px_rgba(251,191,36,0.55)]"
+                      : "border-purple-400/45 text-purple-100 hover:border-amber-400/50"
+                  }`}
+                >
+                  <AudioLines className={`h-3.5 w-3.5 ${friendlyTalkMode ? "text-amber-300 animate-pulse" : "text-purple-300"}`} />
+                  <span>{friendlyTalkMode ? "Friendly Talk: ON" : "Friendly Talk"}</span>
+                </Button>
+
                 <Button
                   type="button"
                   variant="outline"
@@ -441,30 +552,192 @@ export function BbAiWorkspace() {
             </div>
           )}
 
-          {/* Messages Scroll Area */}
-          <div
-            ref={messagesContainerRef}
-            className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 sm:p-6 space-y-3 sm:space-y-6"
-          >
-            <AssistantMessageList
-              messages={messages}
-              isLoading={isLoading}
-              copiedId={copiedId}
-              expandedSourcesId={expandedSourcesId}
-              currentSpeakingId={currentSpeakingId}
-              isPaused={isPaused}
-              onCopy={copyToClipboard}
-              onToggleSources={(id) =>
-                setExpandedSourcesId(expandedSourcesId === id ? null : id)
-              }
-              onSpeak={(text, id) => speakText(text, id, selectedLang)}
-              onPause={pauseSpeaking}
-              onResume={resumeSpeaking}
-              onStopSpeaking={stopSpeaking}
-              onReplay={(text, id) => replaySpeaking(text, id, selectedLang)}
-              onSelectSuggestion={(s) => handleSend(s)}
-            />
-          </div>
+          {/* Main Stage: Either Voice-Only Friendly Talk OR Standard Chat */}
+          {friendlyTalkMode ? (
+            <div
+              data-testid="friendly-talk-stage"
+              className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center p-5 sm:p-8 text-center space-y-6"
+            >
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-600/20 border border-amber-400/40 text-[11px] font-semibold text-amber-200">
+                <AudioLines className="h-3.5 w-3.5 text-amber-300" />
+                <span>Friendly Talk — Voice-Only Conversation (No Text Reply Shown)</span>
+              </div>
+
+              {/* Animated Voice Orb */}
+              <div className="relative flex items-center justify-center py-2">
+                {(isListening || isSpeaking || isLoading || isTranscribing) && (
+                  <span
+                    className={`absolute h-36 w-36 sm:h-44 sm:w-44 rounded-full border-2 animate-ping opacity-30 ${
+                      isListening
+                        ? "border-rose-400"
+                        : isSpeaking
+                        ? "border-amber-400"
+                        : "border-purple-400"
+                    }`}
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={handleVoiceInputClick}
+                  disabled={isLoading || isTranscribing}
+                  aria-label={isListening ? "Stop speaking and send" : "Start Friendly Talk voice question"}
+                  className={`relative h-28 w-28 sm:h-36 sm:w-36 rounded-full flex flex-col items-center justify-center border-2 transition-all shadow-2xl ${
+                    isListening
+                      ? "bg-rose-500/25 border-rose-400 text-rose-100 shadow-[0_0_50px_-6px_rgba(244,63,94,0.65)] scale-105"
+                      : isSpeaking
+                      ? "bg-gradient-to-br from-purple-600/45 to-amber-500/30 border-amber-400 text-white shadow-[0_0_50px_-6px_rgba(251,191,36,0.55)]"
+                      : isLoading || isTranscribing
+                      ? "bg-purple-600/25 border-purple-400/70 text-purple-200 animate-pulse"
+                      : "bg-gradient-to-br from-purple-600/35 to-[#160b2e] border-purple-400/60 text-white hover:border-amber-300 hover:scale-105 shadow-[0_0_45px_-8px_rgba(168,85,247,0.7)]"
+                  }`}
+                >
+                  {isListening ? (
+                    <>
+                      <Square className="h-8 w-8 sm:h-9 sm:w-9 text-rose-300 mb-1" />
+                      <span className="text-[11px] font-bold">Stop &amp; Ask</span>
+                    </>
+                  ) : isSpeaking ? (
+                    <>
+                      <Volume2 className="h-9 w-9 sm:h-10 sm:w-10 text-amber-300 mb-1 animate-pulse" />
+                      <span className="text-[11px] font-bold">Speaking...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="h-9 w-9 sm:h-10 sm:w-10 text-purple-200 mb-1" />
+                      <span className="text-[11px] font-bold">
+                        {isTranscribing ? "Listening..." : isLoading ? "Thinking..." : "Tap to Speak"}
+                      </span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="max-w-md space-y-2">
+                <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                  {isListening
+                    ? `Listening (${recordingTimeFormatted})... Speak clearly`
+                    : isTranscribing
+                    ? "Understanding your voice..."
+                    : isLoading
+                    ? "Checking RBI directories & preparing voice reply..."
+                    : isSpeaking && !isPaused
+                    ? "BB-AI is answering by voice..."
+                    : isSpeaking && isPaused
+                    ? "Voice reply paused"
+                    : voiceTurn?.lastReplyText
+                    ? "Voice reply ready — tap below to talk again"
+                    : "Talk freely about any loan app or scam"}
+                </h2>
+                <p className="text-xs sm:text-sm text-purple-200/75 leading-relaxed">
+                  {isListening && interimTranscript
+                    ? `Hearing: "${interimTranscript}"`
+                    : voiceTurn?.lastQuery && !isListening
+                    ? `You asked about: "${voiceTurn.lastQuery}"`
+                    : "In Friendly Talk mode, microphone questions receive spoken audio answers only without text message bubbles."}
+                </p>
+              </div>
+
+              {/* Audio Playback Controls while or after speaking */}
+              {(isSpeaking || voiceTurn?.lastReplyText) && !isListening && !isLoading && (
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {isSpeaking ? (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={isPaused ? resumeSpeaking : pauseSpeaking}
+                      className="rounded-xl gap-1.5"
+                    >
+                      {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                      <span>{isPaused ? "Resume Voice" : "Pause Voice"}</span>
+                    </Button>
+                  ) : null}
+
+                  {isSpeaking && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={stopSpeaking}
+                      className="rounded-xl gap-1.5 border-rose-500/40 text-rose-200"
+                    >
+                      <Square className="h-3.5 w-3.5" />
+                      <span>Stop Voice</span>
+                    </Button>
+                  )}
+
+                  {voiceTurn?.lastReplyText && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        replaySpeaking(
+                          voiceTurn.lastReplyText!,
+                          voiceTurn.lastReplyId || "voice-replay",
+                          voiceTurn.lastLanguage || selectedLang
+                        )
+                      }
+                      className="rounded-xl gap-1.5"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>Replay Answer</span>
+                    </Button>
+                  )}
+                </div>
+              )}
+
+              {/* Honest Provider Error Card inside Friendly Talk if AI provider failed */}
+              {voiceTurn?.errorText && (
+                <div
+                  data-testid="assistant-provider-error"
+                  className="max-w-md w-full p-4 rounded-2xl bg-rose-500/15 border border-rose-500/45 text-left space-y-2 text-xs text-rose-100"
+                >
+                  <div className="flex items-center gap-2 font-bold text-rose-300 uppercase tracking-wider">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
+                    <span>Live AI Provider Unavailable</span>
+                  </div>
+                  <p>{voiceTurn.errorText}</p>
+                  {voiceTurn.retryPrompt && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => handleSend(voiceTurn.retryPrompt, true)}
+                      className="rounded-xl gap-1.5 border-rose-400/50 text-rose-100"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      <span>Retry Voice Question</span>
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              ref={messagesContainerRef}
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2.5 sm:p-6 space-y-3 sm:space-y-6"
+            >
+              <AssistantMessageList
+                messages={messages}
+                isLoading={isLoading}
+                copiedId={copiedId}
+                expandedSourcesId={expandedSourcesId}
+                currentSpeakingId={currentSpeakingId}
+                isPaused={isPaused}
+                onCopy={copyToClipboard}
+                onToggleSources={(id) =>
+                  setExpandedSourcesId(expandedSourcesId === id ? null : id)
+                }
+                onSpeak={(text, id) => speakText(text, id, selectedLang)}
+                onPause={pauseSpeaking}
+                onResume={resumeSpeaking}
+                onStopSpeaking={stopSpeaking}
+                onReplay={(text, id) => replaySpeaking(text, id, selectedLang)}
+                onSelectSuggestion={(s) => handleSend(s)}
+              />
+            </div>
+          )}
 
           {/* Voice Recording Banner */}
           {(isListening || isTranscribing) && (
@@ -508,59 +781,96 @@ export function BbAiWorkspace() {
             </div>
           )}
 
-          {/* Bottom Composer */}
+          {/* Bottom Composer (Voice-Only Deck when Friendly Talk ON, Full Composer otherwise) */}
           <div className="p-2.5 sm:p-5 border-t border-purple-500/25 bg-[#0b061a]/95 space-y-1 sm:space-y-2 shrink-0">
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSend();
-              }}
-              className="flex items-center gap-1.5 sm:gap-2.5"
-            >
-              <button
-                type="button"
-                onClick={handleVoiceInputClick}
-                disabled={isLoading || isTranscribing}
-                title={isListening ? "Stop voice input" : "Start microphone voice input"}
-                aria-label={isListening ? "Stop voice input" : "Start voice input"}
-                className={`p-2 sm:p-3 min-w-[42px] min-h-[42px] sm:min-w-0 sm:min-h-0 rounded-xl border transition-all shrink-0 flex items-center justify-center ${
-                  isListening
-                    ? "bg-rose-500/25 border-rose-400 text-rose-200 animate-pulse"
-                    : "bg-[#140d28] border-purple-500/35 text-purple-200 hover:border-purple-400 hover:text-white"
-                }`}
+            {friendlyTalkMode ? (
+              <div className="flex flex-wrap items-center justify-center gap-2.5 py-1">
+                <Button
+                  type="button"
+                  onClick={handleVoiceInputClick}
+                  disabled={isLoading || isTranscribing}
+                  className={`rounded-2xl h-11 px-6 gap-2 font-bold ${
+                    isListening
+                      ? "bg-rose-600 hover:bg-rose-500 text-white"
+                      : "bb-purple-cta text-white"
+                  }`}
+                >
+                  {isListening ? (
+                    <>
+                      <Square className="h-4 w-4" />
+                      <span>Stop &amp; Send Voice ({recordingTimeFormatted})</span>
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="h-4 w-4" />
+                      <span>Speak Your Question</span>
+                    </>
+                  )}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={toggleFriendlyTalkMode}
+                  className="rounded-2xl h-11 px-4 text-xs"
+                >
+                  Switch to Text Chat
+                </Button>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  handleSend();
+                }}
+                className="flex items-center gap-1.5 sm:gap-2.5"
               >
-                {isListening ? (
-                  <Square className="h-4 w-4 sm:h-5 sm:w-5" />
-                ) : (
-                  <Mic className="h-4 w-4 sm:h-5 sm:w-5" />
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleVoiceInputClick}
+                  disabled={isLoading || isTranscribing}
+                  title={isListening ? "Stop voice input" : "Start microphone voice input"}
+                  aria-label={isListening ? "Stop voice input" : "Start voice input"}
+                  className={`p-2 sm:p-3 min-w-[42px] min-h-[42px] sm:min-w-0 sm:min-h-0 rounded-xl border transition-all shrink-0 flex items-center justify-center ${
+                    isListening
+                      ? "bg-rose-500/25 border-rose-400 text-rose-200 animate-pulse"
+                      : "bg-[#140d28] border-purple-500/35 text-purple-200 hover:border-purple-400 hover:text-white"
+                  }`}
+                >
+                  {isListening ? (
+                    <Square className="h-4 w-4 sm:h-5 sm:w-5" />
+                  ) : (
+                    <Mic className="h-4 w-4 sm:h-5 sm:w-5" />
+                  )}
+                </button>
 
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                disabled={isLoading}
-                placeholder={
-                  isListening
-                    ? "Listening... speak now"
-                    : ASSISTANT_UI_COPY.inputPlaceholderSuffix
-                }
-                className="flex-1 min-w-0 h-[42px] sm:h-12 rounded-xl bg-[#110a22] border border-purple-500/30 px-3 sm:px-4 text-[13.5px] sm:text-sm text-white placeholder:text-purple-200/45 focus:outline-none focus:border-purple-400"
-              />
+                <input
+                  type="text"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  disabled={isLoading}
+                  placeholder={
+                    isListening
+                      ? "Listening... speak now"
+                      : ASSISTANT_UI_COPY.inputPlaceholderSuffix
+                  }
+                  className="flex-1 min-w-0 h-[42px] sm:h-12 rounded-xl bg-[#110a22] border border-purple-500/30 px-3 sm:px-4 text-[13.5px] sm:text-sm text-white placeholder:text-purple-200/45 focus:outline-none focus:border-purple-400"
+                />
 
-              <Button
-                type="submit"
-                disabled={isLoading || !inputValue.trim()}
-                className="h-[42px] sm:h-12 px-3 sm:px-5 rounded-xl gap-2 shrink-0 min-w-[42px]"
-              >
-                <Send className="h-4 w-4" />
-                <span className="hidden sm:inline">Send</span>
-              </Button>
-            </form>
+                <Button
+                  type="submit"
+                  disabled={isLoading || !inputValue.trim()}
+                  className="h-[42px] sm:h-12 px-3 sm:px-5 rounded-xl gap-2 shrink-0 min-w-[42px]"
+                >
+                  <Send className="h-4 w-4" />
+                  <span className="hidden sm:inline">Send</span>
+                </Button>
+              </form>
+            )}
 
             <p className="text-[10px] sm:text-[11px] text-center text-purple-200/65 leading-snug">
-              {ASSISTANT_UI_COPY.footerDisclaimer}
+              {friendlyTalkMode
+                ? "Friendly Talk voice-only mode: spoken questions are answered aloud with no printed chat bubbles."
+                : ASSISTANT_UI_COPY.footerDisclaimer}
             </p>
           </div>
         </div>

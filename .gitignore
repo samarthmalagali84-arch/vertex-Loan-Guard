@@ -42,4 +42,7 @@ legacy_chatbot_backup/
 *.7z
 scratch/
 reports/*.pdf
+storage/private_docs/
+new dataset/
+datasets/ai_expansion/privacy_detective/privacyqa/
 .DS_Store

@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 
 const CALLER_CLAIMS = [
+  { id: "UNSPECIFIED", label: "Not specified / Checking number only" },
   { id: "RECOVERY_AGENT", label: "Recovery / Collection Agent" },
   { id: "BANK_OFFICIAL", label: "Bank or NBFC Executive" },
   { id: "POLICE_IMPERSONATOR", label: "Police / Cyber Cell Officer" },
@@ -28,7 +29,7 @@ const CALLER_CLAIMS = [
 
 export function CallScannerPanel() {
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [callerClaim, setCallerClaim] = useState("RECOVERY_AGENT");
+  const [callerClaim, setCallerClaim] = useState("UNSPECIFIED");
   const [conversationNotes, setConversationNotes] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
@@ -180,6 +181,8 @@ export function CallScannerPanel() {
                   <ShieldAlert className="h-5 w-5 text-rose-400" />
                 ) : result.riskLevel === "SUSPICIOUS" ? (
                   <AlertTriangle className="h-5 w-5 text-amber-300" />
+                ) : result.riskLevel === "INSUFFICIENT_EVIDENCE" ? (
+                  <Info className="h-5 w-5 text-purple-300" />
                 ) : (
                   <CheckCircle2 className="h-5 w-5 text-emerald-400" />
                 )}
@@ -189,7 +192,9 @@ export function CallScannerPanel() {
 
             <div className="flex items-center gap-2">
               {result.riskScore !== undefined && (
-                <Badge variant="outline">Score: {result.riskScore}/100</Badge>
+                <Badge variant="outline">
+                  {result.riskScore === null ? "Score: Unscored (No Reports)" : `Score: ${result.riskScore}/100`}
+                </Badge>
               )}
               <Badge
                 variant={
@@ -197,24 +202,57 @@ export function CallScannerPanel() {
                     ? "destructive"
                     : result.riskLevel === "SUSPICIOUS"
                     ? "gold"
+                    : result.riskLevel === "INSUFFICIENT_EVIDENCE"
+                    ? "outline"
                     : "brand"
                 }
               >
-                {result.riskLevel}
+                {String(result.riskLevel || "CHECKED").replace(/_/g, " ")}
               </Badge>
             </div>
           </div>
 
+          {result.callerIdSpoofingNotice && (
+            <div className="p-3.5 rounded-xl bg-amber-950/30 border border-amber-500/35 text-xs text-amber-100/90 flex items-start gap-2.5 leading-relaxed">
+              <AlertTriangle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+              <span>{result.callerIdSpoofingNotice}</span>
+            </div>
+          )}
+
           {tactics.length > 0 && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 space-y-2.5 text-xs">
-              <p className="font-bold uppercase tracking-wider text-rose-300">
-                Scam &amp; Harassment Indicators Found
+            <div
+              className={`p-4 rounded-xl border space-y-2.5 text-xs ${
+                result.riskLevel === "HIGH_RISK"
+                  ? "bg-rose-500/10 border-rose-500/35"
+                  : "bg-purple-950/35 border-purple-500/30"
+              }`}
+            >
+              <p
+                className={`font-bold uppercase tracking-wider ${
+                  result.riskLevel === "HIGH_RISK" ? "text-rose-300" : "text-purple-200"
+                }`}
+              >
+                {result.riskLevel === "HIGH_RISK" ? "Scam & Harassment Indicators Found" : "Number & Claim Findings"}
               </p>
-              <ul className="space-y-1.5 text-rose-100">
+              <ul className="space-y-1.5 text-purple-100">
                 {tactics.map((t, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <AlertTriangle className="h-3.5 w-3.5 text-rose-300 shrink-0 mt-0.5" />
-                    <span>{typeof t === "object" ? t.label || t.code : String(t)}</span>
+                  <li key={i} className="flex items-start justify-between gap-2">
+                    <span className="flex items-start gap-2">
+                      <AlertTriangle
+                        className={`h-3.5 w-3.5 shrink-0 mt-0.5 ${
+                          t.severity === "CRITICAL" || t.severity === "HIGH" ? "text-rose-300" : "text-amber-300"
+                        }`}
+                      />
+                      <span>{typeof t === "object" ? t.label || t.code : String(t)}</span>
+                    </span>
+                    {t.severity && (
+                      <Badge
+                        variant={t.severity === "CRITICAL" || t.severity === "HIGH" ? "destructive" : t.severity === "MEDIUM" ? "gold" : "outline"}
+                        className="text-[10px] shrink-0"
+                      >
+                        {t.severity}
+                      </Badge>
+                    )}
                   </li>
                 ))}
               </ul>

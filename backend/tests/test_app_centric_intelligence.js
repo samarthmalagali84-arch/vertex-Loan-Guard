@@ -271,20 +271,17 @@ async function runTests() {
         }
 
         // -------------------------------------------------------------
-        // TEST 8: Verify UI CSS and multiline responsive styles
+        // TEST 8: Verify UI CSS and responsive layout rules
         // -------------------------------------------------------------
         try {
-            const cssPath = path.join(__dirname, '../../frontend/css/landing.css');
+            const cssPath = path.join(__dirname, '../../src/app/globals.css');
             const cssContent = fs.readFileSync(cssPath, 'utf8');
 
-            assert.ok(cssContent.includes('.form-control'), 'CSS must define .form-control');
-            assert.ok(cssContent.includes('width: 100% !important;'), 'form-control must enforce full width');
-            assert.ok(cssContent.includes('min-height: 140px;'), 'Textarea must have sufficient multiline height');
-            assert.ok(cssContent.includes('Noto Sans Kannada') || cssContent.includes('Noto Sans Devanagari'), 'Textarea must support Indian script fonts');
-            assert.ok(cssContent.includes('.caller-search-row'), 'CSS must define responsive caller-search-row');
-            assert.ok(cssContent.includes('@media (max-width: 768px)'), 'CSS must have mobile media queries');
+            assert.ok(cssContent.includes('.bb-glass'), 'CSS must define .bb-glass');
+            assert.ok(cssContent.includes('.bb-page-shell'), 'CSS must define responsive .bb-page-shell');
+            assert.ok(cssContent.includes('@media (max-width: 639px)'), 'CSS must have mobile responsive overrides');
 
-            recordPass('Test 8: UI CSS responsiveness', `Confirmed full-width textarea, multiline font support, wrap-safe chips, and mobile media queries.`);
+            recordPass('Test 8: UI CSS responsiveness', `Confirmed active BorrowBeacon responsive glass styles and mobile media overrides.`);
         } catch (err) {
             recordFail('Test 8: UI CSS responsiveness', err);
         }

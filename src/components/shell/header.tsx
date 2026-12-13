@@ -15,6 +15,14 @@ import {
   GraduationCap,
   Wallet,
   History,
+  FileSearch,
+  ShieldCheck,
+  Lock,
+  Activity,
+  Radar,
+  Network,
+  Siren,
+  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AUTH_CHANGE_EVENT, getAuthToken, getStoredUser, type AuthUser } from "@/lib/auth-client";
@@ -35,14 +43,44 @@ const CENTER_LINKS = [
   { label: "RBI Info", href: "/rbi-info", matchPaths: ["/rbi-info", "/trust"] },
 ];
 
-const MORE_LINKS = [
-  { label: "Scan Now (Loan App Scanner)", href: "/scan", icon: Search },
-  { label: "Verified Lenders Directory", href: "/lenders", icon: Building2 },
-  { label: "Report Scam or Harassment", href: "/report", icon: Flag },
-  { label: "My Loan Activity", href: "/my-applications", icon: History },
-  { label: "Student Loan Eligibility", href: "/students", icon: GraduationCap },
-  { label: "Personal Loan Eligibility", href: "/personal-loans", icon: Wallet },
+const MORE_GROUPS = [
+  {
+    groupLabel: "Intelligence Center",
+    items: [
+      { label: "AI Loan Agreement Analyzer", href: "/agreement-analyzer", icon: FileSearch },
+      { label: "AI Privacy Detective", href: "/privacy-detective", icon: ShieldCheck },
+      { label: "Scam Watch (Threat Radar)", href: "/scam-watch", icon: Radar },
+      { label: "Relationship Graph", href: "/relationship-graph", icon: Network },
+      { label: "Scan Now (App Scanner)", href: "/scan", icon: Search },
+    ],
+  },
+  {
+    groupLabel: "My Security",
+    items: [
+      { label: "Cybercrime Evidence Vault", href: "/evidence-vault", icon: Lock },
+      { label: "Personal Threat History", href: "/threat-history", icon: Activity },
+      { label: "Emergency Assistant", href: "/emergency", icon: Siren },
+    ],
+  },
+  {
+    groupLabel: "Learn",
+    items: [
+      { label: "Scam Awareness Training", href: "/awareness-training", icon: BookOpen },
+    ],
+  },
+  {
+    groupLabel: "Loans & Reporting",
+    items: [
+      { label: "Verified Lenders Directory", href: "/lenders", icon: Building2 },
+      { label: "Report Scam or Harassment", href: "/report", icon: Flag },
+      { label: "My Loan Activity", href: "/my-applications", icon: History },
+      { label: "Student Loan Eligibility", href: "/students", icon: GraduationCap },
+      { label: "Personal Loan Eligibility", href: "/personal-loans", icon: Wallet },
+    ],
+  },
 ];
+
+const MORE_LINKS = MORE_GROUPS.flatMap((g) => g.items);
 
 export function Header() {
   const pathname = usePathname();
@@ -156,26 +194,33 @@ export function Header() {
             </button>
 
             {moreOpen && (
-              <div className="absolute right-0 mt-3 w-64 rounded-2xl bb-glass border border-purple-500/35 p-2 shadow-2xl z-50">
-                {MORE_LINKS.map((item) => {
-                  const Icon = item.icon;
-                  const active = pathname.startsWith(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors",
-                        active
-                          ? "bg-purple-600/30 text-white border border-purple-400/40"
-                          : "text-purple-100/80 hover:bg-purple-500/15 hover:text-white"
-                      )}
-                    >
-                      <Icon className="h-4 w-4 text-purple-300 shrink-0" />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
+              <div className="absolute right-0 mt-3 w-72 max-h-[75vh] overflow-y-auto rounded-2xl bb-glass border border-purple-500/35 p-2.5 shadow-2xl z-50 space-y-2.5">
+                {MORE_GROUPS.map((group) => (
+                  <div key={group.groupLabel} className="space-y-1">
+                    <p className="px-3 pt-1 text-[10px] font-bold uppercase tracking-widest text-purple-300/70">
+                      {group.groupLabel}
+                    </p>
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = pathname.startsWith(item.href);
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={cn(
+                            "flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-colors",
+                            active
+                              ? "bg-purple-600/30 text-white border border-purple-400/40"
+                              : "text-purple-100/80 hover:bg-purple-500/15 hover:text-white"
+                          )}
+                        >
+                          <Icon className="h-4 w-4 text-purple-300 shrink-0" />
+                          <span>{item.label}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             )}
           </div>
@@ -254,26 +299,28 @@ export function Header() {
               </Link>
             </div>
 
-            <div className="pt-2.5 border-t border-purple-500/20 space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-purple-300/75 px-0.5">
-                More Tools &amp; Resources
-              </p>
-              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-1.5">
-                {MORE_LINKS.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-xl bg-[#110a22]/70 border border-purple-500/20 text-[13px] font-medium text-purple-100/90 hover:text-white hover:border-purple-400/45"
-                    >
-                      <Icon className="h-4 w-4 text-purple-300 shrink-0" />
-                      <span className="truncate">{item.label}</span>
-                    </Link>
-                  );
-                })}
+            {MORE_GROUPS.map((group) => (
+              <div key={group.groupLabel} className="pt-2.5 border-t border-purple-500/20 space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-purple-300/75 px-0.5">
+                  {group.groupLabel}
+                </p>
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-1.5">
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="flex items-center gap-2 px-3 py-2.5 min-h-[42px] rounded-xl bg-[#110a22]/70 border border-purple-500/20 text-[13px] font-medium text-purple-100/90 hover:text-white hover:border-purple-400/45"
+                      >
+                        <Icon className="h-4 w-4 text-purple-300 shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </>
       )}
