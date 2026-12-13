@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
     '@google/genai',
     'google-play-scraper',
     '@vercel/blob',
-    'pdf-parse',
+    'cheerio',
     'pdfjs-dist',
     'mammoth',
     'pdfkit',

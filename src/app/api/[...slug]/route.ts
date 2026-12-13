@@ -12,6 +12,7 @@ import "pg";
 import gplayModule from "google-play-scraper";
 import { GoogleGenAI } from "@google/genai";
 import * as vercelBlobModule from "@vercel/blob";
+import * as cheerioModule from "cheerio";
 import * as mammothModule from "mammoth";
 import PDFDocument from "pdfkit";
 
@@ -85,6 +86,7 @@ function getExpressApp(): ExpressHandler {
       __VERTEX_GOOGLE_PLAY_SCRAPER__?: unknown;
       __BORROWBEACON_NODE_PACKAGES__?: {
         vercelBlob: typeof vercelBlobModule;
+        cheerio: typeof cheerioModule;
         loadPdfParse: () => Promise<typeof import("pdf-parse")>;
         mammoth: typeof mammothModule;
         PDFDocument: typeof PDFDocument;
@@ -95,12 +97,14 @@ function getExpressApp(): ExpressHandler {
     (globalThis as {
       __BORROWBEACON_NODE_PACKAGES__?: {
         vercelBlob: typeof vercelBlobModule;
+        cheerio: typeof cheerioModule;
         loadPdfParse: () => Promise<typeof import("pdf-parse")>;
         mammoth: typeof mammothModule;
         PDFDocument: typeof PDFDocument;
       };
     }).__BORROWBEACON_NODE_PACKAGES__ = {
       vercelBlob: vercelBlobModule,
+      cheerio: cheerioModule,
       loadPdfParse: async () => {
         ensurePdfDomPolyfills();
         return await import("pdf-parse");

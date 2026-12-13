@@ -10,7 +10,7 @@
 
 const dns = require('dns').promises;
 const net = require('net');
-const cheerio = require('cheerio');
+const cheerio = globalThis.__BORROWBEACON_NODE_PACKAGES__?.cheerio || require('cheerio');
 
 const MAX_BYTES = 3 * 1024 * 1024;
 const MAX_REDIRECTS = 3;
