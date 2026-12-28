@@ -1,4 +1,4 @@
-# ScamScope
+# Borrow Becon
 
 **"Expose Risk. Preserve Evidence."**
 
