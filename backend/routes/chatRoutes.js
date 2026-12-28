@@ -295,7 +295,7 @@ async function handleChat(req, res) {
             sourcesUsed: Array.from(new Set(sourcesUsed)),
             intent: classifiedIntent,
             modelUsed: aiResponse.modelUsed,
-            provider: 'google-gemini',
+            provider: aiResponse.provider || 'google-gemini',
             language: aiResponse.language,
             languageName: aiResponse.languageName,
             toolExecution: toolResult ? {

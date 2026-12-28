@@ -99,6 +99,7 @@ interface SavedAgreementItem {
 export default function AgreementAnalyzerPage() {
   const [mode, setMode] = useState<"upload" | "paste">("upload");
   const [title, setTitle] = useState("");
+  const [preferredModel, setPreferredModel] = useState<"auto" | "llama-3" | "gpt-4o-mini" | "gemini">("auto");
   const [rawText, setRawText] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -144,6 +145,7 @@ export default function AgreementAnalyzerPage() {
         const fd = new FormData();
         fd.append("document", selectedFile);
         if (title.trim()) fd.append("title", title.trim());
+        fd.append("preferredModel", preferredModel);
         res = await fetch("/api/agreements/analyze", {
           method: "POST",
           headers: { ...getAuthHeaders() },
@@ -158,7 +160,7 @@ export default function AgreementAnalyzerPage() {
         res = await fetch("/api/agreements/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json", ...getAuthHeaders() },
-          body: JSON.stringify({ title: title.trim() || undefined, rawText }),
+          body: JSON.stringify({ title: title.trim() || undefined, rawText, preferredModel }),
         });
       }
       const data = await res.json();
@@ -279,16 +281,34 @@ export default function AgreementAnalyzerPage() {
               </span>
             </div>
 
-            <div className="space-y-1.5">
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
-                Agreement / Lender Label (Optional)
-              </label>
-              <Input
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. XYZ Finance KFS & Sanction Letter"
-                className="bg-[#0b0618]/90 border-purple-500/35 text-white h-11"
-              />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
+                  Agreement / Lender Label (Optional)
+                </label>
+                <Input
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. XYZ Finance KFS & Sanction Letter"
+                  className="bg-[#0b0618]/90 border-purple-500/35 text-white h-11"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
+                  Generative NLP Clause Engine
+                </label>
+                <select
+                  aria-label="Generative NLP Clause Engine"
+                  value={preferredModel}
+                  onChange={(e) => setPreferredModel(e.target.value as any)}
+                  className="w-full h-11 rounded-xl bg-[#0b0618]/90 border border-purple-500/35 px-3 text-xs text-white focus:outline-none focus:border-purple-400"
+                >
+                  <option value="auto">Auto (Groq GPT-OSS-120B / Gemini)</option>
+                  <option value="llama-3">Groq Generative NLP (GPT-OSS-120B / Llama-3)</option>
+                  <option value="gpt-4o-mini">GPT-4o-mini (OpenAI Compatible)</option>
+                  <option value="gemini">Google Gemini Flash</option>
+                </select>
+              </div>
             </div>
 
             {mode === "upload" ? (

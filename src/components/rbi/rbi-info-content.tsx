@@ -14,6 +14,7 @@ import {
   FileText,
   ArrowRight,
 } from "lucide-react";
+import { RbiCimsPanel } from "@/components/rbi/rbi-cims-panel";
 
 const DIGITAL_LENDING_GUIDELINES = [
   {
@@ -104,6 +105,9 @@ export function RbiInfoContent() {
           </div>
         </div>
       </div>
+
+      {/* Live RBI CIMS Portal Whitelist & Package Verifier */}
+      <RbiCimsPanel />
 
       {/* Section 1: RBI Digital Lending Guidelines */}
       <div className="space-y-3 sm:space-y-5">

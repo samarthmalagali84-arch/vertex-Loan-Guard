@@ -44,7 +44,91 @@ function createNewSession(): ChatSessionItem {
   };
 }
 
+function sanitizeLoadedSessions(raw: unknown): ChatSessionItem[] {
+  if (!Array.isArray(raw)) return [];
+  const valid: ChatSessionItem[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const rec = item as Record<string, unknown>;
+    if (typeof rec.id !== "string" || !rec.id.trim()) continue;
+    const msgsRaw = Array.isArray(rec.messages) ? rec.messages : [];
+    const safeMessages: AssistantMessage[] = msgsRaw
+      .filter((m): m is Record<string, unknown> => Boolean(m && typeof m === "object"))
+      .map((m, idx) => ({
+        id: typeof m.id === "string" && m.id ? m.id : `m-${idx}-${Date.now()}`,
+        role: (m.role === "user" ? "user" : "assistant") as "user" | "assistant",
+        content: typeof m.content === "string" ? m.content : "",
+        sources: Array.isArray(m.sources) ? (m.sources as AssistantMessage["sources"]) : [],
+        sourcesUsed: Array.isArray(m.sourcesUsed) ? (m.sourcesUsed as string[]) : [],
+        intent: typeof m.intent === "string" ? m.intent : undefined,
+        modelUsed: typeof m.modelUsed === "string" ? m.modelUsed : undefined,
+        provider: typeof m.provider === "string" ? m.provider : undefined,
+        isError: Boolean(m.isError),
+        errorCode: typeof m.errorCode === "string" ? m.errorCode : undefined,
+        errorReason: typeof m.errorReason === "string" ? m.errorReason : undefined,
+        retryPrompt: typeof m.retryPrompt === "string" ? m.retryPrompt : undefined,
+        toolExecution:
+          m.toolExecution && typeof m.toolExecution === "object"
+            ? (m.toolExecution as AssistantMessage["toolExecution"])
+            : null,
+        suggestions: Array.isArray(m.suggestions) ? (m.suggestions as string[]) : [],
+        timestamp: typeof m.timestamp === "string" ? m.timestamp : "Just now",
+      }))
+      .filter((m) => m.content.length > 0);
+    valid.push({
+      id: rec.id,
+      title: typeof rec.title === "string" && rec.title.trim() ? rec.title : "Loan Safety Chat",
+      updatedAt: typeof rec.updatedAt === "string" ? rec.updatedAt : new Date().toISOString(),
+      messages: safeMessages.length > 0 ? safeMessages : createInitialAssistantMessages(),
+    });
+  }
+  return valid;
+}
+
+class BbAiErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: "" };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || "Unexpected chat UI error" };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="max-w-2xl mx-auto my-8 p-6 rounded-2xl bb-glass border border-rose-500/40 text-center space-y-3">
+          <AlertTriangle className="h-8 w-8 text-amber-300 mx-auto" />
+          <h2 className="text-lg font-bold text-white">BB-AI Chat Recovered From a Display Error</h2>
+          <p className="text-xs text-purple-200/80">{this.state.message}</p>
+          <Button
+            type="button"
+            onClick={() => {
+              try { localStorage.removeItem(STORAGE_KEY); } catch {}
+              this.setState({ hasError: false, message: "" });
+            }}
+            className="rounded-xl"
+          >
+            Reset Chat Session
+          </Button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function BbAiWorkspace() {
+  return (
+    <BbAiErrorBoundary>
+      <BbAiWorkspaceInner />
+    </BbAiErrorBoundary>
+  );
+}
+
+function BbAiWorkspaceInner() {
   const [sessions, setSessions] = useState<ChatSessionItem[]>(() => [createNewSession()]);
   const [activeSessionId, setActiveSessionId] = useState<string>("");
   const [inputValue, setInputValue] = useState("");
@@ -104,20 +188,20 @@ export function BbAiWorkspace() {
     setUnmuted,
   } = useVoiceSpeech();
 
-  // Hydrate persisted chat history cleanly on client
+  // Hydrate persisted chat history cleanly on client (reject corrupt/legacy objects)
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as ChatSessionItem[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
+        const parsed = sanitizeLoadedSessions(JSON.parse(saved));
+        if (parsed.length > 0) {
           setSessions(parsed);
           setActiveSessionId(parsed[0].id);
           return;
         }
       }
     } catch {
-      // Ignore storage corruption cleanly
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
     }
     const fresh = createNewSession();
     setSessions([fresh]);

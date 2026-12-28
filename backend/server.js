@@ -308,6 +308,7 @@ app.use('/api/loan-analysis', require('./routes/loanAnalysisRoutes'));
 app.use('/api/research', require('./routes/researchRoutes'));
 
 app.use('/api/lenders', require('./routes/lenderRoutes'));
+app.use('/api/rbi-cims', require('./routes/rbiCimsRoutes'));
 app.use('/api/partners', require('./routes/partnerRoutes'));
 app.use('/api/reports', require('./routes/userReportRoutes'));
 app.use('/api/user-reports', require('./routes/userReportRoutes'));

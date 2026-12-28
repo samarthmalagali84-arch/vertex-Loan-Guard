@@ -288,6 +288,7 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
         const endpointBase = (process.env.GEMINI_API_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
         const targetUrl = new URL(`${endpointBase}/v1beta/models/${encodeURIComponent(model)}:generateContent`);
         const transport = targetUrl.protocol === 'http:' ? http : https;
+        const maxGeminiTries = Math.min(3, models.length);
 
         let req;
         try {
@@ -298,7 +299,7 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
                 'Content-Length': Buffer.byteLength(payload),
                 'x-goog-api-key': apiKey
             },
-            timeout: 20000
+            timeout: 12000
         }, (res) => {
             let data = '';
             res.on('data', chunk => { data += chunk; });
@@ -337,8 +338,8 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
                 }
 
                 const retryableCodes = new Set([404, 429, 500, 502, 503, 504]);
-                if (retryableCodes.has(res.statusCode) && modelIndex + 1 < models.length) {
-                    const delayMs = res.statusCode === 404 ? 50 : 800;
+                if (retryableCodes.has(res.statusCode) && modelIndex + 1 < maxGeminiTries) {
+                    const delayMs = res.statusCode === 404 ? 50 : 600;
                     setTimeout(() => {
                         callGeminiRaw(contents, systemInstructionText, modelIndex + 1).then(resolve).catch(reject);
                     }, delayMs);
@@ -351,10 +352,10 @@ function callGeminiRaw(contents, systemInstructionText = '', modelIndex = 0) {
 
         req.on('timeout', () => {
             req.destroy();
-            if (modelIndex + 1 < models.length) {
+            if (modelIndex + 1 < maxGeminiTries) {
                 setTimeout(() => {
                     callGeminiRaw(contents, systemInstructionText, modelIndex + 1).then(resolve).catch(reject);
-                }, 400);
+                }, 300);
                 return;
             }
             recordAuthState({
@@ -557,6 +558,131 @@ function stripMarkdownForSpeech(text) {
 }
 
 /**
+ * Calls Groq generative NLP models (`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, etc.) when GROQ_API_KEY is configured.
+ */
+async function callGroqLlama3Raw(messages, systemInstructionText = '', model = 'openai/gpt-oss-120b') {
+    const groqKey = String(process.env.GROQ_API_KEY || '').trim().replace(/^['"]+|['"]+$/g, '');
+    if (!groqKey) {
+        throw new AIProviderError('GROQ_API_KEY is not configured.', {
+            code: 'AI_PROVIDER_NOT_CONFIGURED',
+            statusCode: 503,
+            publicReason: 'GROQ_API_KEY is not configured.'
+        });
+    }
+
+    const formatted = [];
+    if (systemInstructionText) {
+        formatted.push({ role: 'system', content: systemInstructionText });
+    }
+    for (const m of messages || []) {
+        const text = (m.parts || []).map((p) => p.text || '').join('\n').trim() || m.content || '';
+        if (!text) continue;
+        formatted.push({ role: m.role === 'model' ? 'assistant' : (m.role || 'user'), content: text });
+    }
+
+    const modelsToTry = [model, 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile'];
+    let lastErr = null;
+
+    for (const mName of Array.from(new Set(modelsToTry))) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 14000);
+        try {
+            const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                signal: controller.signal,
+                headers: {
+                    'Authorization': `Bearer ${groqKey}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    model: mName,
+                    messages: formatted,
+                    temperature: 0.2,
+                    max_tokens: 1500
+                })
+            });
+            clearTimeout(timer);
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+                const text = String(data?.choices?.[0]?.message?.content || '').trim();
+                if (text) return { text, model: mName, provider: 'groq-nlp' };
+            }
+            lastErr = new Error(data?.error?.message || `Groq HTTP ${res.status}`);
+        } catch (err) {
+            clearTimeout(timer);
+            lastErr = err;
+        }
+    }
+
+    throw new AIProviderError(`Groq generative request failed: ${lastErr?.message || 'Unknown error'}`, {
+        code: 'AI_PROVIDER_UNAVAILABLE',
+        statusCode: 503,
+        publicReason: 'Groq generative NLP service is currently unavailable.'
+    });
+}
+
+/**
+ * Calls OpenAI GPT-4o-mini when OPENAI_API_KEY is configured.
+ */
+async function callOpenAIGpt4oMiniRaw(messages, systemInstructionText = '', model = 'gpt-4o-mini') {
+    const openaiKey = String(process.env.OPENAI_API_KEY || '').trim().replace(/^['"]+|['"]+$/g, '');
+    if (!openaiKey) {
+        throw new AIProviderError('OPENAI_API_KEY is not configured.', {
+            code: 'AI_PROVIDER_NOT_CONFIGURED',
+            statusCode: 503,
+            publicReason: 'OPENAI_API_KEY is not configured for GPT-4o-mini.'
+        });
+    }
+
+    const formatted = [];
+    if (systemInstructionText) formatted.push({ role: 'system', content: systemInstructionText });
+    for (const m of messages || []) {
+        const text = (m.parts || []).map((p) => p.text || '').join('\n').trim() || m.content || '';
+        if (!text) continue;
+        formatted.push({ role: m.role === 'model' ? 'assistant' : (m.role || 'user'), content: text });
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 14000);
+    try {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            signal: controller.signal,
+            headers: {
+                'Authorization': `Bearer ${openaiKey}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                model,
+                messages: formatted,
+                temperature: 0.2,
+                max_tokens: 1500
+            })
+        });
+        clearTimeout(timer);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            throw new AIProviderError(data?.error?.message || `OpenAI HTTP ${res.status}`, {
+                code: res.status === 401 ? 'AI_PROVIDER_AUTH_ERROR' : 'AI_PROVIDER_UNAVAILABLE',
+                statusCode: 503,
+                publicReason: `GPT-4o-mini request failed (HTTP ${res.status}).`
+            });
+        }
+        const text = String(data?.choices?.[0]?.message?.content || '').trim();
+        if (!text) throw new Error('OpenAI returned empty completion');
+        return { text, model, provider: 'openai-gpt4o-mini' };
+    } catch (err) {
+        clearTimeout(timer);
+        if (err instanceof AIProviderError) throw err;
+        throw new AIProviderError(`GPT-4o-mini error: ${err.message}`, {
+            code: 'AI_PROVIDER_UNAVAILABLE',
+            statusCode: 503,
+            publicReason: 'GPT-4o-mini is currently unavailable.'
+        });
+    }
+}
+
+/**
  * Generate focused loan-safety & cybercrime assistant response.
  */
 async function generateLoanSafetyResponse({
@@ -598,30 +724,80 @@ async function generateLoanSafetyResponse({
         parts: [{ text: userPrompt }]
     });
 
-    const result = await callGeminiRaw(contents, systemDirective);
+    let result;
+    let usedProvider = 'google-gemini';
+    try {
+        result = await callGeminiRaw(contents, systemDirective);
+    } catch (geminiErr) {
+        // Resilient automatic failover to Groq Llama-3 ONLY when rate-limited, unavailable, or timed out AND GROQ_API_KEY is available
+        const shouldFailover =
+            Boolean(process.env.GROQ_API_KEY) &&
+            ['AI_PROVIDER_RATE_LIMITED', 'AI_PROVIDER_MODEL_UNAVAILABLE', 'AI_PROVIDER_TIMEOUT', 'AI_PROVIDER_NETWORK_ERROR', 'AI_PROVIDER_UNAVAILABLE'].includes(geminiErr?.code);
+        if (!shouldFailover) throw geminiErr;
+        try {
+            result = await callGroqLlama3Raw(contents, systemDirective, 'openai/gpt-oss-120b');
+            usedProvider = result.provider || 'groq-nlp';
+        } catch {
+            throw geminiErr;
+        }
+    }
     const finalReply = friendlyTalk ? stripMarkdownForSpeech(result.text) : result.text;
 
     return {
         reply: finalReply,
         modelUsed: result.model,
+        provider: usedProvider,
         language: langCode,
         languageName: langConfig.name
     };
 }
 
 /**
- * Shared structured JSON completion helper for Agreement Analyzer, Privacy Detective,
- * and future AI expansion modules using the single centralized Gemini client.
+ * Shared structured JSON completion helper for Agreement Analyzer & Privacy Detective.
+ * Supports Llama-3 (Groq), GPT-4o-mini (OpenAI), and Google Gemini with automatic failover.
  * Never fabricates compliance or hides upstream AI errors.
  */
-async function generateStructuredDocumentAnalysis({ systemDirective, userPayload }) {
+async function generateStructuredDocumentAnalysis({ systemDirective, userPayload, preferredProvider = 'auto' }) {
+    const userText = typeof userPayload === 'string' ? userPayload : JSON.stringify(userPayload);
     const contents = [
         {
             role: 'user',
-            parts: [{ text: typeof userPayload === 'string' ? userPayload : JSON.stringify(userPayload) }]
+            parts: [{ text: userText }]
         }
     ];
-    const result = await callGeminiRaw(contents, systemDirective);
+
+    const pref = String(preferredProvider || 'auto').toLowerCase().trim();
+    let result = null;
+    let usedProvider = 'google-gemini';
+
+    if (pref === 'gpt-4o-mini' && process.env.OPENAI_API_KEY) {
+        try {
+            result = await callOpenAIGpt4oMiniRaw(contents, systemDirective, 'gpt-4o-mini');
+            usedProvider = 'openai-gpt4o-mini';
+        } catch {}
+    }
+
+    if (!result && (pref === 'llama-3' || pref === 'groq' || (pref === 'auto' && process.env.GROQ_API_KEY))) {
+        try {
+            result = await callGroqLlama3Raw(contents, systemDirective, 'openai/gpt-oss-120b');
+            usedProvider = result.provider || 'groq-nlp';
+        } catch {}
+    }
+
+    if (!result) {
+        try {
+            result = await callGeminiRaw(contents, systemDirective);
+            usedProvider = 'google-gemini';
+        } catch (gemErr) {
+            if (process.env.GROQ_API_KEY) {
+                result = await callGroqLlama3Raw(contents, systemDirective, 'openai/gpt-oss-120b');
+                usedProvider = result.provider || 'groq-nlp';
+            } else {
+                throw gemErr;
+            }
+        }
+    }
+
     const raw = String(result.text || '').trim();
     const cleaned = raw
         .replace(/^```(?:json)?\s*/i, '')
@@ -652,7 +828,7 @@ async function generateStructuredDocumentAnalysis({ systemDirective, userPayload
     return {
         data: parsed,
         modelUsed: result.model,
-        provider: 'google-gemini'
+        provider: usedProvider
     };
 }
 

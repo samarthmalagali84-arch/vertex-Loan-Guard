@@ -8,6 +8,7 @@ const { matchIdentity } = require('./appIdentityMatcher');
 const { evaluateThreatIntelligence } = require('./threatIntelService');
 const { extractApkIcon, extractApkCertificate } = require('./apkCertificateExtractor');
 const { analyzeStoreDeception } = require('./reviewDeceptionAnalyzer');
+const { verifyPackageAgainstRbiCims } = require('./rbiCimsScraperService');
 
 // Neutral placeholder SVG icon for unverified or missing icons
 const NEUTRAL_PLACEHOLDER_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='80' height='80' fill='none' stroke='%2384cc16' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E";
@@ -1105,6 +1106,12 @@ async function assessLoanApplication(params) {
         });
     }
 
+    const cimsComplianceAudit = await verifyPackageAgainstRbiCims({
+        appName: companyAndLenderDetails.brandName,
+        packageName: packageName || '',
+        lenderName: companyAndLenderDetails.legalLenderName || ''
+    }).catch(() => null);
+
     const scanRecord = {
         scanId,
         userId: userId || 'anonymous',
@@ -1114,6 +1121,7 @@ async function assessLoanApplication(params) {
         inputQuery: targetQuery,
         inputType: websiteUrl ? 'URL' : (packageName ? 'PACKAGE' : 'NAME'),
         companyAndLenderDetails,
+        cimsComplianceAudit,
         riskScore: clampedScore,
         riskBand,
         riskClassification,

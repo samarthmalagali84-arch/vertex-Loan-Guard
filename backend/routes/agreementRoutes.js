@@ -57,10 +57,12 @@ router.post('/analyze', optionalAuth, async (req, res) => {
         const ctype = String(req.headers['content-type'] || '').toLowerCase();
         let docResult = null;
         let title = null;
+        let preferredModel = 'auto';
 
         if (ctype.includes('multipart/form-data')) {
             const { fields, files } = await parseMultipartRequest(req);
             title = fields.title ? String(fields.title).trim() : null;
+            preferredModel = fields.preferredModel ? String(fields.preferredModel).trim() : 'auto';
             if (files.length > 0) {
                 const file = files[0];
                 docResult = await ingestUploadedDocument({
@@ -85,6 +87,7 @@ router.post('/analyze', optionalAuth, async (req, res) => {
         } else {
             const body = req.body || {};
             title = body.title ? String(body.title).trim() : null;
+            preferredModel = body.preferredModel ? String(body.preferredModel).trim() : 'auto';
             if (body.documentBase64) {
                 const buf = Buffer.from(String(body.documentBase64), 'base64');
                 docResult = await ingestUploadedDocument({
@@ -119,6 +122,7 @@ router.post('/analyze', optionalAuth, async (req, res) => {
             userId,
             documentResult: docResult,
             title,
+            preferredModel,
             ip: req.ip
         });
 

@@ -103,6 +103,7 @@ export function ApkScannerPanel() {
     hasAndroidManifest: boolean;
     signingFiles: string[];
   } | null>(null);
+  const [selectedApkFile, setSelectedApkFile] = useState<File | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
@@ -114,6 +115,7 @@ export function ApkScannerPanel() {
     setError(null);
 
     try {
+      setSelectedApkFile(file);
       const info = await inspectApkFileInBrowser(file);
       setUploadedInfo(info);
       if (!appName.trim()) {
@@ -145,21 +147,36 @@ export function ApkScannerPanel() {
     setResult(null);
 
     try {
-      const res = await fetch("/api/apk/scan", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...getAuthHeaders(),
-        },
-        body: JSON.stringify({
-          appName: appName.trim() || uploadedInfo?.fileName || "Android Application",
-          packageName: packageName.trim() || undefined,
-          permissions: selectedPermissions,
-          fileName: uploadedInfo?.fileName,
-          fileSizeKb: uploadedInfo?.fileSizeKb,
-          sha256: uploadedInfo?.sha256,
-        }),
-      });
+      let res: Response;
+      // Upload raw .apk binary to /api/apk/upload for Androguard / Binary AXML manifest extraction when under serverless payload limit
+      if (selectedApkFile && selectedApkFile.size <= 4 * 1024 * 1024) {
+        const form = new FormData();
+        form.append("file", selectedApkFile, selectedApkFile.name);
+        if (appName.trim()) form.append("appName", appName.trim());
+        if (packageName.trim()) form.append("packageName", packageName.trim());
+        form.append("permissions", JSON.stringify(selectedPermissions));
+        res = await fetch("/api/apk/upload", {
+          method: "POST",
+          headers: { ...getAuthHeaders() },
+          body: form,
+        });
+      } else {
+        res = await fetch("/api/apk/scan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...getAuthHeaders(),
+          },
+          body: JSON.stringify({
+            appName: appName.trim() || uploadedInfo?.fileName || "Android Application",
+            packageName: packageName.trim() || undefined,
+            permissions: selectedPermissions,
+            fileName: uploadedInfo?.fileName,
+            fileSizeKb: uploadedInfo?.fileSizeKb,
+            sha256: uploadedInfo?.sha256,
+          }),
+        });
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.message || `APK scan failed (HTTP ${res.status})`);
@@ -361,6 +378,41 @@ export function ApkScannerPanel() {
                 <p>
                   <strong className="text-white">Signature Entries:</strong> {uploadedInfo.signingFiles.join(", ")}
                 </p>
+              )}
+            </div>
+          )}
+
+          {result.staticAnalysis?.evaluated && (
+            <div className="p-4 rounded-xl bg-purple-950/35 border border-purple-500/35 space-y-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold uppercase tracking-wider text-purple-200">
+                  Static Binary &amp; RBI Privacy Audit ({result.staticAnalysis.engineUsed})
+                </span>
+                {result.cimsComplianceAudit && (
+                  <Badge variant={result.cimsComplianceAudit.listedOnCimsRegister ? "brand" : "gold"} className="text-[10px]">
+                    {result.cimsComplianceAudit.listedOnCimsRegister
+                      ? "RBI CIMS Listed"
+                      : "Unlisted on RBI CIMS"}
+                  </Badge>
+                )}
+              </div>
+              {result.staticAnalysis.certificateSha256 && (
+                <p className="text-purple-100/80 break-all">
+                  <strong className="text-white">APK Signing Certificate SHA-256:</strong> {result.staticAnalysis.certificateSha256}
+                </p>
+              )}
+              {Array.isArray(result.staticAnalysis.rbiPrivacyViolations) && result.staticAnalysis.rbiPrivacyViolations.length > 0 && (
+                <div className="space-y-1 pt-1">
+                  <p className="font-semibold text-rose-300">
+                    RBI Digital Lending Privacy Directive Violations ({result.staticAnalysis.rbiPrivacyViolations.length}):
+                  </p>
+                  {result.staticAnalysis.rbiPrivacyViolations.map((v: any, idx: number) => (
+                    <div key={idx} className="p-2.5 rounded-lg bg-rose-950/30 border border-rose-500/25">
+                      <p className="font-bold text-rose-200">{v.directive}</p>
+                      <p className="text-purple-100/80">{v.violationNote}</p>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           )}

@@ -502,6 +502,7 @@ async function analyzeAgreementDocument({
     userId = null,
     documentResult,
     title = null,
+    preferredModel = 'auto',
     ip = null
 }) {
     const pages = documentResult.pages || [{ pageNumber: 1, text: documentResult.fullText }];
@@ -568,7 +569,11 @@ RULES:
     const combinedFindings = [...det.findings];
 
     try {
-        const aiRes = await llmService.generateStructuredDocumentAnalysis({ systemDirective, userPayload });
+        const aiRes = await llmService.generateStructuredDocumentAnalysis({
+            systemDirective,
+            userPayload,
+            preferredProvider: preferredModel
+        });
         aiUsed = true;
         aiProvider = aiRes.provider;
         aiModel = aiRes.modelUsed;

@@ -64,7 +64,7 @@ export function HeroSection() {
         <div className="max-w-3xl mx-auto text-center space-y-3.5 sm:space-y-7">
           <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-purple-400/35 bg-purple-950/60 backdrop-blur-md px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-purple-200 shadow-[0_0_24px_-6px_rgba(168,85,247,0.65)]">
             <ShieldCheck className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-            <span>BorrowBeacon Digital Lending Safety</span>
+            <span>Autonomous Cyber-Threat Intelligence System for Predatory Digital Loan Detection with RBI CIMS Compliance Auditing</span>
           </div>
 
           <h1 className="text-[25px] min-[375px]:text-[27px] leading-[1.15] sm:text-6xl font-extrabold tracking-tight sm:leading-[1.06] text-white">
