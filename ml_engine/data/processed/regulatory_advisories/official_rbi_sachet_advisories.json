@@ -44,5 +44,45 @@
       "Prohibition on automatic increase in credit limit without explicit consent"
     ],
     "license": "Government of India Open Data / Public Domain"
+  },
+  {
+    "advisory_id": "RBI_KFS_2024_01",
+    "issuing_authority": "Reserve Bank of India",
+    "title": "Key Facts Statement (KFS) for Loans & Advances (DOR.STR.REC.13/13.03.00/2024-25)",
+    "publication_date": "2024-04-15",
+    "public_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12661&Mode=0",
+    "summary": "Mandates standardized KFS across all retail and MSME loans disclosing exact Annual Percentage Rate (APR), processing charges, third-party fees, penal charges, and recovery agent info.",
+    "key_regulatory_rules": [
+      "APR must include all lender & third-party charges",
+      "Any undisclosed fee cannot be recovered from borrower"
+    ],
+    "license": "Government of India Open Data / Public Domain"
+  },
+  {
+    "advisory_id": "RBI_PENAL_CHARGES_2023",
+    "issuing_authority": "Reserve Bank of India",
+    "title": "Fair Lending Practice - Penal Charges in Loan Accounts (DOR.MCS.REC.28/01.01.001/2023-24)",
+    "publication_date": "2023-08-18",
+    "public_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12527&Mode=0",
+    "summary": "Prohibits capitalizing or compounding penal interest on top of the rate of interest. Penalty for non-compliance must be treated strictly as non-compounding penal charges.",
+    "key_regulatory_rules": [
+      "No penal interest added to rate of interest",
+      "No compounding on penal charges"
+    ],
+    "license": "Government of India Open Data / Public Domain"
+  },
+  {
+    "advisory_id": "RBI_DLD_2025_CIMS",
+    "issuing_authority": "Reserve Bank of India",
+    "title": "Reserve Bank of India (Digital Lending) Directions, 2025 \u2014 CIMS DLA Portal Reporting",
+    "publication_date": "2025-05-08",
+    "public_url": "https://cims.rbi.org.in",
+    "summary": "Consolidates digital lending regulatory rules and requires Regulated Entities (REs) to report all active Digital Lending Apps (DLAs) on RBI CIMS portal by June 15, 2025, with mandatory borrower grievance & KFS transparency.",
+    "key_regulatory_rules": [
+      "Mandatory reporting of every active DLA on CIMS portal",
+      "Ban on accessing phone contacts, call logs, or media files beyond one-time KYC consent",
+      "Mandatory cooling-off window in KFS"
+    ],
+    "license": "Government of India Open Data / Public Domain"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "manifest_version": "3.0.0",
-  "last_updated": "2026-11-22T15:05:52.963351+00:00",
+  "last_updated": "2026-12-28T14:20:00Z",
   "datasets": {
     "authentic_indian_sms_corpus": {
       "dataset_id": "authentic_indian_sms_v1",
@@ -69,7 +69,7 @@
       "licenses": [
         "Government of India Open Data / Public Domain"
       ],
-      "record_count": 3,
+      "record_count": 6,
       "intended_use": "Authoritative ground-truth reference for regulatory violations, DLA requirements, and banned practices."
     },
     "uci_sms_spam_corpus": {
@@ -91,7 +91,7 @@
       "name": "Privacy-Conscious Caller Threat Intelligence Test Registry",
       "provenance_type": "curated_seed_test_fixture",
       "is_synthetic": true,
-      "record_count": 6,
+      "record_count": 15,
       "intended_use": "Testing phone number normalization, SHA-256 hashing, and single-report safeguards."
     },
     "social_consumer_complaints": {
@@ -99,7 +99,7 @@
       "name": "Social Media & Public Grievance Complaint Test Registry",
       "provenance_type": "curated_seed_test_fixture",
       "is_synthetic": true,
-      "record_count": 3,
+      "record_count": 49,
       "intended_use": "Testing complaint category mapping and grievance dispute workflows."
     },
     "findroid_bd_400": {
@@ -151,6 +151,30 @@
       "intended_use": "Historical Android malware feature and benchmark research.",
       "limitations": "Historical samples span 2010-2022 and do not identify loan-app fraud or lending misconduct.",
       "processed_file": "android_security/mh_100k_labels.csv"
+    },
+    "rbi_cims_dla_registry": {
+      "dataset_id": "rbi_cims_dla_registry_v2026",
+      "name": "RBI CIMS Portal & Digital Lending Apps (DLA) NBFC Anchor Register",
+      "provenance_type": "authoritative_regulatory_notice",
+      "is_synthetic": false,
+      "sources": [
+        "https://cims.rbi.org.in",
+        "https://www.rbi.org.in"
+      ],
+      "licenses": [
+        "Government of India Open Data / Public Domain"
+      ],
+      "record_count": 2930,
+      "unique_package_anchors": 423,
+      "processed_file": "authoritative/rbi_cims_whitelist_index.json"
+    },
+    "tranco_top_domains": {
+      "dataset_id": "tranco_top50k_v1",
+      "name": "Tranco Popular Legitimate Domains Whitelist (Top 50k)",
+      "provenance_type": "authentic_external_dataset",
+      "is_synthetic": false,
+      "record_count": 50000,
+      "processed_file": "../../datasets/ai_expansion/threat_intelligence/tranco/tranco_top50k.csv"
     }
   }
 }
