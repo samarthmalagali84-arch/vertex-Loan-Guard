@@ -252,6 +252,20 @@ function analyzeStoreDeception({
     const trapRate = totalTrapHits / sampleSize;
     const costRate = highCostHits.length / sampleSize;
     const isLargeSample = sampleSize >= 25;
+    const playScoreNum = Number(playData && playData.score || 0);
+
+    // Verified RBI CIMS/DLA regulated lenders with strong macro Play Store health (>=4.0★, >=10k ratings, <15% 1★)
+    // naturally attract short "Good" 5★ reviews alongside detailed rejection/support gripes; do not conflate normal
+    // regulated KYC rejections or stray complaints with unverified 7-day extortion scams unless abuse is sustained.
+    const isHealthyVerifiedMacro = Boolean(
+        isVerifiedLender &&
+        isLargeSample &&
+        histogramStats.hasHistogram &&
+        histogramStats.totalRatings >= 10000 &&
+        !histogramStats.ratingSkewAlert &&
+        histogramStats.oneStarPct < 15 &&
+        playScoreNum >= 4.0
+    );
 
     // Also include harassment/paid-review counts across full combined corpus (helpful+newest) for explicit bad-actor detections
     let combinedHarassCount = 0;
@@ -277,25 +291,36 @@ function analyzeStoreDeception({
     );
 
     const kycDataHarvestFlag = Boolean(
-        isVerifiedLender
-            ? (totalTrapHits >= 2 && (trapRate >= 0.025 || totalTrapHits >= 4 || (verifiedMacroConcern && totalTrapHits >= 2)))
-            : (totalTrapHits >= 1)
+        isHealthyVerifiedMacro
+            ? (uncreditedHits.length >= 4 || totalTrapHits >= 12 || trapRate >= 0.12)
+            : (isVerifiedLender
+                ? (totalTrapHits >= 2 && (trapRate >= 0.025 || totalTrapHits >= 4 || (verifiedMacroConcern && totalTrapHits >= 2)))
+                : (totalTrapHits >= 1))
     );
 
     const highCostPredatoryFlag = Boolean(
         costDisclosures.descExtremeCost ||
         costDisclosures.offerHighCost ||
-        (isVerifiedLender
-            ? (highCostHits.length >= 2 && (costRate >= 0.025 || highCostHits.length >= 4 || (verifiedMacroConcern && highCostHits.length >= 2)))
-            : (highCostHits.length >= 1)) ||
-        (mlAdvanceFeeCount >= (isVerifiedLender ? 3 : 1) && verifiedMacroConcern)
+        (isHealthyVerifiedMacro
+            ? (highCostHits.length >= 4 ||
+                (highCostHits.length >= 3 && (detailedStats.shortFiveStarPctOf5 >= 85 || detailedStats.detailedNegPct >= 66)) ||
+                mlAdvanceFeeCount >= 8)
+            : ((isVerifiedLender
+                ? (highCostHits.length >= 2 && (costRate >= 0.025 || highCostHits.length >= 4 || (verifiedMacroConcern && highCostHits.length >= 2)))
+                : (highCostHits.length >= 1)) ||
+                (mlAdvanceFeeCount >= (isVerifiedLender ? 3 : 1) && verifiedMacroConcern)))
     );
 
     const unhappyOrPaddedReviewsFlag = Boolean(
-        detailedStats.unhappyOrPaddedAlert ||
-        (combinedPaidReviewCount >= 2) ||
-        (combinedHarassCount >= 2 && (!isVerifiedLender || !isLargeSample || combinedHarassCount >= 3 || histogramStats.oneStarPct >= 10 || detailedStats.detailedNegPct >= 50)) ||
-        (mlHarassCount >= 4 && verifiedMacroConcern)
+        isHealthyVerifiedMacro
+            ? ((detailedStats.detailedCount >= 12 && detailedStats.detailedNegPct >= 80 && detailedStats.detailedAvg !== null && detailedStats.detailedAvg <= 1.9) ||
+                combinedPaidReviewCount >= 5 ||
+                combinedHarassCount >= 6 ||
+                mlHarassCount >= 8)
+            : (detailedStats.unhappyOrPaddedAlert ||
+                (combinedPaidReviewCount >= 2) ||
+                (combinedHarassCount >= 2 && (!isVerifiedLender || !isLargeSample || combinedHarassCount >= 3 || histogramStats.oneStarPct >= 10 || detailedStats.detailedNegPct >= 50)) ||
+                (mlHarassCount >= 4 && verifiedMacroConcern))
     );
 
     const isGoodRatingMaskingScam = Boolean(
@@ -308,11 +333,11 @@ function analyzeStoreDeception({
     const severeDeception = Boolean(
         costDisclosures.descExtremeCost ||
         costDisclosures.offerHighCost ||
-        combinedHarassCount >= 3 ||
+        combinedHarassCount >= (isHealthyVerifiedMacro ? 6 : 3) ||
         (kycDataHarvestFlag && highCostPredatoryFlag) ||
         (unhappyOrPaddedReviewsFlag && (kycDataHarvestFlag || highCostPredatoryFlag)) ||
-        totalTrapHits >= 5 ||
-        highCostHits.length >= 5 ||
+        totalTrapHits >= (isHealthyVerifiedMacro ? 12 : 5) ||
+        highCostHits.length >= (isHealthyVerifiedMacro ? 10 : 5) ||
         (!isVerifiedLender && (kycDataHarvestFlag || highCostPredatoryFlag)) ||
         (histogramStats.ratingSkewAlert && (kycDataHarvestFlag || highCostPredatoryFlag))
     );

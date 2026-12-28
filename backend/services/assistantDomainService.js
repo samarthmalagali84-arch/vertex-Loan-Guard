@@ -23,6 +23,48 @@ const GENERIC_QUERY_WORDS = new Set([
     'you', 'your'
 ]);
 
+const INDIC_TRANSLITERATED_BRANDS = [
+    { pattern: /(?:ಕ್ರೆಡಿಟ್\s*ಬೀ|क्रेडिट\s*बी|క్రెడిట్\s*బీ|கிரெடிட்பீ|ക്രെഡിറ്റ്ബീ)/i, canonical: 'KreditBee' },
+    { pattern: /(?:ಕ್ರೇಜಿಬೀ|क्रेज़ीबी)/i, canonical: 'Krazybee' },
+    { pattern: /(?:ನವಿ|नवी|నవి|நவி|നവി)/i, canonical: 'Navi' },
+    { pattern: /(?:ಫೈಬ್|फाइब|ఫైబ్|ஃபைப்|ഫൈബ്)/i, canonical: 'Fibe' },
+    { pattern: /(?:ಕಿಶ್ತ್|किश्त|కిష్ట్|கிஷ்த்|കിഷ്ത്)/i, canonical: 'Kissht' },
+    { pattern: /(?:ಬ್ರಾಂಚ್|ब्रांच|బ్రాంచ్|பிரான்ச்|ബ്രാഞ്ച്)/i, canonical: 'Branch' },
+    { pattern: /(?:ಟ್ರೂ\s*ಬ್ಯಾಲೆನ್ಸ್|ट्रू\s*बैलेंस|ట్రూ\s*బ్యాలెన్స్|ட்ரூ\s*பேலன்ஸ்|ട്രൂ\s*ബാലൻസ്)/i, canonical: 'True Balance' },
+    { pattern: /(?:ಮನಿ\s*ವ್ಯೂ|मनी\s*व्यू|మనీ\s*వ్యూ|மனி\s*வியூ|മണി\s*വ്യൂ)/i, canonical: 'MoneyView' },
+    { pattern: /(?:ಫಟಕ್\s*ಪೇ|फटक\s*पे|ఫటక్\s*పే)/i, canonical: 'FatakPay' },
+    { pattern: /(?:ಎಂ\s*ಪಾಕೆಟ್|एम\s*पॉकेट|ఎంపాకెట్)/i, canonical: 'mPokket' },
+    { pattern: /(?:ಸ್ಲೈಸ್|स्लाइस|స్లైస్)/i, canonical: 'slice' },
+    { pattern: /(?:ಕ್ಯಾಶ್\s*ಇ|कैशई|క్యాష్\s*ఈ)/i, canonical: 'CASHe' },
+    { pattern: /(?:ಲೋನ್\s*ಫ್ರಂಟ್|लोन\s*फ्रंट)/i, canonical: 'LoanFront' },
+    { pattern: /(?:ಪಾಕೆಟ್ಲಿ|पॉकेटली)/i, canonical: 'Pocketly' },
+    { pattern: /(?:ಲೇಜಿ\s*ಪೇ|लेज़ी\s*पे)/i, canonical: 'LazyPay' }
+];
+
+const INDIC_LOAN_SAFETY_KEYWORDS = [
+    // Kannada
+    'ಲೋನ್', 'ಸಾಲ', 'ಬಡ್ಡಿ', 'ಆಪ್', 'ಸುರಕ್ಷಿತ', 'ನಂಬಿಕ', 'ಮೋಸ', 'ವಂಚನೆ', 'ನಕಲಿ', 'ಕಿರುಕುಳ',
+    'ಬೆದರಿಕೆ', 'ವಸೂಲಿ', 'ಏಜೆಂಟ್', 'ಕಾಂಟ್ಯಾಕ್ಟ್', 'ಫೋಟೋ', 'ಶುಲ್ಕ', 'ದೂರು', 'ಸೈಬರ್', 'ಬ್ಯಾಂಕ್',
+    'ಕಂತು', 'ಇಎಂಐ', 'ಹಣ', 'ರುಪಾಯಿ', 'ಆರ್‌ಬಿಐ', 'ಆರ್ಬಿಐ', 'ಸಚೇತ್', 'ಒಂಬುಡ್ಸ್', 'ಕ್ರೆಡಿಟ್', 'ಸಿಬಿಲ್',
+    // Hindi & Marathi
+    'लोन', 'कर्ज', 'कर्ज़', 'ऋण', 'ब्याज', 'व्याज', 'ऐप', 'अ‍ॅप', 'एप', 'सुरक्षित', 'फर्जी', 'नकली',
+    'धोखा', 'फ्रॉड', 'ठगी', 'धमकी', 'उत्पीड़न', 'छळ', 'रिकवरी', 'वसूली', 'एजेंट', 'कॉन्टैक्ट',
+    'फोटो', 'फ़ोटो', 'शुल्क', 'फीस', 'शिकायत', 'तक्रार', 'साइबर', 'बैंक', 'किस्त', 'ईएमआई',
+    'पैसा', 'पैसे', 'रुपये', 'आरबीआई', 'क्रेडिट', 'सिबिल',
+    // Telugu
+    'లోన్', 'రుణం', 'వడ్డీ', 'యాప్', 'సురక్షిత', 'మోసం', 'నకిలీ', 'వేధింపు', 'బెదిరింపు', 'రికవరీ',
+    'వసూలు', 'ఏజెంట్', 'కాంటాక్ట్', 'ఫోటో', 'ఫీజు', 'ఫిర్యాదు', 'సైబర్', 'బ్యాంకు', 'వాయిదా', 'ఈఎంఐ', 'ఆర్బీఐ',
+    // Tamil
+    'கடன்', 'லோன்', 'வட்டி', 'செயலி', 'ஆப்', 'பாதுகாப்ப', 'மோசடி', 'போலி', 'மிரட்டல்', 'தொல்லை',
+    'வசூல்', 'ஏஜென்ட்', 'தொடர்பு', 'புகைப்படம்', 'கட்டணம்', 'புகார்', 'சைபர்', 'வங்கி', 'தவணை', 'ஆர்பிஐ',
+    // Malayalam
+    'ലോൺ', 'വായ്പ', 'പലിശ', 'ആപ്പ്', 'സുരക്ഷിത', 'തട്ടിപ്പ്', 'വ്യാജ', 'ഭീഷണി', 'പീഡനം', 'റിക്കവറി',
+    'ഏജന്റ്', 'കോൺടാക്റ്റ്', 'ഫോട്ടോ', 'ഫീസ്', 'പരാതി', 'സൈബർ', 'ബാങ്ക്', 'ഇഎംഐ', 'ആർബിஐ',
+    // Romanized Indian regional lending terms
+    'saala', 'badige', 'baddi', 'vanchane', 'kirukula', 'bedarike', 'duru',
+    'karz', 'byaj', 'rikavari', 'vasuli', 'dhamki', 'shikayat', 'takrar'
+].join('|');
+
 const IN_SCOPE_REGEX = new RegExp([
     '\\b(?:loan|loans|lender|lenders|lending|borrow|borrower|borrowing|nbfc|dla|lsp|emi|repay|repaying|repayment|overdue|default|restructur\\w*|moratorium|foreclos\\w*|settlement|cibil|credit\\s+score|credit\\s+bureau|disburs\\w*|upfront\\s+fee|advance\\s+fee|processing\\s+fee|security\\s+deposit|cooling[-\\s]*off|look[-\\s]*up|kfs|key\\s+fact\\s+statement|apr|interest\\s+rate|noc|closure\\s+certificate)\\b',
     '\\b(?:rbi|sachet|ombudsman|rb-ios|vidyalakshmi|vidya\\s+lakshmi|gro|grievance\\s+redressal)\\b',
@@ -31,7 +73,9 @@ const IN_SCOPE_REGEX = new RegExp([
     '\\b(?:loan\\s+scam|loan\\s+fraud|fake\\s+loan|predatory|cyber\\s*crime|cyber\\s*fraud|cyber\\s+police|1930|cybercrime\\.gov|sachet\\.rbi|cms\\.rbi|utr|apk\\s+loan|loan\\s+app|loan\\s+offer)\\b',
     'play\\.google\\.com\\/store\\/apps',
     '\\bcom\\.[a-z0-9_]+\\.[a-z0-9_.]+\\b',
-    '\\b(kreditbee|krazybee|navi|pocketly|branch|kissht|moneyview|lazypay|smartcoin|paysense|fatakpay|true\\s*balance|mpokket|cashe|fibe|ring|dhani|stucred|fastcash7days|loanfront)\\b'
+    '\\b(kreditbee|krazybee|navi|pocketly|branch|kissht|moneyview|lazypay|smartcoin|paysense|fatakpay|true\\s*balance|mpokket|cashe|fibe|ring|dhani|stucred|fastcash7days|loanfront)\\b',
+    INDIC_LOAN_SAFETY_KEYWORDS,
+    ...INDIC_TRANSLITERATED_BRANDS.map(b => b.pattern.source)
 ].join('|'), 'i');
 
 const EXPLICIT_OFF_TOPIC_REGEX = new RegExp([
@@ -42,7 +86,7 @@ const EXPLICIT_OFF_TOPIC_REGEX = new RegExp([
 
 const MATH_EXPRESSION_REGEX = /^\s*(?:what\s+is\s+|calculate\s+|solve\s+)?\d+(?:\.\d+)?\s*[\+\-\*\/×÷\^]\s*\d+(?:\.\d+)?\s*\??\s*$/i;
 
-const LEGITIMACY_QUESTION_REGEX = /\b(?:safe|legit|legitimate|genuine|real|fake|scam|trust|trusted|approved|registered|verified|authentic|check|verify|lookup|recommend)\b/i;
+const LEGITIMACY_QUESTION_REGEX = /\b(?:safe|legit|legitimate|genuine|real|fake|scam|trust|trusted|approved|registered|verified|authentic|check|verify|lookup|recommend)\b|ಸುರಕ್ಷಿತ|ನಿಜ|ನಕಲಿ|ಮೋಸ|ವಂಚನೆ|सुरक्षित|असली|नकली|फर्जी|ధోఖా|సురక్షిత|నకిలీ|మోసం|பாதுகாப்ப|போலி|மோசடி|സുരക്ഷിത|വ്യാജ|തട്ടിപ്പ്/i;
 
 function isLoanSafetyFollowUp(userPrompt, conversationHistory = []) {
     if (!Array.isArray(conversationHistory) || conversationHistory.length === 0) {
@@ -81,26 +125,26 @@ function classifyAssistantIntent(userPrompt, conversationHistory = []) {
         return 'OUT_OF_SCOPE';
     }
 
-    if (/\b(?:harass\w*|threat\w*|abus\w*|call(?:ing)?\s+(?:late|night|early|after\s+7|hours)|08:00|19:00|recovery\s+agents?|collectors?|shame|shaming|defam\w*|fake\s+police|arrest|legal\s+notice)\b/i.test(text)) {
-        if (/\b(?:contact|contacts|phone\s*book|family|parents|friends|employer|colleagues|photo|photos|image|morph|gallery|sms|call\s+logs|permission)\b/i.test(text)) {
+    if (/\b(?:harass\w*|threat\w*|abus\w*|call(?:ing)?\s+(?:late|night|early|after\s+7|hours)|08:00|19:00|recovery\s+agents?|collectors?|shame|shaming|defam\w*|fake\s+police|arrest|legal\s+notice)\b|ಕಿರುಕುಳ|ಬೆದರಿಕೆ|ವಸೂಲಿ|धमकी|उत्पीड़न|वसूली|छळ|వేధింపు|బెదిరింపు|மிரட்டல்|தொல்லை|ഭീഷണി|പീഡനം/i.test(text)) {
+        if (/\b(?:contact|contacts|phone\s*book|family|parents|friends|employer|colleagues|photo|photos|image|morph|gallery|sms|call\s+logs|permission)\b|ಕಾಂಟ್ಯಾಕ್ಟ್|ಫೋಟೋ|कॉन्टैक्ट|फोटो|కాంటాక్ట్|ఫోటో|தொடர்பு|புகைப்படம்|കോൺടാക്റ്റ്|ഫോട്ടോ/i.test(text)) {
             return 'PRIVACY_MISUSE';
         }
         return 'RECOVERY_HARASSMENT';
     }
 
-    if (/\b(?:contact\s*list|contacts\s+access|phone\s*book|photo|photos|gallery|morph\w*|blackmail|extort\w*|permissions?|accessing\s+(?:my|the)\s+(?:contacts|sms|photos|call))\b/i.test(text)) {
+    if (/\b(?:contact\s*list|contacts\s+access|phone\s*book|photo|photos|gallery|morph\w*|blackmail|extort\w*|permissions?|accessing\s+(?:my|the)\s+(?:contacts|sms|photos|call))\b|ಕಾಂಟ್ಯಾಕ್ಟ್|ಫೋಟೋ|कॉन्टैक्ट|फोटो|కాంటాక్ట్|ఫోటో|தொடர்பு|புகைப்படம்|കോൺടാക്റ്റ്|ഫോട്ടോ/i.test(text)) {
         return 'PRIVACY_MISUSE';
     }
 
-    if (/\b(?:upfront|advance|processing\s+fee|security\s+deposit|file\s+charge|insurance\s+fee|gst\s+charge|release\s+charge|pay\s+first|before\s+(?:disbursal|loan))\b/i.test(text)) {
+    if (/\b(?:upfront|advance|processing\s+fee|security\s+deposit|file\s+charge|insurance\s+fee|gst\s+charge|release\s+charge|pay\s+first|before\s+(?:disbursal|loan))\b|ಮುಂಗಡ\s*ಶುಲ್ಕ|अग्रिम\s*शुल्क|आगाऊ\s*फी|ముందస్తు\s*ఫీజు|முன்பணம்|മുൻകൂർ\s*ഫീസ്/i.test(text)) {
         return 'SCAM_OR_UPFRONT_FEE';
     }
 
-    if (/\b(?:struggl\w+|difficult\w*|unable\s+to\s+(?:pay|repay)|cannot\s+(?:pay|repay)|can't\s+(?:pay|repay)|miss(?:ed|ing)?\s+emi|overdue|default\w*|restructur\w*|settlement|moratorium|repay(?:ment)?\s+(?:problem|issue|trouble|help))\b/i.test(text)) {
+    if (/\b(?:struggl\w+|difficult\w*|unable\s+to\s+(?:pay|repay)|cannot\s+(?:pay|repay)|can't\s+(?:pay|repay)|miss(?:ed|ing)?\s+emi|overdue|default\w*|restructur\w*|settlement|moratorium|repay(?:ment)?\s+(?:problem|issue|trouble|help))\b|ಮರುಪಾವತಿ|ಕಂತು|ईएमआई|किस्त|వాయిదా|தவணை|തിരിച്ചടവ്/i.test(text)) {
         return 'REPAYMENT_DIFFICULTY';
     }
 
-    if (/\b(?:complain\w*|grievance|ombudsman|rb-ios|sachet|1930|cybercrime|fir\b|report|escalat\w*|gro\b|where\s+to\s+report)\b/i.test(text) && !/\b(?:safe|legit|registered|approved)\b/i.test(text)) {
+    if (/\b(?:complain\w*|grievance|ombudsman|rb-ios|sachet|1930|cybercrime|fir\b|report|escalat\w*|gro\b|where\s+to\s+report)\b|ದೂರು|ಸೈಬರ್|शिकायत|तक्रार|ఫిర్యాదు|புகார்|പരാതി/i.test(text) && !LEGITIMACY_QUESTION_REGEX.test(text)) {
         return 'COMPLAINT_ESCALATION';
     }
 
@@ -222,10 +266,16 @@ function extractEntityIdentifier(userMessage) {
         }
     }
 
-    // 4. Direct standalone known/proper brand token
+    // 4. Direct standalone known/proper brand token (English + Indic transliterations)
     const directKnown = text.match(/\b(KreditBee|Krazybee|Navi|Pocketly|MoneyView|LazyPay|Branch|SmartCoin|Kissht|PaySense|FatakPay|True\s*Balance|mPokket|CASHe|Fibe|Ring|Dhani|StuCred|FastCash7Days|LoanFront)\b/i);
     if (directKnown && directKnown[1]) {
         return { packageName: null, queryTerm: directKnown[1].trim() };
+    }
+
+    for (const entry of INDIC_TRANSLITERATED_BRANDS) {
+        if (entry.pattern.test(text)) {
+            return { packageName: null, queryTerm: entry.canonical };
+        }
     }
 
     // 5. Fallback: mixed-case proper brand names (ignore short all-caps acronyms like EMI/PM/OTP)

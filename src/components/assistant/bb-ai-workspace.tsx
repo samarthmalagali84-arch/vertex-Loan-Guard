@@ -300,6 +300,9 @@ function BbAiWorkspaceInner() {
             { role: "user", content: query },
             { role: "assistant", content: replyMsg.content },
           ]);
+          if (replyMsg.language && replyMsg.language !== "en-IN" && selectedLang === "en-IN") {
+            setSelectedLang(replyMsg.language);
+          }
           setVoiceTurn({
             lastQuery: query,
             lastReplyId: replyMsg.id,
@@ -347,6 +350,10 @@ function BbAiWorkspaceInner() {
       });
 
       updateActiveMessages((prev) => [...prev, replyMsg]);
+
+      if (!replyMsg.isError && replyMsg.language && replyMsg.language !== "en-IN" && selectedLang === "en-IN") {
+        setSelectedLang(replyMsg.language);
+      }
 
       if (!replyMsg.isError && !isMuted) {
         speakText(replyMsg.content, replyMsg.id, replyMsg.language);

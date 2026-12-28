@@ -489,7 +489,8 @@ export function useVoiceSpeech() {
 
       if (!cleanText) return;
 
-      const targetLang = forcedLang || detectTextScript(cleanText);
+      const detectedScriptLang = detectTextScript(cleanText);
+      const targetLang = detectedScriptLang !== "en-IN" ? detectedScriptLang : (forcedLang || detectedScriptLang);
       const langOption = SUPPORTED_LANGUAGES.find(l => l.code === targetLang);
       const langPrefix = langOption ? langOption.prefix : "en";
 

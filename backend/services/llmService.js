@@ -26,13 +26,13 @@ const DEFAULT_ACTIVE_MODELS = [
 ];
 
 const LANGUAGE_CONFIG = {
-    'en-IN': { name: 'English (India)', instruction: 'Respond in clear, plain, helpful English.' },
-    'kn-IN': { name: 'Kannada (ಕನ್ನಡ)', instruction: 'You MUST respond strictly in Kannada (ಕನ್ನಡ) using authentic Kannada script. Do NOT revert to English except for proper entity names or official portal URLs.' },
-    'hi-IN': { name: 'Hindi (हिन्दी)', instruction: 'You MUST respond strictly in Hindi (हिन्दी) using authentic Devanagari script. Do NOT revert to English except for proper entity names or official portal URLs.' },
-    'mr-IN': { name: 'Marathi (मराठी)', instruction: 'You MUST respond strictly in Marathi (मराठी) using authentic Devanagari script. Do NOT revert to English except for proper entity names or official portal URLs.' },
-    'te-IN': { name: 'Telugu (తెలుగు)', instruction: 'You MUST respond strictly in Telugu (తెలుగు) using authentic Telugu script. Do NOT revert to English except for proper entity names or official portal URLs.' },
-    'ta-IN': { name: 'Tamil (தமிழ்)', instruction: 'You MUST respond strictly in Tamil (தமிழ்) using authentic Tamil script. Do NOT revert to English except for proper entity names or official portal URLs.' },
-    'ml-IN': { name: 'Malayalam (മലയാളം)', instruction: 'You MUST respond strictly in Malayalam (മലയാളം) using authentic Malayalam script. Do NOT revert to English except for proper entity names or official portal URLs.' }
+    'en-IN': { name: 'English (India)', instruction: 'Respond in warm, approachable, neighbourly yet clear English (like a helpful friend looking out for the user).' },
+    'kn-IN': { name: 'Kannada (ಕನ್ನಡ)', instruction: 'You MUST respond strictly in natural, warm, neighbourly Kannada (ಕನ್ನಡ — ಆತ್ಮೀಯ ಸ್ನೇಹಿತ ಅಥವಾ ನೆರೆಯವರಂತೆ ಸುಲಭವಾಗಿ ಅರ್ಥವಾಗುವ ಕನ್ನಡದಲ್ಲಿ) using authentic Kannada script. Do NOT revert to English except for proper entity names or official portal URLs.' },
+    'hi-IN': { name: 'Hindi (हिन्दी)', instruction: 'You MUST respond strictly in natural, warm, neighbourly Hindi (हिन्दी — एक भरोसेमंद दोस्त और पड़ोसी की तरह सरल, अपनापन भरी भाषा में) using authentic Devanagari script. Do NOT revert to English except for proper entity names or official portal URLs.' },
+    'mr-IN': { name: 'Marathi (मराठी)', instruction: 'You MUST respond strictly in natural, warm, neighbourly Marathi (मराठी — विश्वासू शेजाऱ्याप्रमाणे सोप्या आणि आपुलकीच्या भाषेत) using authentic Devanagari script. Do NOT revert to English except for proper entity names or official portal URLs.' },
+    'te-IN': { name: 'Telugu (తెలుగు)', instruction: 'You MUST respond strictly in natural, warm, neighbourly Telugu (తెలుగు — ఆత్మీయ స్నేహితుడిలా సరళమైన, నమ్మకమైన తెలుగులో) using authentic Telugu script. Do NOT revert to English except for proper entity names or official portal URLs.' },
+    'ta-IN': { name: 'Tamil (தமிழ்)', instruction: 'You MUST respond strictly in natural, warm, neighbourly Tamil (தமிழ் — நம்பிக்கையான அண்டைவீட்டு நண்பரைப் போல எளிய, அன்பான தமிழில்) using authentic Tamil script. Do NOT revert to English except for proper entity names or official portal URLs.' },
+    'ml-IN': { name: 'Malayalam (മലയാളം)', instruction: 'You MUST respond strictly in natural, warm, neighbourly Malayalam (മലയാളം — അടുത്ത സുഹൃത്തിനെപ്പോലെ ലളിതവും സ്നേഹപൂർണ്ണവുമായ മലയാളത്തിൽ) using authentic Malayalam script. Do NOT revert to English except for proper entity names or official portal URLs.' }
 };
 
 const crypto = require('crypto');
@@ -237,7 +237,27 @@ function detectLanguage(text) {
     if (/[\u0B80-\u0BFF]/.test(text)) return 'ta-IN';
     if (/[\u0D00-\u0D7F]/.test(text)) return 'ml-IN';
     if (/[\u0900-\u097F]/.test(text)) {
-        if (/आहे|नाही|कसे|आणि|काय|करणार|झाले|माझ्या|कर्ज/i.test(text)) return 'mr-IN';
+        if (/आहे|नाही|कसे|आणि|काय|करणार|झाले|माझ्या|कर्ज|तक्रार|सांगा/i.test(text)) return 'mr-IN';
+        return 'hi-IN';
+    }
+
+    // Also honor Romanized regional language requests or distinctive conversational regional phrasing
+    if (/\b(?:in\s+kannada|kannada\s*(?:nalli|alli|dalli|me|lo|language)?|kannadalli|nanna|nimma|heli|gottilla|maadi|beku|agutte|ideya|idya|yaake|bagge|kodo|kodtare|saala)\b/i.test(text)) {
+        return 'kn-IN';
+    }
+    if (/\b(?:in\s+marathi|marathi\s*(?:madhe|mdhe|language)?|kasa\s+aahe|sanga|nakki|takarar)\b/i.test(text)) {
+        return 'mr-IN';
+    }
+    if (/\b(?:in\s+telugu|telugu\s*(?:lo|language)?|cheppandi|ela\s+undi|entha|motham)\b/i.test(text)) {
+        return 'te-IN';
+    }
+    if (/\b(?:in\s+tamil|tamil\s*(?:la|il|language)?|sollunga|eppadi|irukku|kadan)\b/i.test(text)) {
+        return 'ta-IN';
+    }
+    if (/\b(?:in\s+malayalam|malayalam\s*(?:il|language)?|parayoo|engane|vaypa)\b/i.test(text)) {
+        return 'ml-IN';
+    }
+    if (/\b(?:in\s+hindi|hindi\s*(?:me|mein|language)?|batao|bataiye|samjhao|kya\s+yeh|kaise\s+kare|chahiye|paise|dhamki|shikayat)\b/i.test(text)) {
         return 'hi-IN';
     }
 
@@ -522,7 +542,7 @@ VERIFICATION, HONESTY & SOURCE RULES:
    - NEVER invent RBI circulars, case laws, portals, phone numbers, or URLs.
    - NEVER present uncertain criminal or civil statutory section numbers (e.g., guessed BNS/IPC section numbers) or uncertain legal entitlements as settled fact; stick to verified RBI rules or advise confirming specific criminal sections with cyber police/legal counsel.
    - NEVER cite unrelated RBI or student-loan material unless directly relevant to the user's question.
-5. LANGUAGE REQUIREMENT: ${langConfig.instruction}
+5. LANGUAGE & WARM NEIGHBOURLY TONE: ${langConfig.instruction} Always sound like a warm, caring, trustworthy friend/neighbour who speaks everyday language clearly without cold legalese, while staying factual and honest.
 ${friendlyTalk
     ? '6. VOICE-ONLY FRIENDLY TALK MODE ACTIVE: The user is talking with you via microphone and will hear your answer spoken aloud ONLY (no text bubble will be shown). Speak warmly, calmly, and naturally like a trustworthy financial safety friend. Keep it concise (3-5 natural sentences, roughly 60-110 words). Do NOT use Markdown headings (`#`), bold/italic stars (`*`), bullet lists, numbered lists, tables, or backticks. Pronounce portals and numbers cleanly for voice (e.g., "call 1930 or visit cybercrime dot gov dot in", "check the RBI Sachet portal").'
     : '6. Concise, structured, supportive formatting with clear headings or bullet points where helpful.'}`;

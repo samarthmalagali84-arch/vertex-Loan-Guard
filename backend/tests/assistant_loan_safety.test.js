@@ -85,6 +85,7 @@ async function runTests() {
 
     const origBaseUrl = process.env.GEMINI_API_BASE_URL;
     const origKey = process.env.GEMINI_API_KEY;
+    const origGroqKey = process.env.GROQ_API_KEY;
     const mockState = {
         mode: 'ok',
         responder: () => 'Mock response'
@@ -190,6 +191,7 @@ async function runTests() {
         assert.strictEqual(authErrJson.reply, undefined, 'Failed AI response must not invent a fake reply field');
         assert.ok(authErrJson.toolExecution && authErrJson.toolExecution.isRegistered === true);
 
+        delete process.env.GROQ_API_KEY;
         mockState.mode = 'outage';
         const outageRes = await fetch(`${appServer.baseUrl}/api/chat`, {
             method: 'POST',
@@ -277,7 +279,23 @@ async function runTests() {
         assert.strictEqual(repayJson.intent, 'REPAYMENT_DIFFICULTY');
         assert.strictEqual(repayJson.toolExecution, null, 'Generic EMI question must not fabricate a registry entity lookup');
 
-        console.log('[PASS] 7. Live-provider prompt & HTTP integration verified across legitimacy, harassment, privacy, and repayment.');
+        // (d) Kannada loan query auto-overrides default en-IN UI dropdown & resolves transliterated brand
+        const knRes = await fetch(`${appServer.baseUrl}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                message: 'ಈ ಲೋನ್ ಆಪ್ ಸುರಕ್ಷಿತವೇ? ಕ್ರೆಡಿಟ್ ಬೀ ಬಗ್ಗೆ ತಿಳಿಸಿ',
+                selectedLanguage: 'en-IN'
+            })
+        });
+        assert.strictEqual(knRes.status, 200);
+        const knJson = await knRes.json();
+        assert.strictEqual(knJson.success, true);
+        assert.strictEqual(knJson.intent, 'APP_LEGITIMACY');
+        assert.strictEqual(knJson.language, 'kn-IN');
+        assert.ok(knJson.toolExecution && knJson.toolExecution.associatedLenders.some(l => /Krazybee/i.test(l)));
+
+        console.log('[PASS] 7. Live-provider prompt & HTTP integration verified across legitimacy, harassment, privacy, repayment, and Kannada auto-detection.');
         passed++;
 
         console.log(`\n✅ ALL ${passed}/${passed} ASSISTANT LOAN-SAFETY & PROVIDER INTEGRITY TESTS PASSED.`);
@@ -287,6 +305,9 @@ async function runTests() {
 
         if (origKey === undefined) delete process.env.GEMINI_API_KEY;
         else process.env.GEMINI_API_KEY = origKey;
+
+        if (origGroqKey === undefined) delete process.env.GROQ_API_KEY;
+        else process.env.GROQ_API_KEY = origGroqKey;
 
         appServer.server.closeAllConnections?.();
         mockGemini.server.closeAllConnections?.();

@@ -775,7 +775,10 @@ async function assessLoanApplication(params) {
     } else if (playReviews.length > 0) {
         evidenceCount++;
         const fraudWords = playReviews.filter(r => /scam|fraud|harass|threat|blackmail|police|extort/i.test(r.text || ''));
-        const minFraudWords = (regCheck.isVerified && playReviews.length >= 25) ? Math.max(4, Math.ceil(playReviews.length * 0.04)) : 2;
+        const isHealthyVerifiedPlay = Boolean(regCheck.isVerified && playReviews.length >= 25 && playData && Number(playData.score) >= 4.0);
+        const minFraudWords = isHealthyVerifiedPlay
+            ? Math.max(8, Math.ceil(playReviews.length * 0.08))
+            : ((regCheck.isVerified && playReviews.length >= 25) ? Math.max(4, Math.ceil(playReviews.length * 0.04)) : 2);
         if (fraudWords.length >= minFraudWords) {
             factor5Score = regCheck.isVerified ? 5 : 9;
             factor5Reason = `${fraudWords.length} recent reviews cite collection pressure or unexpected fee complaints.`;

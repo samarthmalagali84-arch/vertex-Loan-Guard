@@ -199,8 +199,13 @@ async function handleChat(req, res) {
         });
     }
 
-    const preferredLang = selectedLanguage || language || null;
-    const detectedLang = preferredLang || llmService.detectLanguage(userPrompt);
+    const rawPreferred = selectedLanguage || language || null;
+    const textDetectedLang = llmService.detectLanguage(userPrompt);
+    // If user types in an Indic script or Romanized regional phrasing (e.g. Kannada/Hindi)
+    // while UI dropdown remained on default 'en-IN', automatically honor the detected regional language.
+    const detectedLang = (textDetectedLang && textDetectedLang !== 'en-IN' && (!rawPreferred || rawPreferred === 'en-IN'))
+        ? textDetectedLang
+        : (rawPreferred || textDetectedLang || 'en-IN');
 
     // 1. Strict Domain Scope Guard (Refuses unrelated coding/math/trivia cleanly)
     const classifiedIntent = classifyAssistantIntent(userPrompt, history);
