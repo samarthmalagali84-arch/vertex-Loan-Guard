@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import { DM_Sans, Manrope } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers/providers";
 import { SiteFrame } from "@/components/shell/site-frame";
 import { siteConfig } from "@/data/config";
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#05030a",
+  themeColor: "#0b1120",
   width: "device-width",
   initialScale: 1,
 };
@@ -42,8 +55,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="min-h-screen bg-[#05030a] font-sans text-white antialiased selection:bg-purple-500/35 selection:text-white">
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${manrope.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-[#f8fafc] font-sans text-slate-900 antialiased selection:bg-sky-200 selection:text-[#0b1120]">
         <Providers>
           <SiteFrame>{children}</SiteFrame>
         </Providers>

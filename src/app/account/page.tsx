@@ -245,8 +245,8 @@ export default function AccountPage() {
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 flex flex-col items-center justify-center space-y-3">
-        <Loader2 className="h-8 w-8 animate-spin text-purple-400" />
-        <p className="text-xs text-purple-200/75">Loading your BorrowBeacon account...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-sky-600" />
+        <p className="text-xs text-slate-600 font-medium">Loading your BorrowBeacon account...</p>
       </div>
     );
   }
@@ -254,14 +254,14 @@ export default function AccountPage() {
   if (!user) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-14 space-y-4 sm:space-y-8">
-        <div className="bb-glass rounded-2xl sm:rounded-3xl p-4 sm:p-10 text-center space-y-3 sm:space-y-5 border border-purple-400/35">
-          <div className="h-10 w-10 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-purple-600/20 border border-purple-400/40 flex items-center justify-center text-amber-300 mx-auto">
+        <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-10 text-center space-y-3 sm:space-y-5 border border-slate-200 shadow-sm">
+          <div className="h-10 w-10 sm:h-14 sm:w-14 rounded-xl sm:rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 mx-auto">
             <User className="h-5 w-5 sm:h-7 sm:w-7" />
           </div>
-          <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
-            Sign in to <span className="bb-purple-text">My Account</span>
+          <h1 className="text-[24px] sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            Sign in to <span className="bb-blue-text">My Account</span>
           </h1>
-          <p className="text-[13px] sm:text-sm text-purple-100/75 max-w-lg mx-auto leading-relaxed">
+          <p className="text-[13px] sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
             Access your private profile, saved loan enquiries, scan history, and referral tools. Unauthenticated sessions never show another user&apos;s records.
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
@@ -339,10 +339,10 @@ export default function AccountPage() {
           <Badge variant="brand" className="mb-1.5 sm:mb-2 text-[11px] sm:text-xs">
             AUTHENTICATED BORROWBEACON ACCOUNT
           </Badge>
-          <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
-            My <span className="bb-purple-text">Account</span>
+          <h1 className="text-[24px] sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            My <span className="bb-blue-text">Account</span>
           </h1>
-          <p className="text-[12.5px] sm:text-sm text-purple-100/75 mt-1">
+          <p className="text-[12.5px] sm:text-sm text-slate-600 mt-1">
             Manage your profile, saved loan activity, scan history, and referral links.
           </p>
         </div>
@@ -362,51 +362,51 @@ export default function AccountPage() {
       {error && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-center gap-2"
+          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2"
         >
-          <AlertCircle className="h-4 w-4 shrink-0" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
       {profileFeedback && (
-        <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 text-sm flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>{profileFeedback}</span>
         </div>
       )}
 
       {passwordFeedback && (
-        <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 text-sm flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>{passwordFeedback}</span>
         </div>
       )}
 
       {/* PROFILE SECTION */}
       <Card className="p-3.5 sm:p-7 space-y-4 sm:space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 pb-3.5 sm:pb-5 border-b border-purple-500/20">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 pb-3.5 sm:pb-5 border-b border-slate-200">
           <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
-            <div className="h-11 w-11 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-600/45 to-amber-500/35 border border-amber-300/45 flex items-center justify-center text-sm sm:text-xl font-extrabold text-white shadow-[0_0_24px_-6px_rgba(245,158,11,0.45)] shrink-0">
+            <div className="h-11 w-11 sm:h-16 sm:w-16 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0b1120] to-sky-700 border border-sky-400/50 flex items-center justify-center text-sm sm:text-xl font-extrabold text-white shadow-md shrink-0">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-purple-300 block">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-sky-700 block">
                 Profile Information
               </span>
-              <h2 className="text-[17px] sm:text-2xl font-bold text-white break-words">{user.fullName}</h2>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-4 text-xs text-purple-200/80 mt-1.5">
+              <h2 className="text-[17px] sm:text-2xl font-bold text-slate-900 break-words">{user.fullName}</h2>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-4 text-xs text-slate-600 mt-1.5">
                 <span className="inline-flex items-center gap-1.5 min-w-0">
-                  <Mail className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+                  <Mail className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                   <span className="break-all">{user.email}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+                  <Phone className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                   <span>{user.mobileNumber || "Mobile not added"}</span>
                 </span>
                 {user.occupation && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Briefcase className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+                    <Briefcase className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                     <span>{user.occupation}</span>
                   </span>
                 )}
@@ -447,9 +447,9 @@ export default function AccountPage() {
 
         {/* Edit Profile Panel */}
         {editingProfile && (
-          <form onSubmit={handleSaveProfile} className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#0b0618]/80 border border-purple-500/25 text-xs">
+          <form onSubmit={handleSaveProfile} className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">First Name *</label>
+              <label className="font-semibold text-slate-700">First Name *</label>
               <Input
                 required
                 value={profileForm.firstName}
@@ -457,14 +457,14 @@ export default function AccountPage() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Middle Name</label>
+              <label className="font-semibold text-slate-700">Middle Name</label>
               <Input
                 value={profileForm.middleName}
                 onChange={(e) => setProfileForm({ ...profileForm, middleName: e.target.value })}
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Last Name *</label>
+              <label className="font-semibold text-slate-700">Last Name *</label>
               <Input
                 required
                 value={profileForm.lastName}
@@ -472,14 +472,14 @@ export default function AccountPage() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Registered Mobile Number</label>
+              <label className="font-semibold text-slate-700">Registered Mobile Number</label>
               <Input
                 value={profileForm.mobileNumber}
                 onChange={(e) => setProfileForm({ ...profileForm, mobileNumber: e.target.value })}
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Age</label>
+              <label className="font-semibold text-slate-700">Age</label>
               <Input
                 type="number"
                 value={profileForm.age}
@@ -487,7 +487,7 @@ export default function AccountPage() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Occupation</label>
+              <label className="font-semibold text-slate-700">Occupation</label>
               <Input
                 value={profileForm.occupation}
                 onChange={(e) => setProfileForm({ ...profileForm, occupation: e.target.value })}
@@ -506,9 +506,9 @@ export default function AccountPage() {
 
         {/* Change Password Panel */}
         {changingPassword && (
-          <form onSubmit={handleChangePassword} className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-[#0b0618]/80 border border-purple-500/25 text-xs">
+          <form onSubmit={handleChangePassword} className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Current Password *</label>
+              <label className="font-semibold text-slate-700">Current Password *</label>
               <Input
                 type="password"
                 required
@@ -519,7 +519,7 @@ export default function AccountPage() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">New Password (min 8) *</label>
+              <label className="font-semibold text-slate-700">New Password (min 8) *</label>
               <Input
                 type="password"
                 required
@@ -530,7 +530,7 @@ export default function AccountPage() {
               />
             </div>
             <div className="space-y-1">
-              <label className="font-semibold text-purple-200">Confirm New Password *</label>
+              <label className="font-semibold text-slate-700">Confirm New Password *</label>
               <Input
                 type="password"
                 required
@@ -555,7 +555,7 @@ export default function AccountPage() {
       {/* MY LOAN ACTIVITY */}
       <div className="space-y-3 sm:space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-          <h2 className="text-[19px] sm:text-2xl font-extrabold text-white">
+          <h2 className="text-[19px] sm:text-2xl font-extrabold text-slate-900">
             My Loan Activity
           </h2>
           {summary?.stats?.totalActivities > 0 && (
@@ -576,12 +576,12 @@ export default function AccountPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-6">
           {/* Loan Enquiries & Applications */}
           <Card className="p-3.5 sm:p-6">
-            <CardHeader className="p-0 pb-3 border-b border-purple-500/20 flex-row items-center justify-between gap-2">
-              <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2 text-white">
-                <Wallet className="h-4 w-4 text-purple-300 shrink-0" />
+            <CardHeader className="p-0 pb-3 border-b border-slate-200 flex-row items-center justify-between gap-2">
+              <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2 text-slate-900">
+                <Wallet className="h-4 w-4 text-sky-600 shrink-0" />
                 <span>Loan Enquiries &amp; Saved Applications</span>
               </CardTitle>
-              <Link href="/borrow-loans" className="text-xs text-purple-300 hover:underline shrink-0">
+              <Link href="/borrow-loans" className="text-xs font-semibold text-sky-700 hover:underline shrink-0">
                 Explore Loans →
               </Link>
             </CardHeader>
@@ -592,19 +592,19 @@ export default function AccountPage() {
                   {combinedLoanEnquiries.map((app) => (
                     <div
                       key={app.id}
-                      className="p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
+                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 text-xs"
                     >
                       <div className="min-w-0">
-                        <span className="font-bold text-white block break-words">
+                        <span className="font-bold text-slate-900 block break-words">
                           {app.type}: {app.title}
                         </span>
-                        <span className="text-purple-200/75 block mt-0.5 break-words">{app.subtitle}</span>
-                        <span className="text-[11px] text-purple-300/70 break-all">
+                        <span className="text-slate-600 block mt-0.5 break-words">{app.subtitle}</span>
+                        <span className="text-[11px] text-slate-500 break-all">
                           Ref: {app.id} • {new Date(app.date).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="flex sm:block items-center justify-between sm:text-right shrink-0 gap-2 pt-1 sm:pt-0 border-t border-purple-500/10 sm:border-0">
-                        <span className="font-bold text-white block">
+                      <div className="flex sm:block items-center justify-between sm:text-right shrink-0 gap-2 pt-1 sm:pt-0 border-t border-slate-200 sm:border-0">
+                        <span className="font-bold text-slate-900 block">
                           ₹{Number(app.amount || 0).toLocaleString("en-IN")}
                         </span>
                         <Badge variant="brand" className="text-[10px] sm:mt-1">
@@ -615,7 +615,7 @@ export default function AccountPage() {
                   ))}
                 </div>
               ) : (
-                <div className="py-6 sm:py-10 text-center text-[13px] sm:text-sm text-purple-200/75">
+                <div className="py-6 sm:py-10 text-center text-[13px] sm:text-sm text-slate-500">
                   No loan activity yet.
                 </div>
               )}
@@ -624,12 +624,12 @@ export default function AccountPage() {
 
           {/* Previous App Scans & ScannerX+ History */}
           <Card className="p-3.5 sm:p-6">
-            <CardHeader className="p-0 pb-3 border-b border-purple-500/20 flex-row items-center justify-between gap-2">
-              <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2 text-white">
-                <History className="h-4 w-4 text-purple-300 shrink-0" />
+            <CardHeader className="p-0 pb-3 border-b border-slate-200 flex-row items-center justify-between gap-2">
+              <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2 text-slate-900">
+                <History className="h-4 w-4 text-sky-600 shrink-0" />
                 <span>Previous App Scans &amp; Security Checks</span>
               </CardTitle>
-              <Link href="/scan" className="text-xs text-purple-300 hover:underline shrink-0">
+              <Link href="/scan" className="text-xs font-semibold text-sky-700 hover:underline shrink-0">
                 Scan App →
               </Link>
             </CardHeader>
@@ -641,11 +641,11 @@ export default function AccountPage() {
                   {scansHistory.map((s: any) => (
                     <div
                       key={s.id}
-                      className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
                     >
                       <div>
-                        <span className="font-bold text-white block">{s.app_name}</span>
-                        <span className="text-purple-200/70">
+                        <span className="font-bold text-slate-900 block">{s.app_name}</span>
+                        <span className="text-slate-600">
                           App Scan • {new Date(s.created_at).toLocaleDateString()}
                         </span>
                       </div>
@@ -657,13 +657,13 @@ export default function AccountPage() {
                   {messageHistory.map((m: any) => (
                     <div
                       key={m.id}
-                      className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
                     >
                       <div>
-                        <span className="font-bold text-white block">
+                        <span className="font-bold text-slate-900 block">
                           {m.channel} Message Check
                         </span>
-                        <span className="text-purple-200/70">
+                        <span className="text-slate-600">
                           {m.classification} • {new Date(m.created_at).toLocaleDateString()}
                         </span>
                       </div>
@@ -675,11 +675,11 @@ export default function AccountPage() {
                   {apkHistory.map((a: any) => (
                     <div
                       key={a.id}
-                      className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
                     >
                       <div>
-                        <span className="font-bold text-white block">APK: {a.app_name}</span>
-                        <span className="text-purple-200/70">
+                        <span className="font-bold text-slate-900 block">APK: {a.app_name}</span>
+                        <span className="text-slate-600">
                           {new Date(a.created_at).toLocaleDateString()}
                         </span>
                       </div>
@@ -691,13 +691,13 @@ export default function AccountPage() {
                   {callHistory.map((c: any) => (
                     <div
                       key={c.id}
-                      className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2"
                     >
                       <div>
-                        <span className="font-bold text-white block">
+                        <span className="font-bold text-slate-900 block">
                           Caller: {c.phone_number}
                         </span>
-                        <span className="text-purple-200/70">
+                        <span className="text-slate-600">
                           {c.call_category} • {new Date(c.created_at).toLocaleDateString()}
                         </span>
                       </div>
@@ -708,7 +708,7 @@ export default function AccountPage() {
                   ))}
                 </div>
               ) : (
-                <div className="py-10 text-center text-sm text-purple-200/75">
+                <div className="py-10 text-center text-sm text-slate-500">
                   No loan activity yet.
                 </div>
               )}

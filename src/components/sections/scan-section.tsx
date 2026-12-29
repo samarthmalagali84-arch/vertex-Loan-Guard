@@ -314,18 +314,18 @@ export function ScanSection() {
   const guidance = result ? getStrictBorrowingGuidance(result) : null;
 
   return (
-    <section id="scan" className="relative py-2 sm:py-10 max-w-7xl mx-auto">
+    <section id="scan" className="relative py-2 sm:py-8 max-w-7xl mx-auto">
       {/* Scanner Input Card */}
       <div className="max-w-4xl mx-auto">
-        <Card className="p-3.5 sm:p-8 rounded-2xl">
-          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2 mb-3.5 sm:mb-6 border-b border-purple-500/20 pb-3 sm:pb-4">
+        <Card className="p-4 sm:p-8 rounded-2xl">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-stretch sm:items-center gap-1.5 sm:gap-2 mb-4 sm:mb-6 border-b border-slate-100 pb-3.5 sm:pb-4">
             <button
               type="button"
               onClick={() => setActiveTab("name")}
-              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-semibold leading-tight text-center transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition-all ${
                 activeTab === "name"
-                  ? "bb-purple-cta text-white"
-                  : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
+                  ? "bb-blue-cta text-white shadow-sm"
+                  : "bg-slate-50 border border-slate-200 text-slate-600 hover:text-sky-700 hover:border-sky-300"
               }`}
             >
               <Search className="h-3.5 w-3.5 shrink-0" />
@@ -335,10 +335,10 @@ export function ScanSection() {
             <button
               type="button"
               onClick={() => setActiveTab("url")}
-              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-semibold leading-tight text-center transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition-all ${
                 activeTab === "url"
-                  ? "bb-purple-cta text-white"
-                  : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
+                  ? "bb-blue-cta text-white shadow-sm"
+                  : "bg-slate-50 border border-slate-200 text-slate-600 hover:text-sky-700 hover:border-sky-300"
               }`}
             >
               <LinkIcon className="h-3.5 w-3.5 shrink-0" />
@@ -348,10 +348,10 @@ export function ScanSection() {
             <button
               type="button"
               onClick={() => setActiveTab("offer")}
-              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-semibold leading-tight text-center transition-all ${
+              className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1 sm:gap-2 px-1.5 sm:px-4 py-2 min-h-[42px] sm:min-h-[40px] rounded-xl text-[11px] sm:text-xs font-bold leading-tight text-center transition-all ${
                 activeTab === "offer"
-                  ? "bb-purple-cta text-white"
-                  : "bg-[#120b24]/70 border border-purple-500/20 text-purple-200/80 hover:text-white"
+                  ? "bb-blue-cta text-white shadow-sm"
+                  : "bg-slate-50 border border-slate-200 text-slate-600 hover:text-sky-700 hover:border-sky-300"
               }`}
             >
               <FileText className="h-3.5 w-3.5 shrink-0" />
@@ -361,7 +361,7 @@ export function ScanSection() {
 
           {activeTab === "name" && (
             <div className="relative">
-              <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-purple-300 pointer-events-none" />
+              <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-sky-600 pointer-events-none" />
               <Input
                 placeholder="App name, package ID, or lender..."
                 value={appName}
@@ -374,7 +374,7 @@ export function ScanSection() {
 
           {activeTab === "url" && (
             <div className="relative">
-              <LinkIcon className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-purple-300 pointer-events-none" />
+              <LinkIcon className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 h-4 w-4 sm:h-5 sm:w-5 text-sky-600 pointer-events-none" />
               <Input
                 placeholder="Paste Google Play Store URL or website URL..."
                 value={inputUrl}
@@ -394,7 +394,7 @@ export function ScanSection() {
             />
           )}
 
-          <div className="mt-3.5 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+          <div className="mt-4 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
             <Button
               size="lg"
               disabled={loading}
@@ -414,7 +414,7 @@ export function ScanSection() {
               )}
             </Button>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-purple-200/75">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span>Examples:</span>
               <button
                 type="button"
@@ -423,7 +423,7 @@ export function ScanSection() {
                   setAppName("KreditBee");
                   runScan({ appName: "KreditBee", websiteUrl: "", offerText: "" });
                 }}
-                className="px-3 py-1 rounded-full bg-[#140d29] border border-purple-500/25 hover:border-purple-400/60 text-purple-100 transition-colors"
+                className="px-3 py-1 rounded-full bg-slate-50 border border-slate-200 hover:border-sky-400 text-slate-700 hover:text-sky-700 font-semibold transition-colors"
               >
                 KreditBee
               </button>
@@ -434,7 +434,7 @@ export function ScanSection() {
                   setAppName("Navi");
                   runScan({ appName: "Navi", websiteUrl: "", offerText: "" });
                 }}
-                className="px-3 py-1 rounded-full bg-[#140d29] border border-purple-500/25 hover:border-purple-400/60 text-purple-100 transition-colors"
+                className="px-3 py-1 rounded-full bg-slate-50 border border-slate-200 hover:border-sky-400 text-slate-700 hover:text-sky-700 font-semibold transition-colors"
               >
                 Navi
               </button>
@@ -449,7 +449,7 @@ export function ScanSection() {
                     offerText: "",
                   });
                 }}
-                className="px-3 py-1 rounded-full bg-[#140d29] border border-purple-500/25 hover:border-rose-400/60 text-rose-200 transition-colors"
+                className="px-3 py-1 rounded-full bg-rose-50 border border-rose-200 hover:border-rose-400 text-rose-700 font-semibold transition-colors"
               >
                 Unverified 7-Day Offer
               </button>
@@ -457,13 +457,13 @@ export function ScanSection() {
           </div>
 
           {loading && (
-            <div className="mt-6 p-4 rounded-2xl bg-[#0c071b]/80 border border-purple-500/25 text-center space-y-2.5">
-              <div className="flex items-center justify-center gap-2 text-purple-200 text-xs font-semibold">
-                <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
+            <div className="mt-6 p-4 rounded-2xl bg-sky-50 border border-sky-200 text-center space-y-2.5">
+              <div className="flex items-center justify-center gap-2 text-sky-900 text-xs font-semibold">
+                <Loader2 className="h-4 w-4 animate-spin text-sky-600" />
                 <span>{progressStep}</span>
               </div>
-              <div className="w-full max-w-md mx-auto h-1.5 rounded-full bg-purple-950 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-purple-500 to-amber-400 rounded-full animate-pulse w-3/4" />
+              <div className="w-full max-w-md mx-auto h-1.5 rounded-full bg-sky-100 overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-sky-400 to-blue-700 rounded-full animate-pulse w-3/4" />
               </div>
             </div>
           )}
@@ -471,13 +471,13 @@ export function ScanSection() {
           {error && (
             <div
               role="alert"
-              className="mt-6 p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-start justify-between gap-3"
+              className="mt-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm flex items-start justify-between gap-3"
             >
               <div className="flex items-start gap-2.5">
-                <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-rose-300" />
+                <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-rose-600" />
                 <div>
                   <span className="font-semibold block">Scan Could Not Complete</span>
-                  <span className="text-xs opacity-90">{error}</span>
+                  <span className="text-xs text-rose-700">{error}</span>
                 </div>
               </div>
               <Button
@@ -496,47 +496,47 @@ export function ScanSection() {
 
       {/* Dedicated Structured Scan Results */}
       {result && guidance && (
-        <div className="mt-5 sm:mt-10 space-y-4 sm:space-y-8">
+        <div className="mt-6 sm:mt-10 space-y-4 sm:space-y-8">
           {/* C. Clear Borrowing Recommendation */}
           <div
-            className={`p-3.5 sm:p-6 rounded-2xl border backdrop-blur-xl space-y-3 sm:space-y-4 ${
+            className={`p-4 sm:p-6 rounded-2xl border shadow-sm space-y-3 sm:space-y-4 ${
               guidance.tone === "danger"
-                ? "bg-rose-950/35 border-rose-500/45 text-rose-100"
+                ? "bg-rose-50 border-rose-200 text-rose-950"
                 : guidance.tone === "safe"
-                ? "bg-emerald-950/35 border-emerald-500/45 text-emerald-100"
-                : "bg-amber-950/35 border-amber-500/45 text-amber-100"
+                ? "bg-emerald-50 border-emerald-200 text-emerald-950"
+                : "bg-amber-50 border-amber-200 text-amber-950"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-widest opacity-85 block">
+                <span className="text-[11px] font-bold uppercase tracking-widest opacity-80 block">
                   C. Borrowing Recommendation
                 </span>
-                <h2 className="text-[17px] leading-snug sm:text-2xl font-extrabold text-white">
+                <h2 className="text-[18px] leading-snug sm:text-2xl font-extrabold text-slate-900">
                   {guidance.headline}
                 </h2>
               </div>
               <Badge
                 variant={guidance.tone === "danger" ? "destructive" : guidance.tone === "safe" ? "brand" : "gold"}
-                className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1"
+                className={`text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 ${guidance.tone === "safe" ? "bg-emerald-600 text-white border-emerald-700" : ""}`}
               >
                 Risk Score: {result.riskScore}/100 ({result.riskClassification.replace(/_/g, " ")})
               </Badge>
             </div>
 
-            <p className="text-[13px] sm:text-sm leading-relaxed opacity-95">
+            <p className="text-[13px] sm:text-sm leading-relaxed text-slate-700">
               {result.recommendationDetails.summary}
             </p>
 
             {result.recommendationDetails.nextSteps.length > 0 && (
-              <div className="pt-3 border-t border-white/10">
-                <span className="text-xs font-semibold uppercase tracking-wider opacity-80 block mb-2">
+              <div className="pt-3 border-t border-black/10">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-2">
                   Practical Next Steps:
                 </span>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-700">
                   {result.recommendationDetails.nextSteps.map((step, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5 text-purple-300" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 mt-0.5 text-sky-600" />
                       <span>{step}</span>
                     </li>
                   ))}
@@ -555,7 +555,7 @@ export function ScanSection() {
 
           {/* B. Risk Assessment + Permissions & Reviews Summary */}
           <div className="space-y-4">
-            <span className="text-xs font-bold uppercase tracking-widest text-purple-300 block px-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-sky-700 block px-1">
               B. Risk Assessment
             </span>
 
@@ -574,22 +574,22 @@ export function ScanSection() {
                 <FactorBarChart factors={result.riskFactorBreakdown} />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
-                  <div className="bb-glass rounded-xl sm:rounded-2xl p-3.5 sm:p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 font-bold text-white">
-                      <Lock className="h-4 w-4 text-purple-300" />
+                  <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-slate-900">
+                      <Lock className="h-4 w-4 text-sky-600" />
                       <span>App Permissions Analysis</span>
                     </div>
-                    <p className="text-purple-100/75 leading-relaxed">
+                    <p className="text-slate-600 leading-relaxed">
                       {permFactor?.reason || "App permissions data was not available for this query."}
                     </p>
                   </div>
 
-                  <div className="bb-glass rounded-2xl p-4 space-y-1.5">
-                    <div className="flex items-center gap-2 font-bold text-white">
-                      <MessageSquare className="h-4 w-4 text-purple-300" />
+                  <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 font-bold text-slate-900">
+                      <MessageSquare className="h-4 w-4 text-sky-600" />
                       <span>Review &amp; Feedback Analysis</span>
                     </div>
-                    <p className="text-purple-100/75 leading-relaxed">
+                    <p className="text-slate-600 leading-relaxed">
                       {reviewFactor?.reason || "Public app-store reviews were not available for this query."}
                     </p>
                   </div>
@@ -601,7 +601,7 @@ export function ScanSection() {
           {/* D. Loan Details */}
           <LoanOfferCard offer={result.loanOfferAnalysis} />
 
-          <div className="p-4 rounded-2xl bb-glass text-xs text-purple-200/75 leading-relaxed text-center">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500 leading-relaxed text-center">
             BorrowBeacon summarizes available public and regulatory signals—it does not guarantee safety, credit terms, or future lender behavior. Always read your official Key Fact Statement carefully before borrowing.
           </div>
         </div>
@@ -614,20 +614,20 @@ export function ScanSection() {
         domain={redirectDomain}
       />
 
-      {/* Verified Real & Safe App Confirmation Popup */}
+      {/* Verified Real & Safe App Confirmation Popup (Includes App Logo + Verified Link) */}
       {safePopupOpen && result && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Verified Safe Loan App"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm"
         >
-          <div className="w-full max-w-lg rounded-3xl bb-glass border border-emerald-400/50 p-5 sm:p-7 shadow-[0_0_50px_-10px_rgba(16,185,129,0.45)] text-white space-y-5">
-            <div className="flex items-start justify-between gap-3 pb-4 border-b border-purple-500/20">
+          <div className="w-full max-w-lg rounded-3xl bg-white border border-emerald-200 p-5 sm:p-7 shadow-2xl text-slate-900 space-y-5">
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
                 {result.companyAndLenderDetails?.appLogo &&
                 !result.companyAndLenderDetails.appLogo.startsWith("data:image/svg+xml") ? (
-                  <div className="h-11 w-11 rounded-2xl overflow-hidden bg-[#0a0616] border border-emerald-400/45 flex items-center justify-center p-1 shrink-0">
+                  <div className="h-12 w-12 rounded-2xl overflow-hidden bg-slate-50 border border-emerald-200 flex items-center justify-center p-1 shrink-0">
                     <img
                       src={
                         result.companyAndLenderDetails.appLogo.startsWith("https://")
@@ -639,15 +639,15 @@ export function ScanSection() {
                     />
                   </div>
                 ) : (
-                  <div className="h-11 w-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center text-emerald-300 shrink-0">
+                  <div className="h-12 w-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
                     <CheckCircle2 className="h-6 w-6" />
                   </div>
                 )}
                 <div>
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 mb-1">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 mb-1">
                     Verified Official RBI-Regulated App
                   </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-white leading-snug">
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
                     Yes — This App Looks Safe &amp; Genuine
                   </h3>
                 </div>
@@ -656,39 +656,39 @@ export function ScanSection() {
                 type="button"
                 onClick={() => setSafePopupOpen(false)}
                 aria-label="Close verified safe app popup"
-                className="p-1.5 rounded-lg text-purple-200/70 hover:text-white hover:bg-purple-500/20"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-slate-100"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-[#0a0616]/90 border border-purple-500/25 space-y-1.5">
+              <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-purple-200/70">Verified App / Brand</span>
-                  <span className="font-bold text-white text-right">
+                  <span className="text-slate-500">Verified App / Brand</span>
+                  <span className="font-bold text-slate-900 text-right">
                     {result.companyAndLenderDetails?.officialAppTitle || result.appName}
                   </span>
                 </div>
                 {result.companyAndLenderDetails?.legalLenderName && (
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-purple-200/70">Regulated Lender</span>
-                    <span className="font-semibold text-emerald-300 text-right">
+                    <span className="text-slate-500">Regulated Lender</span>
+                    <span className="font-bold text-emerald-700 text-right">
                       {result.companyAndLenderDetails.legalLenderName}
                     </span>
                   </div>
                 )}
                 {result.packageName && (
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-purple-200/70">Verified Package ID</span>
-                    <span className="font-mono text-[11px] text-purple-200 text-right break-all">
+                    <span className="text-slate-500">Verified Package ID</span>
+                    <span className="font-mono text-[11px] text-slate-700 text-right break-all">
                       {result.packageName}
                     </span>
                   </div>
                 )}
-                <div className="flex items-center justify-between gap-2 pt-1 border-t border-purple-500/15">
-                  <span className="text-purple-200/70">BorrowBeacon Risk Score</span>
-                  <span className="font-extrabold text-emerald-400">
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200">
+                  <span className="text-slate-500">BorrowBeacon Risk Score</span>
+                  <span className="font-extrabold text-emerald-700">
                     {result.riskScore}/100 ({result.riskBand})
                   </span>
                 </div>
@@ -700,18 +700,18 @@ export function ScanSection() {
                   result.companyAndLenderDetails?.officialWebsite ||
                   "";
                 return safeLink ? (
-                  <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 space-y-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">
+                  <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
                       Official Verified Destination Link
                     </span>
-                    <p className="text-[11px] text-emerald-100 break-all font-mono">
+                    <p className="text-[11px] text-emerald-900 break-all font-mono">
                       {safeLink}
                     </p>
                     <a
                       href={safeLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors"
+                      className="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-xl bb-blue-cta font-bold text-xs sm:text-sm transition-all"
                     >
                       <span>Go to Official Verified App / Website</span>
                       <ExternalLink className="h-4 w-4 shrink-0" />
@@ -720,7 +720,7 @@ export function ScanSection() {
                 ) : null;
               })()}
 
-              <p className="text-[11px] text-purple-100/75 leading-relaxed">
+              <p className="text-[11px] text-slate-500 leading-relaxed">
                 Tip: Always review the official Key Fact Statement (KFS), total APR, and cooling-off period inside the app before confirming any loan, and never pay an upfront deposit outside the app.
               </p>
             </div>

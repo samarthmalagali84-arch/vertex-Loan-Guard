@@ -78,12 +78,12 @@ export function PersonalLoanPanel() {
       {/* Intake Form */}
       <div className="lg:col-span-5 space-y-3.5 sm:space-y-5 min-w-0">
         <Card className="p-3.5 sm:p-6">
-          <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-purple-500/20">
-            <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-white">
-              <Wallet className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
+          <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-slate-200">
+            <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-slate-900">
+              <Wallet className="h-4 w-4 sm:h-5 sm:w-5 text-sky-600 shrink-0" />
               <span>Personal Loan Affordability &amp; Check</span>
             </CardTitle>
-            <p className="text-[11.5px] sm:text-xs text-purple-200/75 mt-1 leading-snug sm:leading-relaxed">
+            <p className="text-[11.5px] sm:text-xs text-slate-600 mt-1 leading-snug sm:leading-relaxed">
               Review indicative EMI affordability and regulated lenders. Your personal details stay private and are never sent without consent.
             </p>
           </CardHeader>
@@ -92,7 +92,7 @@ export function PersonalLoanPanel() {
             <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4 text-xs">
               <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
                 <div className="col-span-2 space-y-1">
-                  <label className="font-semibold text-purple-200">Full Name *</label>
+                  <label className="font-semibold text-slate-700">Full Name *</label>
                   <Input
                     required
                     value={formData.applicantName}
@@ -103,7 +103,7 @@ export function PersonalLoanPanel() {
                   />
                 </div>
                 <div className="col-span-1 space-y-1">
-                  <label className="font-semibold text-purple-200">Age</label>
+                  <label className="font-semibold text-slate-700">Age</label>
                   <Input
                     type="number"
                     min={18}
@@ -116,13 +116,13 @@ export function PersonalLoanPanel() {
 
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
-                  <label className="font-semibold text-purple-200">Employment Status</label>
+                  <label className="font-semibold text-slate-700">Employment Status</label>
                   <select
                     value={formData.employmentType}
                     onChange={(e) =>
                       setFormData({ ...formData, employmentType: e.target.value })
                     }
-                    className="flex h-11 w-full rounded-xl border border-purple-500/30 bg-[#0d081a]/90 px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white"
                   >
                     <option value="SALARIED">Salaried Employee</option>
                     <option value="SELF_EMPLOYED">Self-Employed / Freelancer</option>
@@ -131,7 +131,7 @@ export function PersonalLoanPanel() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-purple-200">Monthly Income (₹) *</label>
+                  <label className="font-semibold text-slate-700">Monthly Income (₹) *</label>
                   <Input
                     type="number"
                     min={5000}
@@ -146,11 +146,11 @@ export function PersonalLoanPanel() {
 
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
-                  <label className="font-semibold text-purple-200">Loan Requirement</label>
+                  <label className="font-semibold text-slate-700">Loan Requirement</label>
                   <select
                     value={formData.purpose}
                     onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
-                    className="flex h-11 w-full rounded-xl border border-purple-500/30 bg-[#0d081a]/90 px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white"
                   >
                     <option value="EMERGENCY_EXPENSE">Emergency Expenses</option>
                     <option value="MEDICAL_EMERGENCY">Medical Expenses</option>
@@ -161,7 +161,7 @@ export function PersonalLoanPanel() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-purple-200">Required Amount (₹) *</label>
+                  <label className="font-semibold text-slate-700">Required Amount (₹) *</label>
                   <Input
                     type="number"
                     min={5000}
@@ -176,13 +176,13 @@ export function PersonalLoanPanel() {
 
               <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 sm:gap-3">
                 <div className="space-y-1">
-                  <label className="font-semibold text-purple-200">Preferred Tenure</label>
+                  <label className="font-semibold text-slate-700">Preferred Tenure</label>
                   <select
                     value={formData.tenureMonths}
                     onChange={(e) =>
                       setFormData({ ...formData, tenureMonths: e.target.value })
                     }
-                    className="flex h-11 w-full rounded-xl border border-purple-500/30 bg-[#0d081a]/90 px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                    className="flex h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white"
                   >
                     <option value="6">6 Months</option>
                     <option value="12">12 Months</option>
@@ -193,7 +193,7 @@ export function PersonalLoanPanel() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-purple-200">
+                  <label className="font-semibold text-slate-700">
                     Credit Score (Optional)
                   </label>
                   <Input
@@ -214,9 +214,9 @@ export function PersonalLoanPanel() {
                   type="checkbox"
                   checked={formData.consent}
                   onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-                  className="mt-0.5 rounded border-purple-400 bg-[#0d081a] text-purple-500"
+                  className="mt-0.5 rounded border-slate-300 text-sky-600"
                 />
-                <span className="text-[11px] text-purple-200/75 leading-relaxed">
+                <span className="text-[11px] text-slate-600 leading-relaxed">
                   I understand this calculation is indicative only and BorrowBeacon will never forward my personal details to third-party lenders without consent.
                 </span>
               </label>
@@ -224,7 +224,7 @@ export function PersonalLoanPanel() {
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200"
+                  className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800"
                 >
                   {error}
                 </div>
@@ -247,8 +247,8 @@ export function PersonalLoanPanel() {
           </CardContent>
         </Card>
 
-        <div className="bb-glass rounded-2xl p-4 text-xs text-purple-100/80 space-y-2">
-          <div className="flex items-center gap-2 font-bold text-amber-300">
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-2">
+          <div className="flex items-center gap-2 font-bold text-amber-800">
             <ShieldCheck className="h-4 w-4" />
             <span>Indicative Estimate Notice</span>
           </div>
@@ -262,9 +262,9 @@ export function PersonalLoanPanel() {
       <div className="lg:col-span-7">
         {result ? (
           <div className="space-y-5">
-            <div className="bb-glass rounded-2xl p-6 space-y-4 border border-purple-400/40">
+            <div className="bg-white rounded-2xl p-6 space-y-4 border border-sky-200 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-purple-300">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
                   Indicative Affordability Summary
                 </span>
                 <Badge
@@ -281,78 +281,78 @@ export function PersonalLoanPanel() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                  <span className="text-purple-300/75 block text-[10px]">Requested Amount</span>
-                  <span className="text-base font-bold text-white">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block text-[10px]">Requested Amount</span>
+                  <span className="text-base font-bold text-slate-900">
                     ₹{result.requestedAmount.toLocaleString("en-IN")}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                  <span className="text-purple-300/75 block text-[10px]">Est. Monthly EMI</span>
-                  <span className="text-base font-bold text-purple-300">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block text-[10px]">Est. Monthly EMI</span>
+                  <span className="text-base font-bold text-sky-700">
                     ₹{result.estimatedMonthlyEmi.toLocaleString("en-IN")}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                  <span className="text-purple-300/75 block text-[10px]">Tenure</span>
-                  <span className="text-base font-bold text-white">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block text-[10px]">Tenure</span>
+                  <span className="text-base font-bold text-slate-900">
                     {result.tenureMonths} Months
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                  <span className="text-purple-300/75 block text-[10px]">Benchmark Interest</span>
-                  <span className="text-base font-bold text-amber-300">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="text-slate-500 block text-[10px]">Benchmark Interest</span>
+                  <span className="text-base font-bold text-amber-700">
                     ₹{result.totalInterestPayable.toLocaleString("en-IN")}
                   </span>
                 </div>
               </div>
 
-              <p className="text-xs text-purple-100/90 leading-relaxed">
+              <p className="text-xs text-slate-700 leading-relaxed">
                 {result.affordabilityMessage}
               </p>
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-bold text-sm text-white flex items-center gap-2">
-                <Building className="h-4 w-4 text-purple-300" />
+              <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                <Building className="h-4 w-4 text-sky-600" />
                 <span>Listed Regulated Personal Loan Providers</span>
               </h4>
 
               {(result.suitableLenders || []).map((lender: any) => (
                 <Card key={lender.id} className="p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-purple-500/20">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
                     <div>
-                      <h5 className="text-base font-bold text-white">{lender.partnerName}</h5>
-                      <p className="text-xs text-purple-200/75">
-                        Regulated Lender: <strong className="text-white">{lender.actualLender}</strong>
+                      <h5 className="text-base font-bold text-slate-900">{lender.partnerName}</h5>
+                      <p className="text-xs text-slate-600">
+                        Regulated Lender: <strong className="text-slate-900">{lender.actualLender}</strong>
                       </p>
                     </div>
                     <Badge variant="brand">{lender.regulatoryStatus}</Badge>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="p-2.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                      <span className="text-purple-300/75 block text-[10px]">Listed Limits</span>
-                      <span className="font-semibold text-white">{lender.amountRange}</span>
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                      <span className="text-slate-500 block text-[10px]">Listed Limits</span>
+                      <span className="font-semibold text-slate-900">{lender.amountRange}</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                      <span className="text-purple-300/75 block text-[10px]">Listed APR Range</span>
-                      <span className="font-semibold text-purple-200">{lender.aprRange}</span>
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                      <span className="text-slate-500 block text-[10px]">Listed APR Range</span>
+                      <span className="font-semibold text-sky-700">{lender.aprRange}</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                      <span className="text-purple-300/75 block text-[10px]">Tenure</span>
-                      <span className="font-semibold text-white">{lender.tenureRange}</span>
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                      <span className="text-slate-500 block text-[10px]">Tenure</span>
+                      <span className="font-semibold text-slate-900">{lender.tenureRange}</span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-                      <span className="text-purple-300/75 block text-[10px]">Fee Info</span>
-                      <span className="font-semibold text-white">{lender.processingFee}</span>
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                      <span className="text-slate-500 block text-[10px]">Fee Info</span>
+                      <span className="font-semibold text-slate-900">{lender.processingFee}</span>
                     </div>
                   </div>
 
                   <div className="flex justify-end">
                     <a
                       href={`/lenders?q=${encodeURIComponent(lender.actualLender || lender.partnerName)}`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bb-glass hover:border-purple-400/60 text-purple-100 hover:text-white"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:border-sky-300 text-slate-700 hover:text-sky-700 shadow-2xs"
                     >
                       <span>View Lender Directory Details</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -363,17 +363,17 @@ export function PersonalLoanPanel() {
             </div>
 
             {result.disclaimer && (
-              <div className="p-4 rounded-xl bg-purple-950/35 border border-purple-500/25 text-xs text-purple-100/80 flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-700 flex items-start gap-2">
+                <AlertCircle className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
                 <span>{result.disclaimer}</span>
               </div>
             )}
           </div>
         ) : (
-          <div className="h-full min-h-[190px] sm:min-h-[380px] bb-glass rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center space-y-2.5 sm:space-y-3 border-dashed">
-            <Calculator className="h-9 w-9 sm:h-12 sm:w-12 text-purple-300/70" />
-            <h3 className="text-[15px] sm:text-lg font-bold text-white">Personal Loan Affordability Preview</h3>
-            <p className="text-xs text-purple-200/75 max-w-md leading-relaxed">
+          <div className="h-full min-h-[190px] sm:min-h-[380px] bg-white border border-dashed border-slate-300 rounded-2xl p-5 sm:p-8 flex flex-col items-center justify-center text-center space-y-2.5 sm:space-y-3">
+            <Calculator className="h-9 w-9 sm:h-12 sm:w-12 text-sky-500" />
+            <h3 className="text-[15px] sm:text-lg font-bold text-slate-900">Personal Loan Affordability Preview</h3>
+            <p className="text-xs text-slate-600 max-w-md leading-relaxed">
               Submit the form to review indicative EMI ratios and listed regulated lenders before deciding whether to apply.
             </p>
           </div>

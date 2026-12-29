@@ -167,29 +167,29 @@ export default function EmergencyAssistantPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
       <div className="space-y-2">
         <Badge variant="brand" className="px-3 py-1 text-xs">
-          <Siren className="h-3.5 w-3.5 mr-1.5 text-rose-400" />
+          <Siren className="h-3.5 w-3.5 mr-1.5 text-rose-600" />
           MY SECURITY • VICTIM SUPPORT CENTER
         </Badge>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Emergency <span className="bb-purple-text">Lending Victim Assistant</span>
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Emergency <span className="bb-blue-text">Lending Victim Assistant</span>
         </h1>
-        <p className="text-xs sm:text-sm text-purple-100/75 max-w-3xl">
+        <p className="text-xs sm:text-sm text-slate-700 max-w-3xl">
           Immediate safety triage, verified Indian cybercrime &amp; RBI reporting instructions, step-by-step evidence checklists, and downloadable case dossiers.
         </p>
       </div>
 
       {/* Physical Danger Triage Switch */}
-      <div className="bb-glass rounded-2xl border border-rose-500/40 bg-rose-950/25 p-4 sm:p-5 space-y-3">
+      <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 sm:p-5 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
-            <h2 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <PhoneCall className="h-4 w-4 text-rose-400" /> Are you facing an immediate physical threat or aggressive doorstep visit?
+            <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+              <PhoneCall className="h-4 w-4 text-rose-600" /> Are you facing an immediate physical threat or aggressive doorstep visit?
             </h2>
-            <p className="text-xs text-rose-100/80">
+            <p className="text-xs text-rose-900">
               In physical danger in India, dial <strong>112</strong> immediately and move to a safe location.
             </p>
           </div>
-          <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-950/60 border border-rose-400/45 text-xs font-semibold text-white cursor-pointer shrink-0">
+          <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-300 text-xs font-semibold text-slate-900 cursor-pointer shrink-0">
             <input
               type="checkbox"
               checked={physicalDanger}
@@ -201,7 +201,7 @@ export default function EmergencyAssistantPage() {
         </div>
 
         {guidance?.immediatePhysicalBanner && (
-          <div className="p-4 rounded-xl bg-rose-600/25 border border-rose-400 text-rose-50 space-y-1">
+          <div className="p-4 rounded-xl bg-rose-600 border border-rose-700 text-white space-y-1">
             <p className="font-extrabold text-sm">{guidance.immediatePhysicalBanner.headline}</p>
             <p className="text-xs leading-relaxed">{guidance.immediatePhysicalBanner.guidance}</p>
           </div>
@@ -211,9 +211,9 @@ export default function EmergencyAssistantPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Triage Playbook + Verified Portals */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="bb-glass rounded-2xl border border-purple-500/30 p-4 sm:p-6 space-y-4">
+          <div className="bb-glass rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4">
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-purple-200/80">Select Incident Scenario</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-600">Select Incident Scenario</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {(guidance?.availableTypes || []).map((t) => (
                   <button
@@ -222,8 +222,8 @@ export default function EmergencyAssistantPage() {
                     onClick={() => setSelectedType(t.id)}
                     className={`p-3 rounded-xl border text-left transition text-xs font-semibold ${
                       selectedType === t.id
-                        ? "bb-purple-cta text-white border-purple-300/60"
-                        : "bg-[#120b24]/80 border-purple-500/25 text-purple-100/85 hover:border-purple-400/50"
+                        ? "bb-blue-cta text-white border-slate-200"
+                        : "bg-slate-100 border-slate-200 text-slate-700 hover:border-slate-200"
                     }`}
                   >
                     {t.title}
@@ -233,47 +233,47 @@ export default function EmergencyAssistantPage() {
             </div>
 
             {guidance && (
-              <div className="space-y-4 pt-2 border-t border-purple-500/20">
+              <div className="space-y-4 pt-2 border-t border-slate-200">
                 <div className="space-y-1.5">
-                  <Badge className="text-[10px] bg-rose-950/60 text-rose-200 border-rose-500/35">
+                  <Badge className="text-[10px] bg-rose-50 text-rose-800 border-rose-200">
                     URGENCY: {guidance.playbook.urgency}
                   </Badge>
-                  <h3 className="text-lg font-bold text-white">{guidance.playbook.title}</h3>
-                  <p className="text-xs sm:text-sm text-purple-100/80 leading-relaxed">{guidance.playbook.summary}</p>
+                  <h3 className="text-lg font-bold text-slate-900">{guidance.playbook.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{guidance.playbook.summary}</p>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
                     <CheckSquare className="h-3.5 w-3.5" /> Action Checklist
                   </p>
                   {guidance.playbook.checklist.map((step) => (
                     <label
                       key={step.id}
-                      className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#0e081d]/85 border border-purple-500/20 text-xs text-purple-100/90 cursor-pointer"
+                      className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={checkedSteps.includes(step.id)}
                         onChange={() => toggleStep(step.id)}
-                        className="mt-0.5 accent-purple-500"
+                        className="mt-0.5 accent-sky-600"
                       />
                       <span>{step.text}</span>
                     </label>
                   ))}
                 </div>
 
-                <div className="space-y-1.5 p-3 rounded-xl bg-amber-950/25 border border-amber-500/30">
-                  <p className="text-xs font-bold text-amber-200 flex items-center gap-1.5">
+                <div className="space-y-1.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                  <p className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
                     <ShieldAlert className="h-3.5 w-3.5" /> What NOT To Do
                   </p>
-                  <ul className="list-disc list-inside space-y-1 text-xs text-amber-100/85">
+                  <ul className="list-disc list-inside space-y-1 text-xs text-amber-900">
                     {guidance.playbook.whatNotToDo.map((w, i) => <li key={i}>{w}</li>)}
                   </ul>
                 </div>
 
                 <Link href={bbAiContextHref}>
-                  <Button variant="outline" className="w-full border-purple-400/45 bg-[#140d28] text-purple-100">
-                    <Bot className="h-4 w-4 mr-2 text-purple-300" /> Open BB-AI With This Emergency Context
+                  <Button variant="outline" className="w-full border-slate-200 bg-slate-100 text-slate-700">
+                    <Bot className="h-4 w-4 mr-2 text-sky-700" /> Open BB-AI With This Emergency Context
                   </Button>
                 </Link>
               </div>
@@ -281,16 +281,16 @@ export default function EmergencyAssistantPage() {
           </div>
 
           {/* Verified Portals */}
-          <div className="bb-glass rounded-2xl border border-purple-500/30 p-4 sm:p-5 space-y-3">
-            <h2 className="text-sm font-bold text-white">Verified Official Indian Reporting Channels</h2>
+          <div className="bb-glass rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+            <h2 className="text-sm font-bold text-slate-900">Verified Official Indian Reporting Channels</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {(guidance?.verifiedPortals || []).map((p) => (
-                <div key={p.id} className="p-3 rounded-xl bg-[#0d071b]/80 border border-purple-500/20 space-y-1">
-                  <p className="text-xs font-bold text-white">{p.label}</p>
-                  <p className="text-xs font-semibold text-amber-300">{p.contact}</p>
-                  <p className="text-[11px] text-purple-100/75">{p.whenToUse}</p>
+                <div key={p.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <p className="text-xs font-bold text-slate-900">{p.label}</p>
+                  <p className="text-xs font-semibold text-sky-600">{p.contact}</p>
+                  <p className="text-[11px] text-slate-700">{p.whenToUse}</p>
                   {p.url && (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] text-purple-300 hover:text-white pt-1">
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] text-sky-700 hover:text-sky-700 pt-1">
                       Open Official Portal <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
@@ -303,39 +303,39 @@ export default function EmergencyAssistantPage() {
         {/* Right: Persistent Case Builder & Saved Dossiers */}
         <div className="lg:col-span-5 space-y-4">
           {!hasToken ? (
-            <div className="bb-glass rounded-2xl border border-purple-500/30 p-6 text-center space-y-3">
-              <Lock className="h-8 w-8 text-amber-300 mx-auto" />
-              <h3 className="text-base font-bold text-white">Sign In to Create Case Dossiers</h3>
-              <p className="text-xs text-purple-100/75">
+            <div className="bb-glass rounded-2xl border border-slate-200 p-6 text-center space-y-3">
+              <Lock className="h-8 w-8 text-sky-600 mx-auto" />
+              <h3 className="text-base font-bold text-slate-900">Sign In to Create Case Dossiers</h3>
+              <p className="text-xs text-slate-700">
                 Signed-in users can attach Evidence Vault items and export structured PDF dossiers for 1930 or RBI CMS submissions.
               </p>
-              <Link href="/login"><Button size="sm" className="bb-purple-cta text-white">Sign In</Button></Link>
+              <Link href="/login"><Button size="sm" className="bb-blue-cta text-white">Sign In</Button></Link>
             </div>
           ) : (
             <>
-              <form onSubmit={handleSaveCase} className="bb-glass rounded-2xl border border-purple-500/30 p-4 sm:p-5 space-y-3">
-                <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <Plus className="h-4 w-4 text-purple-300" /> Save Emergency Case Dossier
+              <form onSubmit={handleSaveCase} className="bb-glass rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Plus className="h-4 w-4 text-sky-700" /> Save Emergency Case Dossier
                 </h2>
-                {feedback && <p className="text-xs text-emerald-300 bg-emerald-950/40 p-2.5 rounded-lg border border-emerald-500/35">{feedback}</p>}
+                {feedback && <p className="text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">{feedback}</p>}
                 <Input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Case title (optional — defaults to scenario)"
-                  className="bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <Input
                     value={suspectedEntity}
                     onChange={(e) => setSuspectedEntity(e.target.value)}
                     placeholder="App / Lender name"
-                    className="bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                    className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                   />
                   <Input
                     value={suspectedPhone}
                     onChange={(e) => setSuspectedPhone(e.target.value)}
                     placeholder="Harassing phone number"
-                    className="bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                    className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -343,14 +343,14 @@ export default function EmergencyAssistantPage() {
                     value={suspectedUrl}
                     onChange={(e) => setSuspectedUrl(e.target.value)}
                     placeholder="Suspicious URL (if any)"
-                    className="bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                    className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                   />
                   <Input
                     type="number"
                     value={amountLost}
                     onChange={(e) => setAmountLost(e.target.value)}
                     placeholder="Amount paid/lost (Rs)"
-                    className="bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                    className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                   />
                 </div>
                 <Textarea
@@ -358,20 +358,20 @@ export default function EmergencyAssistantPage() {
                   onChange={(e) => setNarrative(e.target.value)}
                   rows={3}
                   placeholder="Brief chronological summary of threats, timestamps, and demands..."
-                  className="bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
 
                 {vaultItems.length > 0 && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-purple-200">Attach Evidence Vault Items ({selectedVaultIds.length} selected)</p>
-                    <div className="max-h-32 overflow-y-auto space-y-1 p-2 rounded-xl bg-[#0d071b]/75 border border-purple-500/20">
+                    <p className="text-xs font-semibold text-slate-600">Attach Evidence Vault Items ({selectedVaultIds.length} selected)</p>
+                    <div className="max-h-32 overflow-y-auto space-y-1 p-2 rounded-xl bg-slate-50 border border-slate-200">
                       {vaultItems.map((v) => (
-                        <label key={v.id} className="flex items-center gap-2 text-xs text-purple-100/85 cursor-pointer">
+                        <label key={v.id} className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={selectedVaultIds.includes(v.id)}
                             onChange={() => toggleAttachVault(v.id)}
-                            className="accent-purple-500"
+                            className="accent-sky-600"
                           />
                           <span className="truncate">{v.title} ({v.evidenceType})</span>
                         </label>
@@ -380,25 +380,25 @@ export default function EmergencyAssistantPage() {
                   </div>
                 )}
 
-                <Button type="submit" disabled={saving} className="w-full bb-purple-cta text-white font-semibold">
+                <Button type="submit" disabled={saving} className="w-full bb-blue-cta text-white font-semibold">
                   {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Siren className="h-4 w-4 mr-2" />}
                   Save Case &amp; Link Evidence
                 </Button>
               </form>
 
               {incidents.length > 0 && (
-                <div className="bb-glass rounded-2xl border border-purple-500/30 p-4 space-y-2.5">
-                  <h3 className="text-sm font-bold text-white">Your Emergency Cases ({incidents.length})</h3>
+                <div className="bb-glass rounded-2xl border border-slate-200 p-4 space-y-2.5">
+                  <h3 className="text-sm font-bold text-slate-900">Your Emergency Cases ({incidents.length})</h3>
                   {incidents.map((inc) => (
-                    <div key={inc.id} className="p-3 rounded-xl bg-[#0d071b]/80 border border-purple-500/25 space-y-1.5">
+                    <div key={inc.id} className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-mono text-purple-200">{inc.id}</span>
-                        <Button size="sm" variant="outline" onClick={() => handleDownloadDossier(inc.id)} className="h-7 text-[11px] border-purple-400/40 text-purple-100">
+                        <span className="text-xs font-mono text-slate-600">{inc.id}</span>
+                        <Button size="sm" variant="outline" onClick={() => handleDownloadDossier(inc.id)} className="h-7 text-[11px] border-slate-200 text-slate-700">
                           <Download className="h-3 w-3 mr-1" /> Dossier PDF
                         </Button>
                       </div>
-                      <p className="text-xs font-bold text-white">{inc.title}</p>
-                      <p className="text-[11px] text-purple-200/70">
+                      <p className="text-xs font-bold text-slate-900">{inc.title}</p>
+                      <p className="text-[11px] text-slate-600">
                         {inc.attachedEvidenceIds.length} evidence attached • {new Date(inc.createdAt).toLocaleDateString()}
                       </p>
                     </div>

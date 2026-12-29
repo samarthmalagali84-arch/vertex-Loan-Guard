@@ -25,15 +25,17 @@ export function FactorBarChart({ factors }: FactorBarChartProps) {
   };
 
   return (
-    <div className="p-3.5 sm:p-6 rounded-2xl bb-glass">
-      <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-purple-500/20">
+    <div className="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100">
         <div>
-          <h3 className="text-[15px] sm:text-lg font-bold text-white">Detected Warning Signs &amp; Checks</h3>
-          <p className="text-[12px] sm:text-xs text-purple-200/70 mt-0.5">
+          <h3 className="text-[15px] sm:text-lg font-extrabold text-slate-900">
+            Detected Warning Signs &amp; Checks
+          </h3>
+          <p className="text-[12px] sm:text-xs text-slate-500 mt-0.5">
             Breakdown of registry checks, storefront signals, permissions, and borrower feedback.
           </p>
         </div>
-        <span className="text-xs font-semibold text-purple-300 hidden sm:inline">
+        <span className="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full hidden sm:inline">
           0–100 Scale
         </span>
       </div>
@@ -46,17 +48,17 @@ export function FactorBarChart({ factors }: FactorBarChartProps) {
           );
           const isExpanded = expandedId === factor.id;
 
-          let barColor = "#34d399";
+          let barColor = "#16a34a";
           if (factor.status === "RED" || percent > 60) {
-            barColor = "#fb7185";
+            barColor = "#dc2626";
           } else if (factor.status === "AMBER" || percent > 30) {
-            barColor = "#fbbf24";
+            barColor = "#d97706";
           }
 
           return (
             <div
               key={factor.id}
-              className="rounded-xl border border-purple-500/20 bg-[#0b0718]/75 hover:border-purple-400/40 transition-colors p-3.5"
+              className="rounded-xl border border-slate-200 bg-slate-50/70 hover:border-sky-300 transition-colors p-3.5"
             >
               <button
                 type="button"
@@ -69,21 +71,21 @@ export function FactorBarChart({ factors }: FactorBarChartProps) {
                       className="h-2.5 w-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: barColor }}
                     />
-                    <span className="font-semibold text-white">{factor.category}</span>
+                    <span className="font-bold text-slate-900">{factor.category}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-purple-200/80">
-                    <span className="font-bold text-white">+{factor.score}</span>
+                  <div className="flex items-center gap-2 text-slate-500">
+                    <span className="font-bold text-slate-900">+{factor.score}</span>
                     <span>/ {factor.maxScore}</span>
                     {isExpanded ? (
-                      <ChevronUp className="h-4 w-4 text-purple-300" />
+                      <ChevronUp className="h-4 w-4 text-sky-600" />
                     ) : (
-                      <ChevronDown className="h-4 w-4 text-purple-300" />
+                      <ChevronDown className="h-4 w-4 text-slate-400" />
                     )}
                   </div>
                 </div>
 
-                <div className="h-2 w-full rounded-full bg-purple-950/80 overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-slate-200 overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-700 ease-out"
                     style={{
@@ -95,13 +97,13 @@ export function FactorBarChart({ factors }: FactorBarChartProps) {
               </button>
 
               {isExpanded && (
-                <div className="mt-3 pt-3 border-t border-purple-500/20 text-xs flex items-start gap-2 text-purple-100/80">
+                <div className="mt-3 pt-3 border-t border-slate-200 text-xs flex items-start gap-2 text-slate-600">
                   {factor.status === "GREEN" ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                   ) : factor.status === "AMBER" ? (
-                    <Info className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+                    <Info className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
                   ) : (
-                    <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+                    <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                   )}
                   <p className="leading-relaxed">{factor.reason}</p>
                 </div>

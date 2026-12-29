@@ -8,16 +8,16 @@ import { Bot, ArrowRight, Mic, ShieldCheck } from "lucide-react";
 export function AssistantSection() {
   return (
     <section id="assistant" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="bb-glass rounded-3xl p-8 border border-purple-400/35 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-purple-300">
-            <ShieldCheck className="h-4 w-4 text-amber-300" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-sky-700 uppercase tracking-wider">
+            <ShieldCheck className="h-4 w-4 text-sky-600" />
             <span>BB-AI LOAN SAFETY ASSISTANT</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Hello! I&apos;m your BorrowBeacon AI assistant.
           </h2>
-          <p className="text-sm text-purple-100/75">
+          <p className="text-sm text-slate-600">
             Ask anything about loan safety, suspicious apps, digital lending, financial scams, and borrowing decisions—with voice input and spoken replies.
           </p>
         </div>

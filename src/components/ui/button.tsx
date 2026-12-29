@@ -4,28 +4,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05030a] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
-        default:
-          "bb-purple-cta text-white",
-        brand:
-          "bb-purple-cta text-white border border-purple-400/50",
-        gold:
-          "bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-slate-950 font-bold shadow-[0_0_24px_-4px_rgba(245,158,11,0.55)] hover:brightness-110",
+        default: "bb-blue-cta text-white",
+        brand: "bb-blue-cta text-white border border-sky-400/40",
+        gold: "bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-slate-950 font-bold shadow-md hover:brightness-110",
         destructive:
-          "bg-rose-600/90 text-white border border-rose-400/40 shadow-sm hover:bg-rose-600",
+          "bg-rose-600 text-white border border-rose-500 shadow-sm hover:bg-rose-700",
         outline:
-          "border border-purple-500/35 bg-[#120d24]/60 backdrop-blur-md text-white hover:border-purple-400/65 hover:bg-purple-950/50",
+          "border border-slate-300 bg-white text-slate-800 hover:border-sky-400 hover:text-sky-800 hover:bg-sky-50",
         secondary:
-          "bg-purple-950/60 text-purple-100 border border-purple-500/25 hover:bg-purple-900/60",
-        ghost:
-          "text-purple-100 hover:bg-purple-500/15 hover:text-white",
-        link:
-          "text-purple-300 underline-offset-4 hover:underline",
+          "bg-slate-100 text-slate-800 border border-slate-200 hover:bg-sky-50 hover:text-sky-800",
+        ghost: "text-slate-700 hover:bg-sky-50 hover:text-sky-900",
+        link: "text-sky-700 underline-offset-4 hover:underline",
         cyber:
-          "border border-purple-400/45 bg-purple-950/55 text-purple-100 shadow-[0_0_20px_-6px_rgba(168,85,247,0.45)] hover:border-purple-300/70 hover:bg-purple-900/60",
+          "border border-sky-300 bg-sky-50 text-sky-900 shadow-sm hover:border-sky-400 hover:bg-sky-100",
       },
       size: {
         default: "h-11 sm:h-10 px-4 py-2 text-[13px] sm:text-sm",

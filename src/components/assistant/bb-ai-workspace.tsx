@@ -99,10 +99,10 @@ class BbAiErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="max-w-2xl mx-auto my-8 p-6 rounded-2xl bb-glass border border-rose-500/40 text-center space-y-3">
-          <AlertTriangle className="h-8 w-8 text-amber-300 mx-auto" />
-          <h2 className="text-lg font-bold text-white">BB-AI Chat Recovered From a Display Error</h2>
-          <p className="text-xs text-purple-200/80">{this.state.message}</p>
+        <div className="max-w-2xl mx-auto my-8 p-6 rounded-2xl bg-white border border-rose-200 shadow-sm text-center space-y-3">
+          <AlertTriangle className="h-8 w-8 text-rose-600 mx-auto" />
+          <h2 className="text-lg font-bold text-slate-900">BB-AI Chat Recovered From a Display Error</h2>
+          <p className="text-xs text-slate-600">{this.state.message}</p>
           <Button
             type="button"
             onClick={() => {
@@ -426,7 +426,7 @@ function BbAiWorkspaceInner() {
             className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm lg:hidden"
             aria-hidden="true"
           />
-          <aside className="fixed inset-y-0 left-0 z-[70] w-[82vw] max-w-[300px] flex flex-col border-r border-purple-500/35 bg-[#080414] p-4 space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.98)] lg:hidden">
+          <aside className="fixed inset-y-0 left-0 z-[70] w-[82vw] max-w-[300px] flex flex-col border-r border-slate-800 bg-[#0b1120] p-4 space-y-4 shadow-[0_24px_60px_rgba(2,6,23,0.65)] lg:hidden">
             <div className="flex items-center justify-between gap-2 pt-1">
               <Button
                 type="button"
@@ -443,7 +443,7 @@ function BbAiWorkspaceInner() {
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="p-2.5 min-w-[40px] min-h-[40px] rounded-xl border border-purple-500/30 bg-[#120b24] text-purple-200 hover:text-white flex items-center justify-center"
+                className="p-2.5 min-w-[40px] min-h-[40px] rounded-xl border border-slate-700 bg-slate-800/80 text-sky-200 hover:text-white flex items-center justify-center"
                 aria-label="Hide chat history"
               >
                 <PanelLeftClose className="h-4 w-4" />
@@ -451,7 +451,7 @@ function BbAiWorkspaceInner() {
             </div>
 
             <div className="space-y-1.5 flex-1 overflow-y-auto pr-1">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-purple-300/75 px-2 pb-1">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-sky-300/75 px-2 pb-1">
                 Chat History
               </p>
               {sessions.map((sess) => {
@@ -467,18 +467,18 @@ function BbAiWorkspaceInner() {
                     }}
                     className={`w-full text-left px-3 py-2.5 min-h-[42px] rounded-xl text-xs flex items-center gap-2 transition-all border ${
                       isActive
-                        ? "bg-purple-600/25 border-purple-400/50 text-white font-semibold"
-                        : "bg-transparent border-transparent text-purple-200/75 hover:bg-purple-500/10 hover:text-white"
+                        ? "bg-sky-500/20 border-sky-400/50 text-white font-semibold"
+                        : "bg-transparent border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white"
                     }`}
                   >
-                    <MessageSquare className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+                    <MessageSquare className="h-3.5 w-3.5 text-sky-400 shrink-0" />
                     <span className="truncate">{sess.title}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="pt-3 border-t border-purple-500/20 space-y-2 text-[11px] text-purple-200/70">
+            <div className="pt-3 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
               <p className="leading-relaxed">
                 BB-AI focuses strictly on loan app checks, borrowing safety, recovery harassment, and cyber-fraud support.
               </p>
@@ -487,9 +487,9 @@ function BbAiWorkspaceInner() {
         </>
       )}
 
-      <div className="bb-glass rounded-2xl sm:rounded-3xl border border-purple-500/30 overflow-hidden flex flex-col lg:flex-row h-[calc(100dvh-4.25rem)] sm:h-[calc(100dvh-5.5rem)] lg:h-[760px] shadow-[0_0_50px_-14px_rgba(147,51,234,0.45)]">
+      <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 overflow-hidden flex flex-col lg:flex-row h-[calc(100dvh-4.25rem)] sm:h-[calc(100dvh-5.5rem)] lg:h-[760px] shadow-[0_24px_60px_rgba(15,23,42,0.08)]">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:w-72 shrink-0 flex-col border-r border-purple-500/25 bg-[#080414]/90 p-4 space-y-4">
+        <aside className="hidden lg:flex lg:w-72 shrink-0 flex-col border-r border-slate-800 bg-[#0b1120] p-4 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <Button
               type="button"
@@ -502,7 +502,7 @@ function BbAiWorkspaceInner() {
           </div>
 
           <div className="space-y-1.5 flex-1 overflow-y-auto pr-1">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-purple-300/75 px-2 pb-1">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-sky-300/75 px-2 pb-1">
               Chat History
             </p>
             {sessions.map((sess) => {
@@ -517,18 +517,18 @@ function BbAiWorkspaceInner() {
                   }}
                   className={`w-full text-left px-3 py-2.5 min-h-[42px] rounded-xl text-xs flex items-center gap-2 transition-all border ${
                     isActive
-                      ? "bg-purple-600/25 border-purple-400/50 text-white font-semibold"
-                      : "bg-transparent border-transparent text-purple-200/75 hover:bg-purple-500/10 hover:text-white"
+                      ? "bg-sky-500/20 border-sky-400/50 text-white font-semibold"
+                      : "bg-transparent border-transparent text-slate-300 hover:bg-slate-800/70 hover:text-white"
                   }`}
                 >
-                  <MessageSquare className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+                  <MessageSquare className="h-3.5 w-3.5 text-sky-400 shrink-0" />
                   <span className="truncate">{sess.title}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="pt-3 border-t border-purple-500/20 space-y-2 text-[11px] text-purple-200/70">
+          <div className="pt-3 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
             <p className="leading-relaxed">
               BB-AI focuses strictly on loan app checks, borrowing safety, recovery harassment, and cyber-fraud support.
             </p>
@@ -536,26 +536,26 @@ function BbAiWorkspaceInner() {
         </aside>
 
         {/* Main Conversation Area */}
-        <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#070411]/60">
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-[#f8fafc]/70">
           {/* Top Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 py-2 sm:py-4 border-b border-purple-500/25 bg-[#0b061a]/90 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 py-2 sm:py-4 border-b border-slate-200 bg-white shrink-0">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
-                className="lg:hidden p-1.5 min-w-[36px] min-h-[36px] rounded-xl border border-purple-500/30 bg-[#120b24] text-purple-200 hover:text-white flex items-center justify-center shrink-0"
+                className="lg:hidden p-1.5 min-w-[36px] min-h-[36px] rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:text-slate-900 flex items-center justify-center shrink-0"
                 aria-label="Show chat history"
               >
                 <PanelLeftOpen className="h-4 w-4" />
               </button>
-              <div className="hidden sm:flex h-10 w-10 rounded-xl bg-purple-600/25 border border-purple-400/40 items-center justify-center text-purple-200 shadow-[0_0_16px_-4px_rgba(168,85,247,0.75)] shrink-0">
+              <div className="hidden sm:flex h-10 w-10 rounded-xl bg-sky-50 border border-sky-200 items-center justify-center text-sky-600 shrink-0">
                 <Bot className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <h1 className="text-[13.5px] leading-tight sm:text-lg font-extrabold text-white line-clamp-2 sm:line-clamp-none">
+                <h1 className="text-[13.5px] leading-tight sm:text-lg font-extrabold text-slate-900 line-clamp-2 sm:line-clamp-none">
                   {ASSISTANT_UI_COPY.welcomeHeading}
                 </h1>
-                <p className="hidden sm:block text-xs text-purple-200/75">
+                <p className="hidden sm:block text-xs text-slate-500">
                   {ASSISTANT_UI_COPY.welcomeDescription}
                 </p>
               </div>
@@ -563,16 +563,16 @@ function BbAiWorkspaceInner() {
 
             {/* Language + Voice + Clear Controls */}
             <div className="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
-              <div className="flex items-center gap-1 rounded-xl bg-[#120b24] border border-purple-500/25 px-2 sm:px-2.5 py-1.5 sm:py-1 text-xs min-h-[34px]">
-                <Globe className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+              <div className="flex items-center gap-1 rounded-xl bg-slate-50 border border-slate-200 px-2 sm:px-2.5 py-1.5 sm:py-1 text-xs min-h-[34px]">
+                <Globe className="h-3.5 w-3.5 text-sky-600 shrink-0" />
                 <select
                   aria-label="Response Language"
                   value={selectedLang}
                   onChange={(e) => setSelectedLang(e.target.value as any)}
-                  className="bg-transparent text-white text-[11px] sm:text-xs focus:outline-none cursor-pointer"
+                  className="bg-transparent text-slate-900 font-medium text-[11px] sm:text-xs focus:outline-none cursor-pointer"
                 >
                   {SUPPORTED_LANGUAGES.map((lang) => (
-                    <option key={lang.code} value={lang.code} className="bg-[#0b061a] text-white">
+                    <option key={lang.code} value={lang.code} className="bg-white text-slate-900">
                       {lang.flag} {lang.label}
                     </option>
                   ))}
@@ -589,11 +589,11 @@ function BbAiWorkspaceInner() {
                   data-testid="friendly-talk-toggle"
                   className={`rounded-full h-8 sm:h-9 px-2.5 sm:px-3.5 text-[11px] sm:text-xs gap-1.5 ${
                     friendlyTalkMode
-                      ? "border border-amber-400/60 shadow-[0_0_20px_-4px_rgba(251,191,36,0.55)]"
-                      : "border-purple-400/45 text-purple-100 hover:border-amber-400/50"
+                      ? "border border-amber-400 shadow-sm"
+                      : "border-slate-200 text-slate-700 hover:border-sky-300 hover:text-sky-700"
                   }`}
                 >
-                  <AudioLines className={`h-3.5 w-3.5 ${friendlyTalkMode ? "text-amber-300 animate-pulse" : "text-purple-300"}`} />
+                  <AudioLines className={`h-3.5 w-3.5 ${friendlyTalkMode ? "text-amber-300 animate-pulse" : "text-sky-600"}`} />
                   <span>{friendlyTalkMode ? "Friendly Talk: ON" : "Friendly Talk"}</span>
                 </Button>
 
@@ -603,13 +603,13 @@ function BbAiWorkspaceInner() {
                   size="sm"
                   onClick={toggleMute}
                   className={`rounded-full h-8 sm:h-9 px-2.5 sm:px-3 text-[11px] sm:text-xs gap-1.5 ${
-                    isMuted ? "text-purple-200/70" : "border-purple-400/60 text-purple-200"
+                    isMuted ? "text-slate-500" : "border-sky-200 text-sky-700 bg-sky-50/70"
                   }`}
                 >
                   {isMuted ? (
                     <VolumeX className="h-3.5 w-3.5" />
                   ) : (
-                    <Volume2 className="h-3.5 w-3.5 text-purple-300" />
+                    <Volume2 className="h-3.5 w-3.5 text-sky-600" />
                   )}
                   <span>{isMuted ? "Muted" : "Voice On"}</span>
                 </Button>
@@ -630,15 +630,15 @@ function BbAiWorkspaceInner() {
 
           {/* Notices (Listening / TTS / STT Errors) */}
           {ttsWarning && (
-            <div className="mx-4 sm:mx-6 mt-3 px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-xs text-amber-200 flex items-center gap-2">
-              <AlertTriangle className="h-4 w-4 shrink-0" />
+            <div className="mx-4 sm:mx-6 mt-3 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
               <span>{ttsWarning}</span>
             </div>
           )}
 
           {sttError && (
-            <div className="mx-4 sm:mx-6 mt-3 px-4 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+            <div className="mx-4 sm:mx-6 mt-3 px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-center gap-2">
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
               <span>{sttError}</span>
             </div>
           )}
@@ -647,10 +647,10 @@ function BbAiWorkspaceInner() {
           {friendlyTalkMode ? (
             <div
               data-testid="friendly-talk-stage"
-              className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center p-5 sm:p-8 text-center space-y-6"
+              className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center justify-center p-5 sm:p-8 text-center space-y-6 bg-gradient-to-b from-slate-50 to-white"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-600/20 border border-amber-400/40 text-[11px] font-semibold text-amber-200">
-                <AudioLines className="h-3.5 w-3.5 text-amber-300" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-[11px] font-bold text-sky-800">
+                <AudioLines className="h-3.5 w-3.5 text-sky-600" />
                 <span>Friendly Talk — Voice-Only Conversation (No Text Reply Shown)</span>
               </div>
 
@@ -658,12 +658,12 @@ function BbAiWorkspaceInner() {
               <div className="relative flex items-center justify-center py-2">
                 {(isListening || isSpeaking || isLoading || isTranscribing) && (
                   <span
-                    className={`absolute h-36 w-36 sm:h-44 sm:w-44 rounded-full border-2 animate-ping opacity-30 ${
+                    className={`absolute h-36 w-36 sm:h-44 sm:w-44 rounded-full border-2 animate-ping opacity-35 ${
                       isListening
-                        ? "border-rose-400"
+                        ? "border-rose-500"
                         : isSpeaking
-                        ? "border-amber-400"
-                        : "border-purple-400"
+                        ? "border-amber-500"
+                        : "border-sky-500"
                     }`}
                   />
                 )}
@@ -672,19 +672,19 @@ function BbAiWorkspaceInner() {
                   onClick={handleVoiceInputClick}
                   disabled={isLoading || isTranscribing}
                   aria-label={isListening ? "Stop speaking and send" : "Start Friendly Talk voice question"}
-                  className={`relative h-28 w-28 sm:h-36 sm:w-36 rounded-full flex flex-col items-center justify-center border-2 transition-all shadow-2xl ${
+                  className={`relative h-28 w-28 sm:h-36 sm:w-36 rounded-full flex flex-col items-center justify-center border-2 transition-all shadow-xl ${
                     isListening
-                      ? "bg-rose-500/25 border-rose-400 text-rose-100 shadow-[0_0_50px_-6px_rgba(244,63,94,0.65)] scale-105"
+                      ? "bg-rose-600 border-rose-400 text-white shadow-[0_0_45px_-6px_rgba(225,29,72,0.55)] scale-105"
                       : isSpeaking
-                      ? "bg-gradient-to-br from-purple-600/45 to-amber-500/30 border-amber-400 text-white shadow-[0_0_50px_-6px_rgba(251,191,36,0.55)]"
+                      ? "bg-gradient-to-br from-[#0b1120] via-blue-900 to-sky-600 border-amber-400 text-white shadow-[0_0_45px_-6px_rgba(245,158,11,0.45)]"
                       : isLoading || isTranscribing
-                      ? "bg-purple-600/25 border-purple-400/70 text-purple-200 animate-pulse"
-                      : "bg-gradient-to-br from-purple-600/35 to-[#160b2e] border-purple-400/60 text-white hover:border-amber-300 hover:scale-105 shadow-[0_0_45px_-8px_rgba(168,85,247,0.7)]"
+                      ? "bg-sky-100 border-sky-400 text-sky-800 animate-pulse"
+                      : "bg-gradient-to-br from-[#0b1120] via-[#172554] to-[#0284c7] border-sky-400/60 text-white hover:border-sky-300 hover:scale-105 shadow-[0_20px_45px_-10px_rgba(14,165,233,0.5)]"
                   }`}
                 >
                   {isListening ? (
                     <>
-                      <Square className="h-8 w-8 sm:h-9 sm:w-9 text-rose-300 mb-1" />
+                      <Square className="h-8 w-8 sm:h-9 sm:w-9 text-white mb-1" />
                       <span className="text-[11px] font-bold">Stop &amp; Ask</span>
                     </>
                   ) : isSpeaking ? (
@@ -694,7 +694,7 @@ function BbAiWorkspaceInner() {
                     </>
                   ) : (
                     <>
-                      <Mic className="h-9 w-9 sm:h-10 sm:w-10 text-purple-200 mb-1" />
+                      <Mic className="h-9 w-9 sm:h-10 sm:w-10 text-sky-200 mb-1" />
                       <span className="text-[11px] font-bold">
                         {isTranscribing ? "Listening..." : isLoading ? "Thinking..." : "Tap to Speak"}
                       </span>
@@ -704,7 +704,7 @@ function BbAiWorkspaceInner() {
               </div>
 
               <div className="max-w-md space-y-2">
-                <h2 className="text-lg sm:text-xl font-extrabold text-white">
+                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
                   {isListening
                     ? `Listening (${recordingTimeFormatted})... Speak clearly`
                     : isTranscribing
@@ -719,7 +719,7 @@ function BbAiWorkspaceInner() {
                     ? "Voice reply ready — tap below to talk again"
                     : "Talk freely about any loan app or scam"}
                 </h2>
-                <p className="text-xs sm:text-sm text-purple-200/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {isListening && interimTranscript
                     ? `Hearing: "${interimTranscript}"`
                     : voiceTurn?.lastQuery && !isListening
@@ -782,9 +782,9 @@ function BbAiWorkspaceInner() {
               {voiceTurn?.errorText && (
                 <div
                   data-testid="assistant-provider-error"
-                  className="max-w-md w-full p-4 rounded-2xl bg-rose-500/15 border border-rose-500/45 text-left space-y-2 text-xs text-rose-100"
+                  className="max-w-md w-full p-4 rounded-2xl bg-rose-50 border border-rose-200 text-left space-y-2 text-xs text-rose-900"
                 >
-                  <div className="flex items-center gap-2 font-bold text-rose-300 uppercase tracking-wider">
+                  <div className="flex items-center gap-2 font-bold text-rose-700 uppercase tracking-wider">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     <span>Live AI Provider Unavailable</span>
                   </div>
@@ -795,7 +795,7 @@ function BbAiWorkspaceInner() {
                       size="sm"
                       variant="outline"
                       onClick={() => handleSend(voiceTurn.retryPrompt, true)}
-                      className="rounded-xl gap-1.5 border-rose-400/50 text-rose-100"
+                      className="rounded-xl gap-1.5 border-rose-300 text-rose-800 hover:bg-rose-100"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>Retry Voice Question</span>
@@ -832,8 +832,8 @@ function BbAiWorkspaceInner() {
 
           {/* Voice Recording Banner */}
           {(isListening || isTranscribing) && (
-            <div className="mx-4 sm:mx-6 mb-2 px-4 py-2.5 rounded-2xl bg-purple-600/20 border border-purple-400/45 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 text-xs text-white">
+            <div className="mx-4 sm:mx-6 mb-2 px-4 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 text-xs text-slate-900">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-rose-500 animate-ping" />
                 <span className="font-semibold">
                   {isTranscribing
@@ -843,7 +843,7 @@ function BbAiWorkspaceInner() {
                       }`}
                 </span>
                 {interimTranscript && (
-                  <span className="text-purple-200/80 italic truncate max-w-xs">
+                  <span className="text-sky-700 italic truncate max-w-xs">
                     &ldquo;{interimTranscript}&rdquo;
                   </span>
                 )}
@@ -864,7 +864,7 @@ function BbAiWorkspaceInner() {
                 <button
                   type="button"
                   onClick={cancelListening}
-                  className="text-xs text-purple-200 hover:text-white"
+                  className="text-xs text-slate-600 hover:text-slate-900 font-medium"
                 >
                   Cancel
                 </button>
@@ -873,7 +873,7 @@ function BbAiWorkspaceInner() {
           )}
 
           {/* Bottom Composer (Voice-Only Deck when Friendly Talk ON, Full Composer otherwise) */}
-          <div className="p-2.5 sm:p-5 border-t border-purple-500/25 bg-[#0b061a]/95 space-y-1 sm:space-y-2 shrink-0">
+          <div className="p-2.5 sm:p-5 border-t border-slate-200 bg-white space-y-1 sm:space-y-2 shrink-0">
             {friendlyTalkMode ? (
               <div className="flex flex-wrap items-center justify-center gap-2.5 py-1">
                 <Button
@@ -883,7 +883,7 @@ function BbAiWorkspaceInner() {
                   className={`rounded-2xl h-11 px-6 gap-2 font-bold ${
                     isListening
                       ? "bg-rose-600 hover:bg-rose-500 text-white"
-                      : "bb-purple-cta text-white"
+                      : "bb-blue-cta text-white"
                   }`}
                 >
                   {isListening ? (
@@ -923,8 +923,8 @@ function BbAiWorkspaceInner() {
                   aria-label={isListening ? "Stop voice input" : "Start voice input"}
                   className={`p-2 sm:p-3 min-w-[42px] min-h-[42px] sm:min-w-0 sm:min-h-0 rounded-xl border transition-all shrink-0 flex items-center justify-center ${
                     isListening
-                      ? "bg-rose-500/25 border-rose-400 text-rose-200 animate-pulse"
-                      : "bg-[#140d28] border-purple-500/35 text-purple-200 hover:border-purple-400 hover:text-white"
+                      ? "bg-rose-50 border-rose-300 text-rose-600 animate-pulse"
+                      : "bg-slate-50 border-slate-200 text-slate-700 hover:border-sky-400 hover:text-sky-700"
                   }`}
                 >
                   {isListening ? (
@@ -944,7 +944,7 @@ function BbAiWorkspaceInner() {
                       ? "Listening... speak now"
                       : ASSISTANT_UI_COPY.inputPlaceholderSuffix
                   }
-                  className="flex-1 min-w-0 h-[42px] sm:h-12 rounded-xl bg-[#110a22] border border-purple-500/30 px-3 sm:px-4 text-[13.5px] sm:text-sm text-white placeholder:text-purple-200/45 focus:outline-none focus:border-purple-400"
+                  className="flex-1 min-w-0 h-[42px] sm:h-12 rounded-xl bg-slate-50 border border-slate-200 px-3 sm:px-4 text-[13.5px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
                 />
 
                 <Button
@@ -958,7 +958,7 @@ function BbAiWorkspaceInner() {
               </form>
             )}
 
-            <p className="text-[10px] sm:text-[11px] text-center text-purple-200/65 leading-snug">
+            <p className="text-[10px] sm:text-[11px] text-center text-slate-500 leading-snug">
               {friendlyTalkMode
                 ? "Friendly Talk voice-only mode: spoken questions are answered aloud with no printed chat bubbles."
                 : ASSISTANT_UI_COPY.footerDisclaimer}

@@ -62,15 +62,15 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
       : "Not provided";
 
   return (
-    <div className="p-3.5 sm:p-7 rounded-2xl bb-glass space-y-3.5 sm:space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-purple-500/20">
+    <div className="p-4 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Calculator className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
+          <Calculator className="h-4 w-4 sm:h-5 sm:w-5 text-sky-600 shrink-0" />
           <div>
-            <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-widest text-purple-300 block">
+            <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-widest text-sky-700 block">
               D. Loan Details
             </span>
-            <h3 className="text-[15px] sm:text-lg font-bold text-white">
+            <h3 className="text-[15px] sm:text-lg font-extrabold text-slate-900">
               Loan Terms &amp; Transparency Summary
             </h3>
           </div>
@@ -97,43 +97,43 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3 text-xs">
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-sky-700 uppercase text-[10px] font-bold">
             Interest Rate / APR
           </p>
-          <p className="font-bold text-[13px] sm:text-sm text-purple-200 mt-1">
+          <p className="font-bold text-[13px] sm:text-sm text-slate-900 mt-1">
             {displayValue(terms.statedApr || terms.interestRate)}
           </p>
         </div>
 
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-sky-700 uppercase text-[10px] font-bold">
             Processing Fees
           </p>
-          <p className="font-bold text-[13px] sm:text-sm text-white mt-1">{processingSummary}</p>
+          <p className="font-bold text-[13px] sm:text-sm text-slate-900 mt-1">{processingSummary}</p>
         </div>
 
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-sky-700 uppercase text-[10px] font-bold">
             Repayment Duration
           </p>
-          <p className="font-bold text-[13px] sm:text-sm text-white mt-1">
+          <p className="font-bold text-[13px] sm:text-sm text-slate-900 mt-1">
             {displayValue(terms.tenure)}
           </p>
         </div>
 
-        <div className="p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+        <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-sky-700 uppercase text-[10px] font-bold">
             Other Charges
           </p>
-          <p className="font-bold text-[13px] sm:text-sm text-amber-200 mt-1">{otherCharges}</p>
+          <p className="font-bold text-[13px] sm:text-sm text-amber-700 mt-1">{otherCharges}</p>
         </div>
 
-        <div className="col-span-2 lg:col-span-1 p-3 sm:p-3.5 rounded-xl bg-[#0a0616]/80 border border-purple-500/20">
-          <p className="text-purple-300/75 uppercase text-[10px] font-semibold">
+        <div className="col-span-2 lg:col-span-1 p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-sky-700 uppercase text-[10px] font-bold">
             Cooling-Off Period
           </p>
-          <p className="font-bold text-[13px] sm:text-sm text-white mt-1">
+          <p className="font-bold text-[13px] sm:text-sm text-slate-900 mt-1">
             {displayValue(terms.coolingOffPeriod)}
           </p>
         </div>
@@ -141,29 +141,29 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
 
       {(terms.principal || terms.monthlyEmi || terms.totalRepayment || terms.effectiveLoanCost) && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
-            <span className="text-purple-200/70 block">Principal</span>
-            <span className="font-semibold text-white">
+          <div className="p-3 rounded-xl bg-sky-50/50 border border-sky-200">
+            <span className="text-slate-500 block">Principal</span>
+            <span className="font-bold text-slate-900">
               {typeof terms.principal === "number"
                 ? `₹${terms.principal.toLocaleString("en-IN")}`
                 : displayValue(terms.principal)}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
-            <span className="text-purple-200/70 block">Monthly EMI</span>
-            <span className="font-semibold text-white">
+          <div className="p-3 rounded-xl bg-sky-50/50 border border-sky-200">
+            <span className="text-slate-500 block">Monthly EMI</span>
+            <span className="font-bold text-slate-900">
               {displayValue(terms.monthlyEmi)}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
-            <span className="text-purple-200/70 block">Total Repayment</span>
-            <span className="font-semibold text-white">
+          <div className="p-3 rounded-xl bg-sky-50/50 border border-sky-200">
+            <span className="text-slate-500 block">Total Repayment</span>
+            <span className="font-bold text-slate-900">
               {displayValue(terms.totalRepayment)}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-[#0a0616]/60 border border-purple-500/15">
-            <span className="text-purple-200/70 block">Effective Loan Cost</span>
-            <span className="font-semibold text-amber-300">
+          <div className="p-3 rounded-xl bg-sky-50/50 border border-sky-200">
+            <span className="text-slate-500 block">Effective Loan Cost</span>
+            <span className="font-bold text-amber-700">
               {displayValue(terms.effectiveLoanCost)}
             </span>
           </div>
@@ -172,7 +172,7 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
 
       {flags.length > 0 ? (
         <div className="space-y-2.5 pt-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-purple-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-sky-700">
             Offer &amp; KFS Findings
           </p>
           {flags.map((flag, idx) => (
@@ -180,14 +180,14 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
               key={idx}
               className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
                 flag.severity === "CRITICAL" || flag.severity === "HIGH"
-                  ? "bg-rose-500/10 border-rose-500/35 text-rose-200"
-                  : "bg-amber-500/10 border-amber-500/35 text-amber-200"
+                  ? "bg-rose-50 border-rose-200 text-rose-900"
+                  : "bg-amber-50 border-amber-200 text-amber-900"
               }`}
             >
               {flag.severity === "CRITICAL" ? (
-                <AlertTriangle className="h-4 w-4 text-rose-300 shrink-0 mt-0.5" />
+                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
               ) : (
-                <AlertCircle className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
               )}
               <div>
                 <p className="font-bold">{flag.title}</p>
@@ -197,8 +197,8 @@ export function LoanOfferCard({ offer }: LoanOfferCardProps) {
           ))}
         </div>
       ) : (
-        <div className="p-3.5 rounded-xl bg-purple-950/35 border border-purple-500/20 text-xs text-purple-100/80 flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-purple-300 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0" />
           <span>
             Always inspect the lender&apos;s written Key Fact Statement (KFS) for exact APR, processing fees, and cooling-off period before consenting.
           </span>

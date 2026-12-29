@@ -357,7 +357,7 @@ export function renderInlineMarkdown(text: string, keyPrefix = "md", depth = 0):
       nodes.push(
         <code
           key={k}
-          className="px-1.5 py-0.5 rounded-md bg-[#160d2e] border border-purple-500/35 font-mono text-[0.86em] text-purple-200 [overflow-wrap:anywhere]"
+          className="px-1.5 py-0.5 rounded-md bg-sky-50 border border-sky-200 font-mono text-[0.86em] text-sky-800 [overflow-wrap:anywhere]"
         >
           {full.slice(1, -1)}
         </code>
@@ -375,14 +375,14 @@ export function renderInlineMarkdown(text: string, keyPrefix = "md", depth = 0):
             key={k}
             href={safeHref}
             {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="text-purple-300 underline decoration-purple-400/60 underline-offset-2 hover:text-white hover:decoration-purple-300 [overflow-wrap:anywhere] transition-colors"
+            className="text-sky-700 underline decoration-sky-400/70 underline-offset-2 hover:text-sky-900 hover:decoration-sky-600 [overflow-wrap:anywhere] transition-colors"
           >
             {renderInlineMarkdown(label, `${k}-lbl`, depth + 1)}
           </a>
         );
       } else {
         nodes.push(
-          <span key={k} className="text-purple-200/85">
+          <span key={k} className="text-slate-700">
             {renderInlineMarkdown(label, `${k}-unsafe`, depth + 1)}
           </span>
         );
@@ -398,7 +398,7 @@ export function renderInlineMarkdown(text: string, keyPrefix = "md", depth = 0):
             href={safeHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-purple-300 underline decoration-purple-400/60 underline-offset-2 hover:text-white hover:decoration-purple-300 [overflow-wrap:anywhere] transition-colors"
+            className="text-sky-700 underline decoration-sky-400/70 underline-offset-2 hover:text-sky-900 hover:decoration-sky-600 [overflow-wrap:anywhere] transition-colors"
           >
             {cleanUrl}
           </a>
@@ -412,8 +412,8 @@ export function renderInlineMarkdown(text: string, keyPrefix = "md", depth = 0):
     } else if (match[4]) {
       // ***bold italic***
       nodes.push(
-        <strong key={k} className="font-semibold text-white">
-          <em className="italic text-purple-100">
+        <strong key={k} className="font-semibold text-slate-900">
+          <em className="italic text-slate-800">
             {renderInlineMarkdown(full.slice(3, -3), `${k}-bi`, depth + 1)}
           </em>
         </strong>
@@ -421,21 +421,21 @@ export function renderInlineMarkdown(text: string, keyPrefix = "md", depth = 0):
     } else if (match[5]) {
       // **bold**
       nodes.push(
-        <strong key={k} className="font-semibold text-white">
+        <strong key={k} className="font-semibold text-slate-900">
           {renderInlineMarkdown(full.slice(2, -2), `${k}-b`, depth + 1)}
         </strong>
       );
     } else if (match[6]) {
       // ~~strikethrough~~
       nodes.push(
-        <del key={k} className="line-through text-purple-300/65">
+        <del key={k} className="line-through text-slate-400">
           {renderInlineMarkdown(full.slice(2, -2), `${k}-s`, depth + 1)}
         </del>
       );
     } else if (match[7]) {
       // *italic*
       nodes.push(
-        <em key={k} className="italic text-purple-100">
+        <em key={k} className="italic text-slate-700">
           {renderInlineMarkdown(full.slice(1, -1), `${k}-i`, depth + 1)}
         </em>
       );
@@ -446,7 +446,7 @@ export function renderInlineMarkdown(text: string, keyPrefix = "md", depth = 0):
       const inner = startsWithUnderscore ? full.slice(1, -1) : full.slice(2, -1);
       if (leadingChar) nodes.push(leadingChar);
       nodes.push(
-        <em key={k} className="italic text-purple-100">
+        <em key={k} className="italic text-slate-700">
           {renderInlineMarkdown(inner, `${k}-u`, depth + 1)}
         </em>
       );
@@ -476,7 +476,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
         return (
           <h1
             key={keyPrefix}
-            className="text-base sm:text-lg font-bold text-white tracking-tight mt-4 mb-2 first:mt-0"
+            className="text-base sm:text-lg font-bold text-slate-900 tracking-tight mt-4 mb-2 first:mt-0"
           >
             {renderInlineMarkdown(block.text, keyPrefix)}
           </h1>
@@ -486,7 +486,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
         return (
           <h2
             key={keyPrefix}
-            className="text-[15px] sm:text-base font-bold text-white tracking-tight mt-3.5 mb-2 first:mt-0 pb-1 border-b border-purple-500/20"
+            className="text-[15px] sm:text-base font-bold text-slate-900 tracking-tight mt-3.5 mb-2 first:mt-0 pb-1 border-b border-slate-200"
           >
             {renderInlineMarkdown(block.text, keyPrefix)}
           </h2>
@@ -496,7 +496,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
         return (
           <h3
             key={keyPrefix}
-            className="text-sm sm:text-[15px] font-semibold text-purple-100 mt-3 mb-1.5 first:mt-0"
+            className="text-sm sm:text-[15px] font-semibold text-sky-900 mt-3 mb-1.5 first:mt-0"
           >
             {renderInlineMarkdown(block.text, keyPrefix)}
           </h3>
@@ -505,7 +505,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
       return (
         <h4
           key={keyPrefix}
-          className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-purple-200 mt-2.5 mb-1 first:mt-0"
+          className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-slate-700 mt-2.5 mb-1 first:mt-0"
         >
           {renderInlineMarkdown(block.text, keyPrefix)}
         </h4>
@@ -513,20 +513,20 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
     }
 
     case "hr":
-      return <hr key={keyPrefix} className="my-3 border-purple-500/25" />;
+      return <hr key={keyPrefix} className="my-3 border-slate-200" />;
 
     case "code":
       return (
         <div
           key={keyPrefix}
-          className="my-2.5 w-full max-w-full rounded-xl border border-purple-500/30 bg-[#070312]/90 overflow-hidden"
+          className="my-2.5 w-full max-w-full rounded-xl border border-slate-800 bg-[#0b1120] overflow-hidden"
         >
           {block.language && (
-            <div className="px-3 py-1 border-b border-purple-500/20 bg-[#0f0822] text-[10px] font-mono uppercase tracking-wider text-purple-300/80">
+            <div className="px-3 py-1 border-b border-slate-800 bg-slate-900 text-[10px] font-mono uppercase tracking-wider text-sky-300">
               {block.language}
             </div>
           )}
-          <pre className="p-3 overflow-x-auto max-w-full text-xs sm:text-[13px] font-mono text-purple-100 leading-relaxed">
+          <pre className="p-3 overflow-x-auto max-w-full text-xs sm:text-[13px] font-mono text-sky-100 leading-relaxed">
             <code>{block.code}</code>
           </pre>
         </div>
@@ -536,7 +536,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
       return (
         <blockquote
           key={keyPrefix}
-          className="my-2.5 pl-3 sm:pl-3.5 border-l-2 border-purple-400/65 bg-purple-950/25 py-1.5 pr-3 rounded-r-xl text-purple-100/90 space-y-1.5"
+          className="my-2.5 pl-3 sm:pl-3.5 border-l-2 border-sky-500 bg-sky-50/75 py-1.5 pr-3 rounded-r-xl text-slate-700 space-y-1.5"
         >
           {block.blocks.map((child, idx) => renderBlock(child, `${keyPrefix}-q-${idx}`, nestLevel + 1))}
         </blockquote>
@@ -547,11 +547,11 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
       const marginCls = nestLevel > 0 ? "mt-1.5 mb-0.5 space-y-1" : "my-2 space-y-1.5";
       const listStyleCls = block.ordered
         ? nestLevel > 0
-          ? "list-[lower-alpha] pl-5 marker:text-purple-300/85"
-          : "list-decimal pl-5 marker:text-purple-300 marker:font-semibold"
+          ? "list-[lower-alpha] pl-5 marker:text-sky-700"
+          : "list-decimal pl-5 marker:text-sky-700 marker:font-semibold"
         : nestLevel > 0
-        ? "list-[circle] pl-5 marker:text-purple-300/80"
-        : "list-disc pl-5 marker:text-purple-400";
+        ? "list-[circle] pl-5 marker:text-sky-500"
+        : "list-disc pl-5 marker:text-sky-600";
 
       return (
         <ListTag
@@ -560,7 +560,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
           className={`${listStyleCls} ${marginCls} min-w-0`}
         >
           {block.items.map((item, idx) => (
-            <li key={`${keyPrefix}-li-${idx}`} className="leading-relaxed text-purple-50/95 pl-0.5 break-words">
+            <li key={`${keyPrefix}-li-${idx}`} className="leading-relaxed text-slate-700 pl-0.5 break-words">
               <div>{renderLinesWithBreaks(item.lines, `${keyPrefix}-li-${idx}`)}</div>
               {item.children.map((child, cIdx) =>
                 renderBlock(child, `${keyPrefix}-li-${idx}-c-${cIdx}`, nestLevel + 1)
@@ -575,23 +575,23 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
       return (
         <div
           key={keyPrefix}
-          className="my-2.5 w-full max-w-full overflow-x-auto rounded-xl border border-purple-500/25 bg-[#090514]/80"
+          className="my-2.5 w-full max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white"
         >
           <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
-            <thead className="bg-purple-950/45 border-b border-purple-500/25">
+            <thead className="bg-slate-50 border-b border-slate-200">
               <tr>
                 {block.headers.map((h, idx) => (
-                  <th key={`${keyPrefix}-th-${idx}`} className="px-3 py-2 font-semibold text-white">
+                  <th key={`${keyPrefix}-th-${idx}`} className="px-3 py-2 font-semibold text-slate-900">
                     {renderInlineMarkdown(h, `${keyPrefix}-th-${idx}`)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-purple-500/15">
+            <tbody className="divide-y divide-slate-100">
               {block.rows.map((row, rIdx) => (
                 <tr key={`${keyPrefix}-tr-${rIdx}`}>
                   {row.map((cell, cIdx) => (
-                    <td key={`${keyPrefix}-td-${rIdx}-${cIdx}`} className="px-3 py-2 text-purple-100/90 align-top">
+                    <td key={`${keyPrefix}-td-${rIdx}-${cIdx}`} className="px-3 py-2 text-slate-700 align-top">
                       {renderInlineMarkdown(cell, `${keyPrefix}-td-${rIdx}-${cIdx}`)}
                     </td>
                   ))}
@@ -605,7 +605,7 @@ function renderBlock(block: MarkdownBlock, keyPrefix: string, nestLevel = 0): Re
     case "paragraph":
     default:
       return (
-        <p key={keyPrefix} className="my-2 first:mt-0 last:mb-0 leading-relaxed text-purple-50/95 break-words">
+        <p key={keyPrefix} className="my-2 first:mt-0 last:mb-0 leading-relaxed text-slate-700 break-words">
           {renderLinesWithBreaks(block.lines, keyPrefix)}
         </p>
       );
@@ -616,7 +616,7 @@ export function MarkdownMessage({ content }: { content: string }) {
   const blocks = React.useMemo(() => parseMarkdownBlocks(content), [content]);
 
   return (
-    <div className="min-w-0 w-full space-y-1.5 text-[13px] sm:text-sm leading-relaxed text-purple-50/95 [overflow-wrap:anywhere]">
+    <div className="min-w-0 w-full space-y-1.5 text-[13px] sm:text-sm leading-relaxed text-slate-700 [overflow-wrap:anywhere]">
       {blocks.map((block, idx) => renderBlock(block, `blk-${idx}`, 0))}
     </div>
   );

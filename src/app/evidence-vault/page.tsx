@@ -249,30 +249,30 @@ export default function EvidenceVaultPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
           <Badge variant="brand" className="px-3 py-1 text-xs">
-            <Lock className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+            <Lock className="h-3.5 w-3.5 mr-1.5 text-sky-600" />
             MY SECURITY • PRIVATE ACCOUNT VAULT
           </Badge>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Cybercrime <span className="bb-purple-text">Evidence Vault</span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Cybercrime <span className="bb-blue-text">Evidence Vault</span>
           </h1>
-          <p className="text-xs sm:text-sm text-purple-100/75 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-700 max-w-2xl leading-relaxed">
             Store screenshots, threatening messages, loan PDFs, suspicious URLs, caller logs, or lawful call audio inside private account-isolated storage with SHA-256 verification.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <Link href="/emergency">
-            <Button variant="outline" size="sm" className="border-rose-400/40 bg-rose-950/30 text-rose-200 hover:bg-rose-900/40">
+            <Button variant="outline" size="sm" className="border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100">
               <Siren className="h-4 w-4 mr-1.5" /> Emergency Assistant
             </Button>
           </Link>
           <Link href="/relationship-graph">
-            <Button variant="outline" size="sm" className="border-purple-500/35 bg-[#140d28]/70 text-purple-100">
+            <Button variant="outline" size="sm" className="border-slate-200 bg-slate-100 text-slate-700">
               <Network className="h-4 w-4 mr-1.5" /> Graph Links
             </Button>
           </Link>
           {hasToken && (
-            <Button onClick={handleExportPdf} size="sm" className="bb-purple-cta text-white">
+            <Button onClick={handleExportPdf} size="sm" className="bb-blue-cta text-white">
               <Download className="h-4 w-4 mr-1.5" /> Export PDF Manifest
             </Button>
           )}
@@ -280,31 +280,31 @@ export default function EvidenceVaultPage() {
       </div>
 
       {!hasToken ? (
-        <div className="bb-glass rounded-2xl border border-purple-500/30 p-6 sm:p-8 text-center space-y-4">
-          <Lock className="h-10 w-10 text-amber-300 mx-auto" />
-          <h2 className="text-xl font-bold text-white">Sign In Required for Private Evidence Storage</h2>
-          <p className="text-sm text-purple-100/75 max-w-xl mx-auto">
+        <div className="bb-glass rounded-2xl border border-slate-200 p-6 sm:p-8 text-center space-y-4">
+          <Lock className="h-10 w-10 text-sky-600 mx-auto" />
+          <h2 className="text-xl font-bold text-slate-900">Sign In Required for Private Evidence Storage</h2>
+          <p className="text-sm text-slate-700 max-w-xl mx-auto">
             Evidence Vault files and SHA-256 manifests are strictly isolated per account and never stored publicly. Sign in to upload, verify, or export your case evidence.
           </p>
           <div className="flex justify-center gap-3">
-            <Link href="/login"><Button className="bb-purple-cta text-white">Sign In</Button></Link>
-            <Link href="/signup"><Button variant="outline" className="border-purple-500/40 text-purple-100">Create Account</Button></Link>
+            <Link href="/login"><Button className="bb-blue-cta text-white">Sign In</Button></Link>
+            <Link href="/signup"><Button variant="outline" className="border-slate-200 text-slate-700">Create Account</Button></Link>
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left: Add / Upload Form */}
-          <form onSubmit={handleUploadSubmit} className="lg:col-span-5 bb-glass rounded-2xl border border-purple-500/30 p-4 sm:p-6 space-y-4 h-fit">
+          <form onSubmit={handleUploadSubmit} className="lg:col-span-5 bb-glass rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 h-fit">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                <Plus className="h-4 w-4 text-purple-300" /> Add New Evidence
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                <Plus className="h-4 w-4 text-sky-700" /> Add New Evidence
               </h2>
-              <div className="flex rounded-lg bg-[#100920] p-1 border border-purple-500/30">
+              <div className="flex rounded-lg bg-slate-100 p-1 border border-slate-200">
                 <button
                   type="button"
                   onClick={() => setMode("FILE")}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold transition ${
-                    mode === "FILE" ? "bg-purple-600 text-white" : "text-purple-200/70"
+                    mode === "FILE" ? "bg-sky-50 text-slate-900" : "text-slate-600"
                   }`}
                 >
                   Upload File
@@ -313,7 +313,7 @@ export default function EvidenceVaultPage() {
                   type="button"
                   onClick={() => setMode("NOTE")}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold transition ${
-                    mode === "NOTE" ? "bg-purple-600 text-white" : "text-purple-200/70"
+                    mode === "NOTE" ? "bg-sky-50 text-slate-900" : "text-slate-600"
                   }`}
                 >
                   Text / URL / Log
@@ -322,35 +322,35 @@ export default function EvidenceVaultPage() {
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200 flex gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-400" />
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 flex gap-2">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
                 <span>{errorMsg}</span>
               </div>
             )}
             {statusMsg && (
-              <div className="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-200 flex gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                 <span>{statusMsg}</span>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-purple-200">Evidence Title</label>
+              <label className="text-xs font-semibold text-slate-600">Evidence Title</label>
               <Input
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., WhatsApp extortion chat from 98xxx"
-                className="bg-[#0d071b]/80 border-purple-500/35 text-white text-sm"
+                className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-purple-200">Category</label>
+                <label className="text-xs font-semibold text-slate-600">Category</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg bg-[#0d071b]/90 border border-purple-500/35 text-white text-xs"
+                  className="w-full h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-xs"
                 >
                   {CATEGORIES.filter((c) => c !== "ALL").map((c) => (
                     <option key={c} value={c}>{c.replace(/_/g, " ")}</option>
@@ -358,24 +358,24 @@ export default function EvidenceVaultPage() {
                 </select>
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-purple-200">Tags (comma separated)</label>
+                <label className="text-xs font-semibold text-slate-600">Tags (comma separated)</label>
                 <Input
                   value={tagsText}
                   onChange={(e) => setTagsText(e.target.value)}
                   placeholder="whatsapp, blackmail, urgent"
-                  className="bg-[#0d071b]/80 border-purple-500/35 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
               </div>
             </div>
 
             {mode === "FILE" ? (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-purple-200">
+                <label className="text-xs font-semibold text-slate-600">
                   File (Screenshot PNG/JPG, PDF, DOCX, TXT, Call Audio MP3/WAV/M4A, or APK — max 12 MB)
                 </label>
-                <label className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-purple-400/45 bg-[#120b24]/60 cursor-pointer hover:border-purple-300/70 transition text-center gap-1.5">
-                  <Upload className="h-5 w-5 text-purple-300" />
-                  <span className="text-xs text-purple-100 font-medium break-all">
+                <label className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-slate-200 bg-slate-100 cursor-pointer hover:border-slate-200 transition text-center gap-1.5">
+                  <Upload className="h-5 w-5 text-sky-700" />
+                  <span className="text-xs text-slate-700 font-medium break-all">
                     {fileObj ? `${fileObj.name} (${(fileObj.size / 1024).toFixed(1)} KB)` : "Tap to select private evidence file"}
                   </span>
                   <input
@@ -388,73 +388,73 @@ export default function EvidenceVaultPage() {
               </div>
             ) : (
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-purple-200">Message Transcript / Details *</label>
+                <label className="text-xs font-semibold text-slate-600">Message Transcript / Details *</label>
                 <Textarea
                   value={noteContent}
                   onChange={(e) => setNoteContent(e.target.value)}
                   rows={4}
                   placeholder="Paste SMS/WhatsApp message text, payment reference UTR, or call summary..."
-                  className="bg-[#0d071b]/80 border-purple-500/35 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-purple-200">Caller Phone (Optional)</label>
+                <label className="text-xs font-semibold text-slate-600">Caller Phone (Optional)</label>
                 <Input
                   value={suspectedPhone}
                   onChange={(e) => setSuspectedPhone(e.target.value)}
                   placeholder="+91 98..."
-                  className="bg-[#0d071b]/80 border-purple-500/35 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-purple-200">Suspicious URL (Optional)</label>
+                <label className="text-xs font-semibold text-slate-600">Suspicious URL (Optional)</label>
                 <Input
                   value={suspectedUrl}
                   onChange={(e) => setSuspectedUrl(e.target.value)}
                   placeholder="https://..."
-                  className="bg-[#0d071b]/80 border-purple-500/35 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-purple-200">Personal Context Notes</label>
+              <label className="text-xs font-semibold text-slate-600">Personal Context Notes</label>
               <Input
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Date/time received or relevant incident context"
-                className="bg-[#0d071b]/80 border-purple-500/35 text-white text-sm"
+                className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
               />
             </div>
 
-            <Button type="submit" disabled={submitting} className="w-full bb-purple-cta text-white font-semibold h-11">
+            <Button type="submit" disabled={submitting} className="w-full bb-blue-cta text-white font-semibold h-11">
               {submitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Lock className="h-4 w-4 mr-2" />}
               Preserve in Private Vault
             </Button>
-            <p className="text-[11px] text-purple-200/60 leading-relaxed">
+            <p className="text-[11px] text-slate-600 leading-relaxed">
               Note: BorrowBeacon records upload timestamps and SHA-256 hashes cleanly to support cybercrime reporting (1930 / cybercrime.gov.in). It does not replace formal Section 63 BSA / Section 65B certificates.
             </p>
           </form>
 
           {/* Right: Stored Items List */}
           <div className="lg:col-span-7 space-y-4">
-            <div className="bb-glass rounded-2xl border border-purple-500/30 p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div className="bb-glass rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
               <div className="relative flex-1">
-                <Search className="h-4 w-4 text-purple-300/65 absolute left-3 top-3" />
+                <Search className="h-4 w-4 text-sky-700 absolute left-3 top-3" />
                 <Input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search evidence titles, notes, tags..."
-                  className="pl-9 bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+                  className="pl-9 bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
               </div>
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="h-10 px-3 rounded-lg bg-[#0d071b]/90 border border-purple-500/30 text-white text-xs"
+                className="h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-xs"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>{c === "ALL" ? "All Categories" : c.replace(/_/g, " ")}</option>
@@ -463,53 +463,53 @@ export default function EvidenceVaultPage() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="bb-glass rounded-xl border border-purple-500/25 p-3">
-                <p className="text-[11px] text-purple-200/70">Total Vault Items</p>
-                <p className="text-xl font-bold text-white">{total}</p>
+              <div className="bb-glass rounded-xl border border-slate-200 p-3">
+                <p className="text-[11px] text-slate-600">Total Vault Items</p>
+                <p className="text-xl font-bold text-slate-900">{total}</p>
               </div>
-              <div className="bb-glass rounded-xl border border-purple-500/25 p-3">
-                <p className="text-[11px] text-purple-200/70">Duplicate Hashes Flagged</p>
-                <p className="text-xl font-bold text-amber-300">{duplicatesCount}</p>
+              <div className="bb-glass rounded-xl border border-slate-200 p-3">
+                <p className="text-[11px] text-slate-600">Duplicate Hashes Flagged</p>
+                <p className="text-xl font-bold text-sky-600">{duplicatesCount}</p>
               </div>
-              <div className="col-span-2 sm:col-span-1 bb-glass rounded-xl border border-emerald-500/25 p-3">
-                <p className="text-[11px] text-purple-200/70">Account Isolation</p>
-                <p className="text-sm font-bold text-emerald-300 mt-1">Owner-Only SHA-256</p>
+              <div className="col-span-2 sm:col-span-1 bb-glass rounded-xl border border-emerald-200 p-3">
+                <p className="text-[11px] text-slate-600">Account Isolation</p>
+                <p className="text-sm font-bold text-emerald-700 mt-1">Owner-Only SHA-256</p>
               </div>
             </div>
 
             {loading ? (
-              <div className="bb-glass rounded-2xl border border-purple-500/25 p-10 text-center text-purple-200/75 text-sm">
-                <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2 text-purple-300" /> Loading your vault...
+              <div className="bb-glass rounded-2xl border border-slate-200 p-10 text-center text-slate-600 text-sm">
+                <Loader2 className="h-6 w-6 animate-spin mx-auto mb-2 text-sky-700" /> Loading your vault...
               </div>
             ) : items.length === 0 ? (
-              <div className="bb-glass rounded-2xl border border-purple-500/25 p-8 text-center space-y-2">
-                <FileText className="h-8 w-8 text-purple-300/70 mx-auto" />
-                <p className="text-sm font-semibold text-white">No saved evidence items match your filters yet.</p>
-                <p className="text-xs text-purple-200/70">Upload screenshots, threatening chats, loan PDFs, or notes using the form.</p>
+              <div className="bb-glass rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                <FileText className="h-8 w-8 text-sky-700 mx-auto" />
+                <p className="text-sm font-semibold text-slate-900">No saved evidence items match your filters yet.</p>
+                <p className="text-xs text-slate-600">Upload screenshots, threatening chats, loan PDFs, or notes using the form.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {items.map((item) => (
-                  <div key={item.id} className="bb-glass rounded-2xl border border-purple-500/25 p-4 space-y-2.5">
+                  <div key={item.id} className="bb-glass rounded-2xl border border-slate-200 p-4 space-y-2.5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-purple-900/50 text-purple-200 border border-purple-500/30">
+                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-50 text-slate-600 border border-slate-200">
                             {item.id}
                           </span>
-                          <Badge className="text-[10px] bg-purple-500/20 text-purple-100 border-purple-400/30">
+                          <Badge className="text-[10px] bg-sky-50 text-slate-700 border-slate-200">
                             {item.category.replace(/_/g, " ")}
                           </Badge>
-                          <Badge className="text-[10px] bg-emerald-950/60 text-emerald-300 border-emerald-500/35">
+                          <Badge className="text-[10px] bg-emerald-50 text-emerald-700 border-emerald-200">
                             {item.integrityStatus}
                           </Badge>
                           {item.isDuplicateOf && (
-                            <Badge className="text-[10px] bg-amber-950/60 text-amber-300 border-amber-500/35">
+                            <Badge className="text-[10px] bg-amber-50 text-sky-600 border-amber-200">
                               Duplicate of {item.isDuplicateOf}
                             </Badge>
                           )}
                         </div>
-                        <h3 className="text-sm sm:text-base font-bold text-white break-words">{item.title}</h3>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 break-words">{item.title}</h3>
                       </div>
 
                       <div className="flex flex-wrap gap-1.5 shrink-0">
@@ -518,7 +518,7 @@ export default function EvidenceVaultPage() {
                           variant="outline"
                           disabled={verifyingId === item.id}
                           onClick={() => handleVerifyHash(item.id)}
-                          className="h-8 text-xs border-emerald-500/35 text-emerald-200 bg-emerald-950/30"
+                          className="h-8 text-xs border-emerald-200 text-emerald-800 bg-emerald-50"
                         >
                           {verifyingId === item.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ShieldCheck className="h-3.5 w-3.5 mr-1" />}
                           Verify Hash
@@ -528,7 +528,7 @@ export default function EvidenceVaultPage() {
                             size="sm"
                             variant="outline"
                             onClick={() => handleDownloadBinary(item)}
-                            className="h-8 text-xs border-purple-500/35 text-purple-100 bg-[#140d28]/70"
+                            className="h-8 text-xs border-slate-200 text-slate-700 bg-slate-100"
                           >
                             <Download className="h-3.5 w-3.5 mr-1" /> File
                           </Button>
@@ -537,7 +537,7 @@ export default function EvidenceVaultPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => handleDelete(item.id)}
-                          className="h-8 text-xs border-rose-500/35 text-rose-300 bg-rose-950/30"
+                          className="h-8 text-xs border-rose-200 text-rose-700 bg-rose-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </Button>
@@ -545,12 +545,12 @@ export default function EvidenceVaultPage() {
                     </div>
 
                     {item.contentExcerpt && (
-                      <p className="text-xs text-purple-100/80 bg-[#0b0616]/75 rounded-xl p-2.5 border border-purple-500/20 break-words">
+                      <p className="text-xs text-slate-700 bg-slate-50 rounded-xl p-2.5 border border-slate-200 break-words">
                         {item.contentExcerpt}
                       </p>
                     )}
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-purple-200/70">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
                       <span className="font-mono break-all">SHA-256: {item.sha256Hash}</span>
                       <span>Recorded: {new Date(item.createdAt).toLocaleString()}</span>
                     </div>

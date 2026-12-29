@@ -240,13 +240,13 @@ export default function AgreementAnalyzerPage() {
       {/* Header */}
       <div className="text-center space-y-2.5 sm:space-y-3">
         <Badge variant="brand" className="px-3 py-1 text-[11px] sm:text-xs">
-          <FileSearch className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
+          <FileSearch className="h-3.5 w-3.5 mr-1.5 text-sky-600 shrink-0" />
           INTELLIGENCE CENTER • RBI DIRECTIONS 2025
         </Badge>
-        <h1 className="text-[26px] sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
-          AI Loan Agreement <span className="bb-purple-text">Analyzer</span>
+        <h1 className="text-[26px] sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          AI Loan Agreement <span className="bb-blue-text">Analyzer</span>
         </h1>
-        <p className="text-[13px] sm:text-base text-purple-100/75 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[13px] sm:text-base text-slate-700 max-w-2xl mx-auto leading-relaxed">
           Inspect loan agreements and Key Fact Statements (KFS) for APR omissions, hidden charges, cooling-off terms, and data-consent clauses with page citations.
         </p>
       </div>
@@ -254,14 +254,14 @@ export default function AgreementAnalyzerPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Main Analyzer Workspace */}
         <div className="lg:col-span-8 space-y-5">
-          <form onSubmit={handleAnalyze} className="bb-glass rounded-2xl p-4 sm:p-6 border border-purple-500/30 space-y-4">
+          <form onSubmit={handleAnalyze} className="bb-glass rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-xl bg-[#0e081d] border border-purple-500/30 p-1">
+              <div className="inline-flex rounded-xl bg-slate-50 border border-slate-200 p-1">
                 <button
                   type="button"
                   onClick={() => setMode("upload")}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    mode === "upload" ? "bb-purple-cta text-white" : "text-purple-200/75 hover:text-white"
+                    mode === "upload" ? "bb-blue-cta text-white" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Upload PDF / Scan / DOCX
@@ -270,38 +270,38 @@ export default function AgreementAnalyzerPage() {
                   type="button"
                   onClick={() => setMode("paste")}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-                    mode === "paste" ? "bb-purple-cta text-white" : "text-purple-200/75 hover:text-white"
+                    mode === "paste" ? "bb-blue-cta text-white" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Paste Agreement Text
                 </button>
               </div>
-              <span className="text-[11px] text-purple-200/65 flex items-center gap-1">
-                <Lock className="h-3.5 w-3.5 text-amber-300" /> Private isolated vault storage
+              <span className="text-[11px] text-slate-600 flex items-center gap-1">
+                <Lock className="h-3.5 w-3.5 text-sky-600" /> Private isolated vault storage
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                   Agreement / Lender Label (Optional)
                 </label>
                 <Input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. XYZ Finance KFS & Sanction Letter"
-                  className="bg-[#0b0618]/90 border-purple-500/35 text-white h-11"
+                  className="bg-slate-50 border-slate-200 text-slate-900 h-11"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                   Generative NLP Clause Engine
                 </label>
                 <select
                   aria-label="Generative NLP Clause Engine"
                   value={preferredModel}
                   onChange={(e) => setPreferredModel(e.target.value as any)}
-                  className="w-full h-11 rounded-xl bg-[#0b0618]/90 border border-purple-500/35 px-3 text-xs text-white focus:outline-none focus:border-purple-400"
+                  className="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 px-3 text-xs text-slate-900 focus:outline-none focus:border-slate-200"
                 >
                   <option value="auto">Auto (Groq GPT-OSS-120B / Gemini)</option>
                   <option value="llama-3">Groq Generative NLP (GPT-OSS-120B / Llama-3)</option>
@@ -313,15 +313,15 @@ export default function AgreementAnalyzerPage() {
 
             {mode === "upload" ? (
               <div className="space-y-2">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                   Upload Agreement Document (PDF, Scanned Image PNG/JPG, DOCX, TXT — max 12 MB)
                 </label>
-                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-purple-500/40 bg-[#0b0618]/75 p-6 text-center cursor-pointer hover:border-purple-400/70 transition">
-                  <Upload className="h-7 w-7 text-purple-300 mb-2" />
-                  <span className="text-sm font-medium text-white">
+                <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 p-6 text-center cursor-pointer hover:border-slate-200 transition">
+                  <Upload className="h-7 w-7 text-sky-700 mb-2" />
+                  <span className="text-sm font-medium text-slate-900">
                     {selectedFile ? selectedFile.name : "Choose loan agreement PDF or scanned page"}
                   </span>
-                  <span className="text-xs text-purple-200/65 mt-1">
+                  <span className="text-xs text-slate-600 mt-1">
                     {selectedFile
                       ? `${(selectedFile.size / 1024).toFixed(1)} KB • Ready for digital + OCR extraction`
                       : "Digital PDFs and scanned PDFs/images supported with automatic offline OCR"}
@@ -336,7 +336,7 @@ export default function AgreementAnalyzerPage() {
               </div>
             ) : (
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-purple-200/75">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-600">
                   Paste Loan Agreement / KFS Clauses *
                 </label>
                 <Textarea
@@ -344,13 +344,13 @@ export default function AgreementAnalyzerPage() {
                   onChange={(e) => setRawText(e.target.value)}
                   rows={7}
                   placeholder="Paste principal, interest rate, APR, processing fees, penalty, cooling-off, consent, or recovery terms..."
-                  className="bg-[#0b0618]/90 border-purple-500/35 text-white text-sm"
+                  className="bg-slate-50 border-slate-200 text-slate-900 text-sm"
                 />
               </div>
             )}
 
             {errorMsg && (
-              <div className="rounded-xl border border-rose-500/45 bg-rose-500/15 px-3.5 py-2.5 text-xs sm:text-sm text-rose-200 flex items-start gap-2">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs sm:text-sm text-rose-800 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
@@ -373,10 +373,10 @@ export default function AgreementAnalyzerPage() {
 
           {/* Empty State */}
           {!result && !loading && (
-            <div className="bb-glass rounded-2xl p-6 border border-purple-500/20 text-center space-y-2">
-              <BookOpen className="h-7 w-7 text-purple-300 mx-auto" />
-              <h2 className="text-base font-bold text-white">No Agreement Analyzed Yet</h2>
-              <p className="text-xs sm:text-sm text-purple-200/70 max-w-lg mx-auto">
+            <div className="bb-glass rounded-2xl p-6 border border-slate-200 text-center space-y-2">
+              <BookOpen className="h-7 w-7 text-sky-700 mx-auto" />
+              <h2 className="text-base font-bold text-slate-900">No Agreement Analyzed Yet</h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
                 Upload a sanction letter, KFS, or loan agreement above to extract financial terms, verify missing RBI disclosures, and review page-cited risks.
               </p>
             </div>
@@ -386,7 +386,7 @@ export default function AgreementAnalyzerPage() {
           {result && (
             <div className="space-y-5">
               {/* Risk Summary Header */}
-              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-purple-500/35 space-y-4">
+              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -400,19 +400,19 @@ export default function AgreementAnalyzerPage() {
                         <Badge variant="secondary">{result.extractionMeta.extractionMethod}</Badge>
                       )}
                     </div>
-                    <h2 className="text-lg sm:text-2xl font-bold text-white break-words">{result.title}</h2>
+                    <h2 className="text-lg sm:text-2xl font-bold text-slate-900 break-words">{result.title}</h2>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-[11px] uppercase tracking-wider text-purple-200/65">Agreement Risk Score</div>
-                    <div className="text-2xl sm:text-3xl font-extrabold text-white">
-                      {result.overallRiskScore}<span className="text-sm font-normal text-purple-200/60">/100</span>
+                    <div className="text-[11px] uppercase tracking-wider text-slate-600">Agreement Risk Score</div>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                      {result.overallRiskScore}<span className="text-sm font-normal text-slate-600">/100</span>
                     </div>
                   </div>
                 </div>
 
                 {result.plainEnglishSummary && (
-                  <p className="text-xs sm:text-sm text-purple-100/85 leading-relaxed bg-[#0c071b]/80 rounded-xl p-3.5 border border-purple-500/20">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 rounded-xl p-3.5 border border-slate-200">
                     {result.plainEnglishSummary}
                   </p>
                 )}
@@ -458,7 +458,7 @@ export default function AgreementAnalyzerPage() {
                         });
                         alert("Saved to your Evidence Vault!");
                       }}
-                      className="gap-1.5 border-amber-400/40 text-amber-200"
+                      className="gap-1.5 border-amber-200 text-amber-800"
                     >
                       <Lock className="h-3.5 w-3.5" /> Save to Evidence Vault
                     </Button>
@@ -471,9 +471,9 @@ export default function AgreementAnalyzerPage() {
                 )}
 
                 {!result.persisted && (
-                  <p className="text-[11px] text-amber-200/85 bg-amber-500/10 border border-amber-400/25 rounded-xl px-3 py-2">
+                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
                     Stateless session mode: no file or record was saved on server.{" "}
-                    <Link href="/login" className="underline font-semibold text-amber-200">
+                    <Link href="/login" className="underline font-semibold text-amber-800">
                       Sign in
                     </Link>{" "}
                     to persist analyses in your private vault and export PDF reports.
@@ -482,8 +482,8 @@ export default function AgreementAnalyzerPage() {
               </div>
 
               {/* Extracted Financial & KFS Grid */}
-              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-purple-500/30 space-y-3">
-                <h3 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">
+              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider">
                   Extracted Terms &amp; KFS Disclosures
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -498,18 +498,18 @@ export default function AgreementAnalyzerPage() {
                     ["Foreclosure / Prepayment", result.financialSummary.foreclosureDisplay || "Not disclosed"],
                     ["Cooling-Off Period", result.financialSummary.coolingOffDisplay || "Missing"],
                   ].map(([k, v]) => (
-                    <div key={k} className="rounded-xl bg-[#0c071b]/80 border border-purple-500/20 p-3">
-                      <div className="text-[10.5px] uppercase tracking-wider text-purple-200/60">{k}</div>
-                      <div className="text-xs sm:text-sm font-semibold text-white mt-0.5 break-words">{v}</div>
+                    <div key={k} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+                      <div className="text-[10.5px] uppercase tracking-wider text-slate-600">{k}</div>
+                      <div className="text-xs sm:text-sm font-semibold text-slate-900 mt-0.5 break-words">{v}</div>
                     </div>
                   ))}
                 </div>
                 {result.financialSummary.lenderRegistryCheck?.checked && (
-                  <div className="text-xs text-purple-100/80 flex items-center gap-1.5 pt-1">
+                  <div className="text-xs text-slate-700 flex items-center gap-1.5 pt-1">
                     {result.financialSummary.lenderRegistryCheck.matched ? (
-                      <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
+                      <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                     ) : (
-                      <Info className="h-4 w-4 text-amber-300 shrink-0" />
+                      <Info className="h-4 w-4 text-sky-600 shrink-0" />
                     )}
                     <span>
                       {result.financialSummary.lenderRegistryCheck.matched
@@ -521,18 +521,18 @@ export default function AgreementAnalyzerPage() {
               </div>
 
               {/* Findings with Evidence Citations */}
-              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-purple-500/30 space-y-3">
-                <h3 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">
+              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider">
                   Evidence-Cited Findings ({result.findings.length})
                 </h3>
                 {result.findings.length === 0 ? (
-                  <p className="text-xs sm:text-sm text-purple-200/75">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     No high-risk disclosure gaps detected in extracted text. Review extracted clauses below.
                   </p>
                 ) : (
                   <div className="space-y-3">
                     {result.findings.map((f) => (
-                      <div key={f.id} className="rounded-xl bg-[#0c071b]/85 border border-purple-500/25 p-3.5 sm:p-4 space-y-2">
+                      <div key={f.id} className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 sm:p-4 space-y-2">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Badge variant={sevVariant(f.severity)}>{f.severity}</Badge>
@@ -540,23 +540,23 @@ export default function AgreementAnalyzerPage() {
                             {f.confidence && <Badge variant="secondary">Confidence: {f.confidence}</Badge>}
                           </div>
                           {(f.pageNumber || f.clauseReference) && (
-                            <span className="text-[11px] font-semibold text-amber-300">
+                            <span className="text-[11px] font-semibold text-sky-600">
                               {f.pageNumber ? `Page ${f.pageNumber}` : ""}
                               {f.pageNumber && f.clauseReference ? " • " : ""}
                               {f.clauseReference || ""}
                             </span>
                           )}
                         </div>
-                        <h4 className="text-sm sm:text-base font-bold text-white">{f.title}</h4>
-                        <p className="text-xs sm:text-sm text-purple-100/80 leading-relaxed">{f.explanation}</p>
+                        <h4 className="text-sm sm:text-base font-bold text-slate-900">{f.title}</h4>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{f.explanation}</p>
                         {f.supportingText && (
-                          <blockquote className="text-[11.5px] sm:text-xs text-purple-200/90 bg-purple-950/50 border-l-2 border-purple-400 px-3 py-2 rounded-r-lg italic break-words">
+                          <blockquote className="text-[11.5px] sm:text-xs text-slate-600 bg-sky-50 border-l-2 border-slate-200 px-3 py-2 rounded-r-lg italic break-words">
                             &ldquo;{f.supportingText}&rdquo;
                           </blockquote>
                         )}
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-purple-200/70 pt-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 pt-1">
                           <span>{f.regulatoryReference || "RBI Digital Lending Standards"}</span>
-                          {f.recommendedAction && <span className="text-emerald-300/90 font-medium">Next: {f.recommendedAction}</span>}
+                          {f.recommendedAction && <span className="text-emerald-700 font-medium">Next: {f.recommendedAction}</span>}
                         </div>
                       </div>
                     ))}
@@ -565,19 +565,19 @@ export default function AgreementAnalyzerPage() {
               </div>
 
               {/* Clause Checklist */}
-              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-purple-500/30 space-y-3">
-                <h3 className="text-sm sm:text-base font-bold text-white uppercase tracking-wider">
+              <div className="bb-glass rounded-2xl p-4 sm:p-6 border border-slate-200 space-y-3">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wider">
                   Clause Presence Matrix
                 </h3>
                 <div className="space-y-2">
                   {result.clauses.map((c) => (
-                    <div key={c.key} className="rounded-xl bg-[#0b0618]/75 border border-purple-500/20 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div key={c.key} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-semibold text-white">{c.label}</div>
-                        <div className="text-[11.5px] text-purple-200/75 break-words">{c.valueDisplay}</div>
+                        <div className="text-xs sm:text-sm font-semibold text-slate-900">{c.label}</div>
+                        <div className="text-[11.5px] text-slate-600 break-words">{c.valueDisplay}</div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        {c.pageNumber && <span className="text-[11px] text-amber-300">Page {c.pageNumber}</span>}
+                        {c.pageNumber && <span className="text-[11px] text-sky-600">Page {c.pageNumber}</span>}
                         <Badge variant={c.presenceStatus === "EXPLICITLY_ABSENT" ? "destructive" : c.presenceStatus === "AMBIGUOUS" ? "gold" : "brand"}>
                           {c.presenceStatus.replace(/_/g, " ")}
                         </Badge>
@@ -588,9 +588,9 @@ export default function AgreementAnalyzerPage() {
               </div>
 
               {/* Disclaimer & Uncertainty */}
-              <div className="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 space-y-1.5 text-xs text-amber-100/90">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 space-y-1.5 text-xs text-amber-900">
                 <div className="font-bold flex items-center gap-1.5">
-                  <ShieldAlert className="h-4 w-4 text-amber-300 shrink-0" />
+                  <ShieldAlert className="h-4 w-4 text-sky-600 shrink-0" />
                   <span>Important Verification &amp; Non-Legal-Advice Notice</span>
                 </div>
                 {result.uncertaintyNotes.map((n, i) => (
@@ -603,34 +603,34 @@ export default function AgreementAnalyzerPage() {
 
         {/* Right Sidebar: Saved Vault History */}
         <aside className="lg:col-span-4 space-y-4">
-          <div className="bb-glass rounded-2xl p-4 sm:p-5 border border-purple-500/30 space-y-3">
+          <div className="bb-glass rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-white flex items-center gap-1.5">
-                <History className="h-4 w-4 text-purple-300" /> Saved Agreements
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                <History className="h-4 w-4 text-sky-700" /> Saved Agreements
               </h2>
               {isAuthed && <Badge variant="brand">Private Account</Badge>}
             </div>
 
             {!isAuthed ? (
-              <div className="text-xs text-purple-200/75 space-y-2.5">
+              <div className="text-xs text-slate-600 space-y-2.5">
                 <p>Sign in to store encrypted-path documents privately, view past agreement audits, and download PDF reports.</p>
-                <Link href="/login" className="inline-flex items-center justify-center w-full h-9 rounded-xl bb-purple-cta text-white text-xs font-semibold">
+                <Link href="/login" className="inline-flex items-center justify-center w-full h-9 rounded-xl bb-blue-cta text-white text-xs font-semibold">
                   Sign In to Private Vault
                 </Link>
               </div>
             ) : history.length === 0 ? (
-              <p className="text-xs text-purple-200/65">No saved agreements yet. Analyze a PDF or KFS to save it privately here.</p>
+              <p className="text-xs text-slate-600">No saved agreements yet. Analyze a PDF or KFS to save it privately here.</p>
             ) : (
               <div className="space-y-2">
                 {history.map((item) => (
-                  <div key={item.id} className="rounded-xl bg-[#0c071b]/80 border border-purple-500/20 p-3 flex items-start justify-between gap-2">
+                  <div key={item.id} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex items-start justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => handleOpenSaved(item.id)}
                       className="text-left min-w-0 flex-1"
                     >
-                      <div className="text-xs font-semibold text-white truncate">{item.title}</div>
-                      <div className="text-[11px] text-purple-200/65">
+                      <div className="text-xs font-semibold text-slate-900 truncate">{item.title}</div>
+                      <div className="text-[11px] text-slate-600">
                         Score {item.overall_risk_score}/100 • {item.risk_band}
                       </div>
                     </button>
@@ -638,7 +638,7 @@ export default function AgreementAnalyzerPage() {
                       type="button"
                       aria-label="Delete saved analysis"
                       onClick={() => handleDelete(item.id)}
-                      className="text-purple-200/55 hover:text-rose-400 p-1"
+                      className="text-slate-600 hover:text-rose-600 p-1"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

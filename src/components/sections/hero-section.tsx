@@ -1,42 +1,192 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 import {
-  Search,
+  ScanLine,
   ShieldCheck,
-  Radar,
-  Building2,
-  Scale,
+  FileCheck2,
   ArrowRight,
+  ArrowUpRight,
   AlertCircle,
+  Sparkles,
+  BadgeCheck,
+  FileSearch2,
+  MessageSquareText,
 } from "lucide-react";
 
 const QUICK_EXAMPLES = ["KreditBee", "Navi", "com.wonder.loan.cash"];
 
-const TRUST_INDICATORS = [
-  {
-    icon: Building2,
-    title: "RBI Registry Cross-Check",
-    detail: "Matched against listed NBFC & Digital Lending App records",
-  },
-  {
-    icon: Radar,
-    title: "Multi-Channel Scam Shield",
-    detail: "Screen suspicious apps, WhatsApp links, SMS, APKs & calls",
-  },
-  {
-    icon: Scale,
-    title: "Evidence-First Risk Clarity",
-    detail: "Verified facts clearly separated from unverified unknowns",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Safe Borrowing Guidance",
-    detail: "Zero fake approvals or undisclosed lender data sharing",
-  },
-];
+function MiniGauge({ score = 6 }: { score?: number }) {
+  const totalLength = 235.6;
+  return (
+    <div className="flex flex-col items-center">
+      <svg
+        viewBox="0 0 200 112"
+        className="w-[125px] sm:w-[145px] h-auto overflow-visible"
+        role="img"
+        aria-label={`Sample risk score: ${score} out of 100`}
+      >
+        <path
+          d="M22 96 A78 78 0 0 1 178 96"
+          fill="none"
+          stroke="#e2e8f0"
+          strokeWidth="13"
+          strokeLinecap="round"
+        />
+        <path
+          d="M22 96 A78 78 0 0 1 178 96"
+          fill="none"
+          stroke="#16a34a"
+          strokeWidth="13"
+          strokeLinecap="round"
+          strokeDasharray={totalLength * 0.78}
+        />
+        <motion.line
+          x1="100"
+          y1="96"
+          x2="100"
+          y2="46"
+          stroke="#0f172a"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          initial={{ rotate: -90 }}
+          animate={{ rotate: -90 + score * 1.8 }}
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: "100px 96px" }}
+        />
+        <circle cx="100" cy="96" r="4.5" fill="#0f172a" />
+        <text
+          x="104"
+          y="63"
+          textAnchor="middle"
+          className="fill-slate-900 font-extrabold text-[24px]"
+        >
+          0{score}
+        </text>
+        <text
+          x="104"
+          y="78"
+          textAnchor="middle"
+          className="fill-slate-400 font-bold text-[10px]"
+        >
+          / 100
+        </text>
+      </svg>
+      <span className="-mt-1 text-[10px] font-semibold text-slate-500">
+        Risk level
+      </span>
+    </div>
+  );
+}
+
+function LiveDashboardPreview() {
+  const verifiedApps = [
+    { name: "KreditBee", pkg: "com.kreditbee.android" },
+    { name: "Fibe", pkg: "com.earlysalary.android" },
+    { name: "Navi", pkg: "com.naviapp" },
+  ];
+
+  return (
+    <div
+      className="hero-visual"
+      aria-label="Preview of the BorrowBeacon live loan safety report"
+    >
+      <div className="hero-wave" />
+      <div className="wave-orbit" />
+
+      <motion.div
+        className="dashboard-float"
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <div className="live-dashboard">
+          <aside className="dashboard-rail" aria-hidden="true">
+            <div className="rail-beacon">
+              <span />
+            </div>
+            <div className="rail-line rail-line-active">
+              <ScanLine className="h-4 w-4" />
+            </div>
+            <div className="rail-line">
+              <FileSearch2 className="h-4 w-4" />
+            </div>
+            <div className="rail-line">
+              <MessageSquareText className="h-4 w-4" />
+            </div>
+          </aside>
+
+          <div className="dashboard-content">
+            <div className="dashboard-topline">
+              <div>
+                <span className="dashboard-kicker">LIVE APP CHECK</span>
+                <strong>Loan Safety Report</strong>
+              </div>
+              <span className="live-dot">LIVE</span>
+            </div>
+
+            <div className="dashboard-risk-row">
+              <div className="dashboard-gauge-wrap">
+                <MiniGauge score={6} />
+                <span className="dashboard-low-pill">
+                  <span />
+                  LOW RISK
+                </span>
+              </div>
+              <div className="dashboard-risk-copy">
+                <span>Overall risk</span>
+                <strong>
+                  06<span>/100</span>
+                </strong>
+                <small>Verified RBI signals</small>
+              </div>
+            </div>
+
+            <div className="dashboard-safe-callout">
+              <span className="safe-callout-icon">
+                <BadgeCheck className="h-4 w-4" />
+              </span>
+              <div>
+                <strong>App looks safe</strong>
+                <span>RBI CIMS verified</span>
+              </div>
+              <ShieldCheck className="h-4 w-4 text-emerald-600 ml-auto shrink-0" />
+            </div>
+
+            <div className="dashboard-meta">
+              <div>
+                <span>RBI NBFC</span>
+                <strong>Krazybee Services</strong>
+              </div>
+              <div>
+                <span>Package</span>
+                <strong>com.kreditbee.android</strong>
+              </div>
+            </div>
+
+            <div className="dashboard-list-head">
+              <span>Verified RBI DLAs</span>
+              <span>CIMS Anchored</span>
+            </div>
+            <div className="dashboard-verified-list">
+              {verifiedApps.map((app) => (
+                <div className="dashboard-app-row" key={app.name}>
+                  <span className="app-check">
+                    <ShieldCheck className="h-3 w-3" />
+                  </span>
+                  <span className="truncate">{app.name}</span>
+                  <span>Verified</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
 export function HeroSection() {
   const router = useRouter();
@@ -47,7 +197,9 @@ export function HeroSection() {
     e.preventDefault();
     const cleaned = query.trim();
     if (!cleaned || cleaned.length < 2) {
-      setValidationError("Enter an app name, Play Store link, website, or package ID to scan.");
+      setValidationError(
+        "Enter an app name, Play Store link, website, or package ID to scan."
+      );
       return;
     }
     setValidationError(null);
@@ -58,35 +210,53 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="BorrowBeacon Loan Safety Search"
-      className="relative w-full min-h-0 sm:min-h-[640px] flex items-center bg-transparent text-white"
+      className="home-hero"
     >
-      <div className="relative z-10 mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-24">
-        <div className="max-w-3xl mx-auto text-center space-y-3.5 sm:space-y-7">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-purple-400/35 bg-purple-950/60 backdrop-blur-md px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-purple-200 shadow-[0_0_24px_-6px_rgba(168,85,247,0.65)]">
-            <ShieldCheck className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-            <span>Autonomous Cyber-Threat Intelligence System for Predatory Digital Loan Detection with RBI CIMS Compliance Auditing</span>
-          </div>
-
-          <h1 className="text-[25px] min-[375px]:text-[27px] leading-[1.15] sm:text-6xl font-extrabold tracking-tight sm:leading-[1.06] text-white">
-            Check{" "}
-            <span className="bb-purple-text drop-shadow-[0_0_24px_rgba(168,85,247,0.45)]">
-              before you borrow.
-            </span>
-          </h1>
-
-          <p className="text-[13px] min-[375px]:text-[14px] sm:text-xl text-purple-100/80 max-w-2xl mx-auto leading-relaxed px-0.5 sm:px-0">
-            Scan loan apps, detect fraud, verify lenders and borrow safely with BorrowBeacon.
-          </p>
-
-          {/* Search & Scan Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="max-w-2xl mx-auto space-y-2"
+      <div className="hero-mesh" />
+      <div className="site-container hero-layout">
+        <div className="hero-copy">
+          <motion.div
+            className="hero-badge"
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
           >
-            <div className="bb-glass rounded-2xl p-1.5 sm:p-2 flex flex-col sm:flex-row gap-2 sm:gap-2.5 border border-purple-400/40 shadow-[0_0_40px_-10px_rgba(168,85,247,0.55)]">
-              <div className="relative flex-1 flex items-center min-w-0">
-                <Search className="h-4 w-4 text-purple-300 absolute left-3.5 sm:left-4 pointer-events-none" />
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>
+              Autonomous Cyber-Threat Intelligence System for Predatory Digital Loan Detection with RBI CIMS Compliance Auditing
+            </span>
+          </motion.div>
+
+          <motion.h1
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            Check Loan Apps,{" "}
+            <span className="gradient-text">Stay Safe</span> Online.
+          </motion.h1>
+
+          <motion.p
+            className="hero-description"
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            Verify RBI-licensed NBFCs against official CIMS registers, scan raw APKs &amp; scam messages, audit loan agreements, and get regional safety guidance before sharing your KYC documents.
+          </motion.p>
+
+          <motion.form
+            onSubmit={handleSubmit}
+            className="space-y-2"
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="hero-search-form">
+              <label className="hero-search-box" htmlFor="hero-app-search">
+                <ScanLine className="h-5 w-5" />
                 <input
+                  id="hero-app-search"
                   type="text"
                   value={query}
                   onChange={(e) => {
@@ -94,71 +264,75 @@ export function HeroSection() {
                     if (validationError) setValidationError(null);
                   }}
                   placeholder="Enter app name, Play Store link, or package ID..."
-                  aria-label="Enter loan app name, Play Store URL, website, or package ID"
-                  className="w-full h-11 sm:h-12 pl-10 sm:pl-11 pr-3 sm:pr-4 rounded-xl bg-[#070412]/75 text-sm text-white placeholder:text-purple-200/45 border border-purple-500/20 focus:outline-none focus:border-purple-400 transition-colors"
                 />
-              </div>
-
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full sm:w-auto h-11 sm:h-12 px-7 rounded-xl bb-purple-cta text-white font-semibold shrink-0 gap-2"
-              >
+              </label>
+              <button type="submit" className="hero-search-button">
                 <span>Scan Now</span>
                 <ArrowRight className="h-4 w-4" />
-              </Button>
+              </button>
             </div>
 
             {validationError && (
-              <p
-                role="alert"
-                className="text-xs text-rose-300 flex items-center justify-center gap-1.5 pt-1"
-              >
+              <p className="flex items-center gap-1.5 text-xs font-medium text-rose-600 pl-1">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                 <span>{validationError}</span>
               </p>
             )}
+          </motion.form>
 
-            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-purple-200/70 pt-0.5 sm:pt-1">
-              <span>Quick checks:</span>
-              {QUICK_EXAMPLES.map((sample) => (
+          <motion.div
+            className="hero-secondary-row"
+            initial={false}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.35 }}
+          >
+            <Link href="/scannerx" className="quiet-button">
+              <span>Explore Tools</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <div className="quick-tests">
+              <span>Try:</span>
+              {QUICK_EXAMPLES.map((name) => (
                 <button
-                  key={sample}
+                  key={name}
                   type="button"
-                  onClick={() => router.push(`/scan?q=${encodeURIComponent(sample)}`)}
-                  className="px-2.5 sm:px-3 py-1 rounded-full bg-purple-950/55 border border-purple-500/25 text-purple-100 hover:border-purple-400/60 hover:text-white transition-all"
+                  onClick={() => router.push(`/scan?q=${encodeURIComponent(name)}`)}
                 >
-                  {sample}
+                  {name}
                 </button>
               ))}
             </div>
-          </form>
+          </motion.div>
+
+          <motion.div
+            className="hero-trust-row"
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <span>
+              <ShieldCheck className="h-4 w-4" />
+              Verify RBI CIMS Apps
+            </span>
+            <span>
+              <ScanLine className="h-4 w-4" />
+              Scan APK, SMS &amp; Calls
+            </span>
+            <span>
+              <FileCheck2 className="h-4 w-4" />
+              Audit KFS &amp; Privacy
+            </span>
+          </motion.div>
         </div>
 
-        {/* Four Trust Indicators */}
-        <div className="mt-5 sm:mt-14 grid grid-cols-1 min-[350px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          {TRUST_INDICATORS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="bb-glass bb-glass-hover rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start gap-2 sm:gap-3"
-              >
-                <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-lg sm:rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0 shadow-[0_0_16px_-4px_rgba(168,85,247,0.65)]">
-                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-                </div>
-                <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                  <h2 className="text-[13px] sm:text-sm font-bold text-white leading-snug">
-                    {item.title}
-                  </h2>
-                  <p className="text-[11.5px] sm:text-xs text-purple-100/75 leading-snug sm:leading-relaxed">
-                    {item.detail}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <motion.div
+          className="hero-art"
+          initial={false}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <LiveDashboardPreview />
+        </motion.div>
       </div>
     </section>
   );

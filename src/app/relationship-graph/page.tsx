@@ -166,37 +166,37 @@ export default function RelationshipGraphPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
           <Badge variant="brand" className="px-3 py-1 text-xs">
-            <Network className="h-3.5 w-3.5 mr-1.5 text-amber-300" />
+            <Network className="h-3.5 w-3.5 mr-1.5 text-sky-600" />
             INTELLIGENCE CENTER • ENTITY GRAPH
           </Badge>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Loan App <span className="bb-purple-text">Relationship Graph</span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Loan App <span className="bb-blue-text">Relationship Graph</span>
           </h1>
-          <p className="text-xs sm:text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-xs sm:text-sm text-slate-700 max-w-2xl">
             Explore evidence-backed connections between loan apps, Android packages, RBI-regulated lenders, domains, and your private case items—distinguishing direct matches from inferred infrastructure.
           </p>
         </div>
 
-        <Button onClick={handleExportPdf} size="sm" className="bb-purple-cta text-white w-fit">
+        <Button onClick={handleExportPdf} size="sm" className="bb-blue-cta text-white w-fit">
           <Download className="h-4 w-4 mr-1.5" /> Export Graph PDF
         </Button>
       </div>
 
       {/* Controls */}
-      <div className="bb-glass rounded-2xl border border-purple-500/30 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
+      <div className="bb-glass rounded-2xl border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
         <div className="relative sm:col-span-2">
-          <Search className="h-4 w-4 text-purple-300/65 absolute left-3 top-3" />
+          <Search className="h-4 w-4 text-sky-700 absolute left-3 top-3" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search lender, app, domain, phone, or package ID (e.g., KreditBee, Wonder)..."
-            className="pl-9 bg-[#0d071b]/80 border-purple-500/30 text-white text-sm"
+            className="pl-9 bg-slate-50 border-slate-200 text-slate-900 text-sm"
           />
         </div>
         <select
           value={attribution}
           onChange={(e) => setAttribution(e.target.value)}
-          className="h-10 px-3 rounded-lg bg-[#0d071b]/90 border border-purple-500/30 text-white text-xs"
+          className="h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-xs"
         >
           <option value="ALL">All Attribution Modes</option>
           <option value="DIRECTLY_VERIFIED">Directly Verified Only</option>
@@ -205,7 +205,7 @@ export default function RelationshipGraphPage() {
         <select
           value={scope}
           onChange={(e) => setScope(e.target.value)}
-          className="h-10 px-3 rounded-lg bg-[#0d071b]/90 border border-purple-500/30 text-white text-xs"
+          className="h-10 px-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-900 text-xs"
         >
           <option value="ALL">{hasToken ? "Public + My Private Cases" : "Verified Public Intelligence"}</option>
           <option value="PUBLIC">Verified Public Intelligence Only</option>
@@ -214,46 +214,46 @@ export default function RelationshipGraphPage() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bb-glass rounded-xl border border-purple-500/25 p-3">
-          <p className="text-[11px] text-purple-200/70">Visible Entities</p>
-          <p className="text-xl font-bold text-white">{stats.nodeCount}</p>
+        <div className="bb-glass rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] text-slate-600">Visible Entities</p>
+          <p className="text-xl font-bold text-slate-900">{stats.nodeCount}</p>
         </div>
-        <div className="bb-glass rounded-xl border border-purple-500/25 p-3">
-          <p className="text-[11px] text-purple-200/70">Verified Direct Links</p>
-          <p className="text-xl font-bold text-emerald-300">{stats.verifiedEdges}</p>
+        <div className="bb-glass rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] text-slate-600">Verified Direct Links</p>
+          <p className="text-xl font-bold text-emerald-700">{stats.verifiedEdges}</p>
         </div>
-        <div className="bb-glass rounded-xl border border-purple-500/25 p-3">
-          <p className="text-[11px] text-purple-200/70">Inferred Links</p>
-          <p className="text-xl font-bold text-amber-300">{stats.inferredEdges}</p>
+        <div className="bb-glass rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] text-slate-600">Inferred Links</p>
+          <p className="text-xl font-bold text-sky-600">{stats.inferredEdges}</p>
         </div>
-        <div className="bb-glass rounded-xl border border-purple-500/25 p-3">
-          <p className="text-[11px] text-purple-200/70">Private Account Links</p>
-          <p className="text-xl font-bold text-purple-300">{stats.privateEdges}</p>
+        <div className="bb-glass rounded-xl border border-slate-200 p-3">
+          <p className="text-[11px] text-slate-600">Private Account Links</p>
+          <p className="text-xl font-bold text-sky-700">{stats.privateEdges}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Interactive Graph Canvas */}
-        <div className="lg:col-span-8 bb-glass rounded-2xl border border-purple-500/30 p-3 sm:p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-purple-200/80">
+        <div className="lg:col-span-8 bb-glass rounded-2xl border border-slate-200 p-3 sm:p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <span>Click any node to inspect evidence provenance &amp; deep links.</span>
             <div className="flex gap-1.5">
-              <Button size="sm" variant="outline" onClick={() => setZoom((z) => Math.max(0.7, z - 0.15))} className="h-7 px-2 border-purple-500/35 text-purple-100">
+              <Button size="sm" variant="outline" onClick={() => setZoom((z) => Math.max(0.7, z - 0.15))} className="h-7 px-2 border-slate-200 text-slate-700">
                 <ZoomOut className="h-3.5 w-3.5" />
               </Button>
-              <Button size="sm" variant="outline" onClick={() => setZoom((z) => Math.min(1.6, z + 0.15))} className="h-7 px-2 border-purple-500/35 text-purple-100">
+              <Button size="sm" variant="outline" onClick={() => setZoom((z) => Math.min(1.6, z + 0.15))} className="h-7 px-2 border-slate-200 text-slate-700">
                 <ZoomIn className="h-3.5 w-3.5" />
               </Button>
             </div>
           </div>
 
-          <div className="rounded-xl bg-[#080412]/90 border border-purple-500/25 overflow-hidden">
+          <div className="rounded-xl bg-[#0b1120] border border-slate-800 overflow-hidden">
             {loading ? (
-              <div className="h-[380px] flex items-center justify-center text-sm text-purple-200/75">
+              <div className="h-[380px] flex items-center justify-center text-sm text-slate-600">
                 <Loader2 className="h-5 w-5 animate-spin mr-2" /> Mapping verified entities...
               </div>
             ) : nodes.length === 0 ? (
-              <div className="h-[340px] flex items-center justify-center text-sm text-purple-200/70 p-6 text-center">
+              <div className="h-[340px] flex items-center justify-center text-sm text-slate-600 p-6 text-center">
                 No matching relationships found for this filter. Try clearing the search query.
               </div>
             ) : (
@@ -271,7 +271,7 @@ export default function RelationshipGraphPage() {
                         y1={p1.y}
                         x2={p2.x}
                         y2={p2.y}
-                        stroke={isVerified ? "rgba(168,85,247,0.55)" : "rgba(245,158,11,0.5)"}
+                        stroke={isVerified ? "rgba(56,189,248,0.65)" : "rgba(245,158,11,0.5)"}
                         strokeWidth={isVerified ? 1.8 : 1.3}
                         strokeDasharray={isVerified ? undefined : "5 4"}
                       />
@@ -281,7 +281,7 @@ export default function RelationshipGraphPage() {
                   {nodes.map((n) => {
                     const pt = nodePositions.get(n.id);
                     if (!pt) return null;
-                    const fill = NODE_COLORS[n.type] || "#c084fc";
+                    const fill = NODE_COLORS[n.type] || "#38bdf8";
                     const selected = selectedNode?.id === n.id;
                     return (
                       <g
@@ -295,14 +295,14 @@ export default function RelationshipGraphPage() {
                           r={selected ? 17 : Math.min(15, 9 + n.degree * 1.4)}
                           fill={fill}
                           fillOpacity={0.9}
-                          stroke={selected ? "#ffffff" : "#1f1238"}
+                          stroke={selected ? "#ffffff" : "#0f172a"}
                           strokeWidth={selected ? 3 : 2}
                         />
                         <text
                           x={pt.x}
                           y={pt.y + 24}
                           textAnchor="middle"
-                          fill="#f3e8ff"
+                          fill="#e0f2fe"
                           fontSize="10"
                           fontWeight={selected ? "700" : "500"}
                         >
@@ -316,7 +316,7 @@ export default function RelationshipGraphPage() {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-3 text-[11px] text-purple-100/75">
+          <div className="flex flex-wrap gap-3 text-[11px] text-slate-700">
             {Object.entries(NODE_COLORS).slice(0, 6).map(([type, color]) => (
               <span key={type} className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: color }} />
@@ -328,22 +328,22 @@ export default function RelationshipGraphPage() {
         </div>
 
         {/* Entity Detail Panel */}
-        <div className="lg:col-span-4 bb-glass rounded-2xl border border-purple-500/30 p-4 space-y-4 h-fit">
+        <div className="lg:col-span-4 bb-glass rounded-2xl border border-slate-200 p-4 space-y-4 h-fit">
           {selectedNode ? (
             <>
               <div className="space-y-1">
-                <Badge className="text-[10px] bg-purple-600/30 text-purple-100 border-purple-400/40">
+                <Badge className="text-[10px] bg-sky-50 text-slate-700 border-slate-200">
                   {selectedNode.type} {selectedNode.isPrivate ? "• PRIVATE ACCOUNT DATA" : "• PUBLIC RECORD"}
                 </Badge>
-                <h2 className="text-base font-bold text-white break-words">{selectedNode.label}</h2>
-                <p className="text-[11px] font-mono text-purple-200/70 break-all">{selectedNode.key}</p>
+                <h2 className="text-base font-bold text-slate-900 break-words">{selectedNode.label}</h2>
+                <p className="text-[11px] font-mono text-slate-600 break-all">{selectedNode.key}</p>
               </div>
 
               {nodeDetail?.quickLinks && nodeDetail.quickLinks.length > 0 && (
                 <div className="flex flex-wrap gap-2">
                   {nodeDetail.quickLinks.map((ql) => (
                     <Link key={ql.href} href={ql.href}>
-                      <Button size="sm" variant="outline" className="text-xs border-purple-400/40 text-purple-100 bg-[#140d28]">
+                      <Button size="sm" variant="outline" className="text-xs border-slate-200 text-slate-700 bg-slate-100">
                         {ql.label} <ExternalLink className="h-3 w-3 ml-1" />
                       </Button>
                     </Link>
@@ -352,19 +352,19 @@ export default function RelationshipGraphPage() {
               )}
 
               <div className="space-y-2 max-h-[340px] overflow-y-auto">
-                <p className="text-xs font-semibold text-purple-200">Connected Evidence Edges</p>
+                <p className="text-xs font-semibold text-slate-600">Connected Evidence Edges</p>
                 {(nodeDetail?.edges || []).map((ed) => (
-                  <div key={ed.id} className="p-2.5 rounded-xl bg-[#0d071b]/80 border border-purple-500/20 space-y-1 text-xs">
+                  <div key={ed.id} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
                     <div className="flex justify-between gap-2">
-                      <span className="font-semibold text-amber-200">{ed.relationship.replace(/_/g, " ")}</span>
-                      <span className="text-[10px] text-purple-200/70">
+                      <span className="font-semibold text-amber-800">{ed.relationship.replace(/_/g, " ")}</span>
+                      <span className="text-[10px] text-slate-600">
                         {ed.attributionMode === "DIRECTLY_VERIFIED" ? "Verified" : "Inferred"}
                       </span>
                     </div>
-                    <p className="text-purple-100/85 break-words">
+                    <p className="text-slate-700 break-words">
                       {ed.sourceLabel} → {ed.targetLabel}
                     </p>
-                    <p className="text-[10px] text-purple-200/60 break-all">
+                    <p className="text-[10px] text-slate-600 break-all">
                       Ref: {ed.evidenceRef} ({(ed.confidence * 100).toFixed(0)}%)
                     </p>
                   </div>
@@ -372,11 +372,11 @@ export default function RelationshipGraphPage() {
               </div>
             </>
           ) : (
-            <p className="text-xs text-purple-200/75">Select any entity node on the graph to inspect its connections and provenance.</p>
+            <p className="text-xs text-slate-600">Select any entity node on the graph to inspect its connections and provenance.</p>
           )}
 
-          <div className="p-2.5 rounded-xl bg-[#0d071b]/70 border border-purple-500/20 text-[11px] text-purple-200/70 flex gap-2">
-            <Info className="h-4 w-4 shrink-0 text-purple-300" />
+          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 flex gap-2">
+            <Info className="h-4 w-4 shrink-0 text-sky-700" />
             <span>Inferred shared-domain links are correlations requiring confirmation, not automatic proof of wrongdoing.</span>
           </div>
         </div>

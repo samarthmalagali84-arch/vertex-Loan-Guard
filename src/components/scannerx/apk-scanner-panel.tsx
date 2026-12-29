@@ -198,14 +198,14 @@ export function ApkScannerPanel() {
   const recs: string[] = Array.isArray(result?.recommendations) ? result.recommendations : [];
 
   return (
-    <div className="bb-glass rounded-2xl p-3.5 sm:p-8 space-y-4 sm:space-y-6">
-      <div className="flex items-center gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-purple-500/20">
-        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-purple-600/20 border border-purple-400/35 flex items-center justify-center text-purple-300 shrink-0">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-8 space-y-4 sm:space-y-6">
+      <div className="flex items-center gap-2.5 sm:gap-3 pb-3 sm:pb-4 border-b border-slate-200">
+        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 shrink-0">
           <FileCode2 className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-[16px] sm:text-xl font-bold text-white leading-snug">APK Scanner</h2>
-          <p className="text-[11.5px] sm:text-xs text-purple-200/70 leading-snug">
+          <h2 className="text-[16px] sm:text-xl font-bold text-slate-900 leading-snug">APK Scanner</h2>
+          <p className="text-[11.5px] sm:text-xs text-slate-600 leading-snug">
             Upload an APK file or specify an app &amp; permissions to inspect privacy risks before installing.
           </p>
         </div>
@@ -213,18 +213,18 @@ export function ApkScannerPanel() {
 
       <form onSubmit={handleScan} className="space-y-3.5 sm:space-y-5">
         {/* Upload APK dropzone */}
-        <label className="block cursor-pointer rounded-xl sm:rounded-2xl border border-dashed border-purple-400/45 bg-[#0b0618]/75 hover:border-purple-300/75 p-3.5 sm:p-6 text-center space-y-1.5 sm:space-y-2 transition-colors">
+        <label className="block cursor-pointer rounded-xl sm:rounded-2xl border border-dashed border-sky-300 bg-sky-50/50 hover:border-sky-500 hover:bg-sky-50 p-3.5 sm:p-6 text-center space-y-1.5 sm:space-y-2 transition-colors">
           <input
             type="file"
             accept=".apk,application/vnd.android.package-archive"
             onChange={handleFileChange}
             className="hidden"
           />
-          <UploadCloud className="h-7 w-7 sm:h-8 sm:w-8 text-purple-300 mx-auto" />
-          <p className="text-[13px] sm:text-sm font-semibold text-white">
+          <UploadCloud className="h-7 w-7 sm:h-8 sm:w-8 text-sky-600 mx-auto" />
+          <p className="text-[13px] sm:text-sm font-semibold text-slate-900">
             {uploadedInfo ? `Selected: ${uploadedInfo.fileName}` : "Upload Android APK File (.apk)"}
           </p>
-          <p className="text-[11.5px] sm:text-xs text-purple-200/70">
+          <p className="text-[11.5px] sm:text-xs text-slate-600">
             {uploadedInfo
               ? `Size: ${uploadedInfo.fileSizeKb.toLocaleString()} KB • SHA-256 verified locally • ${
                   uploadedInfo.detectedPermissions.length > 0
@@ -239,7 +239,7 @@ export function ApkScannerPanel() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Application Name
             </label>
             <Input
@@ -250,7 +250,7 @@ export function ApkScannerPanel() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Package ID (Optional)
             </label>
             <Input
@@ -263,7 +263,7 @@ export function ApkScannerPanel() {
 
         {/* Declared Permissions Selection */}
         <div className="space-y-2.5">
-          <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
             Requested Permissions to Evaluate
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
@@ -276,13 +276,13 @@ export function ApkScannerPanel() {
                   onClick={() => togglePermission(perm.id)}
                   className={`p-2.5 sm:p-3 rounded-xl border text-left flex items-center justify-between gap-2 transition-all ${
                     checked
-                      ? "bg-purple-600/20 border-purple-400/55 text-white"
-                      : "bg-[#0a0616]/70 border-purple-500/20 text-purple-200/70 hover:border-purple-400/40"
+                      ? "bg-sky-50 border-sky-400 text-slate-900 shadow-2xs"
+                      : "bg-slate-50 border-slate-200 text-slate-600 hover:border-sky-300"
                   }`}
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-semibold truncate sm:whitespace-normal">{perm.name}</p>
-                    <p className="text-[10px] text-purple-200/60 break-all">{perm.id}</p>
+                    <p className="text-[10px] text-slate-500 break-all">{perm.id}</p>
                   </div>
                   <Badge variant={perm.risk === "CRITICAL" ? "destructive" : "secondary"} className="text-[10px] shrink-0">
                     {perm.risk}
@@ -294,8 +294,8 @@ export function ApkScannerPanel() {
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <p className="text-xs text-purple-200/70 flex items-center gap-1.5">
-            <Lock className="h-3.5 w-3.5 text-purple-300 shrink-0" />
+          <p className="text-xs text-slate-500 flex items-center gap-1.5">
+            <Lock className="h-3.5 w-3.5 text-sky-600 shrink-0" />
             <span>Static permission check only—APKs are never executed.</span>
           </p>
 
@@ -318,28 +318,28 @@ export function ApkScannerPanel() {
       {error && (
         <div
           role="alert"
-          className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-sm flex items-center gap-2"
+          className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-center gap-2"
         >
-          <AlertTriangle className="h-4 w-4 shrink-0" />
+          <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
           <span>{error}</span>
         </div>
       )}
 
       {result && (
-        <div className="pt-6 border-t border-purple-500/20 space-y-5">
+        <div className="pt-6 border-t border-slate-200 space-y-5">
           {/* App Header + Score */}
-          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-[#0a0616]/85 border border-purple-500/25">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider">
+              <p className="text-xs font-bold text-sky-700 uppercase tracking-wider">
                 {result.appName} ({result.packageName})
               </p>
-              <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                 {result.riskScore >= 60 ? (
-                  <ShieldAlert className="h-5 w-5 text-rose-400 shrink-0" />
+                  <ShieldAlert className="h-5 w-5 text-rose-600 shrink-0" />
                 ) : result.riskScore >= 30 ? (
-                  <AlertTriangle className="h-5 w-5 text-amber-300 shrink-0" />
+                  <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0" />
                 ) : (
-                  <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                 )}
                 <span>{result.safetyVerdict}</span>
               </h3>
@@ -347,14 +347,14 @@ export function ApkScannerPanel() {
 
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <span className="text-[11px] text-purple-200/70 block">Risk Score</span>
+                <span className="text-[11px] text-slate-500 block">Risk Score</span>
                 <span
                   className={`text-2xl font-extrabold ${
                     result.riskScore >= 60
-                      ? "text-rose-400"
+                      ? "text-rose-600"
                       : result.riskScore >= 30
-                      ? "text-amber-300"
-                      : "text-emerald-400"
+                      ? "text-amber-600"
+                      : "text-emerald-600"
                   }`}
                 >
                   {result.riskScore}/100
@@ -367,25 +367,25 @@ export function ApkScannerPanel() {
           </div>
 
           {uploadedInfo && (
-            <div className="p-3.5 rounded-xl bg-[#0a0616]/75 border border-purple-500/20 text-xs text-purple-100/80 space-y-1">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
               <p>
-                <strong className="text-white">File:</strong> {uploadedInfo.fileName} ({uploadedInfo.fileSizeKb.toLocaleString()} KB)
+                <strong className="text-slate-900">File:</strong> {uploadedInfo.fileName} ({uploadedInfo.fileSizeKb.toLocaleString()} KB)
               </p>
               <p className="break-all">
-                <strong className="text-white">SHA-256:</strong> {uploadedInfo.sha256}
+                <strong className="text-slate-900">SHA-256:</strong> {uploadedInfo.sha256}
               </p>
               {uploadedInfo.signingFiles.length > 0 && (
                 <p>
-                  <strong className="text-white">Signature Entries:</strong> {uploadedInfo.signingFiles.join(", ")}
+                  <strong className="text-slate-900">Signature Entries:</strong> {uploadedInfo.signingFiles.join(", ")}
                 </p>
               )}
             </div>
           )}
 
           {result.staticAnalysis?.evaluated && (
-            <div className="p-4 rounded-xl bg-purple-950/35 border border-purple-500/35 space-y-2 text-xs">
+            <div className="p-4 rounded-xl bg-sky-50/75 border border-sky-200 space-y-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold uppercase tracking-wider text-purple-200">
+                <span className="font-bold uppercase tracking-wider text-sky-900">
                   Static Binary &amp; RBI Privacy Audit ({result.staticAnalysis.engineUsed})
                 </span>
                 {result.cimsComplianceAudit && (
@@ -397,19 +397,19 @@ export function ApkScannerPanel() {
                 )}
               </div>
               {result.staticAnalysis.certificateSha256 && (
-                <p className="text-purple-100/80 break-all">
-                  <strong className="text-white">APK Signing Certificate SHA-256:</strong> {result.staticAnalysis.certificateSha256}
+                <p className="text-slate-700 break-all">
+                  <strong className="text-slate-900">APK Signing Certificate SHA-256:</strong> {result.staticAnalysis.certificateSha256}
                 </p>
               )}
               {Array.isArray(result.staticAnalysis.rbiPrivacyViolations) && result.staticAnalysis.rbiPrivacyViolations.length > 0 && (
                 <div className="space-y-1 pt-1">
-                  <p className="font-semibold text-rose-300">
+                  <p className="font-semibold text-rose-700">
                     RBI Digital Lending Privacy Directive Violations ({result.staticAnalysis.rbiPrivacyViolations.length}):
                   </p>
                   {result.staticAnalysis.rbiPrivacyViolations.map((v: any, idx: number) => (
-                    <div key={idx} className="p-2.5 rounded-lg bg-rose-950/30 border border-rose-500/25">
-                      <p className="font-bold text-rose-200">{v.directive}</p>
-                      <p className="text-purple-100/80">{v.violationNote}</p>
+                    <div key={idx} className="p-2.5 rounded-lg bg-rose-50 border border-rose-200">
+                      <p className="font-bold text-rose-900">{v.directive}</p>
+                      <p className="text-rose-800">{v.violationNote}</p>
                     </div>
                   ))}
                 </div>
@@ -418,8 +418,8 @@ export function ApkScannerPanel() {
           )}
 
           {hasThreatFlag && (
-            <div className="p-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-100 space-y-2 text-xs">
-              <p className="font-bold uppercase tracking-wider text-rose-300">
+            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-2 text-xs">
+              <p className="font-bold uppercase tracking-wider text-rose-700">
                 Known Public Risk Alert Match
               </p>
               <ul className="space-y-1">
@@ -431,18 +431,18 @@ export function ApkScannerPanel() {
           )}
 
           {dangerList.length > 0 && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 space-y-2.5 text-xs">
-              <p className="font-bold uppercase tracking-wider text-rose-300">
+            <div className="p-4 rounded-xl bg-rose-50/75 border border-rose-200 space-y-2.5 text-xs">
+              <p className="font-bold uppercase tracking-wider text-rose-700">
                 Permission Risk Analysis ({dangerList.length} sensitive permissions flagged)
               </p>
               <div className="space-y-2">
                 {dangerList.map((perm, idx) => (
                   <div
                     key={idx}
-                    className="p-3 rounded-xl bg-[#0a0616]/80 border border-rose-500/20"
+                    className="p-3 rounded-xl bg-white border border-rose-200"
                   >
-                    <p className="font-bold text-white">{perm.permission}</p>
-                    <p className="text-purple-100/75 mt-0.5">{perm.reason}</p>
+                    <p className="font-bold text-slate-900">{perm.permission}</p>
+                    <p className="text-slate-600 mt-0.5">{perm.reason}</p>
                   </div>
                 ))}
               </div>
@@ -450,9 +450,9 @@ export function ApkScannerPanel() {
           )}
 
           {findings.length > 0 && (
-            <div className="p-4 rounded-xl bg-[#0a0616]/75 border border-purple-500/20 space-y-2 text-xs">
-              <p className="font-bold uppercase tracking-wider text-purple-300">Key Findings</p>
-              <ul className="space-y-1 text-purple-100/85">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <p className="font-bold uppercase tracking-wider text-sky-700">Key Findings</p>
+              <ul className="space-y-1 text-slate-700">
                 {findings.map((f, idx) => (
                   <li key={idx}>• {f}</li>
                 ))}
@@ -461,14 +461,14 @@ export function ApkScannerPanel() {
           )}
 
           {recs.length > 0 && (
-            <div className="p-4 rounded-xl bg-purple-950/35 border border-purple-500/25 space-y-2 text-xs">
-              <p className="font-bold uppercase tracking-wider text-purple-200">
+            <div className="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-2 text-xs">
+              <p className="font-bold uppercase tracking-wider text-sky-900">
                 Safety Recommendations
               </p>
-              <ul className="space-y-1 text-purple-100/80">
+              <ul className="space-y-1 text-slate-700">
                 {recs.map((r, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-purple-300 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-sky-600 shrink-0 mt-0.5" />
                     <span>{r}</span>
                   </li>
                 ))}
@@ -477,7 +477,7 @@ export function ApkScannerPanel() {
           )}
 
           {result.disclaimer && (
-            <p className="text-xs text-purple-200/65">{result.disclaimer}</p>
+            <p className="text-xs text-slate-500">{result.disclaimer}</p>
           )}
         </div>
       )}

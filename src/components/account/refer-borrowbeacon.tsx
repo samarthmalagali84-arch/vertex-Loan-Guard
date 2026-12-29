@@ -99,17 +99,17 @@ export function ReferBorrowBeacon() {
   };
 
   return (
-    <div className="bb-glass rounded-2xl p-3.5 sm:p-7 space-y-3.5 sm:space-y-5 border border-purple-400/35">
+    <div className="bg-white rounded-2xl p-3.5 sm:p-7 space-y-3.5 sm:space-y-5 border border-slate-200 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-2.5 sm:gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-amber-300">
-            <Share2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-700">
+            <Share2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-sky-600" />
             <span>Community Protection</span>
           </div>
-          <h2 className="text-[18px] sm:text-2xl font-extrabold text-white">
+          <h2 className="text-[18px] sm:text-2xl font-extrabold text-slate-900">
             Refer BorrowBeacon
           </h2>
-          <p className="text-[12.5px] sm:text-sm text-purple-100/75">
+          <p className="text-[12.5px] sm:text-sm text-slate-600">
             Help your friends stay safe before they borrow.
           </p>
         </div>
@@ -117,16 +117,16 @@ export function ReferBorrowBeacon() {
         <button
           type="button"
           onClick={handleCopy}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] sm:min-h-0 rounded-xl text-[13px] sm:text-xs font-semibold bg-[#120b24] border border-purple-500/35 text-purple-100 hover:border-purple-400 hover:text-white transition-colors"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] sm:min-h-0 rounded-xl text-[13px] sm:text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-800 hover:border-sky-300 hover:text-sky-700 transition-colors"
         >
           {copiedLink ? (
             <>
-              <Check className="h-3.5 w-3.5 text-emerald-400" />
+              <Check className="h-3.5 w-3.5 text-emerald-600" />
               <span>Copied</span>
             </>
           ) : (
             <>
-              <Copy className="h-3.5 w-3.5 text-purple-300" />
+              <Copy className="h-3.5 w-3.5 text-sky-600" />
               <span>Copy Link &amp; Message</span>
             </>
           )}
@@ -134,10 +134,10 @@ export function ReferBorrowBeacon() {
       </div>
 
       {/* Preview box */}
-      <div className="p-3 sm:p-4 rounded-xl bg-[#0a0616]/85 border border-purple-500/20 text-xs space-y-1">
-        <p className="text-purple-100/90 leading-relaxed">&ldquo;{REFERRAL_MESSAGE}&rdquo;</p>
+      <div className="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+        <p className="text-slate-700 leading-relaxed">&ldquo;{REFERRAL_MESSAGE}&rdquo;</p>
         {shareUrl && (
-          <p className="text-purple-300 font-semibold break-all">{shareUrl}</p>
+          <p className="text-sky-700 font-semibold break-all">{shareUrl}</p>
         )}
       </div>
 
@@ -147,7 +147,7 @@ export function ReferBorrowBeacon() {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-200 hover:bg-emerald-500/25 text-xs font-semibold transition-all"
+          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold transition-all"
         >
           <WhatsAppIcon />
           <span>WhatsApp</span>
@@ -155,7 +155,7 @@ export function ReferBorrowBeacon() {
 
         <a
           href={smsHref}
-          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-purple-600/20 border border-purple-400/35 text-purple-100 hover:bg-purple-600/35 text-xs font-semibold transition-all"
+          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-sky-50 border border-sky-200 text-sky-800 hover:bg-sky-100 text-xs font-semibold transition-all"
         >
           <MessageSquare className="h-4 w-4" />
           <span>SMS</span>
@@ -165,7 +165,7 @@ export function ReferBorrowBeacon() {
           href={xHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-white/10 border border-white/25 text-white hover:bg-white/20 text-xs font-semibold transition-all"
+          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-slate-100 border border-slate-200 text-slate-900 hover:bg-slate-200 text-xs font-semibold transition-all"
         >
           <XIcon />
           <span>X / Twitter</span>
@@ -174,7 +174,7 @@ export function ReferBorrowBeacon() {
         <button
           type="button"
           onClick={handleInstagramShare}
-          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-pink-500/15 border border-pink-400/35 text-pink-200 hover:bg-pink-500/25 text-xs font-semibold transition-all"
+          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-pink-50 border border-pink-200 text-pink-800 hover:bg-pink-100 text-xs font-semibold transition-all"
         >
           <InstagramIcon />
           <span>Instagram</span>
@@ -184,7 +184,7 @@ export function ReferBorrowBeacon() {
           href={facebookHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-blue-500/15 border border-blue-400/35 text-blue-200 hover:bg-blue-500/25 text-xs font-semibold transition-all col-span-2 sm:col-span-1"
+          className="flex items-center justify-center gap-2 px-3 py-3 min-h-[44px] rounded-xl bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 text-xs font-semibold transition-all col-span-2 sm:col-span-1"
         >
           <FacebookIcon />
           <span>Facebook</span>
@@ -192,8 +192,8 @@ export function ReferBorrowBeacon() {
       </div>
 
       {statusNote && (
-        <p className="text-xs text-purple-200 flex items-center gap-1.5">
-          <Check className="h-3.5 w-3.5 text-emerald-400" />
+        <p className="text-xs text-slate-700 flex items-center gap-1.5">
+          <Check className="h-3.5 w-3.5 text-emerald-600" />
           <span>{statusNote}</span>
         </p>
       )}

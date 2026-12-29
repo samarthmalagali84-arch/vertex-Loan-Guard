@@ -146,34 +146,46 @@ router.get('/app-icon', async (req, res) => {
             return res.status(403).json({ error: 'DISALLOWED_ICON_HOST' });
         }
 
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 6000);
-        try {
-            const upstream = await fetch(parsed.toString(), {
-                signal: controller.signal,
-                headers: {
-                    'Accept': 'image/avif,image/webp,image/png,image/*,*/*;q=0.8',
-                    'User-Agent': 'Mozilla/5.0'
+        const fetchIconWithRetry = async () => {
+            for (let attempt = 0; attempt < 2; attempt++) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 9000);
+                try {
+                    const upstream = await fetch(parsed.toString(), {
+                        signal: controller.signal,
+                        headers: {
+                            'Accept': 'image/avif,image/webp,image/png,image/*,*/*;q=0.8',
+                            'User-Agent': 'Mozilla/5.0'
+                        }
+                    });
+                    if (upstream.ok || attempt === 1) {
+                        return upstream;
+                    }
+                } catch (fetchErr) {
+                    if (attempt === 1) throw fetchErr;
+                } finally {
+                    clearTimeout(timer);
                 }
-            });
-            if (!upstream.ok) {
-                return res.status(404).json({ error: 'ICON_FETCH_FAILED', status: upstream.status });
             }
-            const contentType = upstream.headers.get('content-type') || '';
-            if (!contentType.toLowerCase().startsWith('image/')) {
-                return res.status(415).json({ error: 'INVALID_ICON_MIME' });
-            }
-            const buf = Buffer.from(await upstream.arrayBuffer());
-            if (buf.length === 0 || buf.length > 2 * 1024 * 1024) {
-                return res.status(413).json({ error: 'ICON_SIZE_EXCEEDED' });
-            }
-            res.setHeader('Content-Type', contentType);
-            res.setHeader('Cache-Control', 'public, max-age=86400');
-            res.setHeader('X-Content-Type-Options', 'nosniff');
-            return res.send(buf);
-        } finally {
-            clearTimeout(timer);
+            return null;
+        };
+
+        const upstream = await fetchIconWithRetry();
+        if (!upstream || !upstream.ok) {
+            return res.status(404).json({ error: 'ICON_FETCH_FAILED', status: upstream?.status || 504 });
         }
+        const contentType = upstream.headers.get('content-type') || '';
+        if (!contentType.toLowerCase().startsWith('image/')) {
+            return res.status(415).json({ error: 'INVALID_ICON_MIME' });
+        }
+        const buf = Buffer.from(await upstream.arrayBuffer());
+        if (buf.length === 0 || buf.length > 2 * 1024 * 1024) {
+            return res.status(413).json({ error: 'ICON_SIZE_EXCEEDED' });
+        }
+        res.setHeader('Content-Type', contentType);
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        return res.send(buf);
     } catch {
         return res.status(404).json({ error: 'ICON_UNAVAILABLE' });
     }

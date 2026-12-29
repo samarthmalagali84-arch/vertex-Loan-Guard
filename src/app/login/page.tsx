@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
+import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -75,23 +75,22 @@ export default function LoginPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 sm:px-6 py-6 sm:py-16 space-y-4 sm:space-y-8">
-      <div className="text-center space-y-1.5 sm:space-y-2">
-        <Badge variant="brand">
-          <ShieldCheck className="h-3.5 w-3.5 mr-1.5 text-amber-300 shrink-0" />
-          BORROWBEACON ACCOUNT LOGIN
-        </Badge>
-        <h1 className="text-[24px] sm:text-4xl font-extrabold text-white leading-tight">
-          Welcome Back to <span className="bb-purple-text">BorrowBeacon</span>
+      <div className="text-center space-y-2.5 sm:space-y-3">
+        <div className="inline-flex items-center justify-center px-4 py-2 rounded-2xl bg-[#0b1120] border border-slate-800 shadow-sm mx-auto">
+          <Logo size={34} />
+        </div>
+        <h1 className="text-[24px] sm:text-4xl font-extrabold text-slate-900 leading-tight">
+          Welcome Back to <span className="bb-blue-text">BorrowBeacon</span>
         </h1>
-        <p className="text-[12.5px] sm:text-sm text-purple-100/75">
+        <p className="text-[12.5px] sm:text-sm text-slate-600">
           Sign in to view your scan history, loan enquiries, and account settings.
         </p>
       </div>
 
       <Card className="p-4 sm:p-7">
-        <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-purple-500/20">
-          <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-white">
-            <LogIn className="h-4 w-4 sm:h-5 sm:w-5 text-purple-300 shrink-0" />
+        <CardHeader className="p-0 pb-3 sm:pb-4 border-b border-slate-200">
+          <CardTitle className="text-[16px] sm:text-lg font-bold flex items-center gap-2 text-slate-900">
+            <LogIn className="h-4 w-4 sm:h-5 sm:w-5 text-sky-600 shrink-0" />
             <span>Sign In</span>
           </CardTitle>
         </CardHeader>
@@ -101,25 +100,25 @@ export default function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2"
+                className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2"
               >
-                <AlertTriangle className="h-4 w-4 shrink-0" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
                 <span>{error}</span>
               </div>
             )}
 
             {forgotMsg && (
-              <div className="p-3.5 rounded-xl bg-purple-600/20 border border-purple-400/40 text-purple-100 text-xs">
+              <div className="p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 text-xs">
                 {forgotMsg}
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-purple-300" />
+                <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-sky-600" />
                 <Input
                   type="email"
                   required
@@ -133,19 +132,19 @@ export default function LoginPage() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-purple-300">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                   Password
                 </label>
                 <button
                   type="button"
                   onClick={handleForgotPassword}
-                  className="text-xs text-purple-300 hover:text-amber-300"
+                  className="text-xs font-semibold text-sky-700 hover:text-sky-900"
                 >
                   Forgot password?
                 </button>
               </div>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-purple-300" />
+                <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-sky-600" />
                 <Input
                   type="password"
                   required
@@ -157,12 +156,12 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-purple-200/80 cursor-pointer pt-1">
+            <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-1">
               <input
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded border-purple-400 bg-[#0d081a]"
+                className="rounded border-slate-300 text-sky-600"
               />
               <span>Remember me on this device</span>
             </label>
@@ -172,9 +171,9 @@ export default function LoginPage() {
               <span>{loading ? "Signing In..." : "Sign In"}</span>
             </Button>
 
-            <p className="text-center text-xs text-purple-200/75 pt-2">
+            <p className="text-center text-xs text-slate-600 pt-2">
               New to BorrowBeacon?{" "}
-              <Link href="/signup" className="text-purple-300 font-semibold hover:underline">
+              <Link href="/signup" className="text-sky-700 font-semibold hover:underline">
                 Create an account
               </Link>
             </p>
